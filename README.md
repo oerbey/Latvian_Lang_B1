@@ -38,6 +38,13 @@ The existing Free hosting plan is retained. GitHub Pages does not deploy the Azu
 - [Integration and offline behavior](docs/word-quest-email-auth.md)
 - [Production configuration, release and recovery](docs/email-password-production-cutover.md)
 - [Implementation plan and acceptance history](docs/email-password-authentication-plan.md)
+- [Platform progress expansion: contracts and implementation checkpoints](docs/platform-progress-plan.md)
+
+The current working tree adds shared navigation login/logout across exercise pages
+and browser tabs. Word Quest and the original Darbības Vārdi save from gameplay
+and show their account summaries on My Progress. The dashboard also shows guest
+history from the current browser and links to all exercises. The production
+baseline predates these changes.
 
 ## Game Entry Points
 
@@ -89,22 +96,24 @@ automated browser tests use synthetic authentication instead.
 
 ## Development Commands
 
-| Command                     | Description                                   |
-| --------------------------- | --------------------------------------------- |
-| `npm run start`             | Serve locally on port 5173                    |
-| `npm test`                  | Run Node.js unit tests                        |
-| `npm test --prefix api`     | Run API authentication and progress tests     |
-| `npm run build:auth-client` | Stage the pinned public MSAL SDK and license  |
-| `npm run verify:cloud:dev`  | Check Dev API health and anonymous rejection  |
-| `npm run test:watch`        | Unit tests in watch mode                      |
-| `npm run test:coverage`     | Unit tests with coverage                      |
-| `npm run test:e2e`          | Playwright E2E smoke tests (Chromium)         |
-| `npm run lint`              | ESLint (with Prettier compat)                 |
-| `npm run format`            | Apply Prettier formatting                     |
-| `npm run format:check`      | Check Prettier formatting (CI)                |
-| `npm run typecheck`         | TypeScript checking via `tsconfig.check.json` |
-| `npm run validate:data`     | Validate JSON datasets against schemas        |
-| `npm run validate:i18n`     | Check locale files for key parity             |
+| Command                         | Description                                                         |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `npm run start`                 | Serve locally on port 5173                                          |
+| `npm test`                      | Run Node.js unit tests                                              |
+| `npm test --prefix api`         | Run API authentication and progress tests                           |
+| `npm run build:auth-client`     | Stage the pinned public MSAL SDK and license                        |
+| `npm run build:progress-api`    | Generate the API-local shared progress contracts and vocabulary IDs |
+| `npm run validate:progress-api` | Check generated API contracts against their sources                 |
+| `npm run verify:cloud:dev`      | Check Dev API health and anonymous rejection                        |
+| `npm run test:watch`            | Unit tests in watch mode                                            |
+| `npm run test:coverage`         | Unit tests with coverage                                            |
+| `npm run test:e2e`              | Playwright E2E smoke tests (Chromium)                               |
+| `npm run lint`                  | ESLint (with Prettier compat)                                       |
+| `npm run format`                | Apply Prettier formatting                                           |
+| `npm run format:check`          | Check Prettier formatting (CI)                                      |
+| `npm run typecheck`             | TypeScript checking via `tsconfig.check.json`                       |
+| `npm run validate:data`         | Validate JSON datasets against schemas                              |
+| `npm run validate:i18n`         | Check locale files for key parity                                   |
 
 ## Data Build Pipeline
 

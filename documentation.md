@@ -90,19 +90,27 @@ Reusable modules consumed by games and the core canvas:
 
 ### 2.5 Word Quest Authentication and Progress
 
-This describes the code deployed to Azure production on 2026-10-16 at
+The production baseline was deployed on 2026-10-16 at
 `7726f787768b3975c04be3a0692222218f64751e`, with production acceptance completed
 on 2026-10-18. See [the cutover record](docs/email-password-production-cutover.md)
-for live test evidence, environment separation and recovery.
+for live test evidence, environment separation and recovery. The current source
+also includes undeployed platform login/progress Steps 1–6, recorded in the
+[platform progress checkpoints](docs/platform-progress-plan.md).
 
 - The browser uses the pinned MSAL SDK and hosted External ID email/password
   flow. Microsoft hosts credential entry, verification and password recovery.
   `auth-probe.html` is the retained exact callback URI, now a minimal return page
   using `src/auth-callback.js`; it is not a diagnostic test page.
 - `email-auth.js` initializes MSAL, acquires the progress API access token and
-  asks the API for a verified hashed owner. Tokens remain in MSAL's session
-  cache. Logout sends the active account's provider-issued hint, clears every
-  cached app account and cancels stale progress work.
+  asks the API for a verified hashed owner. Current source uses MSAL's shared
+  browser `localStorage` cache and SDK account events; the production baseline
+  uses its earlier per-tab session cache. Application code does not copy tokens
+  between stores. Logout sends the active account's provider-issued hint, clears
+  cached app accounts and synchronously invalidates stale account views/work.
+- Shared navigation mounts `site-account.js` on every page, with account status,
+  sign-in/out and the `my-progress.html` entry link. `auth-sdk.js` stages a single
+  on-demand SDK load; `auth-return.js` validates tab-scoped return destinations
+  against published page paths. Callbacks never redirect to arbitrary URLs.
 - Requests send tokens in `X-Latvian-Authorization: Bearer <access-token>` because
   the managed SWA gateway can overwrite standard Authorization. The API validates
   signature, configured issuer/tenant/audience, lifetime, SPA client, delegated
@@ -131,6 +139,20 @@ be explicit JSON: Azure Functions omits `jsonBody: null`, so the handler sends
 the literal `null` body. `/api/authProbe`, `/api/authProbeConfig` and the migration
 endpoint are removed. `/login` and `/logout` return to Word Quest; its buttons
 perform the actual SDK operations.
+
+Current source extends read/write to `darbibas-vards` using its versioned
+matching snapshot validator; registered exercises without an adapter remain
+disabled. `GET /api/getProgressSummary` reads only the verified owner's partition
+and returns per-exercise derived summaries, with distinct missing, planned and
+unavailable states. Raw learning state/private storage metadata is excluded.
+Word Quest's existing read/write envelope and optional/legacy data fields remain
+compatible. See the [Step 3 API contract](docs/platform-progress-plan.md#step-3-api-contract-and-packaging).
+
+The API imports generated portable ESM modules from
+`api/generated/progress-contracts/`, not parent website files. Rebuild that
+package with `npm run build:progress-api` when shared contracts, the registry or
+word data change. CI checks source/artifact parity and tests the API package in
+isolation from website sources.
 
 For local setup, install both root and `api/` dependencies. Use
 `api/local.settings.json.example` as the configuration template for a local
@@ -197,6 +219,7 @@ Treat these as generated outputs — **do not hand-edit**:
 - `data/personality/words.json`
 - Offline bundles: `data/words.offline.js`, `data/week1.offline.js`,
   `data/endings-builder/offline.js`, `i18n/offline.js`
+- API-local progress contracts and vocabulary IDs: `api/generated/progress-contracts/`
 
 ### 4.3 JSON Schemas
 
@@ -216,6 +239,8 @@ npm run build:personality      # CSV → personality/words.json
 npm run build:offline          # Generate offline JS bundles
 npm run build:all              # Run entire pipeline
 npm run build:auth-client      # Stage pinned public MSAL SDK/license (not a data build)
+npm run build:progress-api     # Package shared progress contracts and vocabulary IDs for API deployment
+npm run validate:progress-api  # Verify committed API artifacts without changing files
 ```
 
 ## 5. Quality Gates
@@ -281,7 +306,8 @@ E2E tests in `e2e/`:
 - `manifest.json`: Install metadata and icons
 - `scripts/page-init.js`: Service worker registration and update prompt
 
-Service worker v30 precaches Word Quest and public authentication assets. Private
+Service worker v35 in current source precaches the shared account/progress modules and
+the My Progress dashboard. The accepted production baseline is v30. Private
 APIs, `/.auth` and callback HTML/JS bypass caches. Guest play can work offline
 after assets are cached. If identity cannot be verified on reload, Word Quest
 opens the guest namespace; account-local progress remains stored for the next

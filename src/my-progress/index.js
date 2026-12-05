@@ -25,6 +25,13 @@ import { readLegacySentenceSurgery } from '../games/sentence-surgery-passive/pro
 import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
 import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
 
+import { prefixedComingVerbsProgress } from '../lib/progress/prefixed-coming-verbs.js';
+import {
+  fetchPrefixedVerbData,
+  normalizePrefixedVerbItems,
+  PREFIXED_VERB_ITEMS_PATH,
+} from '../games/prefixed-coming-verbs/logic.js';
+
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
 const notice = document.getElementById('progress-notice');
@@ -41,12 +48,22 @@ let request;
 let verifiedOwner = null;
 
 const metricLabels = {
+  'prefixed-coming-verbs': { completion: 'completionTasks' },
   'form-factory-v3': { mastery: 'masteryForms' },
   'sentence-surgery-passive': { completion: 'completionSentences' },
   'similar-word-groups': { completion: 'completionTasks' },
 };
 
 const localAdapters = {
+  'prefixed-coming-verbs': {
+    adapter: prefixedComingVerbsProgress,
+    async summaryContext() {
+      const result = await fetchPrefixedVerbData(PREFIXED_VERB_ITEMS_PATH)
+        .then(normalizePrefixedVerbItems)
+        .catch(() => null);
+      return result ? { itemIds: result.map(({ id }) => id) } : {};
+    },
+  },
   'similar-word-groups': {
     adapter: similarWordGroupsProgress,
     async summaryContext() {

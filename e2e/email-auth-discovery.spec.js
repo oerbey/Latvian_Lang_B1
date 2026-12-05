@@ -19,6 +19,12 @@ import {
 } from '../src/games/similar-word-groups/logic.js';
 import { similarWordGroupsProgress } from '../src/lib/progress/similar-word-groups.js';
 
+import {
+  normalizePrefixedVerbItems,
+  PREFIXED_VERB_ITEMS_PATH,
+} from '../src/games/prefixed-coming-verbs/logic.js';
+import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming-verbs.js';
+
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
 const issuerHost = `${tenantId}.ciamlogin.com`;
@@ -466,7 +472,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(15);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(14);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -943,6 +949,90 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#swgPrompt')).toHaveText(first.meaningEn);
   await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
+  const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
+});
+
+test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest answers separate', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const raw = JSON.parse(
+    await readFile(new URL(`../${PREFIXED_VERB_ITEMS_PATH}`, import.meta.url), 'utf8'),
+  );
+  const items = normalizePrefixedVerbItems(raw);
+  const builderIndex = items.findIndex(({ type }) => type === 'sentence_builder');
+  const builder = items[builderIndex];
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'prefixed-coming-verbs',
+    prefixedComingVerbsProgress,
+    items.map(({ id }) => id),
+  );
+  const choose = (gamePage, choice) =>
+    gamePage.locator('#pcvChoiceArea').getByRole('button', { name: choice, exact: true });
+  const chunk = (gamePage, word) =>
+    gamePage.locator('#pcvChunkBank').getByRole('button', { name: word, exact: true });
+  await connectDevice(context);
+  await page.goto('/prefixed-coming-verbs.html');
+  await choose(page, items[0].answer).click();
+  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 1');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#pcvSyncStatus')).toContainText('tavā kontā');
+  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 0');
+  for (const item of items.slice(0, builderIndex)) {
+    await choose(page, item.answer).click();
+    await page.locator('#pcvNext').click();
+  }
+  await chunk(page, builder.chunks[0]).click();
+  await page.locator('#pcvCheck').click();
+  await expect(page.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
+  await chunk(page, builder.chunks[1]).click();
+  await expect.poll(() => saves.at(-1)?.data.checkpoint.chunkIndexes).toEqual([0, 1]);
+  expect(saves.at(-1).data).toMatchObject({
+    attempts: builderIndex + 1,
+    correct: builderIndex,
+    checkpoint: { taskId: builder.id, wrongAttempts: 1, outcome: null },
+  });
+
+  const writes = saves.length;
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Nākt ar priedēkļiem' });
+    await expect(card.getByText('Tasks completed')).toBeVisible();
+    await expect(card.getByText(`${builderIndex} of ${items.length}`)).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Nākt ar priedēkļiem' }).click();
+    await expect(second.locator('#pcvProgress')).toHaveText(
+      `Uzdevums ${builderIndex + 1} / ${items.length}`,
+    );
+    await expect(second.locator('.pcv-selected__sentence')).toHaveText(
+      builder.chunks.slice(0, 2).join(' '),
+    );
+    await expect(chunk(second, builder.chunks[0])).toBeDisabled();
+    await expect(second.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
+    expect(saves).toHaveLength(writes);
+    await second.locator('#pcvBuilderArea').scrollIntoViewIfNeeded();
+    await second.screenshot({ path: testInfo.outputPath('restored-prefixed-coming-verbs.png') });
+
+    for (const word of builder.chunks.slice(2)) await chunk(second, word).click();
+    await second.locator('#pcvCheck').click();
+    await expect(second.locator('#pcvFeedback')).toHaveText('Pareizi!');
+    await expect.poll(() => saves.at(-1)?.data.correct).toBe(builderIndex + 1);
+    expect(saves.at(-1).data.attempts).toBe(builderIndex + 2);
+    await second.locator('#pcvRestart').click();
+    await expect.poll(() => saves.at(-1)?.data.roundScore).toBe(0);
+    expect(saves.at(-1).data.completedItemIds).toHaveLength(builderIndex + 1);
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 1');
+  await expect(page.locator('#pcvFeedback')).toHaveText('Pareizi!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
 });

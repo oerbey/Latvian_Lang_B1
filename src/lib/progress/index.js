@@ -1,3 +1,4 @@
+import { prefixedComingVerbsProgress } from './prefixed-coming-verbs.js';
 import { similarWordGroupsProgress } from './similar-word-groups.js';
 import { sentenceSurgeryProgress } from './sentence-surgery-passive.js';
 import { formFactoryV3Progress } from './form-factory-v3.js';
@@ -12,6 +13,7 @@ const adapters = new Map([
   ['form-factory-v3', formFactoryV3Progress],
   ['sentence-surgery-passive', sentenceSurgeryProgress],
   ['similar-word-groups', similarWordGroupsProgress],
+  ['prefixed-coming-verbs', prefixedComingVerbsProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

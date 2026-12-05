@@ -1,4 +1,24 @@
 {
+  "prefixed-coming-verbs": {
+    "itemIds": [
+      "pv_001",
+      "pv_002",
+      "pv_003",
+      "pv_004",
+      "pv_005",
+      "pv_006",
+      "pv_007",
+      "pv_008",
+      "pv_009",
+      "pv_010",
+      "pv_011",
+      "pv_012",
+      "pv_013",
+      "pv_014",
+      "pv_015",
+      "pv_016"
+    ]
+  },
   "darbibas-vards": {
     "itemIds": [
       "abonēt|to subscribe",

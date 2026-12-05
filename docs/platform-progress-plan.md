@@ -10,7 +10,7 @@ Darbības Vārdi and adds authenticated account summaries. Step 4 adds reusable
 browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
-Sentence Surgery and Līdzīgo formu treniņš.
+Sentence Surgery, Līdzīgo formu treniņš and Nākt ar priedēkļiem.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -46,8 +46,9 @@ design prototypes and landing concepts from the exercise inventory.
 
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
-`form-factory-v3`, `sentence-surgery-passive` or `similar-word-groups`. Other IDs
-return `null`. These exercises are connected in the registry.
+`form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups` or
+`prefixed-coming-verbs`. Other IDs return `null`. These exercises are connected
+in the registry.
 Neither module performs storage, authentication, network access or migration.
 
 Adapters expose:
@@ -83,8 +84,8 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 ## Step 3 API contract and packaging
 
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
-`darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive` and
-`similar-word-groups`.
+`darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
+`similar-word-groups` and `prefixed-coming-verbs`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -358,6 +359,15 @@ submitted choice. Restart starts a fresh practice round and keeps lifetime
 completion and answer totals. The previous exercise kept results in memory
 for the open page. Guest saves now persist in the browser independently of
 account saves.
+
+## Step 8 Nākt ar priedēkļiem integration
+
+The exercise saves completed items, lifetime answers, round score and the
+current task. It restores the selected choice or sentence-builder word order,
+including prior feedback. Only submitted choices and checks affect accuracy.
+Restart clears the round score and keeps lifetime totals. This exercise
+previously kept results in memory for the open page. Guest saves now persist
+in the browser independently of accounts.
 
 ## Verification and release
 

@@ -26,6 +26,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Nākt ar priedēkļiem completion, answer totals and the current task.
+  Preserve sentence-builder drafts and show completed tasks in My Progress.
 - Sync Līdzīgo formu treniņš task progress and lifetime answers. Restore the
   current task and its feedback, and show completed tasks in My Progress.
 - Sync Sentence Surgery repairs, answer counts, topic and order under the

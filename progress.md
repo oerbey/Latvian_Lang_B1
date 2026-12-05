@@ -604,3 +604,21 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Inspected the local gameplay harness and restored account screenshots. The
   harness logged the existing CSP meta warning and its static server's missing
   authentication endpoint.
+
+## Nākt ar priedēkļiem account progress (Step 8)
+
+- Added an account-scoped snapshot for finished items, lifetime answer totals,
+  and the current task. Sentence-builder checkpoints preserve the ordered
+  draft and previous feedback. Editing the draft does not count as an attempt.
+- Scoped guest saves to the browser. The previous exercise kept results in
+  memory for the open page. Restart starts a new round while keeping lifetime
+  completion and answer totals.
+- Reused the sequential exercise summary rules. The dashboard and API derive
+  completed tasks from the same 16 item IDs used by the exercise.
+- Verified 200 Node and 26 API tests plus lint, typecheck, formatting, data,
+  locale and generated API checks. In a second browser, the draft and earlier
+  feedback restored without an extra attempt. Finishing the draft updated the
+  account totals, and signing out restored the guest's earlier answer.
+- Inspected the local gameplay harness and the restored-builder screenshot.
+  The static harness logged the existing CSP meta warning and its missing
+  authentication endpoint.

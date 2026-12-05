@@ -36,6 +36,7 @@ export const EXERCISES = Object.freeze([
     'prefixed-coming-verbs.html',
     'checkpoint',
     ['completion'],
+    'cloud',
   ),
   exercise(
     'similar-word-groups',

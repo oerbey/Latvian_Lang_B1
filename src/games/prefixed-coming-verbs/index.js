@@ -1,11 +1,20 @@
 import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
-import { assetUrl } from '../../lib/paths.js';
-import { formatSentenceFromChunks, matchesExactAnswer, shuffleChunks } from './logic.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { prefixedComingVerbsProgress } from '../../lib/progress/prefixed-coming-verbs.js';
+import {
+  fetchPrefixedVerbData,
+  formatSentenceFromChunks,
+  matchesExactAnswer,
+  normalizePrefixedVerbItems,
+  PREFIXED_VERB_ITEMS_PATH,
+  PREFIXED_VERB_SPEC_PATH,
+  shuffleChunks,
+} from './logic.js';
 
-const SPEC_PATH = 'data/latvian_prefixed_verb_exercise.spec.json';
-const ITEMS_PATH = 'data/latvian_prefixed_verb_exercise.items.json';
+const GAME_ID = 'prefixed-coming-verbs';
+let saveProgress;
 const COMPLETABLE_TYPES = new Set([
   'multiple_choice_sentence_completion',
   'meaning_match',
@@ -20,6 +29,7 @@ const typeLabels = {
 };
 
 const selectors = {
+  workspace: mustId('pcvWorkspace'),
   title: mustId('pcvTitle'),
   level: mustId('pcvLevel'),
   verbList: mustId('pcvVerbList'),
@@ -46,6 +56,8 @@ const state = {
   items: [],
   index: 0,
   attempts: 0,
+  outcome: null,
+  progress: prefixedComingVerbsProgress.createDefault(),
   score: 0,
   answered: false,
   selectedChoice: '',
@@ -141,14 +153,33 @@ function setAnswered(answered) {
   }
 }
 
-function completeItem(item, correct) {
-  if (!state.answered) {
-    if (correct) {
-      state.score += 1;
-      updateScore();
-    }
-    state.completedIds.add(item.id);
+function persist() {
+  state.progress = {
+    ...state.progress,
+    completedItemIds: [...state.completedIds],
+    roundScore: state.score,
+    checkpoint: {
+      taskId: currentItem().id,
+      wrongAttempts: state.attempts,
+      outcome: state.outcome,
+      choice: state.selectedChoice,
+      chunkIndexes: state.selectedChunks.map(({ bankIndex }) => bankIndex),
+    },
+  };
+  saveProgress(state.progress);
+}
+
+function canPlay() {
+  return !selectors.workspace.hidden && !selectors.workspace.inert;
+}
+
+function completeItem(item, outcome) {
+  state.outcome = outcome;
+  if (outcome === 'correct') {
+    state.score++;
+    updateScore();
   }
+  state.completedIds.add(item.id);
   setAnswered(true);
   updateItemList();
 }
@@ -165,25 +196,31 @@ function disableChoices() {
 
 function handleResult(isCorrect) {
   const item = currentItem();
-  if (!item || state.answered) return;
+  if (!item || state.answered || !canPlay()) return;
+  state.progress.attempts++;
+  state.progress.lastPlayedAt = new Date().toISOString();
 
   if (isCorrect) {
+    state.progress.correct++;
     showCorrect(item);
-    completeItem(item, true);
+    completeItem(item, 'correct');
     disableChoices();
+    persist();
     return;
   }
 
   state.attempts += 1;
   if (state.attempts >= 2) {
     showReveal(item);
-    completeItem(item, false);
+    completeItem(item, 'revealed');
     revealCorrectChoice(item);
     disableChoices();
+    persist();
     return;
   }
 
   showWrong(item);
+  persist();
 }
 
 function revealCorrectChoice(item) {
@@ -193,7 +230,7 @@ function revealCorrectChoice(item) {
 }
 
 function handleChoice(button, item) {
-  if (state.answered) return;
+  if (!canPlay() || state.answered || currentItem() !== item) return;
   state.selectedChoice = button.dataset.answer ?? '';
   selectors.choiceArea.querySelectorAll('button').forEach((choiceButton) => {
     choiceButton.classList.toggle('is-selected', choiceButton === button);
@@ -248,35 +285,38 @@ function renderSelectedChunks() {
 }
 
 function selectChunk(entry, button) {
-  if (state.answered || state.usedChunkIndexes.has(entry.index)) return;
+  if (!canPlay() || state.answered || state.usedChunkIndexes.has(entry.index)) return;
   state.usedChunkIndexes.add(entry.index);
   state.selectedChunks.push({ chunk: entry.chunk, bankIndex: entry.index });
   button.disabled = true;
   renderSelectedChunks();
+  persist();
 }
 
 function removeSelectedChunk(bankIndex) {
-  if (state.answered) return;
+  if (!canPlay() || state.answered) return;
   state.usedChunkIndexes.delete(bankIndex);
   state.selectedChunks = state.selectedChunks.filter((entry) => entry.bankIndex !== bankIndex);
   const button = selectors.chunkBank.querySelector(`[data-bank-index="${bankIndex}"]`);
   if (button) button.disabled = false;
   renderSelectedChunks();
+  persist();
 }
 
 function clearBuilder() {
-  if (state.answered) return;
+  if (!canPlay() || state.answered) return;
   state.selectedChunks = [];
   state.usedChunkIndexes.clear();
   selectors.chunkBank.querySelectorAll('button').forEach((button) => {
     button.disabled = false;
   });
   renderSelectedChunks();
+  persist();
 }
 
 function checkBuilderAnswer() {
   const item = currentItem();
-  if (!item || state.answered) return;
+  if (!item || state.answered || !state.selectedChunks.length || !canPlay()) return;
   const answer = formatSentenceFromChunks(state.selectedChunks.map((entry) => entry.chunk));
   handleResult(matchesExactAnswer(answer, item.answer));
 }
@@ -305,6 +345,9 @@ function renderCurrentItem() {
   const item = currentItem();
   if (!item) return;
   state.attempts = 0;
+  state.outcome = null;
+  state.selectedChunks = [];
+  state.usedChunkIndexes.clear();
   state.selectedChoice = '';
   clearFeedback();
   setAnswered(false);
@@ -349,28 +392,84 @@ function renderItemList() {
   });
 }
 
-function restart() {
-  state.index = 0;
-  state.attempts = 0;
-  state.score = 0;
-  state.completedIds.clear();
+function restoreProgress(snapshot) {
+  state.progress = snapshot ?? prefixedComingVerbsProgress.createDefault();
+  state.completedIds = new Set(state.progress.completedItemIds);
+  state.score = state.progress.roundScore;
+  const checkpoint = state.progress.checkpoint;
+  const savedIndex = state.items.findIndex(({ id }) => id === checkpoint?.taskId);
+  const unfinishedIndex = state.items.findIndex(({ id }) => !state.completedIds.has(id));
+  state.index = savedIndex >= 0 ? savedIndex : Math.max(0, unfinishedIndex);
   updateScore();
   renderCurrentItem();
+  if (savedIndex < 0) return;
+
+  const item = currentItem();
+  const isBuilder = item.type === 'sentence_builder';
+  state.attempts = checkpoint.wrongAttempts;
+  state.outcome = checkpoint.outcome;
+  if (isBuilder) {
+    const validIndexes = checkpoint.chunkIndexes.filter((index) => index < item.chunks.length);
+    state.usedChunkIndexes = new Set(validIndexes);
+    state.selectedChunks = validIndexes.map((bankIndex) => ({
+      bankIndex,
+      chunk: item.chunks[bankIndex],
+    }));
+    for (const button of selectors.chunkBank.querySelectorAll('button'))
+      button.disabled = state.usedChunkIndexes.has(Number(button.dataset.bankIndex));
+    renderSelectedChunks();
+  } else if (item.choices.includes(checkpoint.choice)) {
+    state.selectedChoice = checkpoint.choice;
+    const button = [...selectors.choiceArea.querySelectorAll('button')].find(
+      (option) => option.dataset.answer === state.selectedChoice,
+    );
+    button.classList.add('is-selected');
+    if (state.selectedChoice !== item.answer) button.classList.add('is-wrong');
+  }
+  if (state.outcome === 'correct') showCorrect(item);
+  else if (state.outcome === 'revealed') {
+    showReveal(item);
+    revealCorrectChoice(item);
+  } else if (state.attempts) showWrong(item);
+  if (state.outcome) {
+    setAnswered(true);
+    disableChoices();
+  }
+}
+
+function restart() {
+  state.index = 0;
+  state.score = 0;
+  updateScore();
+  renderCurrentItem();
+  persist();
 }
 
 function nextItem() {
   if (!state.answered || state.index >= state.items.length - 1) return;
   state.index += 1;
   renderCurrentItem();
+  persist();
 }
 
-async function fetchJSON(path) {
-  const response = await fetch(assetUrl(path), { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`Failed to load ${path}: ${response.status}`);
-  }
-  return response.json();
+function renderGameToText() {
+  if (selectors.workspace.hidden) return JSON.stringify({ item: null });
+  const item = currentItem();
+  return JSON.stringify({
+    index: state.index,
+    total: state.items.length,
+    score: state.score,
+    completed: state.items.filter(({ id }) => state.completedIds.has(id)).length,
+    attempts: state.progress.attempts,
+    correct: state.progress.correct,
+    outcome: state.outcome,
+    chunkIndexes: state.selectedChunks.map(({ bankIndex }) => bankIndex),
+    item: item ? { id: item.id, type: item.type, answer: item.answer } : null,
+  });
 }
+
+window.render_game_to_text = renderGameToText;
+window.advanceTime = renderGameToText;
 
 async function bootstrap() {
   showLoading('Ielādē uzdevumus...');
@@ -380,16 +479,23 @@ async function bootstrap() {
     selectors.clear.addEventListener('click', clearBuilder);
     selectors.check.addEventListener('click', checkBuilderAnswer);
 
-    const [spec, itemPayload] = await Promise.all([fetchJSON(SPEC_PATH), fetchJSON(ITEMS_PATH)]);
-    if (!Array.isArray(itemPayload?.items)) {
-      throw new Error('Exercise items payload is malformed.');
-    }
+    const [spec, itemPayload] = await Promise.all([
+      fetchPrefixedVerbData(PREFIXED_VERB_SPEC_PATH),
+      fetchPrefixedVerbData(PREFIXED_VERB_ITEMS_PATH),
+    ]);
     state.spec = spec;
-    state.items = itemPayload.items;
+    state.items = normalizePrefixedVerbItems(itemPayload);
     renderSpec();
     renderItemList();
-    updateScore();
-    renderCurrentItem();
+    saveProgress = connectExerciseProgress(GAME_ID, {
+      status: mustId('pcvSyncStatus'),
+      dialog: mustId('pcvSyncDialog'),
+      compare: mustId('pcvSyncComparison'),
+      getScreen: () => selectors.workspace,
+      restore: restoreProgress,
+      describeConflict: (local, cloud) =>
+        `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,
+    });
   } catch (err) {
     const safeError = err instanceof Error ? err : new Error('Neizdevās ielādēt uzdevumus.');
     console.error(safeError);

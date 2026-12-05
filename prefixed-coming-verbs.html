@@ -60,7 +60,8 @@
           </aside>
         </header>
 
-        <section class="pcv-workspace" aria-labelledby="pcvTaskTitle">
+        <p id="pcvSyncStatus" class="pcv-sync-status" role="status">Ielādē progresu…</p>
+        <section id="pcvWorkspace" class="pcv-workspace" aria-labelledby="pcvTaskTitle" hidden>
           <div class="pcv-card pcv-card--task">
             <div class="pcv-task-head">
               <div>
@@ -110,6 +111,19 @@
         </section>
       </div>
     </main>
+
+    <dialog id="pcvSyncDialog" class="pcv-card pcv-sync-dialog" aria-labelledby="pcvSyncTitle">
+      <h2 id="pcvSyncTitle">Kuru progresu saglabāt?</h2>
+      <p id="pcvSyncComparison"></p>
+      <div class="pcv-actions">
+        <button class="btn btn-primary" type="button" data-progress-choice="local">
+          Saglabāt šī pārlūka progresu
+        </button>
+        <button class="btn btn-outline-secondary" type="button" data-progress-choice="cloud">
+          Izmantot mākoņa progresu
+        </button>
+      </div>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

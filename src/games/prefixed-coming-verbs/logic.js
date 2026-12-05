@@ -1,3 +1,26 @@
+import { assetUrl } from '../../lib/paths.js';
+
+export const PREFIXED_VERB_ITEMS_PATH = 'data/latvian_prefixed_verb_exercise.items.json';
+export const PREFIXED_VERB_SPEC_PATH = 'data/latvian_prefixed_verb_exercise.spec.json';
+
+export function normalizePrefixedVerbItems(payload) {
+  const items = payload?.items;
+  if (
+    !Array.isArray(items) ||
+    !items.length ||
+    items.some((item) => typeof item?.id !== 'string' || !item.id) ||
+    new Set(items.map(({ id }) => id)).size !== items.length
+  )
+    throw new Error('Exercise items must have unique IDs.');
+  return items;
+}
+
+export async function fetchPrefixedVerbData(path) {
+  const response = await fetch(assetUrl(path), { cache: 'no-store' });
+  if (!response.ok) throw new Error(`Failed to load ${path}: ${response.status}`);
+  return response.json();
+}
+
 export function formatSentenceFromChunks(chunks) {
   return chunks
     .join(' ')

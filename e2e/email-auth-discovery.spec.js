@@ -12,6 +12,13 @@ import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
+import {
+  buildTasks,
+  normalizeSimilarWordData,
+  SIMILAR_WORDS_DATA_PATH,
+} from '../src/games/similar-word-groups/logic.js';
+import { similarWordGroupsProgress } from '../src/lib/progress/similar-word-groups.js';
+
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
 const issuerHost = `${tenantId}.ciamlogin.com`;
@@ -459,7 +466,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(16);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(15);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -862,4 +869,80 @@ test('Sentence Surgery restores an unfinished repair and advances a solved repai
   }
   await page.locator('#site-sign-out').click();
   await expect.poll(async () => (await readGame(page)).progress?.attempts).toBe(4);
+});
+
+test('Līdzīgo formu treniņš resumes the task and keeps guest progress separate', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const raw = JSON.parse(
+    await readFile(new URL(`../${SIMILAR_WORDS_DATA_PATH}`, import.meta.url), 'utf8'),
+  );
+  const tasks = buildTasks(normalizeSimilarWordData(raw));
+  const [first, next] = tasks;
+  const [wrong, otherWrong] = next.choices.filter((choice) => choice !== next.answer);
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'similar-word-groups',
+    similarWordGroupsProgress,
+    tasks.map(({ id }) => id),
+  );
+  const choose = (gamePage, choice) =>
+    gamePage.locator('#swgChoiceArea').getByRole('button', { name: choice, exact: true });
+  await connectDevice(context);
+  await page.goto('/similar-word-groups.html');
+  await choose(page, first.answer).click();
+  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 1');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#swgSyncStatus')).toContainText('tavā kontā');
+  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
+  await choose(page, first.answer).click();
+  await page.locator('#swgNext').click();
+  await choose(page, wrong).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
+
+  const checkpoint = saves.at(-1).data.checkpoint;
+  expect(checkpoint).toEqual({ taskId: next.id, wrongChoices: [wrong], outcome: null });
+  const writes = saves.length;
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Līdzīgo formu treniņš' });
+    await expect(card.getByText('Tasks completed')).toBeVisible();
+    await expect(card.getByText(`1 of ${tasks.length}`)).toBeVisible();
+    await expect(card.getByText('50%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
+    await expect(second.locator('#swgPrompt')).toHaveText(next.meaningEn);
+    await expect(choose(second, wrong)).toBeDisabled();
+    await expect(second.locator('#swgFeedback')).toHaveText('Mēģini vēlreiz.');
+    await expect(second.locator('#swgScore')).toHaveText('Pareizi: 1');
+    expect(saves).toHaveLength(writes);
+    await second.locator('#swgChoiceArea').scrollIntoViewIfNeeded();
+    await second.screenshot({ path: testInfo.outputPath('restored-similar-words.png') });
+
+    await choose(second, otherWrong).click();
+    await expect(second.locator('#swgFeedback')).toHaveText('Atbilde atklāta.');
+    await expect.poll(() => saves.at(-1)?.data.checkpoint.outcome).toBe('revealed');
+    await second.reload();
+    await expect(second.locator('#swgFeedback')).toHaveText('Atbilde atklāta.');
+    await second.locator('#swgRestart').click();
+    await expect(second.locator('#swgScore')).toHaveText('Pareizi: 0');
+    await expect.poll(() => saves.at(-1)?.data.roundScore).toBe(0);
+    expect(saves.at(-1).data).toMatchObject({
+      completedItemIds: [first.id, next.id],
+      attempts: 3,
+      correct: 1,
+    });
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#swgPrompt')).toHaveText(first.meaningEn);
+  await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
+  const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
 });

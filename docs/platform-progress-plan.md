@@ -9,7 +9,8 @@ cross-tab session invalidation. Step 3 enables API read/write for Word Quest and
 Darbības Vārdi and adds authenticated account summaries. Step 4 adds reusable
 browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
-registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3 and Sentence Surgery.
+registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
+Sentence Surgery and Līdzīgo formu treniņš.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -45,8 +46,8 @@ design prototypes and landing concepts from the exercise inventory.
 
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
-`form-factory-v3` or `sentence-surgery-passive`. Other IDs return `null`. These
-exercises are connected in the registry.
+`form-factory-v3`, `sentence-surgery-passive` or `similar-word-groups`. Other IDs
+return `null`. These exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
 Adapters expose:
@@ -82,7 +83,8 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 ## Step 3 API contract and packaging
 
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
-`darbibas-vardi-v2`, `form-factory-v3` and `sentence-surgery-passive`.
+`darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive` and
+`similar-word-groups`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -345,6 +347,17 @@ device preference shared with the rest of the platform.
 The dashboard derives repaired sentences from the current dataset and keeps
 lifetime answer counts. Previously saved local progress is copied to the guest
 store and keeps its original key as a backup.
+
+## Step 8 Similar Word Groups integration
+
+Līdzīgo formu treniņš saves its current task, wrong choices, feedback outcome
+and round score. Reloading or opening it in another browser restores that
+checkpoint. A task counts as finished when the learner answers correctly or
+the exercise reveals its answer after two wrong choices. Accuracy uses every
+submitted choice. Restart starts a fresh practice round and keeps lifetime
+completion and answer totals. The previous exercise kept results in memory
+for the open page. Guest saves now persist in the browser independently of
+account saves.
 
 ## Verification and release
 

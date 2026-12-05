@@ -742,6 +742,43 @@
       "ff-ext-004"
     ]
   },
+  "similar-word-groups": {
+    "itemIds": [
+      "zimet-atzimeta",
+      "zimet-piezimeta",
+      "zimet-parzimeta",
+      "ciesama-pieciesama",
+      "ciesama-ciesama",
+      "ciesama-nepieciesama",
+      "radit-radita-shown",
+      "radit-radita-created",
+      "radit-paradita",
+      "sakt-sacis",
+      "sakt-pasacis",
+      "sakt-partraucis",
+      "sniegt-pasniegta",
+      "sniegt-sniegta",
+      "sniegt-sasniegta",
+      "veicami-veicami",
+      "veicami-sveicami",
+      "veicami-apsveicami",
+      "amas-rekinamas",
+      "amas-iespejamas",
+      "amas-risinamas",
+      "teiktais-pateiktais",
+      "teiktais-paveiktais",
+      "teiktais-pasakamais",
+      "inos-kaitinoss",
+      "inos-motivejoss",
+      "inos-izaicinoss",
+      "ama-nepieciesama",
+      "ama-apsveicama",
+      "ama-skaidrojama",
+      "oties-darbojoties",
+      "oties-pateicoties",
+      "oties-uzmanoties"
+    ]
+  },
   "sentence-surgery-passive": {
     "itemIds": [
       "PV_0001",

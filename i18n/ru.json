@@ -41,6 +41,7 @@
     "playExercise": "Играть: {exercise}",
     "fraction": "{count} из {total}",
     "metrics": {
+      "completionTasks": "Завершённые задания",
       "completionSentences": "Исправленные предложения",
       "masteryForms": "Освоенные формы",
       "mastery": "Освоенные глаголы",

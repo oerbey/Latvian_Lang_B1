@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v38';
+const CACHE_VERSION = 'v39';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -55,6 +55,7 @@ const CORE_ASSETS = [
   './src/lib/progress/adaptive-learning.js',
   './src/lib/progress/form-factory-v3.js',
   './src/lib/progress/sentence-surgery-passive.js',
+  './src/lib/progress/similar-word-groups.js',
   './src/lib/exercise-progress-sync.js',
   './src/lib/progress-store.js',
   './src/lib/progress-sync.js',

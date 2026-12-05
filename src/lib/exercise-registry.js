@@ -42,6 +42,7 @@ export const EXERCISES = Object.freeze([
     'similar-word-groups.html',
     'checkpoint',
     ['completion'],
+    'cloud',
   ),
   exercise('conjugation-sprint', 'Conjugation Sprint', 'conjugation-sprint.html', 'round', [
     'bestScore',

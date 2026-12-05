@@ -41,6 +41,7 @@
     "playExercise": "Spēlēt: {exercise}",
     "fraction": "{count} no {total}",
     "metrics": {
+      "completionTasks": "Pabeigtie uzdevumi",
       "completionSentences": "Izlabotie teikumi",
       "masteryForms": "Apgūtās formas",
       "mastery": "Apgūtie darbības vārdi",

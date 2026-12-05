@@ -1,3 +1,20 @@
+import { assetUrl } from '../../lib/paths.js';
+
+export const SIMILAR_WORDS_DATA_PATH = 'data/similar-word-groups.json';
+
+/** Load the same task set for gameplay and the progress dashboard. */
+export async function loadSimilarWordGroups() {
+  const response = await fetch(assetUrl(SIMILAR_WORDS_DATA_PATH), { cache: 'no-store' });
+  if (!response.ok)
+    throw new Error(`Failed to load ${SIMILAR_WORDS_DATA_PATH}: ${response.status}`);
+  const payload = await response.json();
+  const groups = normalizeSimilarWordData(payload);
+  const tasks = buildTasks(groups);
+  if (!tasks.length || new Set(tasks.map(({ id }) => id)).size !== tasks.length)
+    throw new Error('Similar word tasks must have unique IDs.');
+  return { payload, groups, tasks };
+}
+
 function assertText(value, label) {
   if (typeof value !== 'string' || !value.trim()) {
     throw new Error(`Missing ${label}.`);

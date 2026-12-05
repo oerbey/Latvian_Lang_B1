@@ -83,7 +83,7 @@ test('unsupported games and malformed matching snapshots are rejected before sto
     ...learner.dependencies,
     getContainer: () => assert.fail('Invalid requests must not access Cosmos'),
   };
-  for (const gameId of ['other', 'similar-word-groups', '__proto__', '../word-quest']) {
+  for (const gameId of ['other', 'prefixed-coming-verbs', '__proto__', '../word-quest']) {
     assert.equal((await getProgressHandler(request({ gameId }), deps)).status, 400);
     assert.equal((await saveProgressHandler(request({ gameId }), deps)).status, 400);
   }
@@ -358,6 +358,36 @@ test('Sentence Surgery stores the repair checkpoint and summarizes current compl
   data.checkpoint.remainingIds.push(ids[1]);
   assert.equal(
     (await saveProgressHandler(request({ gameId, data, expectedRevision: 1 }), deps)).status,
+    400,
+  );
+});
+
+test('Similar Word Groups stores its task checkpoint and derives lifetime completion', async () => {
+  const gameId = 'similar-word-groups';
+  const adapter = definitions.getAdapter(gameId);
+  const ids = definitions.contexts[gameId].itemIds;
+  const deps = dependencies(createProgressContainer());
+  const data = adapter.createDefault();
+  data.completedItemIds = [ids[0], 'retired-task'];
+  data.attempts = 4;
+  data.correct = 2;
+  data.roundScore = 1;
+  data.lastPlayedAt = '2026-12-05T10:00:00.000Z';
+  data.checkpoint = { taskId: ids[1], wrongChoices: ['atzīmēta'], outcome: null };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    attempts: 4,
+    correct: 2,
+    accuracy: 50,
+    lastPlayedAt: data.lastPlayedAt,
+    completion: { completed: 1, total: ids.length },
+  });
+  const invalid = { ...data, checkpoint: { ...data.checkpoint, outcome: 'revealed' } };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
     400,
   );
 });

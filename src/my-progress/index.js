@@ -22,6 +22,9 @@ import { sentenceSurgeryProgress } from '../lib/progress/sentence-surgery-passiv
 import { loadSentenceSurgeryDataset } from '../games/sentence-surgery-passive/data.js';
 import { readLegacySentenceSurgery } from '../games/sentence-surgery-passive/progress.js';
 
+import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
+import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
+
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
 const notice = document.getElementById('progress-notice');
@@ -37,7 +40,20 @@ let view = { status: 'checking', entries: new Map() };
 let request;
 let verifiedOwner = null;
 
+const metricLabels = {
+  'form-factory-v3': { mastery: 'masteryForms' },
+  'sentence-surgery-passive': { completion: 'completionSentences' },
+  'similar-word-groups': { completion: 'completionTasks' },
+};
+
 const localAdapters = {
+  'similar-word-groups': {
+    adapter: similarWordGroupsProgress,
+    async summaryContext() {
+      const result = await loadSimilarWordGroups().catch(() => null);
+      return result ? { itemIds: result.tasks.map(({ id }) => id) } : {};
+    },
+  },
   'sentence-surgery-passive': {
     adapter: sentenceSurgeryProgress,
     legacy: readLegacySentenceSurgery,
@@ -140,12 +156,7 @@ function exerciseCard(exercise) {
       const value = metricValue(key, entry.summary[key]);
       if (value === null) continue;
       const pair = element('div');
-      const label =
-        key === 'mastery' && exercise.id === 'form-factory-v3'
-          ? 'masteryForms'
-          : key === 'completion' && exercise.id === 'sentence-surgery-passive'
-            ? 'completionSentences'
-            : key;
+      const label = metricLabels[exercise.id]?.[key] ?? key;
       pair.append(element('dt', strings.metrics[label]), element('dd', value));
       metrics.append(pair);
     }

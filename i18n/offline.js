@@ -47,6 +47,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       playExercise: 'Spēlēt: {exercise}',
       fraction: '{count} no {total}',
       metrics: {
+        completionTasks: 'Pabeigtie uzdevumi',
         completionSentences: 'Izlabotie teikumi',
         masteryForms: 'Apgūtās formas',
         mastery: 'Apgūtie darbības vārdi',
@@ -572,6 +573,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       playExercise: 'Play {exercise}',
       fraction: '{count} of {total}',
       metrics: {
+        completionTasks: 'Tasks completed',
         completionSentences: 'Sentences repaired',
         masteryForms: 'Forms mastered',
         mastery: 'Verbs mastered',
@@ -1097,6 +1099,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       playExercise: 'Играть: {exercise}',
       fraction: '{count} из {total}',
       metrics: {
+        completionTasks: 'Завершённые задания',
         completionSentences: 'Исправленные предложения',
         masteryForms: 'Освоенные формы',
         mastery: 'Освоенные глаголы',

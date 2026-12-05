@@ -587,3 +587,20 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Verified 200 Node tests, 24 API tests, and all 49 browser tests locally.
   Updated the hosted desktop layout test to wait until the account check
   finishes and the repair is visible before measuring its position.
+
+## Līdzīgo formu treniņš account progress (Step 8)
+
+- Added a scoped snapshot for finished tasks, lifetime attempts and correct
+  answers, and the current task's round score, wrong choices and feedback.
+  Restart begins a fresh round while preserving lifetime progress. The
+  previous exercise kept its progress only in the open page.
+- My Progress summarizes completed tasks from the current dataset. The API
+  and browser use the same normalized task IDs. Guest and account saves use
+  distinct keys, with the shared conflict and synchronization behavior.
+- Verified 200 Node and 25 API tests plus lint, typecheck, formatting, data,
+  locales and generated API contracts. The browser test restored an unfinished
+  task and a revealed answer on a second browser, kept lifetime results after
+  restarting, and restored the guest's earlier results after sign-out.
+- Inspected the local gameplay harness and restored account screenshots. The
+  harness logged the existing CSP meta warning and its static server's missing
+  authentication endpoint.

@@ -7,7 +7,7 @@
  * Key features:
  *   • Loads verb data from words-data.js and builds a prompt pool via logic.js.
  *   • Displays a pronoun + infinitive prompt and multiple-choice options.
- *   • Tracks score, streak, best score, and persists progress to localStorage.
+ *   • Tracks score, streak, best score, and syncs progress through the shared account.
  *   • Timed mode (ROUND_DURATION_MS = 8 s) with a countdown bar.
  *   • Reward toasts for streaks and high scores via reward.js.
  */
@@ -15,7 +15,12 @@ import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadWords } from '../../lib/words-data.js';
 import { showReward } from '../../lib/reward.js';
-import { readGameProgress, writeGameProgress } from '../../lib/storage.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import {
+  conjugationSprintProgress,
+  SPRINT_TENSE_MODES,
+} from '../../lib/progress/conjugation-sprint.js';
+import { readLegacyConjugationSprint } from './legacy-progress.js';
 import {
   CONJUGATION_SPRINT_CONSTANTS,
   buildOptions,
@@ -24,10 +29,26 @@ import {
   normalizePaceMode,
 } from './logic.js';
 
+const syncMessages = {
+  authChecking: 'Checking sign-in…',
+  local: 'Guest progress is saved in this browser.',
+  checking: 'Loading progress…',
+  ready: 'Progress will be saved to your account.',
+  pending: 'Changes waiting to sync…',
+  syncing: 'Saving to cloud…',
+  saved: 'Progress saved to your account.',
+  offline: 'Progress is available in this browser.',
+  retrying: 'Sync is unavailable. Retrying…',
+  unavailable: 'Cloud progress is unavailable.',
+  reauth: 'Sign in again to sync progress.',
+  conflict: 'Choose which progress to keep.',
+  'storage-error': 'Progress is unavailable in this browser.',
+  'local-conflict': 'Progress changed in another tab. Reload to continue.',
+};
+
 (() => {
-  const { PRONOUNS, SLOT_BY_PRONOUN, TENSES } = CONJUGATION_SPRINT_CONSTANTS;
+  const { PRONOUNS, SLOT_BY_PRONOUN } = CONJUGATION_SPRINT_CONSTANTS;
   const GAME_ID = 'conjugation-sprint';
-  const VALID_TENSE_MODES = ['random', ...TENSES];
   const MAX_ROUNDS = 20;
   const ROUND_DURATION_MS = 8000;
   const ADVANCE_DELAY_MS = 760;
@@ -42,14 +63,15 @@ import {
   let answeredRounds = 0;
   let lock = false;
 
-  let bestScore = 0;
-  let bestStreak = 0;
+  let progress = conjugationSprintProgress.createDefault();
+  let saveProgress;
 
   let tenseMode = 'random';
   let paceMode = 'untimed';
   let awaitingTimedStart = false;
 
   let roundTimerId = null;
+  let advanceTimerId = null;
   let remainingMs = ROUND_DURATION_MS;
 
   const perRight = {};
@@ -59,6 +81,7 @@ import {
     perSeen[slot] = 0;
   });
 
+  const stage = id('cs-stage');
   const qEl = id('qtext');
   const mEl = id('meta');
   const cEl = id('choices');
@@ -78,7 +101,9 @@ import {
   const paceModeEl = id('paceMode');
 
   if (againBtn) {
-    againBtn.onclick = reset;
+    againBtn.onclick = () => {
+      if (canPlay()) reset();
+    };
   }
   if (skipBtn) {
     skipBtn.onclick = () => checkAnswer({ selected: null, reason: 'skip' });
@@ -92,8 +117,9 @@ import {
     tenseFilterEl.disabled = true;
     tenseFilterEl.addEventListener('change', (event) => {
       const nextMode = event.target?.value || 'random';
-      if (!VALID_TENSE_MODES.includes(nextMode)) return;
+      if (!canPlay() || !SPRINT_TENSE_MODES.includes(nextMode)) return;
       tenseMode = nextMode;
+      persistProgress();
       reset();
     });
   }
@@ -102,6 +128,7 @@ import {
     paceModeEl.value = paceMode;
     paceModeEl.disabled = true;
     paceModeEl.addEventListener('change', (event) => {
+      if (!canPlay()) return;
       paceMode = normalizePaceMode(event.target?.value);
       persistProgress();
       reset();
@@ -109,7 +136,8 @@ import {
   }
 
   document.addEventListener('keydown', (event) => {
-    if (isInteractiveTarget(event.target)) return;
+    if (!canPlay() || isInteractiveTarget(event.target) || event.target?.closest?.('dialog'))
+      return;
 
     const key = event.key.toLowerCase();
     if (key === 'r') {
@@ -135,7 +163,6 @@ import {
     }
   });
 
-  loadStoredProgress();
   updateBestBadge();
   updateTimerBadge();
 
@@ -169,11 +196,35 @@ import {
     }
 
     hideLoading();
-    reset();
+    saveProgress = connectExerciseProgress(GAME_ID, {
+      status: id('cs-sync-status'),
+      dialog: id('cs-sync-dialog'),
+      compare: id('cs-sync-comparison'),
+      getScreen: () => stage,
+      readLegacy: readLegacyConjugationSprint,
+      beforeCheck: reset,
+      restore(data) {
+        progress = data ?? conjugationSprintProgress.createDefault();
+        tenseMode = progress.tenseMode;
+        paceMode = progress.paceMode;
+        tenseFilterEl.value = tenseMode;
+        paceModeEl.value = paceMode;
+        reset();
+      },
+      describeConflict: (local, cloud) =>
+        `Browser · best ${local.bestScore}, streak ${local.bestStreak}. Cloud · best ${cloud.bestScore}, streak ${cloud.bestStreak}.`,
+      translate: (key, fallback) => syncMessages[key] ?? fallback,
+    });
   })();
+
+  function canPlay() {
+    return !stage.hidden && !stage.inert;
+  }
 
   function reset() {
     stopRoundTimer();
+    window.clearTimeout(advanceTimerId);
+    advanceTimerId = null;
 
     score = 0;
     streak = 0;
@@ -302,7 +353,7 @@ import {
   }
 
   function startTimedRound() {
-    if (paceMode !== 'timed' || !current || lock || !awaitingTimedStart) return;
+    if (!canPlay() || paceMode !== 'timed' || !current || lock || !awaitingTimedStart) return;
 
     awaitingTimedStart = false;
     setRoundInputsEnabled(true);
@@ -331,7 +382,7 @@ import {
   }
 
   function checkAnswer({ selected, button = null, reason = 'answer' }) {
-    if (lock || !current) return;
+    if (!canPlay() || lock || !current) return;
     if (paceMode === 'timed' && awaitingTimedStart) return;
     lock = true;
     awaitingTimedStart = false;
@@ -342,9 +393,7 @@ import {
     perSeen[current.slot] += 1;
 
     const buttons = cEl ? [...cEl.querySelectorAll('button')] : [];
-    buttons.forEach((node) => {
-      node.disabled = true;
-    });
+    setRoundInputsEnabled(false);
 
     let result = 'wrong';
     if (reason === 'skip') {
@@ -402,10 +451,18 @@ import {
     }
 
     answeredRounds += 1;
-    syncBestProgress();
+    if (reason === 'answer') {
+      progress.attempts = (progress.attempts ?? 0) + 1;
+      progress.correct = (progress.correct ?? 0) + Number(result === 'correct');
+      progress.lastPlayedAt = new Date().toISOString();
+      progress.bestScore = Math.max(progress.bestScore, score);
+      progress.bestStreak = Math.max(progress.bestStreak, streak);
+      persistProgress();
+    }
     updateHUD();
 
-    window.setTimeout(() => {
+    advanceTimerId = window.setTimeout(() => {
+      advanceTimerId = null;
       if (answeredRounds >= MAX_ROUNDS) {
         finish();
       } else {
@@ -419,7 +476,7 @@ import {
     updateTimerBadge();
 
     roundTimerId = window.setInterval(() => {
-      if (lock) return;
+      if (!canPlay() || lock) return;
 
       remainingMs = Math.max(0, remainingMs - 100);
       updateTimerBadge();
@@ -520,7 +577,7 @@ import {
 
   function updateBestBadge() {
     if (!bestEl) return;
-    bestEl.textContent = `best ${bestScore} · streak ${bestStreak}`;
+    bestEl.textContent = `best ${progress.bestScore} · streak ${progress.bestStreak}`;
   }
 
   function finish(reasonMessage = '') {
@@ -547,10 +604,8 @@ import {
     if (reasonMessage) {
       setFeedback(reasonMessage, 'warning');
     } else {
-      setFeedback(`Final score ${score}. Best ${bestScore}.`, 'success');
+      setFeedback(`Final score ${score}. Best ${progress.bestScore}.`, 'success');
     }
-
-    syncBestProgress(true);
 
     showReward({
       title: 'Sprint complete',
@@ -583,43 +638,38 @@ import {
     feedbackEl.classList.add(`is-${tone}`);
   }
 
-  function loadStoredProgress() {
-    const data = readGameProgress(GAME_ID, {
-      bestScore: 0,
-      bestStreak: 0,
-      lastPlayedISO: null,
-      preferredPaceMode: 'untimed',
-    });
-
-    bestScore = Number.isFinite(data.bestScore) ? Math.max(0, data.bestScore) : 0;
-    bestStreak = Number.isFinite(data.bestStreak) ? Math.max(0, data.bestStreak) : 0;
-    paceMode = normalizePaceMode(data.preferredPaceMode);
-
-    if (paceModeEl) {
-      paceModeEl.value = paceMode;
-    }
-  }
-
-  function syncBestProgress(force = false) {
-    const scoreImproved = score > bestScore;
-    const streakImproved = streak > bestStreak;
-
-    if (scoreImproved) bestScore = score;
-    if (streakImproved) bestStreak = streak;
-
-    if (scoreImproved || streakImproved || force) {
-      persistProgress();
-    }
-  }
-
   function persistProgress() {
-    writeGameProgress(GAME_ID, {
-      bestScore,
-      bestStreak,
-      lastPlayedISO: new Date().toISOString(),
-      preferredPaceMode: paceMode,
-    });
+    progress = { ...progress, paceMode, tenseMode };
+    saveProgress(progress);
   }
+
+  window.render_game_to_text = () =>
+    JSON.stringify(
+      stage.hidden
+        ? { phase: 'loading' }
+        : {
+            phase: awaitingTimedStart
+              ? 'ready'
+              : !current
+                ? 'complete'
+                : lock
+                  ? 'feedback'
+                  : 'playing',
+            paceMode,
+            tenseMode,
+            remainingMs: paceMode === 'timed' ? remainingMs : null,
+            answeredRounds,
+            score,
+            streak,
+            bestScore: progress.bestScore,
+            bestStreak: progress.bestStreak,
+            attempts: progress.attempts,
+            correct: progress.correct,
+            prompt: current
+              ? { verb: current.lv, tense: current.tense, answer: current.correct }
+              : null,
+          },
+    );
 
   function isInteractiveTarget(target) {
     if (!(target instanceof Element)) return false;

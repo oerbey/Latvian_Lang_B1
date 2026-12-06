@@ -41,6 +41,7 @@
     "playExercise": "Play {exercise}",
     "fraction": "{count} of {total}",
     "metrics": {
+      "bestScore": "Best score",
       "completionTasks": "Tasks completed",
       "completionSentences": "Sentences repaired",
       "masteryForms": "Forms mastered",

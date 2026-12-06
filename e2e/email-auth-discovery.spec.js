@@ -25,6 +25,8 @@ import {
 } from '../src/games/prefixed-coming-verbs/logic.js';
 import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming-verbs.js';
 
+import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprint.js';
+
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
 const issuerHost = `${tenantId}.ciamlogin.com`;
@@ -472,7 +474,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(14);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(13);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1035,4 +1037,88 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
   await expect(page.locator('#pcvFeedback')).toHaveText('Pareizi!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
+});
+
+test('Conjugation Sprint syncs results and settings without resuming an old timer', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  const readSprint = (gamePage) =>
+    gamePage.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'llb1:progress',
+      JSON.stringify({
+        games: {
+          'conjugation-sprint': {
+            data: { bestScore: 42, bestStreak: 8, preferredPaceMode: 'untimed' },
+          },
+        },
+      }),
+    );
+  });
+  await page.goto('/conjugation-sprint.html');
+  await expect(page.locator('#best')).toHaveText('best 42 · streak 8');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+  await expect(page.locator('#best')).toHaveText('best 0 · streak 0');
+  await expect(page.locator('#choices button').first()).toBeEnabled();
+
+  const { prompt } = await readSprint(page);
+  await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
+  await expect(page.locator('#score')).toHaveText('score 2');
+  await expect(page.locator('#round')).toHaveText('round 2/20');
+  await page.locator('#skip').click();
+  await expect(page.locator('#round')).toHaveText('round 3/20');
+  await page.locator('#tenseFilter').selectOption('past');
+  await page.locator('#paceMode').selectOption('timed');
+  await expect.poll(() => saves.at(-1)?.data.paceMode).toBe('timed');
+  expect(saves.at(-1).data).toMatchObject({
+    paceMode: 'timed',
+    tenseMode: 'past',
+    attempts: 1,
+    correct: 1,
+    bestScore: 2,
+    bestStreak: 1,
+  });
+  const writes = saves.length;
+  await page.locator('#startTimed').click();
+  await expect(page.locator('#timer')).toContainText('timer ');
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Conjugation Sprint' });
+    await expect(card.getByText('Best score')).toBeVisible();
+    await expect(card.getByText('100%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Conjugation Sprint' }).click();
+    await expect(second.locator('#timer')).toHaveText('timer ready 8.0s');
+    await expect(second.locator('#paceMode')).toHaveValue('timed');
+    await expect(second.locator('#tenseFilter')).toHaveValue('past');
+    await expect(second.locator('#round')).toHaveText('round 1/20');
+    await expect(second.locator('#score')).toHaveText('score 0');
+    await expect(second.locator('#best')).toHaveText('best 2 · streak 1');
+    await expect(second.locator('#choices button').first()).toBeDisabled();
+    expect((await readSprint(second)).prompt.tense).toBe('past');
+    expect(saves).toHaveLength(writes);
+    await second.locator('#game').scrollIntoViewIfNeeded();
+    await second.screenshot({ path: testInfo.outputPath('restored-conjugation-sprint.png') });
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#best')).toHaveText('best 42 · streak 8');
+  await expect(page.locator('#timer')).toHaveText('timer off');
+  await expect(page.locator('#round')).toHaveText('round 1/20');
 });

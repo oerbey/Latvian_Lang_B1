@@ -34,6 +34,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'darbibas-vardi-v2',
       'prefixed-coming-verbs',
       'similar-word-groups',
+      'conjugation-sprint',
       'form-factory-v3',
       'sentence-surgery-passive',
       'word-quest',
@@ -48,7 +49,8 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('sentence-surgery-passive'));
   assert.ok(getProgressAdapter('similar-word-groups'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
-  assert.equal(getProgressAdapter('conjugation-sprint'), null);
+  assert.ok(getProgressAdapter('conjugation-sprint'));
+  assert.equal(getProgressAdapter('form-factory'), null);
   assert.notEqual(
     getExercise('character-traits-match').id,
     getExercise('character-traits-expansion').id,

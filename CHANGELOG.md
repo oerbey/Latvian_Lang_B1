@@ -26,6 +26,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Conjugation Sprint best scores, streaks, answer totals, and pace and
+  tense settings. Show the results in My Progress and start fresh sprints
+  when restoring across browsers.
 - Sync Nākt ar priedēkļiem completion, answer totals and the current task.
   Preserve sentence-builder drafts and show completed tasks in My Progress.
 - Sync Līdzīgo formu treniņš task progress and lifetime answers. Restore the

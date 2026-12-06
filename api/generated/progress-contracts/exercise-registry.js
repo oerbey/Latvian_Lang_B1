@@ -46,10 +46,14 @@ export const EXERCISES = Object.freeze([
     ['completion'],
     'cloud',
   ),
-  exercise('conjugation-sprint', 'Conjugation Sprint', 'conjugation-sprint.html', 'round', [
-    'bestScore',
-    'bestStreak',
-  ]),
+  exercise(
+    'conjugation-sprint',
+    'Conjugation Sprint',
+    'conjugation-sprint.html',
+    'round',
+    ['bestScore', 'bestStreak'],
+    'cloud',
+  ),
   exercise('endings-builder', 'Endings Builder', 'endings-builder.html', 'checkpoint', [
     'wordsPractised',
   ]),

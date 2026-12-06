@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v40';
+const CACHE_VERSION = 'v41';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -58,6 +58,7 @@ const CORE_ASSETS = [
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
+  './src/lib/progress/conjugation-sprint.js',
   './src/lib/exercise-progress-sync.js',
   './src/lib/progress-store.js',
   './src/lib/progress-sync.js',
@@ -107,6 +108,9 @@ const CORE_ASSETS = [
   './travel-tracker.html',
   './week1.html',
   './src/games/conjugation-sprint/index.js',
+  './src/games/conjugation-sprint/logic.js',
+  './src/games/conjugation-sprint/legacy-progress.js',
+  './src/games/conjugation-sprint/styles.css',
   './src/games/character-traits/index.js',
   './src/games/character-traits-expansion/index.js',
   './src/games/character-traits-match/index.js',

@@ -700,3 +700,27 @@
     transition: none !important;
   }
 }
+
+.cs-stage[hidden],
+.cs-sync-dialog:not([open]) {
+  display: none;
+}
+
+.cs-sync-status {
+  margin-block: 0 0.75rem;
+  color: var(--dp-muted);
+  font-size: 0.9rem;
+}
+
+.cs-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.cs-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}

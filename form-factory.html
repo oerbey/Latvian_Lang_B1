@@ -37,7 +37,8 @@
     <nav data-site-nav></nav>
 
     <main id="main">
-      <div class="dp-container ff-shell" data-form-factory>
+      <p class="dp-container ff-sync-status" id="ff-sync-status" role="status">Ielādē progresu…</p>
+      <div class="dp-container ff-shell" data-form-factory hidden>
         <header class="dp-ex-hero ff-hero">
           <div>
             <p class="dp-ex-eyebrow">Divdabju darbnīca</p>
@@ -204,6 +205,15 @@
         </section>
       </div>
     </main>
+
+    <dialog class="ff-sync-dialog" id="ff-sync-dialog" aria-labelledby="ff-sync-title">
+      <h2 id="ff-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="ff-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

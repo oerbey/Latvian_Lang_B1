@@ -26,6 +26,7 @@ import {
 import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming-verbs.js';
 
 import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprint.js';
+import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -474,7 +475,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(13);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(12);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1032,7 +1033,11 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
   } finally {
     await device.close();
   }
-  await page.locator('#site-sign-out').click();
+  await Promise.all([
+    page.waitForURL('**/auth-probe.html', { waitUntil: 'commit' }),
+    page.locator('#site-sign-out').click(),
+  ]);
+  await page.waitForURL('**/prefixed-coming-verbs.html');
   await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 1');
   await expect(page.locator('#pcvFeedback')).toHaveText('Pareizi!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
@@ -1121,4 +1126,82 @@ test('Conjugation Sprint syncs results and settings without resuming an old time
   await expect(page.locator('#best')).toHaveText('best 42 · streak 8');
   await expect(page.locator('#timer')).toHaveText('timer off');
   await expect(page.locator('#round')).toHaveText('round 1/20');
+});
+
+test('original Form Factory resumes the next form with the saved mode and round score', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'form-factory',
+    formFactoryProgress,
+    undefined,
+  );
+  const readGame = (gamePage) => gamePage.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'llb1:progress',
+      JSON.stringify({
+        games: { 'form-factory': { data: { bestScore: 10, bestStreak: 6 } } },
+      }),
+    );
+  });
+  await page.goto('/form-factory.html');
+  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 10');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#ff-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 0');
+  await page.locator('label[for="ff-mode-build"]').click();
+  await expect.poll(() => saves.at(-1)?.data.mode).toBe('build');
+  expect(saves.at(-1).data.lastPlayedAt).toBeNull();
+  const { prompt } = await readGame(page);
+  await page.locator('#ff-answer-input').fill(prompt.answer);
+  await page.locator('#ff-check-build').click();
+  await expect(page.locator('#ff-feedback')).toContainText('Pareizi!');
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  expect(saves.at(-1).data.round).toMatchObject({ answered: 1, correct: 1, streak: 1 });
+  const nextId = saves.at(-1).data.round.itemIds[1];
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Form Factory', exact: true });
+    await expect(card.getByText('Best score')).toBeVisible();
+    await expect(card.getByText('100%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Form Factory', exact: true }).click();
+    await expect(second.locator('#ff-progress')).toHaveText('2/12');
+    await expect(second.locator('#ff-score')).toHaveText('1');
+    await expect(second.locator('#ff-mode-build')).toBeChecked();
+    await expect(second.locator('#ff-answer-input')).toHaveValue('');
+    expect((await readGame(second)).prompt.id).toBe(nextId);
+    expect(saves).toHaveLength(writes);
+    await second.locator('#ff-build-target').scrollIntoViewIfNeeded();
+    await second.screenshot({ path: testInfo.outputPath('restored-form-factory.png') });
+
+    await second.locator('#ff-answer-input').fill('nepareiza atbilde');
+    await second.locator('#ff-check-build').click();
+    await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
+    await second.locator('#ff-restart').click();
+    await expect.poll(() => saves.at(-1)?.data.round.answered).toBe(0);
+    expect(saves.at(-1).data).toMatchObject({ attempts: 2, correct: 1, bestScore: 1 });
+    await expect(second.locator('#ff-progress')).toHaveText('1/12');
+    await expect(second.locator('#ff-score')).toHaveText('0');
+  } finally {
+    await device.close();
+  }
+  await Promise.all([
+    page.waitForURL('**/auth-probe.html', { waitUntil: 'commit' }),
+    page.locator('#site-sign-out').click(),
+  ]);
+  await page.waitForURL('**/form-factory.html');
+  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 10');
+  await expect(page.locator('#ff-mode-choice')).toBeChecked();
+  await expect(page.locator('#ff-progress')).toHaveText('1/12');
 });

@@ -34,6 +34,8 @@ import {
 
 import { conjugationSprintProgress } from '../lib/progress/conjugation-sprint.js';
 import { readLegacyConjugationSprint } from '../games/conjugation-sprint/legacy-progress.js';
+import { formFactoryProgress } from '../lib/progress/form-factory.js';
+import { readLegacyFormFactory } from '../games/form-factory/legacy-progress.js';
 
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
@@ -58,6 +60,11 @@ const metricLabels = {
 };
 
 const localAdapters = {
+  'form-factory': {
+    adapter: formFactoryProgress,
+    legacy: readLegacyFormFactory,
+    summaryContext: () => ({}),
+  },
   'conjugation-sprint': {
     adapter: conjugationSprintProgress,
     legacy: readLegacyConjugationSprint,
@@ -236,6 +243,7 @@ async function deviceEntry(exercise, owner) {
     const played =
       Boolean(data.checkpoint) ||
       activity.attempts > 0 ||
+      Boolean(activity.lastPlayedAt) ||
       data.completedItemIds?.length > 0 ||
       activity.xp > 0 ||
       activity.bestStreak > 0 ||

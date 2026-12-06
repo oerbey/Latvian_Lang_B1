@@ -1,4 +1,5 @@
 import { conjugationSprintProgress } from './conjugation-sprint.js';
+import { formFactoryProgress } from './form-factory.js';
 import { prefixedComingVerbsProgress } from './prefixed-coming-verbs.js';
 import { similarWordGroupsProgress } from './similar-word-groups.js';
 import { sentenceSurgeryProgress } from './sentence-surgery-passive.js';
@@ -16,6 +17,7 @@ const adapters = new Map([
   ['similar-word-groups', similarWordGroupsProgress],
   ['prefixed-coming-verbs', prefixedComingVerbsProgress],
   ['conjugation-sprint', conjugationSprintProgress],
+  ['form-factory', formFactoryProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

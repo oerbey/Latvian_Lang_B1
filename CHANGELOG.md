@@ -26,6 +26,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync original Form Factory results, choice or build mode, and the next
+  unanswered form. Show lifetime results in My Progress and preserve older
+  best results for guest play.
 - Sync Conjugation Sprint best scores, streaks, answer totals, and pace and
   tense settings. Show the results in My Progress and start fresh sprints
   when restoring across browsers.

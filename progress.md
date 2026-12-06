@@ -639,3 +639,19 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Inspected gameplay and the restored account in Chromium. The static
   gameplay server logged the existing CSP meta warning and a missing
   authentication endpoint.
+
+## Original Form Factory account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, selected practice mode,
+  lifetime answers and the round's ordered task IDs and counters. Restoring
+  opens the next unanswered form. Restart deals a new round and preserves
+  lifetime results.
+- Copied older best scores, streaks and activity dates into the guest store.
+  Earlier accuracy represented the last round, so lifetime accuracy uses
+  newly submitted answers.
+- Verified 204 Node, 28 API and 53 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. Chromium restored
+  the exact next form and practice mode in a second browser, kept lifetime
+  totals on restart, and restored the guest's best results after sign-out.
+- Inspected gameplay and the restored round in Chromium. The static
+  gameplay server logged its missing authentication endpoint.

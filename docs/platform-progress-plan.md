@@ -10,7 +10,8 @@ Darbības Vārdi and adds authenticated account summaries. Step 4 adds reusable
 browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
-Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem and Conjugation Sprint.
+Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
+and the original Form Factory.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -47,7 +48,7 @@ design prototypes and landing concepts from the exercise inventory.
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
-`prefixed-coming-verbs` or `conjugation-sprint`. Other IDs return `null`. These
+`prefixed-coming-verbs`, `conjugation-sprint` or `form-factory`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -85,7 +86,7 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
-`similar-word-groups`, `prefixed-coming-verbs` and `conjugation-sprint`.
+`similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint` and `form-factory`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -221,7 +222,7 @@ animated round; they do not resurrect timers or award interrupted-round results.
 | 4     | `similar-word-groups`        | Completed task IDs, current group/task, answer results                                  | Completed tasks                                       |
 | 5     | `prefixed-coming-verbs`      | Completed item IDs, current section/item, answer results                                | Completed items                                       |
 | 6     | `conjugation-sprint`         | Best score/streak, pace and tense preferences                                           | Best score/streak                                     |
-| 7     | `form-factory`               | Best score/streak, mode/deck preferences                                                | Best score/streak                                     |
+| 7     | `form-factory`               | Best score/streak, practice mode, ordered round and progress                            | Best score/streak                                     |
 | 8     | `form-factory-v2`            | Best score/streak, deck preferences                                                     | Best score/streak                                     |
 | 9     | `endings-builder`            | Per-item practice strength, strict setting, prompt checkpoint                           | Words practised; strength is not a mastery percentage |
 | 10    | `passive-lab`                | XP, streak, settings and prompt checkpoint                                              | XP                                                    |
@@ -380,6 +381,18 @@ The older browser save migrates to the guest store with its best results and
 pace. Historical answer counts are unavailable. The older timestamp could
 record a settings change, so the dashboard shows last played once the learner
 submits an answer with the new integration.
+
+## Step 8 Original Form Factory integration
+
+The original Form Factory saves choice or build mode, the ordered round and its
+score and streak. Continue opens the next unanswered form. If the last answer
+finished the round, Continue shows the results. Restart deals a fresh round
+while keeping lifetime scores and answer totals. Submitting a form updates
+lifetime accuracy and last played. Unsubmitted text stays in the open page.
+
+The previous browser save supplies best score, best streak and last played
+for guest play. Its accuracy describes a single round, so lifetime accuracy
+starts with new answers. The original, v2 and v3 keep independent progress.
 
 ## Verification and release
 

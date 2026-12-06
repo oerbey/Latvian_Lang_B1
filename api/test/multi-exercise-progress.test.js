@@ -83,7 +83,7 @@ test('unsupported games and malformed matching snapshots are rejected before sto
     ...learner.dependencies,
     getContainer: () => assert.fail('Invalid requests must not access Cosmos'),
   };
-  for (const gameId of ['other', 'form-factory', '__proto__', '../word-quest']) {
+  for (const gameId of ['other', 'form-factory-v2', '__proto__', '../word-quest']) {
     assert.equal((await getProgressHandler(request({ gameId }), deps)).status, 400);
     assert.equal((await saveProgressHandler(request({ gameId }), deps)).status, 400);
   }
@@ -454,6 +454,42 @@ test('Conjugation Sprint saves scores and preferences and summarizes recorded an
     lastPlayedAt: data.lastPlayedAt,
   });
   const invalid = { ...data, paceMode: 'invalid' };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
+    400,
+  );
+});
+
+test('original Form Factory saves round progress with its own lifetime results', async () => {
+  const gameId = 'form-factory';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    bestScore: 2,
+    bestStreak: 1,
+    attempts: 4,
+    correct: 2,
+    lastPlayedAt: '2026-12-06T10:00:00.000Z',
+    mode: 'build',
+    round: { itemIds: ['ff-001', 'ff-002'], answered: 1, correct: 1, streak: 1 },
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const otherVersion = await getProgressHandler(request({ gameId: 'form-factory-v3' }), deps);
+  assert.equal(otherVersion.status, 200);
+  assert.equal(JSON.parse(otherVersion.body), null);
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    bestScore: 2,
+    bestStreak: 1,
+    attempts: 4,
+    correct: 2,
+    accuracy: 50,
+    lastPlayedAt: data.lastPlayedAt,
+  });
+  const invalid = { ...data, round: { ...data.round, answered: 3 } };
   assert.equal(
     (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
       .status,

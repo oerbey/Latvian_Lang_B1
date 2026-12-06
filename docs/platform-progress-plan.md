@@ -10,7 +10,7 @@ Darbības Vārdi and adds authenticated account summaries. Step 4 adds reusable
 browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
-Sentence Surgery, Līdzīgo formu treniņš and Nākt ar priedēkļiem.
+Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem and Conjugation Sprint.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -46,9 +46,9 @@ design prototypes and landing concepts from the exercise inventory.
 
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
-`form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups` or
-`prefixed-coming-verbs`. Other IDs return `null`. These exercises are connected
-in the registry.
+`form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
+`prefixed-coming-verbs` or `conjugation-sprint`. Other IDs return `null`. These
+exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
 Adapters expose:
@@ -85,7 +85,7 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
-`similar-word-groups` and `prefixed-coming-verbs`.
+`similar-word-groups`, `prefixed-coming-verbs` and `conjugation-sprint`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -368,6 +368,18 @@ including prior feedback. Only submitted choices and checks affect accuracy.
 Restart clears the round score and keeps lifetime totals. This exercise
 previously kept results in memory for the open page. Guest saves now persist
 in the browser independently of accounts.
+
+## Step 8 Conjugation Sprint integration
+
+Conjugation Sprint syncs best score, best streak, pace and tense preferences.
+A restored session starts a fresh sprint using those settings. In timed mode
+the learner starts the first countdown explicitly. Submitted answers update
+lifetime accuracy. Skips and timeouts affect the current sprint score.
+
+The older browser save migrates to the guest store with its best results and
+pace. Historical answer counts are unavailable. The older timestamp could
+record a settings change, so the dashboard shows last played once the learner
+submits an answer with the new integration.
 
 ## Verification and release
 

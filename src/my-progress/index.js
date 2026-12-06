@@ -32,6 +32,9 @@ import {
   PREFIXED_VERB_ITEMS_PATH,
 } from '../games/prefixed-coming-verbs/logic.js';
 
+import { conjugationSprintProgress } from '../lib/progress/conjugation-sprint.js';
+import { readLegacyConjugationSprint } from '../games/conjugation-sprint/legacy-progress.js';
+
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
 const notice = document.getElementById('progress-notice');
@@ -55,6 +58,11 @@ const metricLabels = {
 };
 
 const localAdapters = {
+  'conjugation-sprint': {
+    adapter: conjugationSprintProgress,
+    legacy: readLegacyConjugationSprint,
+    summaryContext: () => ({}),
+  },
   'prefixed-coming-verbs': {
     adapter: prefixedComingVerbsProgress,
     async summaryContext() {
@@ -231,6 +239,7 @@ async function deviceEntry(exercise, owner) {
       data.completedItemIds?.length > 0 ||
       activity.xp > 0 ||
       activity.bestStreak > 0 ||
+      activity.bestScore > 0 ||
       data.level > 1 ||
       Object.values(data.worlds ?? {}).some((world) => world?.completed?.length > 0);
     if (!played) return { status: owner === null ? 'not-started' : 'unavailable' };

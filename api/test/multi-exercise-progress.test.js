@@ -83,7 +83,7 @@ test('unsupported games and malformed matching snapshots are rejected before sto
     ...learner.dependencies,
     getContainer: () => assert.fail('Invalid requests must not access Cosmos'),
   };
-  for (const gameId of ['other', 'conjugation-sprint', '__proto__', '../word-quest']) {
+  for (const gameId of ['other', 'form-factory', '__proto__', '../word-quest']) {
     assert.equal((await getProgressHandler(request({ gameId }), deps)).status, 400);
     assert.equal((await saveProgressHandler(request({ gameId }), deps)).status, 400);
   }
@@ -421,6 +421,39 @@ test('prefixed verbs validate sentence-builder drafts and derive lifetime comple
     completion: { completed: 1, total: ids.length },
   });
   const invalid = { ...data, checkpoint: { ...data.checkpoint, chunkIndexes: [2, 2] } };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
+    400,
+  );
+});
+
+test('Conjugation Sprint saves scores and preferences and summarizes recorded answers', async () => {
+  const gameId = 'conjugation-sprint';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    bestScore: 12,
+    bestStreak: 3,
+    attempts: 4,
+    correct: 3,
+    lastPlayedAt: '2026-12-06T10:00:00.000Z',
+    paceMode: 'timed',
+    tenseMode: 'future',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    bestScore: 12,
+    bestStreak: 3,
+    attempts: 4,
+    correct: 3,
+    accuracy: 75,
+    lastPlayedAt: data.lastPlayedAt,
+  });
+  const invalid = { ...data, paceMode: 'invalid' };
   assert.equal(
     (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
       .status,

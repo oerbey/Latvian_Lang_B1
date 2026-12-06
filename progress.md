@@ -622,3 +622,20 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Inspected the local gameplay harness and the restored-builder screenshot.
   The static harness logged the existing CSP meta warning and its missing
   authentication endpoint.
+
+## Conjugation Sprint account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, submitted answers,
+  pace and tense settings. Restoring opens a fresh sprint with the saved
+  settings. Reset clears the previous timer and delayed advance.
+- Preserved the legacy best results and pace as guest progress. The old
+  record has no answer counters and its timestamp was also written on
+  settings changes. New submitted answers provide the lifetime dashboard
+  counts and last-played date. Skips and timeouts affect the running score.
+- Verified 202 Node, 27 API and 52 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. A second browser
+  restored account results and preferences with a fresh timer. Signing out
+  restored the guest's earlier best results.
+- Inspected gameplay and the restored account in Chromium. The static
+  gameplay server logged the existing CSP meta warning and a missing
+  authentication endpoint.

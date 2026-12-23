@@ -28,6 +28,7 @@ import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming
 import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprint.js';
 import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
 import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
+import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -476,7 +477,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(11);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(10);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1295,4 +1296,76 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
   await page.waitForURL('**/form-factory-v2.html');
   await expect(page.locator('#ffv2-start-best')).toContainText('Labākais rezultāts: 9');
   await expect(page.locator('[data-last-deck]:visible')).toHaveCount(0);
+});
+
+test('Endings Builder restores its prompt, practice and strict setting in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'endings-builder',
+    endingsBuilderProgress,
+    [],
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'eb-progress-v1',
+      JSON.stringify({ 'maja|NOM|SG': 4, 'zals|NOM|SG|M': 1 }),
+    );
+  });
+  const readState = (gamePage) => gamePage.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await page.goto('/endings-builder.html');
+  await expect(page.locator('[data-eb-practised]')).toHaveText('2');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#eb-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('[data-eb-practised]')).toHaveText('0');
+  await expect(page.locator('[data-eb-start]')).toHaveText('Sākt treniņu');
+  expect(saves).toHaveLength(0);
+
+  await page.locator('[data-eb-strict-start]').click();
+  await page.locator('[data-eb-start]').click();
+  const first = await readState(page);
+  await page.locator('#ebOptions').getByText(first.answer, { exact: true }).click();
+  await page.locator('.eb-shell__controls .eb-secondary').click();
+  const second = await readState(page);
+  const wrong = second.endings.find((ending) => ending !== second.answer);
+  await page.locator('#ebOptions').getByText(wrong, { exact: true }).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
+  await expect(page.locator('#eb-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const saved = structuredClone(saves.at(-1).data);
+  expect(saved.strict).toBe(true);
+  expect(saved.correct).toBe(1);
+  expect(saved.checkpoint).toMatchObject({ roundNumber: 2, attempts: 2, correct: 1, streak: 0 });
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const card = other.getByRole('article', { name: 'Endings Builder' });
+    await expect(card.getByText('50%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Endings Builder' }).click();
+    await expect(other.locator('[data-eb-strict-start]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('[data-eb-start]')).toHaveText('Turpināt treniņu');
+    await other.locator('[data-eb-start]').click();
+    const restored = await readState(other);
+    expect(restored.round).toBe(2);
+    await expect(other.locator('.eb-round-brief__eyebrow')).toHaveText('Raunds 2');
+    expect(restored.fullForm).toBe(second.fullForm);
+    expect(restored.score).toEqual({ attempts: 2, correct: 1, streak: 0 });
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-endings-builder.png') });
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('[data-eb-practised]')).toHaveText('0');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('[data-eb-practised]')).toHaveText('2');
+  await expect(page.locator('[data-eb-strict-start]')).toHaveAttribute('aria-pressed', 'false');
 });

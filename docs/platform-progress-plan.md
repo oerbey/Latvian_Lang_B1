@@ -11,7 +11,7 @@ browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
-the original Form Factory and Form Factory v2.
+the original Form Factory, Form Factory v2 and Endings Builder.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -48,8 +48,8 @@ design prototypes and landing concepts from the exercise inventory.
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
-`prefixed-coming-verbs`, `conjugation-sprint`, `form-factory` or
-`form-factory-v2`. Other IDs return `null`. These
+`prefixed-coming-verbs`, `conjugation-sprint`, `form-factory`,
+`form-factory-v2` or `endings-builder`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -88,7 +88,7 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
 `similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint`,
-`form-factory` and `form-factory-v2`.
+`form-factory`, `form-factory-v2` and `endings-builder`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -407,6 +407,18 @@ activity.
 The previous browser save supplies best score, best streak and last played for
 guest play. It held accuracy for a single round and no deck, so lifetime accuracy
 starts with new answers and no deck is marked until one is chosen.
+
+## Step 8 Endings Builder integration
+
+Endings Builder saves the practice strength of each form, the strict setting,
+answer totals and the current prompt. Continue opens the start screen with the
+prompt ready and keeps its round number and counters. A solved prompt is
+followed by a new one. Ending tiles are shuffled again. Skipping moves the
+checkpoint without counting an answer. The dashboard counts distinct words
+with practice recorded; strength is not a mastery percentage.
+
+Earlier browser practice and the strict setting move to the guest store. The
+previous save held no answer totals or activity date.
 
 ## Verification and release
 

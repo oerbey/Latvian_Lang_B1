@@ -53,9 +53,14 @@ export const EXERCISES = Object.freeze([
     ['bestScore', 'bestStreak'],
     'cloud',
   ),
-  exercise('endings-builder', 'Endings Builder', 'endings-builder.html', 'checkpoint', [
-    'wordsPractised',
-  ]),
+  exercise(
+    'endings-builder',
+    'Endings Builder',
+    'endings-builder.html',
+    'checkpoint',
+    ['wordsPractised'],
+    'cloud',
+  ),
   exercise(
     'form-factory',
     'Form Factory',

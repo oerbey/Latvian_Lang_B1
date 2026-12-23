@@ -96,6 +96,35 @@
   outline-offset: 2px;
 }
 
+.eb-wrapper[hidden] {
+  display: none !important;
+}
+
+.eb-sync-status {
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+  padding-inline: clamp(0.85rem, 3vw, 1.25rem);
+  color: var(--dp-muted);
+  font-size: 0.9rem;
+}
+
+.eb-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.eb-sync-dialog:not([open]) {
+  display: none;
+}
+
+.eb-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
 /* Start screen */
 
 .eb-hero {

@@ -3,7 +3,7 @@
  * Event handlers for the Endings Builder game.
  *
  * Owns answer checking (with strict/loose diacritics modes),
- * scoring with streak rewards, progress persistence, and
+ * scoring with streak rewards, practice strength, and
  * round advancement. Dependencies injected for testability.
  */
 
@@ -17,7 +17,7 @@ export function createHandlers({
   getRounds,
   getProgress,
   getStrict,
-  saveProgress,
+  onAnswer,
   buildOptions,
   renderRound,
   renderExplanation,
@@ -36,7 +36,6 @@ export function createHandlers({
     const progress = getProgress();
     const curr = progress[id] ?? 0;
     progress[id] = Math.max(0, curr + (correct ? 1 : -1));
-    saveProgress();
   }
 
   function handleResult({ correct, fallback }) {
@@ -77,10 +76,14 @@ export function createHandlers({
   }
 
   function nextRound() {
-    const rounds = getRounds();
-    const strings = getStrings();
-    state.current = pickNextRound(rounds);
     state.roundNumber = (state.roundNumber ?? 0) + 1;
+    showRound(pickNextRound(getRounds()));
+  }
+
+  /** Present a prompt unanswered, under the current round number. */
+  function showRound(round) {
+    const strings = getStrings();
+    state.current = round;
     shell.setRound?.(state.roundNumber);
     state.solved = false;
     state.lastAttemptKey = null;
@@ -149,6 +152,7 @@ export function createHandlers({
         slotEl.dataset.placeholder = strings.labels.dropPlaceholder;
       }, 600);
     }
+    onAnswer(correct);
   }
 
   function checkTyped() {
@@ -184,6 +188,7 @@ export function createHandlers({
     } else {
       shell.announce(strings.announce.incorrect);
     }
+    onAnswer(correct);
   }
 
   function placeSolvedEnding() {
@@ -217,6 +222,7 @@ export function createHandlers({
     checkTyped,
     evaluateDrop,
     nextRound,
+    showRound,
     toggleRule,
   };
 }

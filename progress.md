@@ -734,3 +734,19 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   formatting, and data, locale and generated API checks. A second browser
   restored the results and marked deck, then dealt a fresh round. Signing out
   restored the guest's earlier best results.
+
+## Endings Builder account progress (Step 8)
+
+- Added a scoped snapshot for per-form practice strength, the strict setting,
+  answer totals and the current prompt. Restoring shows the start screen with
+  that prompt ready and writes nothing.
+- Copied earlier practice, from the shared store or the oldest `eb-*` keys, into
+  the guest store. It held no answer totals.
+- Answers, skipping and the strict switch are blocked while the account is being
+  checked or a save conflict is open.
+- Fixed the prompt card, which always read round 1.
+- Verified 210 Node, 29 API and 55 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks, on Node 22. The browser
+  run used the preinstalled Chromium and served Bootstrap locally from the npm
+  package because the CDN was unreachable. Sign-in and cloud responses were
+  simulated; no Dev account was used.

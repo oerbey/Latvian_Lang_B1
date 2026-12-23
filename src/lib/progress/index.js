@@ -1,3 +1,4 @@
+import { endingsBuilderProgress } from './endings-builder.js';
 import { conjugationSprintProgress } from './conjugation-sprint.js';
 import { formFactoryProgress } from './form-factory.js';
 import { formFactoryV2Progress } from './form-factory-v2.js';
@@ -20,6 +21,7 @@ const adapters = new Map([
   ['conjugation-sprint', conjugationSprintProgress],
   ['form-factory', formFactoryProgress],
   ['form-factory-v2', formFactoryV2Progress],
+  ['endings-builder', endingsBuilderProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

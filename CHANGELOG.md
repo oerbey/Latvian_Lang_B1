@@ -21,11 +21,16 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Show the current round number on the Endings Builder prompt card, which
+  previously always read round 1.
 - Wait for the sign-in SDK to finish initialization before reconciling accounts
   when the browser focuses or restores a page.
 
 ### Added
 
+- Sync Endings Builder practice strength, the strict setting, answer totals and
+  the current prompt. Show accuracy and words practised in My Progress. Earlier
+  browser practice stays with the guest.
 - Sync Form Factory v2 best scores, streaks, answer totals and the last chosen
   deck. Show the results in My Progress, mark the last deck on the start screen
   and start fresh rounds when restoring across browsers.

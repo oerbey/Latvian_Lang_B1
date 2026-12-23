@@ -4,21 +4,24 @@
  * Players assemble correct verb conjugation forms by typing the ending
  * for a given stem + pronoun + tense prompt. Supports a special-character
  * keypad for Latvian diacritics (ā, ē, ī, ū, č, ģ, ķ, ļ, ņ, š, ž).
+ * Practice strength, the strict setting and the current prompt follow the account.
  *
  * Architecture:
  *   data.js      — Load items and i18n strings from JSON.
  *   rounds.js    — Build shuffled round queue from items.
  *   ui.js        — Render prompts, keypad, and feedback.
  *   handlers.js  — Process submit/skip/next actions.
- *   progress.js  — Persist per-item mastery scores.
+ *   legacy-progress.js — Read practice saved by earlier versions.
  *   game-shell.js— Shared UI shell wrapper.
  */
 import { mountGameShell } from './game-shell.js';
 import { norm, equalsLoose } from './norm.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadItems, loadStrings } from './data.js';
-import { loadProgress, loadStrict, saveProgress, saveStrict } from './progress.js';
+import { endingsBuilderProgress } from '../../lib/progress/endings-builder.js';
+import { readLegacyEndingsBuilder } from './legacy-progress.js';
 import { buildOptions, buildRounds } from './rounds.js';
 import {
   applyStrings,
@@ -35,9 +38,9 @@ const LETTERS = ['ā', 'ē', 'ī', 'ū', 'č', 'ģ', 'ķ', 'ļ', 'ņ', 'š', 'ž
 let items = [];
 let root = null;
 let shell = null;
-let strict = false;
 let strings = {};
-let progress = {};
+let progress = endingsBuilderProgress.createDefault();
+let saveSnapshot = null;
 let rounds = [];
 let state = null;
 let handlers = null;
@@ -53,7 +56,7 @@ function showScreen(name) {
 
 function updateStartOverview() {
   if (!root) return;
-  const scores = Object.values(progress).filter((value) => Number.isFinite(value));
+  const scores = Object.values(progress.itemProgress).filter((value) => Number.isFinite(value));
   const practised = scores.filter((value) => value !== 0).length;
   const strong = scores.filter((value) => value >= 3).length;
   const practisedEl = root.querySelector('[data-eb-practised]');
@@ -62,15 +65,17 @@ function updateStartOverview() {
   if (practisedEl) practisedEl.textContent = `${practised}`;
   if (strongEl) strongEl.textContent = `${strong}`;
   if (totalEl) totalEl.textContent = `${rounds.length}`;
+  const start = root.querySelector('[data-eb-start]');
+  if (start) start.textContent = progress.checkpoint ? 'Turpināt treniņu' : 'Sākt treniņu';
 }
 
 function syncStartStrictControl() {
   if (!root) return;
   const control = root.querySelector('[data-eb-strict-start]');
   if (!(control instanceof HTMLButtonElement)) return;
-  control.setAttribute('aria-pressed', strict ? 'true' : 'false');
+  control.setAttribute('aria-pressed', progress.strict ? 'true' : 'false');
   const label = control.querySelector('.eb-switch__text');
-  if (label) label.textContent = strict ? 'Ieslēgts' : 'Izslēgts';
+  if (label) label.textContent = progress.strict ? 'Ieslēgts' : 'Izslēgts';
 }
 
 function installAutomationHooks(elements) {
@@ -143,7 +148,6 @@ async function init() {
     strings = await loadStrings();
     applyStrings({ elements, strings });
 
-    progress = loadProgress();
     rounds = buildRounds(items);
 
     state = {
@@ -159,17 +163,11 @@ async function init() {
     shell = mountGameShell({
       root,
       strings,
-      onCheck: () => handlers?.checkTyped(),
-      onNext: () => handlers?.nextRound(),
+      onCheck: () => checkTyped(),
+      onNext: () => skipOrAdvance(),
       onToggleRule: () => handlers?.toggleRule(),
       onStrictChange: (val) => setStrict(val),
     });
-
-    strict = loadStrict();
-    shell.setStrict(strict);
-    shell.setScore({ attempts: state.attempts, correct: state.correct, streak: state.streak });
-    syncStartStrictControl();
-    updateStartOverview();
 
     handlers = createHandlers({
       state,
@@ -177,23 +175,16 @@ async function init() {
       shell,
       getStrings: () => strings,
       getRounds: () => rounds,
-      getProgress: () => progress,
-      getStrict: () => strict,
-      saveProgress: () => saveProgress(progress),
+      getProgress: () => progress.itemProgress,
+      getStrict: () => progress.strict,
+      onAnswer: recordAnswer,
       buildOptions: (round) => buildOptions(round, items),
-      renderRound: ({
-        round,
-        elements: roundElements,
-        strings: roundStrings,
-        buildOptions,
-        onDrop,
-      }) =>
+      renderRound: ({ onDrop, ...options }) =>
         renderRound({
-          round,
-          elements: roundElements,
-          strings: roundStrings,
-          buildOptions,
-          onDrop,
+          ...options,
+          onDrop: (...args) => {
+            if (canPlay()) onDrop(...args);
+          },
         }),
       renderExplanation: ({ round, strings: roundStrings, explainEl, shell: roundShell }) =>
         renderExplanation({ round, strings: roundStrings, explainEl, shell: roundShell }),
@@ -213,10 +204,9 @@ async function init() {
     elements.answerInput.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter') return;
       event.preventDefault();
-      handlers?.checkTyped();
+      checkTyped();
     });
 
-    handlers.nextRound();
     installAutomationHooks(elements);
     shell.onQuit(() => {
       updateStartOverview();
@@ -228,15 +218,25 @@ async function init() {
       elements.answerInput.focus();
     });
     elements.startStrictButton.addEventListener('click', () => {
-      setStrict(!strict);
-      shell.setStrict(strict);
-      syncStartStrictControl();
+      setStrict(!progress.strict);
     });
     elements.startButton.disabled = false;
     elements.startStrictButton.disabled = false;
-    showScreen('start');
+    saveSnapshot = connectExerciseProgress('endings-builder', {
+      status: document.getElementById('eb-sync-status'),
+      dialog: document.getElementById('eb-sync-dialog'),
+      compare: document.getElementById('eb-sync-compare'),
+      getScreen: () => root,
+      restore,
+      readLegacy: readLegacyEndingsBuilder,
+      describeConflict: (local, cloud) =>
+        `Atbildes šajā pārlūkā: ${local.attempts ?? 0}. Mākonī: ${cloud.attempts ?? 0}.`,
+    });
   } catch (err) {
     console.error('Failed to initialize Endings Builder', err);
+    document.getElementById('eb-sync-status').hidden = true;
+    const wrapper = document.querySelector('.eb-wrapper');
+    if (wrapper) wrapper.hidden = false;
     const safeError = err instanceof Error ? err : new Error('Failed to load Endings Builder.');
     showFatalError(safeError);
   } finally {
@@ -244,9 +244,61 @@ async function init() {
   }
 }
 
+/** Block input while the account is being checked or a save conflict is open. */
+function canPlay() {
+  return Boolean(root) && !root.hidden && !root.inert;
+}
+
+function restore(saved) {
+  progress = saved;
+  const checkpoint = progress.checkpoint;
+  state.attempts = checkpoint?.attempts ?? 0;
+  state.correct = checkpoint?.correct ?? 0;
+  state.streak = checkpoint?.streak ?? 0;
+  state.roundNumber = checkpoint?.roundNumber ?? 0;
+  const round = rounds.find(({ id }) => id === checkpoint?.roundId);
+  if (round) handlers.showRound(round);
+  else handlers.nextRound();
+  shell.setScore(state);
+  shell.setStrict(progress.strict);
+  syncStartStrictControl();
+  updateStartOverview();
+  showScreen('start');
+}
+
+function save() {
+  progress.checkpoint = {
+    roundId: state.solved ? null : state.current.id,
+    roundNumber: state.roundNumber,
+    attempts: state.attempts,
+    correct: state.correct,
+    streak: state.streak,
+  };
+  saveSnapshot(progress);
+}
+
+function recordAnswer(correct) {
+  progress.attempts = (progress.attempts ?? 0) + 1;
+  progress.correct = (progress.correct ?? 0) + Number(correct);
+  progress.lastPlayedAt = new Date().toISOString();
+  save();
+}
+
+function checkTyped() {
+  if (canPlay()) handlers.checkTyped();
+}
+
+function skipOrAdvance() {
+  if (!canPlay()) return;
+  handlers.nextRound();
+  save();
+}
+
 function setStrict(value) {
-  strict = value;
-  saveStrict(value);
+  if (!canPlay()) return;
+  progress.strict = value;
+  save();
+  shell.setStrict(value);
   syncStartStrictControl();
   shell.announce(value ? strings.strictMode.on : strings.strictMode.off);
 }

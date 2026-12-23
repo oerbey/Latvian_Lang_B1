@@ -28,6 +28,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Maini vai mainies XP, streak, answer totals and the unsolved sentences of
+  the round. Show the results in My Progress. Earlier browser results stay with
+  the guest.
 - Sync Passive Voice Builder XP, streak, answer totals, mode and the current
   sentence. Show the results in My Progress. Earlier browser results stay with
   the guest.

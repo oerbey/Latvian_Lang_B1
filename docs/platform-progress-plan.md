@@ -11,8 +11,8 @@ browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
-the original Form Factory, Form Factory v2, Endings Builder and
-Passive Voice Builder.
+the original Form Factory, Form Factory v2, Endings Builder,
+Passive Voice Builder and Maini vai mainies.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -50,7 +50,7 @@ design prototypes and landing concepts from the exercise inventory.
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
 `prefixed-coming-verbs`, `conjugation-sprint`, `form-factory`,
-`form-factory-v2`, `endings-builder` or `passive-lab`. Other IDs return `null`. These
+`form-factory-v2`, `endings-builder`, `passive-lab` or `maini-vai-mainies`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -89,7 +89,8 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
 `similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint`,
-`form-factory`, `form-factory-v2`, `endings-builder` and `passive-lab`.
+`form-factory`, `form-factory-v2`, `endings-builder`, `passive-lab` and
+`maini-vai-mainies`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -430,6 +431,13 @@ Unsubmitted text and selections stay in the open page.
 
 The earlier browser XP, streak and activity date move to the guest store.
 Answer totals were not recorded before.
+
+## Step 8 Maini vai mainies integration
+
+Maini vai mainies saves XP, streak, answer totals and the unsolved sentences of
+the round, with the misses on the current one so reloading does not restore full
+points. Finishing a round clears the checkpoint and the next visit shuffles a new
+one. The earlier browser XP, streak and activity date move to the guest store.
 
 ## Verification and release
 

@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v45';
+const CACHE_VERSION = 'v46';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -63,6 +63,7 @@ const CORE_ASSETS = [
   './src/lib/progress/form-factory-v2.js',
   './src/lib/progress/endings-builder.js',
   './src/lib/progress/passive-lab.js',
+  './src/lib/progress/maini-vai-mainies.js',
   './src/lib/exercise-progress-sync.js',
   './src/lib/progress-store.js',
   './src/lib/progress-sync.js',
@@ -141,6 +142,7 @@ const CORE_ASSETS = [
   './src/games/form-factory-v3/styles.css',
   './src/games/form-factory/styles.css',
   './src/games/maini-vai-mainies/index.js',
+  './src/games/maini-vai-mainies/legacy-progress.js',
   './src/games/passive-lab/index.js',
   './src/games/passive-lab/legacy-progress.js',
   './src/games/prefixed-coming-verbs/index.js',

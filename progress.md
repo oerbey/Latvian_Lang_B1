@@ -763,3 +763,15 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   refresh and dashboard retry tests each failed intermittently and passed when
   repeated. The sign-in test also failed 5 of 30 times on the previous commit.
   Sign-in and cloud responses were simulated.
+
+## Maini vai mainies account progress (Step 8)
+
+- Added a scoped snapshot for XP, streak, answer totals and the unsolved
+  sentences of the round with the misses on the current one.
+- Copied the earlier XP, streak and activity date into the guest store. It held
+  no answer totals.
+- Verified 214 Node and 29 API tests on Node 22, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. The full browser run
+  passed 56 of 57; the Līdzīgo formu treniņš test read the page during its
+  sign-out reload, and passed 9 of 10 repeats. Sign-in and cloud responses were
+  simulated.

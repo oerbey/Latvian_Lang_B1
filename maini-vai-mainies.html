@@ -34,7 +34,8 @@
     <nav data-site-nav></nav>
 
     <main id="main">
-      <div class="mvm-app">
+      <p class="mvm-sync-status" id="mvm-sync-status" role="status">Ielādē progresu…</p>
+      <div class="mvm-app" hidden>
         <section class="mvm-screen" aria-labelledby="mvmTitle">
           <header class="mvm-hero">
             <span class="mvm-eyebrow">Darbības vārdu treniņš</span>
@@ -98,6 +99,15 @@
         </section>
       </div>
     </main>
+
+    <dialog class="mvm-sync-dialog" id="mvm-sync-dialog" aria-labelledby="mvm-sync-title">
+      <h2 id="mvm-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="mvm-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary mt-4" data-site-footer></footer>
 

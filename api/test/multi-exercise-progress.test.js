@@ -83,7 +83,7 @@ test('unsupported games and malformed matching snapshots are rejected before sto
     ...learner.dependencies,
     getContainer: () => assert.fail('Invalid requests must not access Cosmos'),
   };
-  for (const gameId of ['other', 'maini-vai-mainies', '__proto__', '../word-quest']) {
+  for (const gameId of ['other', 'duty-dispatcher', '__proto__', '../word-quest']) {
     assert.equal((await getProgressHandler(request({ gameId }), deps)).status, 400);
     assert.equal((await saveProgressHandler(request({ gameId }), deps)).status, 400);
   }

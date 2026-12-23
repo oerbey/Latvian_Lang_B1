@@ -8,14 +8,16 @@
  * Mechanics:
  *   • Items loaded from data/maini-vai-mainies/items.json.
  *   • Two-button choice per round; instant feedback with hint text.
- *   • Score, streak, and per-item stats persisted via storage.js.
+ *   • Score, streak and the unsolved sentences of the round follow the account.
  *   • Reward toasts at streak milestones.
  */
 import { mustId } from '../../lib/dom.js';
 import { assetUrl } from '../../lib/paths.js';
 import { shuffle } from '../../lib/utils.js';
 import { sanitizeText } from '../../lib/sanitize.js';
-import { readGameProgress, writeGameProgress } from '../../lib/storage.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { mainiVaiMainiesProgress } from '../../lib/progress/maini-vai-mainies.js';
+import { readLegacyMainiVaiMainies } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
@@ -50,10 +52,9 @@ const state = {
   items: [],
   order: [],
   index: -1,
-  score: 0,
-  streak: 0,
+  progress: mainiVaiMainiesProgress.createDefault(),
+  saveProgress: null,
   attempts: 0,
-  potential: 5,
   readyForNext: false,
   started: false,
   strings: {},
@@ -63,33 +64,14 @@ function normalizeAnswer(value) {
   return sanitizeText(value).toLowerCase();
 }
 
-function readProgress() {
-  try {
-    const parsed = readGameProgress(GAME_ID, { xp: 0, streak: 0, lastPlayedISO: null });
-    const xp = Number(parsed?.xp);
-    const streak = Number(parsed?.streak);
-    return {
-      xp: Number.isFinite(xp) ? xp : 0,
-      streak: Number.isFinite(streak) ? streak : 0,
-      lastPlayedISO: typeof parsed?.lastPlayedISO === 'string' ? parsed.lastPlayedISO : null,
-    };
-  } catch (err) {
-    console.warn('Unable to read progress', err);
-    return null;
-  }
-}
-
-function persistProgress() {
-  try {
-    const payload = {
-      xp: state.score,
-      streak: state.streak,
-      lastPlayedISO: new Date().toISOString(),
-    };
-    writeGameProgress(GAME_ID, payload);
-  } catch (err) {
-    console.warn('Unable to persist progress', err);
-  }
+function recordAnswer(correct) {
+  const { progress } = state;
+  progress.attempts = (progress.attempts ?? 0) + 1;
+  progress.correct = (progress.correct ?? 0) + Number(correct);
+  progress.lastPlayedAt = new Date().toISOString();
+  const queue = state.order.slice(state.index + Number(correct)).map(({ id }) => id);
+  progress.checkpoint = queue.length ? { queue, misses: correct ? 0 : state.attempts } : null;
+  state.saveProgress(progress);
 }
 
 function dispatchAnalytics(event, meta = {}) {
@@ -141,10 +123,10 @@ function formatStreak(value) {
 
 function updateMetrics() {
   if (selectors.score) {
-    selectors.score.textContent = formatScore(state.score);
+    selectors.score.textContent = formatScore(state.progress.xp);
   }
   if (selectors.streak) {
-    selectors.streak.textContent = formatStreak(state.streak);
+    selectors.streak.textContent = formatStreak(state.progress.streak);
   }
 }
 
@@ -179,7 +161,6 @@ function prepareNextItem() {
     btn.setAttribute('aria-label', choice);
   });
   state.attempts = 0;
-  state.potential = 5;
   state.readyForNext = false;
   setButtonsDisabled(false);
   selectors.buttons.forEach((btn) => {
@@ -197,22 +178,24 @@ function prepareNextItem() {
 }
 
 function awardScore() {
-  const earned = Math.max(1, state.potential);
-  state.score += earned;
-  state.streak += 1;
+  // Each miss on this sentence costs two points.
+  const earned = Math.max(1, 5 - 2 * state.attempts);
+  const { progress } = state;
+  progress.xp += earned;
+  progress.streak += 1;
   let bonus = 0;
-  if (state.streak > 0 && state.streak % 5 === 0) {
-    state.score += 10;
+  if (progress.streak % 5 === 0) {
+    progress.xp += 10;
     bonus = 10;
     showReward({
-      title: `Streak ${state.streak}`,
+      title: `Streak ${progress.streak}`,
       detail: 'Bonus unlocked',
       points: bonus,
       pointsLabel: 'xp',
       tone: 'success',
     });
   }
-  persistProgress();
+  recordAnswer(true);
   updateMetrics();
   return { earned, bonus };
 }
@@ -242,10 +225,9 @@ function handleCorrect(button) {
 function handleWrong(button) {
   const item = currentItem();
   if (!item) return;
-  state.streak = 0;
+  state.progress.streak = 0;
   state.attempts += 1;
-  state.potential = Math.max(1, state.potential - 2);
-  persistProgress();
+  recordAnswer(false);
   updateMetrics();
   highlightSelection(button, false);
   setAvatar('thinking');
@@ -280,7 +262,7 @@ function handleComplete() {
   dispatchAnalytics('complete', {});
   showReward({
     title: state.strings.complete ?? 'Level complete!',
-    detail: formatScore(state.score),
+    detail: formatScore(state.progress.xp),
     icon: '★',
     tone: 'accent',
   });
@@ -302,14 +284,24 @@ function handleChoice(event) {
   }
 }
 
-function startSession() {
+function startSession(order = shuffle(state.items)) {
   if (!state.items.length) return;
-  state.order = shuffle(state.items);
+  state.order = order;
   state.index = -1;
   state.started = true;
   state.readyForNext = false;
   dispatchAnalytics('start', {});
   advance();
+}
+
+function restore(saved) {
+  state.progress = saved;
+  const { checkpoint } = saved;
+  const byId = new Map(state.items.map((item) => [item.id, item]));
+  const queue = (checkpoint?.queue ?? []).map((id) => byId.get(id)).filter(Boolean);
+  startSession(queue.length ? queue : undefined);
+  if (queue[0] && queue[0].id === checkpoint.queue[0]) state.attempts = checkpoint.misses;
+  updateMetrics();
 }
 
 function applyStrings(strings) {
@@ -377,13 +369,6 @@ async function bootstrap() {
     const strings = await loadStrings();
     applyStrings(strings);
 
-    const progress = readProgress();
-    if (progress) {
-      state.score = progress.xp ?? 0;
-      state.streak = progress.streak ?? 0;
-      updateMetrics();
-    }
-
     const items = await fetchJSON(DATA_PATH);
     if (!Array.isArray(items)) {
       throw new Error('Dataset malformed');
@@ -391,9 +376,19 @@ async function bootstrap() {
     state.items = items;
     selectors.start.disabled = false;
     selectors.start.hidden = true;
-    startSession();
+    state.saveProgress = connectExerciseProgress(GAME_ID, {
+      status: mustId('mvm-sync-status'),
+      dialog: mustId('mvm-sync-dialog'),
+      compare: mustId('mvm-sync-compare'),
+      getScreen: () => document.querySelector('.mvm-app'),
+      restore,
+      readLegacy: readLegacyMainiVaiMainies,
+      describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
+    });
   } catch (err) {
     console.error(err);
+    document.getElementById('mvm-sync-status').hidden = true;
+    document.querySelector('.mvm-app').hidden = false;
     setFeedback('Neizdevās ielādēt datus.');
     const safeError = err instanceof Error ? err : new Error('Failed to load game data.');
     showFatalError(safeError);

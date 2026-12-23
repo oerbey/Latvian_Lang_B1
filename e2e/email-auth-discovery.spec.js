@@ -30,6 +30,7 @@ import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
 import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
 import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
+import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -478,7 +479,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(9);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(8);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1427,4 +1428,64 @@ test('Passive Voice Builder restores its prompt, mode and XP in a second browser
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#pl-score-value')).toHaveText('70');
+});
+
+test('Maini vai mainies restores the unsolved sentence and XP in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const items = JSON.parse(
+    await readFile(new URL('../data/maini-vai-mainies/items.json', import.meta.url), 'utf8'),
+  );
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'maini-vai-mainies',
+    mainiVaiMainiesProgress,
+    [],
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem('llb1:maini-vai-mainies:progress', JSON.stringify({ xp: 70 }));
+  });
+  await page.goto('/maini-vai-mainies.html');
+  await expect(page.locator('#mvmScore')).toContainText('70');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#mvm-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#mvmScore')).toContainText(': 0');
+  expect(saves).toHaveLength(0);
+
+  const sentence = await page.locator('#mvmSentence').textContent();
+  const item = items.find((entry) => entry.sentence === sentence);
+  const wrong = item.choices.find((choice) => choice !== item.answer);
+  await page.locator('.mvm-choice').getByText(wrong, { exact: true }).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await expect(page.locator('#mvm-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  expect(saves.at(-1).data.checkpoint).toMatchObject({ misses: 1 });
+  expect(saves.at(-1).data.checkpoint.queue).toHaveLength(items.length);
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const card = other.getByRole('article', { name: 'Maini vai mainies?' });
+    await expect(card.getByText('0%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Maini vai mainies?' }).click();
+    await expect(other.locator('#mvmSentence')).toHaveText(sentence);
+    expect(saves).toHaveLength(writes);
+    await other.locator('.mvm-choice').getByText(item.answer, { exact: true }).click();
+    // Two points less than a first try, because the earlier miss was restored.
+    await expect(other.locator('#mvmScore')).toContainText(': 3');
+    await expect.poll(() => saves.at(-1).data.checkpoint.queue.length).toBe(items.length - 1);
+    await other.screenshot({ path: testInfo.outputPath('restored-maini.png') });
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#mvmScore')).toContainText(': 0');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#mvmScore')).toContainText('70');
 });

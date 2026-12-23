@@ -23,6 +23,35 @@
   background-attachment: fixed;
 }
 
+.mvm-app[hidden] {
+  display: none !important;
+}
+
+.mvm-sync-status {
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+  padding-inline: clamp(0.85rem, 3vw, 1.25rem);
+  color: var(--mvm-muted);
+  font-size: 0.9rem;
+}
+
+.mvm-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--mvm-line);
+  border-radius: 12px;
+  background: var(--mvm-surface);
+  color: var(--mvm-ink);
+}
+
+.mvm-sync-dialog:not([open]) {
+  display: none;
+}
+
+.mvm-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
 [data-bs-theme='dark'] .mvm-page {
   --mvm-bg: #0d0f1c;
   --mvm-ink: #ecebfd;

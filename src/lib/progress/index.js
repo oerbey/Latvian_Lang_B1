@@ -1,3 +1,4 @@
+import { mainiVaiMainiesProgress } from './maini-vai-mainies.js';
 import { passiveLabProgress } from './passive-lab.js';
 import { endingsBuilderProgress } from './endings-builder.js';
 import { conjugationSprintProgress } from './conjugation-sprint.js';
@@ -24,6 +25,7 @@ const adapters = new Map([
   ['form-factory-v2', formFactoryV2Progress],
   ['endings-builder', endingsBuilderProgress],
   ['passive-lab', passiveLabProgress],
+  ['maini-vai-mainies', mainiVaiMainiesProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

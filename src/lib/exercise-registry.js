@@ -106,9 +106,14 @@ export const EXERCISES = Object.freeze([
     'bestScore',
   ]),
   exercise('travel-tracker', 'Travel Tracker', 'travel-tracker.html', 'checkpoint', ['bestScore']),
-  exercise('maini-vai-mainies', 'Maini vai mainies?', 'maini-vai-mainies.html', 'checkpoint', [
-    'xp',
-  ]),
+  exercise(
+    'maini-vai-mainies',
+    'Maini vai mainies?',
+    'maini-vai-mainies.html',
+    'checkpoint',
+    ['xp'],
+    'cloud',
+  ),
   exercise('duty-dispatcher', 'Kas jādara kam?', 'duty-dispatcher.html', 'checkpoint', ['xp']),
   exercise(
     'character-traits-match',

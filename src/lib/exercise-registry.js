@@ -114,7 +114,14 @@ export const EXERCISES = Object.freeze([
     ['xp'],
     'cloud',
   ),
-  exercise('duty-dispatcher', 'Kas jādara kam?', 'duty-dispatcher.html', 'checkpoint', ['xp']),
+  exercise(
+    'duty-dispatcher',
+    'Kas jādara kam?',
+    'duty-dispatcher.html',
+    'checkpoint',
+    ['xp'],
+    'cloud',
+  ),
   exercise(
     'character-traits-match',
     'Rakstura īpašības — pāri',

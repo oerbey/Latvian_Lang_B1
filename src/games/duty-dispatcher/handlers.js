@@ -51,7 +51,7 @@ export function createHandlers({
         tone: 'success',
       });
     }
-    persistProgress(state.score, state.streak);
+    persistProgress(true);
     updateMetrics();
     return { earned, bonus };
   }
@@ -123,7 +123,7 @@ export function createHandlers({
     state.streak = 0;
     state.attempts += 1;
     state.potential = Math.max(1, state.potential - 3);
-    persistProgress(state.score, state.streak);
+    persistProgress(false);
     updateMetrics();
 
     const btn = markRole(roleId, 'wrong');
@@ -217,9 +217,9 @@ export function createHandlers({
     prepareTask();
   }
 
-  function startSession() {
+  function startSession(order) {
     if (!state.tasks.length) return;
-    state.order = shuffle(state.tasks);
+    state.order = order ?? shuffle(state.tasks);
     state.index = -1;
     state.started = true;
     state.readyForNext = false;

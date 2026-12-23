@@ -37,65 +37,77 @@
     ></nav>
 
     <main id="main" class="container py-4 mt-5 dd-shell">
-      <header class="dd-hero mb-4">
-        <div class="dd-hero__copy">
-          <p class="dd-eyebrow">Debitive mission</p>
-          <h1 class="dd-title mb-2" id="ddTitle">Kas jādara kam?</h1>
-          <p class="dd-lead mb-0" id="ddInstructions">
-            Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).
-          </p>
-        </div>
-        <div class="dd-hero__meta">
-          <span class="dd-tag">Focus: debitive</span>
-          <span class="dd-tag">Mode: drag &amp; assign</span>
-          <span class="dd-tag">Level: B</span>
-        </div>
-      </header>
+      <p class="dd-sync-status" id="dd-sync-status" role="status">Ielādē progresu…</p>
+      <div id="ddScreen" hidden>
+        <header class="dd-hero mb-4">
+          <div class="dd-hero__copy">
+            <p class="dd-eyebrow">Debitive mission</p>
+            <h1 class="dd-title mb-2" id="ddTitle">Kas jādara kam?</h1>
+            <p class="dd-lead mb-0" id="ddInstructions">
+              Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).
+            </p>
+          </div>
+          <div class="dd-hero__meta">
+            <span class="dd-tag">Focus: debitive</span>
+            <span class="dd-tag">Mode: drag &amp; assign</span>
+            <span class="dd-tag">Level: B</span>
+          </div>
+        </header>
 
-      <section class="dd-board card">
-        <div class="card-body">
-          <div class="dd-top">
-            <div class="dd-scene">
-              <div class="dd-scene__img" role="img" aria-hidden="true"></div>
-              <p class="dd-scenario h5" id="ddScenario">—</p>
-              <p class="dd-progress text-secondary" id="ddProgress">0/0</p>
+        <section class="dd-board card">
+          <div class="card-body">
+            <div class="dd-top">
+              <div class="dd-scene">
+                <div class="dd-scene__img" role="img" aria-hidden="true"></div>
+                <p class="dd-scenario h5" id="ddScenario">—</p>
+                <p class="dd-progress text-secondary" id="ddProgress">0/0</p>
+              </div>
+              <div class="dd-duty">
+                <span class="dd-duty__label text-uppercase text-secondary fw-semibold">jā</span>
+                <button
+                  class="dd-duty__card btn btn-lg btn-outline-primary"
+                  id="ddDutyCard"
+                  type="button"
+                  draggable="true"
+                  aria-describedby="ddScenario"
+                >
+                  —
+                </button>
+              </div>
             </div>
-            <div class="dd-duty">
-              <span class="dd-duty__label text-uppercase text-secondary fw-semibold">jā</span>
-              <button
-                class="dd-duty__card btn btn-lg btn-outline-primary"
-                id="ddDutyCard"
-                type="button"
-                draggable="true"
-                aria-describedby="ddScenario"
+
+            <div class="dd-live visually-hidden" id="ddLive" role="status" aria-live="polite"></div>
+            <div class="dd-feedback mt-3" id="ddFeedback"></div>
+            <div class="dd-hint text-secondary" id="ddHint"></div>
+
+            <div class="dd-grid mt-4" id="ddRoles" role="list"></div>
+          </div>
+          <div class="card-footer bg-transparent d-flex flex-wrap align-items-center gap-3">
+            <div class="d-flex flex-wrap gap-3">
+              <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddScore"
+                >Punkti: 0</span
               >
-                —
-              </button>
+              <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddStreak"
+                >Sērija: 0</span
+              >
+            </div>
+            <div class="ms-auto d-flex gap-2">
+              <button class="btn btn-outline-secondary" id="ddStart">Sākt</button>
+              <button class="btn btn-primary" id="ddNext" disabled>Nākamais uzdevums</button>
             </div>
           </div>
-
-          <div class="dd-live visually-hidden" id="ddLive" role="status" aria-live="polite"></div>
-          <div class="dd-feedback mt-3" id="ddFeedback"></div>
-          <div class="dd-hint text-secondary" id="ddHint"></div>
-
-          <div class="dd-grid mt-4" id="ddRoles" role="list"></div>
-        </div>
-        <div class="card-footer bg-transparent d-flex flex-wrap align-items-center gap-3">
-          <div class="d-flex flex-wrap gap-3">
-            <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddScore"
-              >Punkti: 0</span
-            >
-            <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddStreak"
-              >Sērija: 0</span
-            >
-          </div>
-          <div class="ms-auto d-flex gap-2">
-            <button class="btn btn-outline-secondary" id="ddStart">Sākt</button>
-            <button class="btn btn-primary" id="ddNext" disabled>Nākamais uzdevums</button>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
+
+    <dialog class="dd-sync-dialog" id="dd-sync-dialog" aria-labelledby="dd-sync-title">
+      <h2 id="dd-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="dd-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary mt-4" data-site-footer></footer>
 

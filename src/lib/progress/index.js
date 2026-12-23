@@ -1,3 +1,4 @@
+import { dutyDispatcherProgress } from './duty-dispatcher.js';
 import { mainiVaiMainiesProgress } from './maini-vai-mainies.js';
 import { passiveLabProgress } from './passive-lab.js';
 import { endingsBuilderProgress } from './endings-builder.js';
@@ -26,6 +27,7 @@ const adapters = new Map([
   ['endings-builder', endingsBuilderProgress],
   ['passive-lab', passiveLabProgress],
   ['maini-vai-mainies', mainiVaiMainiesProgress],
+  ['duty-dispatcher', dutyDispatcherProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

@@ -42,6 +42,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'passive-lab',
       'sentence-surgery-passive',
       'maini-vai-mainies',
+      'duty-dispatcher',
       'word-quest',
     ],
   );
@@ -62,7 +63,8 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('endings-builder'));
   assert.ok(getProgressAdapter('passive-lab'));
   assert.ok(getProgressAdapter('maini-vai-mainies'));
-  assert.equal(getProgressAdapter('duty-dispatcher'), null);
+  assert.ok(getProgressAdapter('duty-dispatcher'));
+  assert.equal(getProgressAdapter('travel-tracker'), null);
   assert.notEqual(
     getExercise('character-traits-match').id,
     getExercise('character-traits-expansion').id,

@@ -31,6 +31,7 @@ import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
 import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
+import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -479,7 +480,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(8);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(7);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1490,4 +1491,74 @@ test('Maini vai mainies restores the unsolved sentence and XP in a second browse
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#mvmScore')).toContainText('70');
+});
+
+test('Kas jādara kam? restores the unsolved task and XP in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const tasks = JSON.parse(
+    await readFile(new URL('../data/duty-dispatcher/tasks.json', import.meta.url), 'utf8'),
+  );
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'duty-dispatcher',
+    dutyDispatcherProgress,
+    [],
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem('llb1:duty-dispatcher:progress', JSON.stringify({ xp: 70 }));
+  });
+  await page.goto('/duty-dispatcher.html');
+  await expect(page.locator('#ddScore')).toContainText('70');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#dd-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#ddScore')).toContainText(': 0');
+  expect(saves).toHaveLength(0);
+
+  await page.locator('#ddStart').click();
+  const card = await page.locator('#ddDutyCard').textContent();
+  const scenario = await page.locator('#ddScenario').textContent();
+  const task = tasks.find((entry) => entry.card === card.trim() && entry.s === scenario);
+  const roleIds = await page
+    .locator('.dd-role')
+    .evaluateAll((buttons) => buttons.map((button) => button.dataset.roleId));
+  const wrong = roleIds.find((id) => !task.validRecipients.includes(id));
+  await page.locator(`.dd-role[data-role-id="${wrong}"]`).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await expect(page.locator('#dd-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  expect(saves.at(-1).data.checkpoint.queue).toHaveLength(tasks.length);
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const summary = other.getByRole('article', { name: 'Kas jādara kam?' });
+    await expect(summary.getByText('0%', { exact: true })).toBeVisible();
+    await summary.getByRole('link', { name: 'Continue Kas jādara kam?' }).click();
+    await expect(other.locator('#ddScenario')).toHaveText(scenario);
+    await expect(other.locator('#ddStart')).toBeDisabled();
+    expect(saves).toHaveLength(writes);
+    await other.locator(`.dd-role[data-role-id="${task.validRecipients[0]}"]`).click();
+    // Three points less than a first try, because the earlier miss was restored.
+    await expect(other.locator('#ddScore')).toContainText(': 7');
+    await expect.poll(() => saves.at(-1).data.checkpoint.queue.length).toBe(tasks.length - 1);
+    await other.screenshot({ path: testInfo.outputPath('restored-duty.png') });
+    await expect(other.locator('#dd-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await other.reload();
+    await expect(other.locator('#ddProgress')).toHaveText(`2/${tasks.length}`);
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#ddScore')).toContainText(': 0');
+    await expect(other.locator('#ddScenario')).toHaveText('—');
+    await expect(other.locator('#ddStart')).toBeEnabled();
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#ddScore')).toContainText('70');
 });

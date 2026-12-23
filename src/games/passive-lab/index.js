@@ -78,6 +78,7 @@ import {
     resultPanel: mustSelect('.passive-lab-result'),
     resultSentence: mustId('pl-result-sentence'),
     itemHint: mustId('pl-item-hint'),
+    itemHintRow: mustId('pl-item-hint-row'),
     endingHint: mustId('pl-ending-hint'),
     scoreValue: mustId('pl-score-value'),
     streakValue: mustId('pl-streak-value'),
@@ -134,7 +135,6 @@ import {
       gender: entry.gender,
       number: entry.number,
       label: `${entry.form} (${t(`genderLabels.${entry.gender}.${entry.number}`) || `${entry.gender}.${entry.number}`})`,
-      isTarget: entry.key === targetKey,
     }));
   }
 
@@ -145,8 +145,12 @@ import {
 
   function renderPatientChoicesUi() {
     renderPatientChoices(nodes, builderChoices, selectPatient);
-    const preferred = builderChoices.find((choice) => choice.isTarget)?.key;
-    selectPatient(preferred || builderChoices[0]?.key);
+    selectPatient('');
+  }
+
+  // The hint often spells out the ending, so it waits for a first miss on the prompt.
+  function syncHint() {
+    nodes.itemHintRow.hidden = builderAttempts + typeAttempts === 0;
   }
 
   function updateTargetLabelUi() {
@@ -191,6 +195,7 @@ import {
   function handleFailure(detail = {}) {
     progress.streak = 0;
     recordAnswer(false);
+    syncHint();
     updateStatus(t('wrong') || 'Try again!', 'error');
     if (detail.reason === 'ending' && nodes.endingHint) {
       const ending = getEndingForPatient(currentItem.patient);
@@ -235,14 +240,14 @@ import {
     builderChoices = createPatientChoices();
     renderPatientChoicesUi();
     if (nodes.tenseSelect) {
-      nodes.tenseSelect.value = currentTense;
+      nodes.tenseSelect.value = '';
     }
     if (nodes.typeInput) {
       nodes.typeInput.value = '';
       nodes.typeInput.disabled = false;
     }
     if (nodes.endingSelect) {
-      nodes.endingSelect.value = getEndingForPatient(currentItem.patient);
+      nodes.endingSelect.value = '';
     }
     if (nodes.builderCheck) {
       nodes.builderCheck.disabled = false;
@@ -261,6 +266,7 @@ import {
       nodes.endingHint.textContent = '';
     }
     hideResult(nodes);
+    syncHint();
     updateTargetLabelUi();
     updateStatus(t('status.idle') || '', null);
   }
@@ -292,6 +298,7 @@ import {
       // Earlier tries on this prompt still reduce its points.
       builderAttempts = checkpoint.builderAttempts;
       typeAttempts = checkpoint.typeAttempts;
+      syncHint();
     } else startRound();
     toggleMode(progress.mode);
     updateScoreboard(nodes, progress);
@@ -311,10 +318,15 @@ import {
 
   function handleBuilderSubmit() {
     if (solved || !currentItem) return;
-    builderAttempts += 1;
     const selectedTense = nodes.tenseSelect?.value;
     const selectedPatient = builderChoices.find((choice) => choice.key === builderSelectedKey);
     const selectedEnding = nodes.endingSelect?.value;
+    // An incomplete answer is not an attempt.
+    if (!selectedTense || !selectedPatient || !selectedEnding) {
+      updateStatus(t('status.chooseAll') || 'Choose a tense, patient and ending first.', 'error');
+      return;
+    }
+    builderAttempts += 1;
     const endsCorrect = selectedEnding === getEndingForPatient(currentItem.patient);
     const tenseCorrect = selectedTense === currentTense;
     const patientCorrect = selectedPatient?.key === patientKey(currentItem.patient);

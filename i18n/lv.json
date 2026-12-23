@@ -239,6 +239,7 @@
     "instructions_typein": "Ieraksti teikumu ciešamajā kārtā (tiek/tika/tiks + divdabis).",
     "patientLabel": "Pacients (Nom.)",
     "labels": {
+      "choose": "Izvēlies…",
       "tense": "Laiks",
       "active": "Aktīvais teikums",
       "ending": "Divdabja galotne",
@@ -261,6 +262,7 @@
       }
     },
     "status": {
+      "chooseAll": "Vispirms izvēlies laiku, pacientu un galotni.",
       "idle": "Izvēlies režīmu un pārbaudi formu.",
       "builderEndingHint": "Pareiza galotne: {ending} ({gender}).",
       "streakBonus": "Sērijas bonuss! ({count}) +10 xp",

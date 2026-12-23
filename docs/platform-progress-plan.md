@@ -427,7 +427,8 @@ previous save held no answer totals or activity date.
 Passive Voice Builder saves XP, streak, answer totals, the chosen mode and the
 current sentence and tense with the number of tries used on it, so reloading
 does not restore full points. A solved sentence is followed by a new one.
-Unsubmitted text and selections stay in the open page.
+Unsubmitted text and selections stay in the open page, and builder choices
+start empty. The hint appears after a first miss, including a restored one.
 
 The earlier browser XP, streak and activity date move to the guest store.
 Answer totals were not recorded before.

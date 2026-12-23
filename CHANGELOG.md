@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Passive Voice Builder no longer preselects the right patient, tense and ending,
+  which let Check score without any choice. An incomplete answer is not counted,
+  and the hint appears after a first miss.
 - Show the current round number on the Endings Builder prompt card, which
   previously always read round 1.
 - Wait for the sign-in SDK to finish initialization before reconciling accounts

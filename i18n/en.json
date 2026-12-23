@@ -239,6 +239,7 @@
     "instructions_typein": "Type the passive sentence (tiek/tika/tiks + participle).",
     "patientLabel": "Patient (Nom.)",
     "labels": {
+      "choose": "Choose…",
       "tense": "Tense",
       "active": "Active sentence",
       "ending": "Participle ending",
@@ -261,6 +262,7 @@
       }
     },
     "status": {
+      "chooseAll": "Choose a tense, patient and ending first.",
       "idle": "Pick a mode and build the sentence.",
       "builderEndingHint": "Correct ending: {ending} ({gender}).",
       "streakBonus": "Streak bonus! ({count}) +10 xp",

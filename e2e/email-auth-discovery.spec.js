@@ -1413,7 +1413,9 @@ test('Passive Voice Builder restores its prompt, mode and XP in a second browser
     await card.getByRole('link', { name: 'Continue Passive Voice Builder' }).click();
     await expect(other.locator('[data-mode="typein"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(other.locator('#pl-active-sentence')).toHaveText(item.active);
-    await expect(other.locator('#pl-tense-select')).toHaveValue(tense);
+    const prefix = { present: 'tiek', past: 'tika', future: 'tiks' }[tense];
+    await expect(other.locator('#pl-tense-target-label')).toContainText(`· ${prefix}`);
+    await expect(other.locator('#pl-item-hint-row')).toBeVisible();
     expect(saves).toHaveLength(writes);
     await other.locator('#pl-type-input').fill(item.expected[tense]);
     await other.locator('#pl-type-check').click();

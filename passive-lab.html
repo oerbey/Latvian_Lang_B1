@@ -134,6 +134,7 @@
                 >Divdabja galotne</label
               >
               <select id="pl-ending-select" class="form-select">
+                <option value="" disabled data-i18n-key="labels.choose">Izvēlies…</option>
                 <option value="-ts">-ts</option>
                 <option value="-ta">-ta</option>
                 <option value="-ti">-ti</option>
@@ -198,7 +199,7 @@
           </div>
 
           <p class="passive-lab-hint" id="pl-ending-hint" aria-live="polite"></p>
-          <p class="text-muted small mb-3">
+          <p class="text-muted small mb-3" id="pl-item-hint-row" hidden>
             <strong data-i18n-key="hint">Padoms</strong>: <span id="pl-item-hint">—</span>
           </p>
 

@@ -46,7 +46,11 @@ export function applyTranslations(i18n, lang) {
 
 export function populateTenseOptions(nodes, i18n, tenses) {
   if (!nodes.tenseSelect) return;
-  nodes.tenseSelect.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.disabled = true;
+  placeholder.textContent = getTranslation(i18n, 'labels.choose', 'Izvēlies…');
+  nodes.tenseSelect.replaceChildren(placeholder);
   tenses.forEach((tense) => {
     const opt = document.createElement('option');
     opt.value = tense;

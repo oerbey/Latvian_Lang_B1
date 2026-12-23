@@ -249,6 +249,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       instructions_typein: 'Ieraksti teikumu ciešamajā kārtā (tiek/tika/tiks + divdabis).',
       patientLabel: 'Pacients (Nom.)',
       labels: {
+        choose: 'Izvēlies…',
         tense: 'Laiks',
         active: 'Aktīvais teikums',
         ending: 'Divdabja galotne',
@@ -271,6 +272,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         },
       },
       status: {
+        chooseAll: 'Vispirms izvēlies laiku, pacientu un galotni.',
         idle: 'Izvēlies režīmu un pārbaudi formu.',
         builderEndingHint: 'Pareiza galotne: {ending} ({gender}).',
         streakBonus: 'Sērijas bonuss! ({count}) +10 xp',
@@ -775,6 +777,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       instructions_typein: 'Type the passive sentence (tiek/tika/tiks + participle).',
       patientLabel: 'Patient (Nom.)',
       labels: {
+        choose: 'Choose…',
         tense: 'Tense',
         active: 'Active sentence',
         ending: 'Participle ending',
@@ -797,6 +800,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         },
       },
       status: {
+        chooseAll: 'Choose a tense, patient and ending first.',
         idle: 'Pick a mode and build the sentence.',
         builderEndingHint: 'Correct ending: {ending} ({gender}).',
         streakBonus: 'Streak bonus! ({count}) +10 xp',
@@ -1302,6 +1306,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       instructions_typein: 'Type the passive sentence (tiek/tika/tiks + participle).',
       patientLabel: 'Patient (Nom.)',
       labels: {
+        choose: 'Выберите…',
         tense: 'Tense',
         active: 'Active sentence',
         ending: 'Participle ending',
@@ -1324,6 +1329,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         },
       },
       status: {
+        chooseAll: 'Сначала выберите время, пациента и окончание.',
         idle: 'Pick a mode and build the sentence.',
         builderEndingHint: 'Correct ending: {ending} ({gender}).',
         streakBonus: 'Streak bonus! ({count}) +10 xp',

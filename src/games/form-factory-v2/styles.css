@@ -12,6 +12,7 @@
   padding: clamp(0.9rem, 3vw, 1.8rem) clamp(0.85rem, 3vw, 1.25rem);
 }
 
+.ffv2-shell[hidden],
 .ffv2-shell [hidden] {
   display: none !important;
 }
@@ -23,6 +24,33 @@
   background: color-mix(in srgb, var(--feedback-error) 10%, var(--dp-surface));
   color: var(--feedback-error);
   font-weight: 700;
+}
+
+/* ---- Account progress ---- */
+
+.ffv2-sync-status {
+  max-width: 640px;
+  margin: 0.75rem auto 0;
+  padding-inline: clamp(0.85rem, 3vw, 1.25rem);
+  color: var(--dp-muted);
+  font-size: 0.9rem;
+}
+
+.ffv2-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.ffv2-sync-dialog:not([open]) {
+  display: none;
+}
+
+.ffv2-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
 }
 
 /* ---- Start screen ---- */
@@ -80,6 +108,7 @@
 
 .ffv2-deck {
   display: grid;
+  align-content: start;
   gap: 0.3rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--dp-border);
@@ -113,6 +142,12 @@
 .ffv2-deck span {
   color: var(--dp-muted);
   font-size: 0.88rem;
+}
+
+.ffv2-deck__last {
+  color: var(--dp-accent);
+  font-size: 0.8rem;
+  font-weight: 800;
 }
 
 .ffv2-start-best {

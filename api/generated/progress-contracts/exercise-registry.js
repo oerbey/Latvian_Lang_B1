@@ -65,10 +65,14 @@ export const EXERCISES = Object.freeze([
     ['bestScore', 'bestStreak'],
     'cloud',
   ),
-  exercise('form-factory-v2', 'Form Factory v2', 'form-factory-v2.html', 'round', [
-    'bestScore',
-    'bestStreak',
-  ]),
+  exercise(
+    'form-factory-v2',
+    'Form Factory v2',
+    'form-factory-v2.html',
+    'round',
+    ['bestScore', 'bestStreak'],
+    'cloud',
+  ),
   exercise(
     'form-factory-v3',
     'Form Factory v3',

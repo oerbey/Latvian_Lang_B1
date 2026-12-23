@@ -32,7 +32,7 @@ test('API package loads contracts, dataset context and Functions with no website
       require('./src/functions/saveProgress');
       require('./src/functions/getProgressSummary');
       getProgressDefinitions().then((definitions) => {
-        assert.deepEqual(definitions.gameIds, ['word-quest', 'darbibas-vards', 'darbibas-vardi-v2', 'form-factory-v3', 'sentence-surgery-passive', 'similar-word-groups', 'prefixed-coming-verbs', 'conjugation-sprint', 'form-factory']);
+        assert.deepEqual(definitions.gameIds, ['word-quest', 'darbibas-vards', 'darbibas-vardi-v2', 'form-factory-v3', 'sentence-surgery-passive', 'similar-word-groups', 'prefixed-coming-verbs', 'conjugation-sprint', 'form-factory', 'form-factory-v2']);
         assert.equal(definitions.exercises.length, 21);
         assert.equal(definitions.getAdapter('darbibas-vards').validate(definitions.getAdapter('darbibas-vards').createDefault()), null);
         assert.ok(definitions.getAdapter('darbibas-vardi-v2'));
@@ -42,6 +42,7 @@ test('API package loads contracts, dataset context and Functions with no website
         assert.ok(definitions.contexts['prefixed-coming-verbs'].itemIds.includes('pv_015'));
         assert.ok(definitions.getAdapter('conjugation-sprint'));
         assert.ok(definitions.getAdapter('form-factory'));
+        assert.ok(definitions.getAdapter('form-factory-v2'));
         assert.ok(definitions.contexts['darbibas-vardi-v2'].itemIds.includes('būt'));
         assert.ok(definitions.contexts['darbibas-vards'].itemIds.length > 0);
         assert.equal(Object.values(definitions.contexts['word-quest'].worldNodeCounts).reduce((a,b) => a+b), 49);

@@ -38,7 +38,8 @@
     <nav data-site-nav></nav>
 
     <main id="main">
-      <div class="ffv2-shell" data-form-factory-v2>
+      <p class="ffv2-sync-status" id="ffv2-sync-status" role="status">Ielādē progresu…</p>
+      <div class="ffv2-shell" data-form-factory-v2 hidden>
         <div id="ffv2-error" class="ffv2-error" role="alert" hidden></div>
 
         <!-- Start screen: pick a deck -->
@@ -61,14 +62,17 @@
             <button class="ffv2-deck" type="button" data-deck="core">
               <strong>Pamata raunds</strong>
               <span>Vienskaitļa formas · 1.–3. līmenis</span>
+              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
             <button class="ffv2-deck" type="button" data-deck="plural">
               <strong>Daudzskaitlis</strong>
               <span>-dami un -damas · paplašinājums</span>
+              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
             <button class="ffv2-deck" type="button" data-deck="all">
               <strong>Viss kopā</strong>
               <span>Jauktas formas · pilnais izaicinājums</span>
+              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
           </div>
           <p id="ffv2-start-best" class="ffv2-start-best">
@@ -176,6 +180,15 @@
         </section>
       </div>
     </main>
+
+    <dialog class="ffv2-sync-dialog" id="ffv2-sync-dialog" aria-labelledby="ffv2-sync-title">
+      <h2 id="ffv2-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="ffv2-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

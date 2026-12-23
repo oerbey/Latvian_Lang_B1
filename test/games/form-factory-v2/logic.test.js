@@ -74,6 +74,8 @@ test('form factory v2 is registered in navigation, homepage, and offline cache',
     './form-factory-v2.html',
     './src/games/form-factory-v2/index.js',
     './src/games/form-factory-v2/logic.js',
+    './src/games/form-factory-v2/legacy-progress.js',
+    './src/lib/progress/form-factory-v2.js',
     './src/games/form-factory-v2/styles.css',
     './data/form-factory/items.json',
   ].forEach((asset) => {

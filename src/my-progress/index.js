@@ -36,6 +36,8 @@ import { conjugationSprintProgress } from '../lib/progress/conjugation-sprint.js
 import { readLegacyConjugationSprint } from '../games/conjugation-sprint/legacy-progress.js';
 import { formFactoryProgress } from '../lib/progress/form-factory.js';
 import { readLegacyFormFactory } from '../games/form-factory/legacy-progress.js';
+import { formFactoryV2Progress } from '../lib/progress/form-factory-v2.js';
+import { readLegacyFormFactoryV2 } from '../games/form-factory-v2/legacy-progress.js';
 
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
@@ -60,6 +62,11 @@ const metricLabels = {
 };
 
 const localAdapters = {
+  'form-factory-v2': {
+    adapter: formFactoryV2Progress,
+    legacy: readLegacyFormFactoryV2,
+    summaryContext: () => ({}),
+  },
   'form-factory': {
     adapter: formFactoryProgress,
     legacy: readLegacyFormFactory,

@@ -26,6 +26,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Form Factory v2 best scores, streaks, answer totals and the last chosen
+  deck. Show the results in My Progress, mark the last deck on the start screen
+  and start fresh rounds when restoring across browsers.
 - Sync original Form Factory results, choice or build mode, and the next
   unanswered form. Show lifetime results in My Progress and preserve older
   best results for guest play.

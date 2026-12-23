@@ -36,6 +36,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'similar-word-groups',
       'conjugation-sprint',
       'form-factory',
+      'form-factory-v2',
       'form-factory-v3',
       'sentence-surgery-passive',
       'word-quest',
@@ -53,7 +54,9 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('conjugation-sprint'));
   assert.ok(getProgressAdapter('form-factory'));
   assert.notEqual(getProgressAdapter('form-factory'), getProgressAdapter('form-factory-v3'));
-  assert.equal(getProgressAdapter('form-factory-v2'), null);
+  assert.ok(getProgressAdapter('form-factory-v2'));
+  assert.notEqual(getProgressAdapter('form-factory-v2'), getProgressAdapter('form-factory'));
+  assert.equal(getProgressAdapter('endings-builder'), null);
   assert.notEqual(
     getExercise('character-traits-match').id,
     getExercise('character-traits-expansion').id,

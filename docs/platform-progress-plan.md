@@ -11,7 +11,7 @@ browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
-and the original Form Factory.
+the original Form Factory and Form Factory v2.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -48,7 +48,8 @@ design prototypes and landing concepts from the exercise inventory.
 `src/lib/progress/index.js` exports `getProgressAdapter(gameId)`. It returns an
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
-`prefixed-coming-verbs`, `conjugation-sprint` or `form-factory`. Other IDs return `null`. These
+`prefixed-coming-verbs`, `conjugation-sprint`, `form-factory` or
+`form-factory-v2`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -86,7 +87,8 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
-`similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint` and `form-factory`.
+`similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint`,
+`form-factory` and `form-factory-v2`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -393,6 +395,18 @@ lifetime accuracy and last played. Unsubmitted text stays in the open page.
 The previous browser save supplies best score, best streak and last played
 for guest play. Its accuracy describes a single round, so lifetime accuracy
 starts with new answers. The original, v2 and v3 keep independent progress.
+
+## Step 8 Form Factory v2 integration
+
+Form Factory v2 saves best score, best streak, answer totals and the last chosen
+deck. Continue opens the deck picker with that deck marked, and choosing a deck
+deals a fresh round. Interrupted rounds are not resumed, but every submitted
+answer counts toward lifetime accuracy and last played. Choosing a deck is not
+activity.
+
+The previous browser save supplies best score, best streak and last played for
+guest play. It held accuracy for a single round and no deck, so lifetime accuracy
+starts with new answers and no deck is marked until one is chosen.
 
 ## Verification and release
 

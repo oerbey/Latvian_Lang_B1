@@ -717,3 +717,20 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   totals on restart, and restored the guest's best results after sign-out.
 - Inspected gameplay and the restored round in Chromium. The static
   gameplay server logged its missing authentication endpoint.
+
+## Form Factory v2 account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, lifetime answers and the
+  last chosen deck. Restoring opens the deck picker with that deck marked;
+  choosing a deck deals a fresh round.
+- Copied older best scores, streaks and activity dates into the guest store.
+  Earlier accuracy represented the last round, so lifetime accuracy uses newly
+  submitted answers.
+- Leaving a round now clears its question. Number keys could previously answer
+  the hidden question from the deck picker, which would have counted as an attempt.
+- Made the Sentence Surgery sign-out browser check wait for the return
+  navigation; it could read the page while it was being replaced.
+- Verified 207 Node, 29 API and 54 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. A second browser
+  restored the results and marked deck, then dealt a fresh round. Signing out
+  restored the guest's earlier best results.

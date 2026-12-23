@@ -83,7 +83,7 @@ test('unsupported games and malformed matching snapshots are rejected before sto
     ...learner.dependencies,
     getContainer: () => assert.fail('Invalid requests must not access Cosmos'),
   };
-  for (const gameId of ['other', 'form-factory-v2', '__proto__', '../word-quest']) {
+  for (const gameId of ['other', 'endings-builder', '__proto__', '../word-quest']) {
     assert.equal((await getProgressHandler(request({ gameId }), deps)).status, 400);
     assert.equal((await saveProgressHandler(request({ gameId }), deps)).status, 400);
   }
@@ -490,6 +490,41 @@ test('original Form Factory saves round progress with its own lifetime results',
     lastPlayedAt: data.lastPlayedAt,
   });
   const invalid = { ...data, round: { ...data.round, answered: 3 } };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
+    400,
+  );
+});
+
+test('Form Factory v2 saves its deck and lifetime results apart from the other versions', async () => {
+  const gameId = 'form-factory-v2';
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...definitions.getAdapter(gameId).createDefault(),
+    bestScore: 3,
+    bestStreak: 2,
+    attempts: 4,
+    correct: 3,
+    lastPlayedAt: '2026-12-23T10:00:00.000Z',
+    deck: 'plural',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  for (const otherId of ['form-factory', 'form-factory-v3']) {
+    const other = await getProgressHandler(request({ gameId: otherId }), deps);
+    assert.equal(JSON.parse(other.body), null);
+  }
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    bestScore: 3,
+    bestStreak: 2,
+    attempts: 4,
+    correct: 3,
+    accuracy: 75,
+    lastPlayedAt: data.lastPlayedAt,
+  });
+  const invalid = { ...data, deck: 'unknown' };
   assert.equal(
     (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
       .status,

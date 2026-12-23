@@ -27,6 +27,7 @@ import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming
 
 import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprint.js';
 import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
+import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -475,7 +476,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(12);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(11);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -876,7 +877,12 @@ test('Sentence Surgery restores an unfinished repair and advances a solved repai
   } finally {
     await device.close();
   }
-  await page.locator('#site-sign-out').click();
+  await Promise.all([
+    page.waitForURL('**/auth-probe.html', { waitUntil: 'commit' }),
+    page.locator('#site-sign-out').click(),
+  ]);
+  await page.waitForURL('**/sentence-surgery-passive.html');
+  await page.waitForFunction(() => typeof window.render_game_to_text === 'function');
   await expect.poll(async () => (await readGame(page)).progress?.attempts).toBe(4);
 });
 
@@ -1204,4 +1210,89 @@ test('original Form Factory resumes the next form with the saved mode and round 
   await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 10');
   await expect(page.locator('#ff-mode-choice')).toBeChecked();
   await expect(page.locator('#ff-progress')).toHaveText('1/12');
+});
+
+test('Form Factory v2 restores results and the last deck, then starts a fresh round', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'form-factory-v2',
+    formFactoryV2Progress,
+    undefined,
+  );
+  const readGame = (gamePage) => gamePage.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'llb1:progress',
+      JSON.stringify({
+        games: { 'form-factory-v2': { data: { bestScore: 9, bestStreak: 5 } } },
+      }),
+    );
+  });
+  await page.goto('/form-factory-v2.html');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Labākais rezultāts: 9');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#ffv2-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Spēlē pirmo raundu');
+  await expect(page.locator('[data-last-deck]:visible')).toHaveCount(0);
+
+  await page.locator('[data-deck="plural"]').click();
+  await expect.poll(() => saves.at(-1)?.data.deck).toBe('plural');
+  expect(saves.at(-1).data.lastPlayedAt).toBeNull();
+  const { prompt } = await readGame(page);
+  await page
+    .locator('#ffv2-options')
+    .getByRole('button', { name: prompt.answer, exact: true })
+    .click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await page.locator('#ffv2-next').click();
+  await expect(page.locator('#ffv2-progress-text')).toHaveText(/^2\//);
+  await expect(page.locator('#ffv2-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Form Factory v2', exact: true });
+    await expect(card.getByText('Best score')).toBeVisible();
+    await expect(card.getByText('100%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Form Factory v2', exact: true }).click();
+    await expect(second.locator('#ffv2-start-best')).toHaveText(
+      'Labākais rezultāts: 1 · Labākā sērija: 1',
+    );
+    await expect(second.locator('[data-last-deck]:visible')).toHaveCount(1);
+    await expect(second.locator('[data-deck="plural"] [data-last-deck]')).toBeVisible();
+    expect(saves).toHaveLength(writes);
+    await second.screenshot({ path: testInfo.outputPath('restored-form-factory-v2.png') });
+
+    await second.locator('[data-deck="plural"]').click();
+    await expect(second.locator('#ffv2-progress-text')).toHaveText(/^1\//);
+    await expect(second.locator('#ffv2-score')).toHaveText('0');
+    const { prompt: next } = await readGame(second);
+    const wrongAnswer = second.locator(`#ffv2-options button:not([data-answer="${next.answer}"])`);
+    await wrongAnswer.first().click();
+    await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
+    expect(saves.at(-1).data).toMatchObject({ correct: 1, bestScore: 1, bestStreak: 1 });
+
+    await second.locator('#ffv2-next').click();
+    await second.locator('#ffv2-quit').click();
+    await second.keyboard.press('1');
+    expect((await readGame(second)).attempts).toBe(2);
+  } finally {
+    await device.close();
+  }
+  await Promise.all([
+    page.waitForURL('**/auth-probe.html', { waitUntil: 'commit' }),
+    page.locator('#site-sign-out').click(),
+  ]);
+  await page.waitForURL('**/form-factory-v2.html');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Labākais rezultāts: 9');
+  await expect(page.locator('[data-last-deck]:visible')).toHaveCount(0);
 });

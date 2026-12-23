@@ -28,6 +28,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Passive Voice Builder XP, streak, answer totals, mode and the current
+  sentence. Show the results in My Progress. Earlier browser results stay with
+  the guest.
 - Sync Endings Builder practice strength, the strict setting, answer totals and
   the current prompt. Show accuracy and words practised in My Progress. Earlier
   browser practice stays with the guest.

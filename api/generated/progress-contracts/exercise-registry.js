@@ -86,7 +86,14 @@ export const EXERCISES = Object.freeze([
     ['mastery', 'xp', 'bestStreak'],
     'cloud',
   ),
-  exercise('passive-lab', 'Passive Voice Builder', 'passive-lab.html', 'checkpoint', ['xp']),
+  exercise(
+    'passive-lab',
+    'Passive Voice Builder',
+    'passive-lab.html',
+    'checkpoint',
+    ['xp'],
+    'cloud',
+  ),
   exercise(
     'sentence-surgery-passive',
     'Sentence Surgery — Ciešamā kārta',

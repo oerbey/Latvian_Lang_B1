@@ -29,6 +29,7 @@ import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprin
 import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
 import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
 import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
+import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -477,7 +478,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(10);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(9);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1368,4 +1369,62 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
   await page.locator('#site-sign-out').click();
   await expect(page.locator('[data-eb-practised]')).toHaveText('2');
   await expect(page.locator('[data-eb-strict-start]')).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('Passive Voice Builder restores its prompt, mode and XP in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const items = JSON.parse(
+    await readFile(new URL('../data/passive-lab/items.json', import.meta.url), 'utf8'),
+  );
+  const { connectDevice, saves } = exerciseProgressFixture('passive-lab', passiveLabProgress, []);
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem('llb1:passive-lab:progress', JSON.stringify({ xp: 70, streak: 2 }));
+  });
+  await page.goto('/passive-lab.html');
+  await expect(page.locator('#pl-score-value')).toHaveText('70');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#pl-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#pl-score-value')).toHaveText('0');
+  expect(saves).toHaveLength(0);
+
+  await page.locator('[data-mode="typein"]').click();
+  await page.locator('#pl-type-input').fill('nepareizi');
+  await page.locator('#pl-type-check').click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await expect(page.locator('#pl-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const { itemId, tense } = saves.at(-1).data.checkpoint;
+  const item = items.find(({ id }) => id === itemId);
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const card = other.getByRole('article', { name: 'Passive Voice Builder' });
+    await expect(card.getByText('0%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Passive Voice Builder' }).click();
+    await expect(other.locator('[data-mode="typein"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#pl-active-sentence')).toHaveText(item.active);
+    await expect(other.locator('#pl-tense-select')).toHaveValue(tense);
+    expect(saves).toHaveLength(writes);
+    await other.locator('#pl-type-input').fill(item.expected[tense]);
+    await other.locator('#pl-type-check').click();
+    // One point less than a first try, because the earlier miss was restored.
+    await expect(other.locator('#pl-score-value')).toHaveText('4');
+    await expect.poll(() => saves.at(-1).data.checkpoint.itemId).toBeNull();
+    await other.screenshot({ path: testInfo.outputPath('restored-passive-lab.png') });
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#pl-score-value')).toHaveText('0');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#pl-score-value')).toHaveText('70');
 });

@@ -45,6 +45,35 @@
     radial-gradient(circle at 88% 8%, rgba(251, 191, 36, 0.1), transparent 40%), var(--pl-bg);
 }
 
+.passive-lab-app[hidden] {
+  display: none !important;
+}
+
+.passive-lab-sync-status {
+  max-width: 640px;
+  margin: 0 auto 0.75rem;
+  padding-inline: clamp(0.85rem, 3vw, 1.25rem);
+  color: var(--pl-muted);
+  font-size: 0.9rem;
+}
+
+.passive-lab-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--pl-line);
+  border-radius: 12px;
+  background: var(--pl-surface);
+  color: var(--pl-ink);
+}
+
+.passive-lab-sync-dialog:not([open]) {
+  display: none;
+}
+
+.passive-lab-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
 .passive-lab-main {
   min-height: calc(100svh - 130px);
   padding: 1rem 0 max(1.25rem, env(safe-area-inset-bottom));

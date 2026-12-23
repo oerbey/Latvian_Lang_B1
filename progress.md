@@ -750,3 +750,16 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   run used the preinstalled Chromium and served Bootstrap locally from the npm
   package because the CDN was unreachable. Sign-in and cloud responses were
   simulated; no Dev account was used.
+
+## Passive Voice Builder account progress (Step 8)
+
+- Added a scoped snapshot for XP, streak, answer totals, mode and the current
+  sentence, tense and tries used. Restoring writes nothing.
+- Copied the earlier XP, streak and activity date into the guest store. It held
+  no answer totals.
+- Verified 212 Node, 29 API and 56 browser tests on Node 22, plus lint,
+  typecheck, formatting, and data, locale and generated API checks. No single
+  full browser run after the last change was clean: the shared sign-in, offline
+  refresh and dashboard retry tests each failed intermittently and passed when
+  repeated. The sign-in test also failed 5 of 30 times on the previous commit.
+  Sign-in and cloud responses were simulated.

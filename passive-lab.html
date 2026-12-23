@@ -36,7 +36,8 @@
     <nav data-site-nav></nav>
 
     <main id="main" class="passive-lab-main">
-      <div class="container passive-lab-app">
+      <p class="passive-lab-sync-status" id="pl-sync-status" role="status">Ielādē progresu…</p>
+      <div class="container passive-lab-app" hidden>
         <header class="passive-lab-hero">
           <div class="passive-lab-hero__content">
             <p class="passive-lab-eyebrow mb-1" data-i18n-key="heroBadge">B practice</p>
@@ -215,6 +216,15 @@
         </section>
       </div>
     </main>
+
+    <dialog class="passive-lab-sync-dialog" id="pl-sync-dialog" aria-labelledby="pl-sync-title">
+      <h2 id="pl-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="pl-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer
       class="border-top py-4 bg-body-tertiary mt-4"

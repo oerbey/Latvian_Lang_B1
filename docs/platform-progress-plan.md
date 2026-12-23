@@ -11,7 +11,8 @@ browser storage and synchronization. Word Quest and original Darbības Vārdi
 now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
-the original Form Factory, Form Factory v2 and Endings Builder.
+the original Form Factory, Form Factory v2, Endings Builder and
+Passive Voice Builder.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -49,7 +50,7 @@ design prototypes and landing concepts from the exercise inventory.
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
 `prefixed-coming-verbs`, `conjugation-sprint`, `form-factory`,
-`form-factory-v2` or `endings-builder`. Other IDs return `null`. These
+`form-factory-v2`, `endings-builder` or `passive-lab`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -88,7 +89,7 @@ tracking not yet connected and unavailable cloud data are distinct UI states.
 Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
 `similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint`,
-`form-factory`, `form-factory-v2` and `endings-builder`.
+`form-factory`, `form-factory-v2`, `endings-builder` and `passive-lab`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -419,6 +420,16 @@ with practice recorded; strength is not a mastery percentage.
 
 Earlier browser practice and the strict setting move to the guest store. The
 previous save held no answer totals or activity date.
+
+## Step 8 Passive Voice Builder integration
+
+Passive Voice Builder saves XP, streak, answer totals, the chosen mode and the
+current sentence and tense with the number of tries used on it, so reloading
+does not restore full points. A solved sentence is followed by a new one.
+Unsubmitted text and selections stay in the open page.
+
+The earlier browser XP, streak and activity date move to the guest store.
+Answer totals were not recorded before.
 
 ## Verification and release
 

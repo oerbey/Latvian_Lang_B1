@@ -36,6 +36,8 @@ import { conjugationSprintProgress } from '../lib/progress/conjugation-sprint.js
 import { readLegacyConjugationSprint } from '../games/conjugation-sprint/legacy-progress.js';
 import { formFactoryProgress } from '../lib/progress/form-factory.js';
 import { readLegacyFormFactory } from '../games/form-factory/legacy-progress.js';
+import { passiveLabProgress } from '../lib/progress/passive-lab.js';
+import { readLegacyPassiveLab } from '../games/passive-lab/legacy-progress.js';
 import { endingsBuilderProgress } from '../lib/progress/endings-builder.js';
 import { readLegacyEndingsBuilder } from '../games/endings-builder/legacy-progress.js';
 import { formFactoryV2Progress } from '../lib/progress/form-factory-v2.js';
@@ -64,6 +66,11 @@ const metricLabels = {
 };
 
 const localAdapters = {
+  'passive-lab': {
+    adapter: passiveLabProgress,
+    legacy: readLegacyPassiveLab,
+    summaryContext: () => ({}),
+  },
   'endings-builder': {
     adapter: endingsBuilderProgress,
     legacy: readLegacyEndingsBuilder,

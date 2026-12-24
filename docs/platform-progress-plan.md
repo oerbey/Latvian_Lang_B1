@@ -12,7 +12,7 @@ now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
 the original Form Factory, Form Factory v2, Endings Builder,
-Passive Voice Builder, Maini vai mainies and Kas jādara kam?.
+Passive Voice Builder, Maini vai mainies, Kas jādara kam? and Kas ir manā mājā?.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -50,7 +50,7 @@ design prototypes and landing concepts from the exercise inventory.
 adapter for `word-quest`, `darbibas-vards`, `darbibas-vardi-v2`,
 `form-factory-v3`, `sentence-surgery-passive`, `similar-word-groups`,
 `prefixed-coming-verbs`, `conjugation-sprint`, `form-factory`,
-`form-factory-v2`, `endings-builder`, `passive-lab`, `maini-vai-mainies` or `duty-dispatcher`. Other IDs return `null`. These
+`form-factory-v2`, `endings-builder`, `passive-lab`, `maini-vai-mainies`, `duty-dispatcher` or `decl6-detective`. Other IDs return `null`. These
 exercises are connected in the registry.
 Neither module performs storage, authentication, network access or migration.
 
@@ -90,7 +90,7 @@ Step 3 enabled `word-quest` and `darbibas-vards`. Step 8 adds
 `darbibas-vardi-v2`, `form-factory-v3`, `sentence-surgery-passive`,
 `similar-word-groups`, `prefixed-coming-verbs`, `conjugation-sprint`,
 `form-factory`, `form-factory-v2`, `endings-builder`, `passive-lab`,
-`maini-vai-mainies` and `duty-dispatcher`.
+`maini-vai-mainies`, `duty-dispatcher` and `decl6-detective`.
 `CLOUD_PROGRESS_GAME_IDS` describes API readiness,
 independently of the registry's game/UI `tracking` rollout. Catalogue entries
 without an adapter are rejected by read/write endpoints with HTTP 400, before
@@ -447,6 +447,16 @@ answer totals and the unsolved tasks with the misses on the current one. A
 restored round opens on that task; otherwise the learner presses Start. Changing
 accounts clears the board. The earlier browser XP, streak and activity date move
 to the guest store.
+
+## Step 8 Kas ir manā mājā? integration
+
+The detective game saves XP, best streak, best round score and answer totals.
+Every visit starts a fresh investigation; timers, lives and the current clue are
+not restored. A round's score counts towards the best when the round ends by
+winning or running out of lives or time, so an abandoned round does not count.
+Answer totals count word-form choices, not room searches. The clock pauses while
+the account is checked. The earlier XP, best streak and activity date move to
+the guest store.
 
 ## Verification and release
 

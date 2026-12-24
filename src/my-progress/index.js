@@ -36,6 +36,8 @@ import { conjugationSprintProgress } from '../lib/progress/conjugation-sprint.js
 import { readLegacyConjugationSprint } from '../games/conjugation-sprint/legacy-progress.js';
 import { formFactoryProgress } from '../lib/progress/form-factory.js';
 import { readLegacyFormFactory } from '../games/form-factory/legacy-progress.js';
+import { decl6DetectiveProgress } from '../lib/progress/decl6-detective.js';
+import { readLegacyDecl6Detective } from '../games/decl6-detective/legacy-progress.js';
 import { dutyDispatcherProgress } from '../lib/progress/duty-dispatcher.js';
 import { readLegacyDutyDispatcher } from '../games/duty-dispatcher/legacy-progress.js';
 import { mainiVaiMainiesProgress } from '../lib/progress/maini-vai-mainies.js';
@@ -70,6 +72,11 @@ const metricLabels = {
 };
 
 const localAdapters = {
+  'decl6-detective': {
+    adapter: decl6DetectiveProgress,
+    legacy: readLegacyDecl6Detective,
+    summaryContext: () => ({}),
+  },
   'duty-dispatcher': {
     adapter: dutyDispatcherProgress,
     legacy: readLegacyDutyDispatcher,

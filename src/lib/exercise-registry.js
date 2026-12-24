@@ -101,10 +101,14 @@ export const EXERCISES = Object.freeze([
     ['completion'],
     'cloud',
   ),
-  exercise('decl6-detective', 'Kas ir manā mājā?', 'decl6-detective.html', 'round', [
-    'xp',
-    'bestScore',
-  ]),
+  exercise(
+    'decl6-detective',
+    'Kas ir manā mājā?',
+    'decl6-detective.html',
+    'round',
+    ['xp', 'bestScore'],
+    'cloud',
+  ),
   exercise('travel-tracker', 'Travel Tracker', 'travel-tracker.html', 'checkpoint', ['bestScore']),
   exercise(
     'maini-vai-mainies',

@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v48';
+const CACHE_VERSION = 'v49';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -65,6 +65,7 @@ const CORE_ASSETS = [
   './src/lib/progress/passive-lab.js',
   './src/lib/progress/maini-vai-mainies.js',
   './src/lib/progress/duty-dispatcher.js',
+  './src/lib/progress/decl6-detective.js',
   './src/lib/progress/queue-progress.js',
   './src/lib/legacy-xp.js',
   './src/lib/exercise-progress-sync.js',
@@ -127,6 +128,7 @@ const CORE_ASSETS = [
   './src/games/darbibas-vardi-v2/legacy-progress.js',
   './src/games/darbibas-vardi-v2/styles.css',
   './src/games/decl6-detective/index.js',
+  './src/games/decl6-detective/legacy-progress.js',
   './src/games/duty-dispatcher/index.js',
   './src/games/duty-dispatcher/legacy-progress.js',
   './src/games/english-latvian-arcade/index.js',

@@ -32,6 +32,7 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { decl6DetectiveProgress } from '../src/lib/progress/decl6-detective.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
@@ -480,7 +481,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(7);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(6);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1561,4 +1562,68 @@ test('Kas jādara kam? restores the unsolved task and XP in a second browser', a
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#ddScore')).toContainText('70');
+});
+
+test('Kas ir manā mājā? restores results in a second browser and starts afresh', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'decl6-detective',
+    decl6DetectiveProgress,
+    [],
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem('llb1:decl6-detective:progress', JSON.stringify({ xp: 90, streak: 6 }));
+  });
+  await page.goto('/decl6-detective.html');
+  await expect(page.locator('#decl6-total-xp')).toHaveText('90');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#decl6-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#decl6-total-xp')).toHaveText('0');
+  expect(saves).toHaveLength(0);
+
+  const readState = () => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  // The animated board never reads as stable, as in the smoke test.
+  await page.locator('#decl6-start').click({ force: true });
+  const { clue } = await readState();
+  await page.evaluate((scene) => window.__decl6SelectScene(scene), clue.scene);
+  await page.locator('#decl6-inspect').click();
+  await page.locator(`#decl6-options button[data-option="${clue.expectedAnswer}"]`).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const { score } = (await readState()).stats;
+  expect(saves.at(-1).data).toMatchObject({ xp: score, bestStreak: 1, correct: 1, bestScore: 0 });
+  // Running out of time ends the round, which is when its score counts.
+  await page.evaluate(() => window.advanceTime(200000));
+  await expect.poll(() => saves.at(-1).data.bestScore).toBe(score);
+  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const card = other.getByRole('article', { name: 'Kas ir manā mājā?' });
+    await expect(card.getByText('100%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Kas ir manā mājā?' }).click();
+    await expect(other.locator('#decl6-total-xp')).toHaveText(String(score));
+    await expect(other.locator('#decl6-best')).toHaveText('1');
+    await expect(other.locator('#decl6-solved')).toHaveText('0/8');
+    await expect(other.locator('#decl6-timer')).toHaveText('03:00');
+    await expect(other.locator('#decl6-start')).toBeVisible();
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-decl6.png') });
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#decl6-total-xp')).toHaveText('0');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#decl6-total-xp')).toHaveText('90');
 });

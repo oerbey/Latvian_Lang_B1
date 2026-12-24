@@ -1,3 +1,4 @@
+import { decl6DetectiveProgress } from './decl6-detective.js';
 import { dutyDispatcherProgress } from './duty-dispatcher.js';
 import { mainiVaiMainiesProgress } from './maini-vai-mainies.js';
 import { passiveLabProgress } from './passive-lab.js';
@@ -28,6 +29,7 @@ const adapters = new Map([
   ['passive-lab', passiveLabProgress],
   ['maini-vai-mainies', mainiVaiMainiesProgress],
   ['duty-dispatcher', dutyDispatcherProgress],
+  ['decl6-detective', decl6DetectiveProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

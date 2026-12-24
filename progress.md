@@ -785,3 +785,12 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Verified 216 Node and 29 API tests on Node 22, plus lint, typecheck,
   formatting, and data, locale and generated API checks. Sign-in and cloud
   responses were simulated.
+
+## Kas ir manā mājā? account progress (Step 8)
+
+- Added account progress for XP, best streak, best round score and answer
+  totals. Each visit starts a fresh investigation and the clock pauses while the
+  account is checked. Earlier browser results stay with the guest.
+- Verified 218 Node and 29 API tests on Node 22, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. Sign-in and cloud
+  responses were simulated.

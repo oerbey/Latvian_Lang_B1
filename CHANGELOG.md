@@ -31,6 +31,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Kas ir manā mājā? XP, best streak, best round score and answer totals.
+  Show the results in My Progress. Earlier browser results stay with the guest.
 - Sync Kas jādara kam? XP, streak, answer totals and the unsolved tasks of the
   round. Show the results in My Progress. Earlier browser results stay with the
   guest.

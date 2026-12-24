@@ -149,9 +149,14 @@ export const EXERCISES = Object.freeze([
     ['wordsPractised', 'coverage'],
     'cloud',
   ),
-  exercise('character-traits', 'Rakstura īpašības', 'character-traits.html', 'checkpoint', [
-    'completion',
-  ]),
+  exercise(
+    'character-traits',
+    'Rakstura īpašības',
+    'character-traits.html',
+    'checkpoint',
+    ['completion'],
+    'cloud',
+  ),
   exercise(
     'english-latvian-arcade',
     'English → Latvian Word Catcher',

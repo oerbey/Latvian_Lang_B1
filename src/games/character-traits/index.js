@@ -9,13 +9,15 @@
  *   MODE_GROUPS    — "Which group does this trait belong to?"
  *   MODE_TRANSLATE — "What does this word mean in English?"
  *
- * Tracks score, displays feedback with correct translation, and persists
- * progress per group via storage.js.
+ * Tracks score and displays feedback with the correct translation. The last result,
+ * completed words and the unfinished round follow the account.
  */
 import { loadPersonalityWords } from '../../lib/personality-data.js';
 import { mustId } from '../../lib/dom.js';
 import { shuffle } from '../../lib/utils.js';
-import { readGameProgress, writeGameProgress } from '../../lib/storage.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { characterTraitsProgress } from '../../lib/progress/character-traits.js';
+import { readLegacyCharacterTraits } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
@@ -69,6 +71,7 @@ const state = {
   questionIndex: 0,
   asked: 0,
   correct: 0,
+  answers: [],
   mistakes: [],
   locked: false,
   groupStats: {
@@ -77,12 +80,11 @@ const state = {
     neutral: { correct: 0, total: 0 },
   },
   autoAdvanceTimer: null,
-  lastResult: loadLastResult(),
+  lastResult: null,
 };
 
-function isPlainObject(value) {
-  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-}
+let progress = characterTraitsProgress.createDefault();
+let saveSnapshot = null;
 
 function announce(text) {
   if (!els.liveRegion) return;
@@ -195,10 +197,8 @@ function pickDistractors(question) {
   return shuffle(unique).slice(0, 3);
 }
 
-function handleOptionClick(value) {
-  if (state.locked) return;
-  state.locked = true;
-  const question = state.questionPool[state.questionIndex];
+/** Count one answer towards the round; also used to replay a saved round. */
+function scoreAnswer(question, value) {
   const correctValue =
     state.mode === MODE_GROUPS ? question.group : formatOption(question.enVariants);
   const isCorrect =
@@ -206,6 +206,7 @@ function handleOptionClick(value) {
       ? value === question.group
       : value.toLowerCase() === correctValue.toLowerCase();
   state.asked += 1;
+  state.answers.push(value);
   if (isCorrect) state.correct += 1;
   updateGroupStats(question, isCorrect);
   if (!isCorrect) {
@@ -219,6 +220,38 @@ function handleOptionClick(value) {
       notes: question.notes,
     });
   }
+  return { isCorrect, correctValue };
+}
+
+function recordAnswer(question, isCorrect) {
+  progress.mode = state.mode;
+  progress.attempts = (progress.attempts ?? 0) + 1;
+  progress.correct = (progress.correct ?? 0) + Number(isCorrect);
+  progress.lastPlayedAt = new Date().toISOString();
+  if (isCorrect && !progress.completedItemIds.includes(question.id))
+    progress.completedItemIds.push(question.id);
+  if (state.asked >= state.questionPool.length) {
+    const percent = Math.round((state.correct / state.asked) * 100);
+    state.lastResult = { mode: state.mode, correct: state.correct, total: state.asked, percent };
+    progress.lastResult = state.lastResult;
+    progress.checkpoint = null;
+    renderLastResult();
+  } else {
+    progress.checkpoint = {
+      mode: state.mode,
+      itemIds: state.questionPool.map(({ id }) => id),
+      answers: [...state.answers],
+    };
+  }
+  saveSnapshot?.(progress);
+}
+
+function handleOptionClick(value) {
+  if (state.locked) return;
+  state.locked = true;
+  const question = state.questionPool[state.questionIndex];
+  const { isCorrect, correctValue } = scoreAnswer(question, value);
+  recordAnswer(question, isCorrect);
   updateScoreBadges();
   renderGroupStats();
   showFeedback(isCorrect, question, value, correctValue);
@@ -374,7 +407,6 @@ function showSummary() {
   els.nextBtn.disabled = true;
   els.summaryArea.focus();
   els.summaryArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  saveLastResult({ mode: state.mode, correct: state.correct, total: state.asked, percent });
 }
 
 function renderQuestion() {
@@ -411,14 +443,19 @@ function nextStep() {
   }
 }
 
-function startRound(mode) {
+function resetRound(mode) {
   state.mode = mode;
   setActiveModeButton(mode);
   state.questionIndex = 0;
   state.asked = 0;
   state.correct = 0;
+  state.answers = [];
   state.mistakes = [];
   resetGroupStats();
+}
+
+function startRound(mode) {
+  resetRound(mode);
   state.questionPool = formatQuestionPool(
     mode === MODE_GROUPS ? state.groupWords : state.allWords,
     mode,
@@ -435,24 +472,37 @@ function scheduleAutoAdvance() {
   }, AUTO_ADVANCE_MS);
 }
 
-function saveLastResult(result) {
-  state.lastResult = result;
-  try {
-    const current = readGameProgress(GAME_ID, {});
-    writeGameProgress(GAME_ID, { ...current, lastResult: result });
-  } catch (err) {
-    console.warn('Cannot store result', err);
-  }
-  renderLastResult();
+/** Choosing a mode or restarting abandons the saved round; it is not activity. */
+function chooseRound(mode) {
+  startRound(mode);
+  progress.mode = mode;
+  progress.checkpoint = null;
+  saveSnapshot?.(progress);
 }
 
-function loadLastResult() {
-  try {
-    const stored = readGameProgress(GAME_ID, {});
-    return isPlainObject(stored?.lastResult) ? stored.lastResult : null;
-  } catch (err) {
-    return null;
+/** Continue the saved round at its first unanswered question, or deal a new one. */
+function restore(saved) {
+  progress = saved;
+  state.lastResult = saved.lastResult;
+  renderLastResult();
+  const { checkpoint } = saved;
+  const byId = new Map(state.allWords.map((word) => [word.id, word]));
+  const pool = checkpoint?.itemIds.map((id) => byId.get(id));
+  if (!pool || pool.includes(undefined)) {
+    startRound(saved.mode);
+    return;
   }
+  resetRound(checkpoint.mode);
+  state.questionPool = pool;
+  checkpoint.answers.forEach((value, index) => scoreAnswer(pool[index], value));
+  state.questionIndex = checkpoint.answers.length;
+  renderQuestion();
+}
+
+/** Reveal the game without account progress when the data cannot be loaded. */
+function showScreen() {
+  mustId('ct-sync-status').hidden = true;
+  mustId('ctScreen').hidden = false;
 }
 
 async function loadData() {
@@ -469,8 +519,19 @@ async function loadData() {
     els.year.textContent = new Date().getFullYear();
     renderLastResult();
     announce('Dati ielādēti, vari sākt spēli.');
-    startRound(state.mode);
+    saveSnapshot = connectExerciseProgress(GAME_ID, {
+      status: mustId('ct-sync-status'),
+      dialog: mustId('ct-sync-dialog'),
+      compare: mustId('ct-sync-compare'),
+      getScreen: () => mustId('ctScreen'),
+      restore,
+      readLegacy: readLegacyCharacterTraits,
+      describeConflict: (local, cloud) =>
+        `Šajā pārlūkā ${local.completedItemIds.length} vārdi · ` +
+        `Mākonī ${cloud.completedItemIds.length} vārdi`,
+    });
   } catch (err) {
+    showScreen();
     console.error(err);
     els.questionText.textContent = 'Radās problēma ar datu ielādi.';
     els.feedbackText.textContent = 'Pārbaudi failu data/personality/words.csv un mēģini vēlreiz.';
@@ -489,14 +550,14 @@ function init() {
   renderLastResult();
   els.modeButtons[MODE_GROUPS].addEventListener('click', () => {
     if (!state.allWords.length) return;
-    startRound(MODE_GROUPS);
+    chooseRound(MODE_GROUPS);
   });
   els.modeButtons[MODE_TRANSLATE].addEventListener('click', () => {
     if (!state.allWords.length) return;
-    startRound(MODE_TRANSLATE);
+    chooseRound(MODE_TRANSLATE);
   });
   els.nextBtn.addEventListener('click', nextStep);
-  els.restartBtn.addEventListener('click', () => startRound(state.mode));
+  els.restartBtn.addEventListener('click', () => chooseRound(state.mode));
   loadData();
 }
 

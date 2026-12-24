@@ -477,6 +477,15 @@ trait pages wrote, move to this page's guest store only and never to an account.
 The extended page keeps the same snapshot under its own ID. Its progress starts
 empty, shows the saved board on arrival and is never mixed with the standard page.
 
+## Step 8 Rakstura īpašības integration
+
+The optimist/pessimist and translation quiz saves the chosen mode, the words
+answered correctly, answer totals, the last round result and the unfinished
+round. A restored round replays its answers, so the score and mistakes match,
+and continues at the first unanswered word. Choosing a mode or restarting drops
+the saved round without counting as activity. Earlier browser saves held only
+the last result, which stays with the guest.
+
 ## Verification and release
 
 Step 1's Node tests cover catalogue/nav/homepage parity, published page existence,

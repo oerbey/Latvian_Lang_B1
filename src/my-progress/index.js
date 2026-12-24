@@ -40,6 +40,8 @@ import { characterTraitsMatchProgress } from '../lib/progress/character-traits-m
 import { readLegacyTraitsMatch } from '../games/character-traits-match/legacy-progress.js';
 import { loadPersonalityWords } from '../lib/personality-data.js';
 import { characterTraitsExpansionProgress } from '../lib/progress/character-traits-expansion.js';
+import { characterTraitsProgress } from '../lib/progress/character-traits.js';
+import { readLegacyCharacterTraits } from '../games/character-traits/legacy-progress.js';
 import { travelTrackerProgress } from '../lib/progress/travel-tracker.js';
 import { readLegacyTravelTracker } from '../games/travel-tracker/legacy-progress.js';
 import { decl6DetectiveProgress } from '../lib/progress/decl6-detective.js';
@@ -71,6 +73,7 @@ let request;
 let verifiedOwner = null;
 
 const metricLabels = {
+  'character-traits': { completion: 'completionWords' },
   'prefixed-coming-verbs': { completion: 'completionTasks' },
   'form-factory-v3': { mastery: 'masteryForms' },
   'sentence-surgery-passive': { completion: 'completionSentences' },
@@ -83,6 +86,14 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  'character-traits': {
+    adapter: characterTraitsProgress,
+    legacy: readLegacyCharacterTraits,
+    async summaryContext() {
+      const items = await loadPersonalityWords().catch(() => null);
+      return items ? { itemIds: items.map(({ id }) => id) } : {};
+    },
+  },
   'character-traits-expansion': {
     adapter: characterTraitsExpansionProgress,
     summaryContext: traitItemContext,

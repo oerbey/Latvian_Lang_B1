@@ -383,3 +383,25 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+.ct-sync-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ct-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.ct-sync-dialog:not([open]) {
+  display: none;
+}
+
+.ct-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}

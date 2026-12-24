@@ -42,6 +42,7 @@
     "fraction": "{count} of {total}",
     "metrics": {
       "bestScore": "Best score",
+      "completionWords": "Words completed",
       "completionTasks": "Tasks completed",
       "completionSentences": "Sentences repaired",
       "masteryForms": "Forms mastered",

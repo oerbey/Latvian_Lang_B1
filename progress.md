@@ -824,3 +824,8 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 
 - The extended page keeps its own account and guest progress. Verified on Node 22
   with sign-in and cloud responses simulated.
+
+## Rakstura īpašības sync
+
+- The quiz follows the account and resumes its unfinished round. Verified on
+  Node 22 with sign-in and cloud responses simulated.

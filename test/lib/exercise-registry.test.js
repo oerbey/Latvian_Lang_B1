@@ -47,6 +47,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'duty-dispatcher',
       'character-traits-match',
       'character-traits-expansion',
+      'character-traits',
       'word-quest',
     ],
   );

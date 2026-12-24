@@ -32,6 +32,8 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { characterTraitsProgress } from '../src/lib/progress/character-traits.js';
+import { normalizePersonalityWords } from '../src/lib/personality-data.js';
 import { characterTraitsMatchProgress } from '../src/lib/progress/character-traits-match.js';
 import { characterTraitsExpansionProgress } from '../src/lib/progress/character-traits-expansion.js';
 import { travelTrackerProgress } from '../src/lib/progress/travel-tracker.js';
@@ -493,7 +495,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(3);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(2);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1847,5 +1849,65 @@ test('extended trait pairs keep their own locked set across browsers', async ({
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#mode-use-all')).toBeChecked();
+  expect(errors).toEqual([]);
+});
+
+test('character traits resume the unfinished round across browsers', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const words = normalizePersonalityWords(
+    JSON.parse(await readFile(new URL('../data/personality/words.json', import.meta.url), 'utf8')),
+  );
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'character-traits',
+    characterTraitsProgress,
+    words.map(({ id }) => id),
+  );
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await connectDevice(context);
+  await page.goto('/character-traits.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#ct-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#question-progress')).toHaveText('Jautājums 1 / 10');
+  expect(saves).toHaveLength(0);
+
+  const prompt = await page.locator('#question-text').textContent();
+  const word = words.find(({ lv }) => lv === prompt);
+  await page.locator(`#choices button[data-value="${word.group}"]`).click();
+  await expect.poll(() => saves.at(-1)?.data.checkpoint?.answers.length).toBe(1);
+  await expect(page.locator('#ct-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const saved = structuredClone(saves.at(-1).data);
+  expect(saved.completedItemIds).toEqual([word.id]);
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const card = other.getByRole('article', { name: 'Rakstura īpašības', exact: true });
+    await expect(card.getByText(`1 of ${words.length}`)).toBeVisible();
+    await card.getByRole('link').click();
+    await expect(other.locator('#question-progress')).toHaveText('Jautājums 2 / 10');
+    await expect(other.locator('#score')).toHaveText('Punkti: 1 / 1');
+    await expect(other.locator('#question-text')).toHaveText(
+      words.find(({ id }) => id === saved.checkpoint.itemIds[1]).lv,
+    );
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-character-traits.png') });
+    await other.locator('#mode-translate').click();
+    await expect.poll(() => saves.at(-1).data.mode).toBe('translate');
+    expect(saves.at(-1).data.checkpoint).toBeNull();
+    expect(saves.at(-1).data.completedItemIds).toEqual([word.id]);
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#score')).toHaveText('Punkti: 0 / 0');
+  } finally {
+    await device.close();
+  }
   expect(errors).toEqual([]);
 });

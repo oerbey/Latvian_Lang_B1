@@ -41,6 +41,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Rakstura īpašības: mode, completed words, last result and the
+  unfinished quiz round, shown in My Progress.
 - Rakstura īpašības — pāri (paplašināta) now follows the account, separately from
   the standard page. It starts with empty progress; earlier shared browser
   results remain with the standard page's guest.

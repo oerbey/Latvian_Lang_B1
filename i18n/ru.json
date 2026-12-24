@@ -42,6 +42,7 @@
     "fraction": "{count} из {total}",
     "metrics": {
       "bestScore": "Лучший результат",
+      "completionWords": "Пройдено слов",
       "completionTasks": "Завершённые задания",
       "completionSentences": "Исправленные предложения",
       "masteryForms": "Освоенные формы",

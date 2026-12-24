@@ -129,3 +129,7 @@
 .progress-catalogue h3 {
   font-size: 1rem;
 }
+
+.progress-catalogue[hidden] {
+  display: none;
+}

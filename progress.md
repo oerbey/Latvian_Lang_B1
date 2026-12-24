@@ -834,3 +834,8 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 
 - Results and preferences follow the account. Verified on Node 22 with sign-in
   and cloud responses simulated.
+
+## Word Catcher sync
+
+- Best results and answer totals follow the account; all 21 exercises are
+  connected. Verified on Node 22 with sign-in and cloud responses simulated.

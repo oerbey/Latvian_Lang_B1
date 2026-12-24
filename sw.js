@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v56';
+const CACHE_VERSION = 'v57';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -70,6 +70,7 @@ const CORE_ASSETS = [
   './src/lib/progress/character-traits-expansion.js',
   './src/lib/progress/character-traits.js',
   './src/lib/progress/week1.js',
+  './src/lib/progress/english-latvian-arcade.js',
   './src/lib/status.js',
   './src/lib/clickables.js',
   './src/games/week1/sync.css',

@@ -48,6 +48,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'character-traits-match',
       'character-traits-expansion',
       'character-traits',
+      'english-latvian-arcade',
       'word-quest',
       'week1',
     ],
@@ -72,7 +73,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('duty-dispatcher'));
   assert.ok(getProgressAdapter('decl6-detective'));
   assert.ok(getProgressAdapter('travel-tracker'));
-  assert.equal(getProgressAdapter('english-latvian-arcade'), null);
+  assert.equal(getProgressAdapter('not-connected-yet'), null);
   assert.notEqual(
     getExercise('character-traits-match').id,
     getExercise('character-traits-expansion').id,

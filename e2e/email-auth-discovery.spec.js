@@ -32,6 +32,7 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { englishLatvianArcadeProgress } from '../src/lib/progress/english-latvian-arcade.js';
 import { week1Progress } from '../src/lib/progress/week1.js';
 import { characterTraitsProgress } from '../src/lib/progress/character-traits.js';
 import { normalizePersonalityWords } from '../src/lib/personality-data.js';
@@ -496,7 +497,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(1);
+  await expect(page.locator('.progress-catalogue')).toBeHidden();
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1958,6 +1959,56 @@ test('Pārvietošanās ar priedēkļiem keeps results and preferences across bro
     await other.locator('#site-sign-out').click();
     await expect(other.locator('#mode-match')).toHaveAttribute('aria-pressed', 'true');
     await expect(other.locator('#language-select')).toHaveValue('lv');
+  } finally {
+    await device.close();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Word Catcher keeps best results across browsers and starts afresh', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'english-latvian-arcade',
+    englishLatvianArcadeProgress,
+  );
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await connectDevice(context);
+  await page.goto('/english-latvian-arcade.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#arcade-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#arcade-mode')).toHaveText('Ready');
+  expect(saves).toHaveLength(0);
+  await page.locator('#start-btn').click();
+  // Leave the paddle where it is until the round resolves by a catch or a miss.
+  await page.evaluate(() => {
+    for (let i = 0; i < 200; i += 1) {
+      window.advanceTime(100);
+      if (JSON.parse(window.render_game_to_text()).score.round > 0) return;
+    }
+  });
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  await expect(page.locator('#arcade-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const saved = structuredClone(saves.at(-1).data);
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/english-latvian-arcade.html');
+    await other.locator('#site-sign-in').click();
+    await expect(other.locator('#arcade-sync-status')).toContainText('tavā kontā');
+    await expect(other.locator('#arcade-mode')).toHaveText('Ready');
+    await expect(other.locator('#arcade-score')).toHaveText('0');
+    if (saved.bestScore)
+      await expect(other.locator('#arcade-message')).toContainText(`Best score ${saved.bestScore}`);
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-arcade.png') });
   } finally {
     await device.close();
   }

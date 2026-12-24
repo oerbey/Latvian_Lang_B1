@@ -1,4 +1,4 @@
-/** Progress capabilities describe the target contract; only `cloud` is connected today. */
+/** Progress capabilities describe the target contract; `cloud` marks a connected exercise. */
 const standardMetrics = ['attempts', 'correct', 'accuracy', 'lastPlayedAt'];
 
 function exercise(id, title, href, resume, metrics, tracking = 'planned') {
@@ -163,6 +163,7 @@ export const EXERCISES = Object.freeze([
     'english-latvian-arcade.html',
     'round',
     ['bestScore', 'bestStreak'],
+    'cloud',
   ),
   exercise(
     'word-quest',

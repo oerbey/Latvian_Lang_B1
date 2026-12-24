@@ -43,6 +43,7 @@ import { characterTraitsExpansionProgress } from '../lib/progress/character-trai
 import { characterTraitsProgress } from '../lib/progress/character-traits.js';
 import { readLegacyCharacterTraits } from '../games/character-traits/legacy-progress.js';
 import { week1Progress } from '../lib/progress/week1.js';
+import { englishLatvianArcadeProgress } from '../lib/progress/english-latvian-arcade.js';
 import { travelTrackerProgress } from '../lib/progress/travel-tracker.js';
 import { readLegacyTravelTracker } from '../games/travel-tracker/legacy-progress.js';
 import { decl6DetectiveProgress } from '../lib/progress/decl6-detective.js';
@@ -87,6 +88,10 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  'english-latvian-arcade': {
+    adapter: englishLatvianArcadeProgress,
+    summaryContext: () => ({}),
+  },
   week1: {
     adapter: week1Progress,
     summaryContext: () => ({}),
@@ -309,6 +314,8 @@ function renderLanguage() {
       return row;
     }),
   );
+  // Every exercise is connected today; the section returns if a new one is planned.
+  catalogue.parentElement.hidden = catalogue.childElementCount === 0;
   render();
 }
 

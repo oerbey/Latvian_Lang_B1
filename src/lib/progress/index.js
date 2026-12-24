@@ -2,6 +2,7 @@ import { characterTraitsMatchProgress } from './character-traits-match.js';
 import { characterTraitsExpansionProgress } from './character-traits-expansion.js';
 import { characterTraitsProgress } from './character-traits.js';
 import { week1Progress } from './week1.js';
+import { englishLatvianArcadeProgress } from './english-latvian-arcade.js';
 import { travelTrackerProgress } from './travel-tracker.js';
 import { decl6DetectiveProgress } from './decl6-detective.js';
 import { dutyDispatcherProgress } from './duty-dispatcher.js';
@@ -40,6 +41,7 @@ const adapters = new Map([
   ['character-traits-expansion', characterTraitsExpansionProgress],
   ['character-traits', characterTraitsProgress],
   ['week1', week1Progress],
+  ['english-latvian-arcade', englishLatvianArcadeProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

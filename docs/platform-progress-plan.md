@@ -13,7 +13,9 @@ registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
 the original Form Factory, Form Factory v2, Endings Builder,
 Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā?,
-Travel Tracker and both Rakstura īpašības pair pages.
+Travel Tracker, both Rakstura īpašības pair pages, the Rakstura īpašības quiz,
+Pārvietošanās ar priedēkļiem and English → Latvian Word Catcher, so all 21
+exercises are connected. Step 9 is next.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -35,7 +37,7 @@ results in `progress.md` and stop at the checkpoint before the next step.
 | 5    | Word Quest uses shared services               | Existing account, guest, logout, delayed-response and conflict checks pass with existing saved progress and account isolation                               | Implemented |
 | 6    | Original Darbības Vārdi pilot                 | A partially matched board and statistics restore after refresh and on another device; guest state stays independent                                         | Implemented |
 | 7    | My Progress page                              | Word Quest and Darbības Vārdi summaries agree with saved state; mobile/accessibility and empty/offline/partial-error states pass                            | Implemented |
-| 8    | Remaining exercise integrations, individually | Each exercise passes adapter, sync, dashboard and cross-device acceptance before the next integration                                                       | In progress |
+| 8    | Remaining exercise integrations, individually | Each exercise passes adapter, sync, dashboard and cross-device acceptance before the next integration                                                       | Implemented |
 | 9    | Dev acceptance and production release         | Two-account/two-tab/two-browser checks and full CI pass; release uses the existing manual production approval workflow                                      | Pending     |
 
 ## Contract interface
@@ -493,6 +495,13 @@ rounds, the best score, the mode, difficulty, deck size and UI language. The
 best score is the most pairs solved in one Match round. Boards are not resumed:
 a restore deals a fresh round. The page lists all units together, so there is no
 unit selection to save. Earlier versions kept nothing in the browser.
+
+## Step 8 English → Latvian Word Catcher integration
+
+Word Catcher saves best score, best streak and answer totals after every catch
+or miss. Rounds are not resumed: a restore returns to the start screen. The game
+is held while account progress is being checked. Earlier versions kept nothing
+in the browser. This was the last exercise to connect.
 
 ## Verification and release
 

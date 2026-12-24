@@ -172,7 +172,7 @@ export const EXERCISES = Object.freeze([
     ['completion', 'xp', 'bestStreak'],
     'cloud',
   ),
-  exercise('week1', 'Pārvietošanās ar priedēkļiem', 'week1.html', 'round', ['bestScore']),
+  exercise('week1', 'Pārvietošanās ar priedēkļiem', 'week1.html', 'round', ['bestScore'], 'cloud'),
 ]);
 
 const byId = new Map(EXERCISES.map((entry) => [entry.id, entry]));

@@ -486,6 +486,14 @@ and continues at the first unanswered word. Choosing a mode or restarting drops
 the saved round without counting as activity. Earlier browser saves held only
 the last result, which stays with the guest.
 
+## Step 8 Pārvietošanās ar priedēkļiem integration
+
+The prefix movement game saves separate Match and Forge answer totals, Match
+rounds, the best score, the mode, difficulty, deck size and UI language. The
+best score is the most pairs solved in one Match round. Boards are not resumed:
+a restore deals a fresh round. The page lists all units together, so there is no
+unit selection to save. Earlier versions kept nothing in the browser.
+
 ## Verification and release
 
 Step 1's Node tests cover catalogue/nav/homepage parity, published page existence,

@@ -41,6 +41,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Sync Pārvietošanās ar priedēkļiem: Match and Forge totals, best score, mode,
+  difficulty, deck size and UI language. Each visit starts a fresh round.
 - Sync Rakstura īpašības: mode, completed words, last result and the
   unfinished quiz round, shown in My Progress.
 - Rakstura īpašības — pāri (paplašināta) now follows the account, separately from

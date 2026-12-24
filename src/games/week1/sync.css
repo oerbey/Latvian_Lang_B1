@@ -1,0 +1,25 @@
+.week1-sync-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.week1-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.week1-sync-dialog:not([open]) {
+  display: none;
+}
+
+.week1-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.week1-layout[hidden] {
+  display: none !important;
+}

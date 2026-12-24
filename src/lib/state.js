@@ -148,6 +148,15 @@ export let HELP_TEXT = '';
 export function setHelpText(t) {
   HELP_TEXT = t;
 }
+/** @type {(answer: object) => void} */
+let answerListener = () => {};
+/** The page saves results from this; game modes only report what was answered. */
+export function setAnswerListener(fn) {
+  answerListener = fn;
+}
+export function reportAnswer(answer) {
+  answerListener(answer);
+}
 let redraw = () => {};
 export function setRedraw(fn) {
   redraw = fn;

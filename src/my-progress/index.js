@@ -42,6 +42,7 @@ import { loadPersonalityWords } from '../lib/personality-data.js';
 import { characterTraitsExpansionProgress } from '../lib/progress/character-traits-expansion.js';
 import { characterTraitsProgress } from '../lib/progress/character-traits.js';
 import { readLegacyCharacterTraits } from '../games/character-traits/legacy-progress.js';
+import { week1Progress } from '../lib/progress/week1.js';
 import { travelTrackerProgress } from '../lib/progress/travel-tracker.js';
 import { readLegacyTravelTracker } from '../games/travel-tracker/legacy-progress.js';
 import { decl6DetectiveProgress } from '../lib/progress/decl6-detective.js';
@@ -86,6 +87,10 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  week1: {
+    adapter: week1Progress,
+    summaryContext: () => ({}),
+  },
   'character-traits': {
     adapter: characterTraitsProgress,
     legacy: readLegacyCharacterTraits,

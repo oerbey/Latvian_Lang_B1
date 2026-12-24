@@ -32,6 +32,7 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { week1Progress } from '../src/lib/progress/week1.js';
 import { characterTraitsProgress } from '../src/lib/progress/character-traits.js';
 import { normalizePersonalityWords } from '../src/lib/personality-data.js';
 import { characterTraitsMatchProgress } from '../src/lib/progress/character-traits-match.js';
@@ -495,7 +496,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(2);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(1);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1906,6 +1907,57 @@ test('character traits resume the unfinished round across browsers', async ({
     expect(saves.at(-1).data.completedItemIds).toEqual([word.id]);
     await other.locator('#site-sign-out').click();
     await expect(other.locator('#score')).toHaveText('Punkti: 0 / 0');
+  } finally {
+    await device.close();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('Pārvietošanās ar priedēkļiem keeps results and preferences across browsers', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture('week1', week1Progress);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await connectDevice(context);
+  await page.goto('/week1.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#week1-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#sr-game-state button').first()).toBeAttached();
+  expect(saves).toHaveLength(0);
+
+  await page.locator('#btn-challenge').click();
+  await page.locator('#language-select').selectOption('ru');
+  await expect.poll(() => saves.at(-1)?.data.language).toBe('ru');
+  await page.locator('#mode-forge').click();
+  await expect.poll(() => saves.at(-1).data.mode).toBe('FORGE');
+  expect(saves.at(-1).data.lastPlayedAt).toBeNull();
+  await page.locator('#sr-game-state button').first().dispatchEvent('click');
+  await expect.poll(() => saves.at(-1).data.forge.attempts).toBe(1);
+  await expect(page.locator('#week1-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/week1.html');
+    await other.locator('#site-sign-in').click();
+    await expect(other.locator('#mode-forge')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#btn-challenge')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#language-select')).toHaveValue('ru');
+    await expect(other.locator('#canvas')).toBeVisible();
+    await expect
+      .poll(() => other.locator('#canvas').evaluate((canvas) => canvas.clientWidth))
+      .toBeGreaterThan(200);
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-week1.png') });
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#mode-match')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#language-select')).toHaveValue('lv');
   } finally {
     await device.close();
   }

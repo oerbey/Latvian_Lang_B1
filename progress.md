@@ -829,3 +829,8 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 
 - The quiz follows the account and resumes its unfinished round. Verified on
   Node 22 with sign-in and cloud responses simulated.
+
+## Pārvietošanās ar priedēkļiem sync
+
+- Results and preferences follow the account. Verified on Node 22 with sign-in
+  and cloud responses simulated.

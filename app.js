@@ -47,6 +47,7 @@ import {
   HELP_TEXT,
   setHelpText,
   triggerRedraw,
+  setAnswerListener,
 } from './src/lib/state.js';
 
 // --- Hit-testing for clickable canvas regions ---
@@ -67,6 +68,10 @@ import { assetUrl } from './src/lib/paths.js';
 import { installGlobalErrorHandlers, showFatalError } from './src/lib/errors.js';
 import { setTrustedHTML } from './src/lib/safeHtml.js';
 
+// --- Account progress: results and preferences follow the signed-in user ---
+import { connectExerciseProgress } from './src/lib/exercise-progress-sync.js';
+import { week1Progress } from './src/lib/progress/week1.js';
+
 // Install window.onerror and unhandledrejection handlers early.
 installGlobalErrorHandlers();
 
@@ -78,6 +83,10 @@ setStatusHandler((message) => {
 let i18n = {}; // Current translation strings (populated by loadTranslations)
 let currentLang = 'lv'; // BCP 47 language tag for the active UI language
 let lastHelpFocus = null; // Element that had focus before the help overlay opened
+let progress = week1Progress.createDefault();
+let saveSnapshot = null;
+let restoreToken = 0;
+let restoring = Promise.resolve();
 
 /** Deep copy ensures i18n mutations don't affect fallback data. */
 const deepCopy = (value) => JSON.parse(JSON.stringify(value));
@@ -167,6 +176,73 @@ function applyTranslations() {
   setStatus(i18n.status.ready);
   setHelpText(i18n.help.lines.join('\n'));
   triggerRedraw();
+}
+
+function savePreferences() {
+  const { mode, difficulty, deckSizeMode } = getState();
+  Object.assign(progress, { mode, difficulty, deckSizeMode });
+  saveSnapshot?.(progress);
+}
+
+/** Count one answer. Historical totals do not exist: earlier versions kept nothing. */
+function recordAnswer({ mode, ok, solved, finished }) {
+  const totals = mode === MODES.MATCH ? progress.match : progress.forge;
+  totals.attempts += 1;
+  totals.correct += Number(ok);
+  if (mode === MODES.MATCH) {
+    progress.bestScore = Math.max(progress.bestScore, solved);
+    if (finished) progress.match.rounds += 1;
+  }
+  progress.lastPlayedAt = new Date().toISOString();
+  savePreferences();
+}
+setAnswerListener(recordAnswer);
+
+async function switchLanguage(lang) {
+  await loadTranslations(lang);
+  await loadVocabulary('lv', lang === 'ru' ? 'ru' : 'en');
+}
+
+function syncDeckButton() {
+  const { deckSizeMode } = getState();
+  const btn = $id('btn-deck-size');
+  if (!btn) return;
+  btn.textContent = deckSizeMode === 'auto' ? '📏' : '📜';
+  btn.title = deckSizeMode === 'auto' ? i18n.deckSize.titleAuto : i18n.deckSize.titleFull;
+}
+
+/** Apply saved preferences and deal a fresh round; boards are not resumed. */
+function restore(saved) {
+  progress = saved;
+  const token = ++restoreToken;
+  updateState((state) => {
+    state.mode = saved.mode;
+    state.difficulty = saved.difficulty;
+    state.deckSizeMode = saved.deckSizeMode;
+    state.roundIndex = 0;
+    // The export must not carry another owner's answers.
+    state.results = [];
+    state.matchState = null;
+    state.forgeState = null;
+  });
+  // The board is measured only after the sync layer has shown it again.
+  restoring = restoring
+    .then(async () => {
+      if (token !== restoreToken) return;
+      const lang = saved.language ?? 'lv';
+      if (lang !== currentLang) await switchLanguage(lang);
+      if (token !== restoreToken) return;
+      mustId('language-select').value = currentLang;
+      syncToolbarState();
+      syncDeckButton();
+      updateCanvasScale();
+      const { mode } = getState();
+      mode === MODES.MATCH ? startMatchRound() : startForgeRound();
+    })
+    .catch((err) => {
+      console.error('Failed to restore progress', err);
+      showFatalError(new Error(i18n.labels?.loadError || 'Failed to load data'));
+    });
 }
 
 function syncToolbarState() {
@@ -290,12 +366,9 @@ function toggleDeckSize() {
     state.deckSizeMode = state.deckSizeMode === 'auto' ? 'full' : 'auto';
   });
   const state = getState();
-  const btn = $id('btn-deck-size');
-  if (btn) {
-    btn.textContent = state.deckSizeMode === 'auto' ? '📏' : '📜';
-    btn.title = state.deckSizeMode === 'auto' ? i18n.deckSize.titleAuto : i18n.deckSize.titleFull;
-  }
+  syncDeckButton();
   syncToolbarState();
+  savePreferences();
   setStatus(state.deckSizeMode === 'auto' ? i18n.status.fit : i18n.status.full);
   if (state.mode === MODES.MATCH) startMatchRound();
 }
@@ -315,6 +388,7 @@ function setupEventListeners() {
     });
     syncToolbarState();
     startMatchRound();
+    savePreferences();
   });
   on(mustId('mode-forge'), 'click', () => {
     updateState((state) => {
@@ -323,6 +397,7 @@ function setupEventListeners() {
     });
     syncToolbarState();
     startForgeRound();
+    savePreferences();
   });
   // --- Difficulty selectors ---
   on(mustId('btn-practice'), 'click', () => {
@@ -331,6 +406,7 @@ function setupEventListeners() {
     });
     syncToolbarState();
     setStatus(i18n.status.practice);
+    savePreferences();
   });
   on(mustId('btn-challenge'), 'click', () => {
     updateState((state) => {
@@ -338,6 +414,7 @@ function setupEventListeners() {
     });
     syncToolbarState();
     setStatus(i18n.status.challenge);
+    savePreferences();
   });
   // --- Round navigation (previous / next) ---
   on(mustId('btn-prev'), 'click', () => {
@@ -363,15 +440,15 @@ function setupEventListeners() {
   on(mustId('language-select'), 'change', async (e) => {
     const lang = e.target.value;
     try {
-      await loadTranslations(lang);
-      const target = lang === 'ru' ? 'ru' : 'en';
-      await loadVocabulary('lv', target);
+      await switchLanguage(lang);
 
       updateState((state) => {
         state.roundIndex = 0;
       });
       const { mode } = getState();
       mode === MODES.MATCH ? startMatchRound() : startForgeRound();
+      progress.language = currentLang;
+      savePreferences();
     } catch (err) {
       console.error('Failed to load translations', err);
       alert('Failed to load translations');
@@ -481,12 +558,16 @@ function setupEventListeners() {
 
   // --- Keyboard shortcuts: 1=Match, 2=Forge, H=Help, R=Restart, D=Deck ---
   on(document, 'keydown', (e) => {
+    // Shortcuts must not change a board hidden or held while progress is checked.
+    const board = mustId('wrap');
+    if (board.hidden || board.inert) return;
     if (e.key === '1') {
       updateState((state) => {
         state.mode = MODES.MATCH;
       });
       syncToolbarState();
       startMatchRound();
+      savePreferences();
     }
     if (e.key === '2') {
       updateState((state) => {
@@ -494,6 +575,7 @@ function setupEventListeners() {
       });
       syncToolbarState();
       startForgeRound();
+      savePreferences();
     }
     if (e.key === 'h' || e.key === 'H') {
       setHelpVisibility(!getState().showHelp);
@@ -540,9 +622,16 @@ canvasElement.classList.add('loading');
  * and hide the loading overlay.
  */
 function initializeGame() {
-  updateCanvasScale();
-  syncToolbarState();
-  startMatchRound();
+  saveSnapshot = connectExerciseProgress('week1', {
+    status: mustId('week1-sync-status'),
+    dialog: mustId('week1-sync-dialog'),
+    compare: mustId('week1-sync-compare'),
+    getScreen: () => mustId('wrap'),
+    restore,
+    describeConflict: (local, cloud) =>
+      `Šajā pārlūkā ${week1Progress.summarize(local).correct} pareizas atbildes · ` +
+      `Mākonī ${week1Progress.summarize(cloud).correct}`,
+  });
   if (loadingOverlay) loadingOverlay.classList.remove('visible');
   canvasElement.classList.remove('loading');
 }
@@ -624,6 +713,8 @@ async function startInit() {
     await loadVocabulary('lv', target);
   } catch (e) {
     console.error('Failed to load vocabulary', e);
+    mustId('wrap').hidden = false;
+    mustId('week1-sync-status').hidden = true;
     showFatalError(new Error(i18n.labels?.loadError || 'Failed to load data'));
     return;
   }

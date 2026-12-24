@@ -14,7 +14,7 @@
  *   buildMatchDeck(state) — Filter vocabulary entries playable in match mode.
  *   updateMatchState(fn)  — Mutate matchState inside the global state.
  */
-import { getState, shuffle, now, triggerRedraw, updateState } from './state.js';
+import { getState, shuffle, now, triggerRedraw, updateState, reportAnswer } from './state.js';
 import { clickables, resetClicks } from './clickables.js';
 import { setStatus } from './status.js';
 import {
@@ -172,6 +172,7 @@ export function drawMatch() {
 
   function handleSelection(side, it, y) {
     let result = null;
+    let answer = null;
     updateMatchState((matchState, rootState) => {
       const solved = matchState.solved.has(it.key);
       if (solved) return;
@@ -186,7 +187,8 @@ export function drawMatch() {
         return;
       }
       const key = it.key;
-      if (key === matchState.selected.key) {
+      answer = { mode: 'MATCH', ok: key === matchState.selected.key };
+      if (answer.ok) {
         matchState.solved.add(key);
         matchState.correct += 1;
         const lv = side === 'L' ? it.txt : matchState.left.find((x) => x.key === key).txt;
@@ -215,6 +217,10 @@ export function drawMatch() {
     });
 
     if (!result) return;
+    if (answer) {
+      const solved = getState().matchState.solved.size;
+      reportAnswer({ ...answer, solved, finished: Boolean(result.end) });
+    }
     if (result.confettiY !== undefined) {
       confetti(result.confettiY);
     }

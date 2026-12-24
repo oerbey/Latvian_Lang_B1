@@ -794,3 +794,13 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Verified 218 Node and 29 API tests on Node 22, plus lint, typecheck,
   formatting, and data, locale and generated API checks. Sign-in and cloud
   responses were simulated.
+
+## Intermittent browser tests
+
+- The sign-in test was catching a real fault: with other tabs open, a login could
+  end signed out. A signed-out tab no longer looks up the account when the sign-in
+  library reports another tab's login; it restarts the library only after a
+  storage notice written behind the account data.
+- Both tests passed 60 times each in a row, with sign-in simulated. Still to
+  check with a real Dev account and several tabs open.
+- The Līdzīgo formu treniņš test now waits for the sign-out redirect.

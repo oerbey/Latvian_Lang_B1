@@ -1,6 +1,26 @@
 import { loadAuthSdk } from './auth-sdk.js';
 import { rememberAuthReturn } from './auth-return.js';
 
+const SIGNED_IN_KEY = 'llb1:auth:signed-in';
+
+/**
+ * Tell other tabs about a finished login through storage, not BroadcastChannel. A tab receives
+ * storage changes in the order they were written, so the account is readable when this arrives.
+ * Restarting MSAL any earlier makes it delete the account list it cannot yet see.
+ */
+function storageSignInSignal() {
+  return {
+    announce: () => window.localStorage.setItem(SIGNED_IN_KEY, `${Date.now()}:${Math.random()}`),
+    subscribe(listener) {
+      const receive = ({ key, newValue }) => {
+        if (key === SIGNED_IN_KEY && newValue) listener();
+      };
+      window.addEventListener('storage', receive);
+      return () => window.removeEventListener('storage', receive);
+    },
+  };
+}
+
 /** MSAL owns the shared browser cache; application events carry no credentials or owner claims. */
 export function createEmailAuth({
   fetchImpl = (...args) => fetch(...args),
@@ -8,6 +28,7 @@ export function createEmailAuth({
   location = () => window.location,
   returnStorage = () => window.sessionStorage,
   channel = () => (window.BroadcastChannel ? new window.BroadcastChannel('llb1:auth') : null),
+  signInSignal = storageSignInSignal,
 } = {}) {
   let initialization;
   let client;
@@ -19,6 +40,8 @@ export function createEmailAuth({
   let knownAccountId = null;
   const listeners = new Set();
   let crossTab;
+  let signInEvents;
+  let unsubscribeSignIn;
   let callbackId;
 
   function invalidate(reason) {
@@ -67,7 +90,10 @@ export function createEmailAuth({
           eventTypes.LOGIN_SUCCESS,
           eventTypes.LOGOUT_SUCCESS,
           eventTypes.ACTIVE_ACCOUNT_CHANGED,
-        ].includes(event.eventType)
+        ].includes(event.eventType) &&
+        // A signed-out tab hears of another tab's login before the account is readable here,
+        // and looking it up then deletes it. The stored sign-in signal covers that case.
+        (knownAccountId || event.eventType === eventTypes.LOGOUT_SUCCESS)
       )
         accountChanged(event.eventType);
     });
@@ -78,19 +104,26 @@ export function createEmailAuth({
         if (data === 'signed-out') {
           locallySignedOut = true;
           invalidate('signed-out');
-        } else if (data === 'signed-in') {
-          const epoch = generation;
-          void initialization
-            ?.then((initialized) => {
-              if (generation !== epoch || client !== initialized) return;
-              locallySignedOut = false;
-              refreshClient('account-changed');
-            })
-            .catch(() => {});
         }
       });
     } catch {
       // SDK events and focus reconciliation remain available if messaging is blocked.
+    }
+    try {
+      unsubscribeSignIn?.();
+      signInEvents = signInSignal();
+      unsubscribeSignIn = signInEvents.subscribe(() => {
+        const epoch = generation;
+        void initialization
+          ?.then((initialized) => {
+            if (generation !== epoch || client !== initialized) return;
+            locallySignedOut = false;
+            refreshClient('account-changed');
+          })
+          .catch(() => {});
+      });
+    } catch {
+      // Without the signal, focus reconciliation still picks up the new account.
     }
   }
 
@@ -140,7 +173,7 @@ export function createEmailAuth({
         if (result?.account) {
           // Other tabs can receive MSAL events before the redirect cache is complete.
           try {
-            crossTab?.postMessage('signed-in');
+            signInEvents?.announce();
           } catch {
             // SDK events and focus reconciliation still apply.
           }

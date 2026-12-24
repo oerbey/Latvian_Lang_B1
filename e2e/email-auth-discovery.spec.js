@@ -200,6 +200,15 @@ test('real MSAL completes sign-in and hinted logout back to guest play', async (
   await expect(page.locator('#wq-sync-status')).toContainText('Sign in to sync');
 });
 
+/** Sign-out reloads the page through the provider; wait for that before reading it again. */
+async function signOutAndReturn(page) {
+  const path = new URL(page.url()).pathname;
+  const atProviderReturn = page.waitForURL(/\/auth-probe\.html/, { waitUntil: 'commit' });
+  await page.locator('#site-sign-out').click();
+  await atProviderReturn;
+  await page.waitForURL((url) => url.pathname === path);
+}
+
 test('one real MSAL login works across pages and tabs; logout clears an active Word Quest battle', async ({
   page,
   context,
@@ -254,7 +263,7 @@ test('one real MSAL login works across pages and tabs; logout clears an active W
   await quest.locator('.wq-world-card').first().click();
   await quest.locator('#wq-node-path .wq-node').first().click();
   await expect(quest.locator('#wq-battle-screen')).toBeVisible();
-  await page.locator('#site-sign-out').click();
+  await signOutAndReturn(page);
   await expect(page.locator('#site-account')).toHaveAttribute('data-auth-status', 'anonymous');
   await expect(verbs.locator('#site-account')).toHaveAttribute('data-auth-status', 'anonymous');
   await expect(quest.locator('#wq-auth-label')).toHaveText('Playing locally');
@@ -960,7 +969,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
   } finally {
     await device.close();
   }
-  await page.locator('#site-sign-out').click();
+  await signOutAndReturn(page);
   await expect(page.locator('#swgPrompt')).toHaveText(first.meaningEn);
   await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));

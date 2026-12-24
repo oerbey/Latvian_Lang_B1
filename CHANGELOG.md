@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Stop a sign-in from being lost when other tabs of the site are open. Those tabs
+  read the new account before it had fully reached them, and the sign-in library
+  then deleted the saved account list.
 - Passive Voice Builder no longer preselects the right patient, tense and ending,
   which let Check score without any choice. An incomplete answer is not counted,
   and the hint appears after a first miss.

@@ -372,10 +372,18 @@ test('logout during session response parsing cannot restore a stale verified own
 
 test('a completed sign-in signal requires another tab to reverify the session', async () => {
   let receive;
+  let message;
   const { auth, getClient } = fixture({
     channel: () => ({
       addEventListener: (_event, handler) => {
+        message = handler;
+      },
+    }),
+    signInSignal: () => ({
+      announce() {},
+      subscribe: (handler) => {
         receive = handler;
+        return () => {};
       },
     }),
   });
@@ -383,10 +391,29 @@ test('a completed sign-in signal requires another tab to reverify the session', 
   const original = getClient();
   const reasons = [];
   auth.onAuthChange(({ reason }) => reasons.push(reason));
-  receive({ data: 'signed-in' });
+  // A channel message can overtake the account in storage, so it must not restart the SDK.
+  message({ data: 'signed-in' });
+  await new Promise(setImmediate);
+  assert.deepEqual(reasons, []);
+  receive();
   await new Promise(setImmediate);
   assert.deepEqual(reasons, ['account-changed']);
   await assert.rejects(auth.getAccessToken(owner), /Sign-in required/);
   assert.equal((await auth.getCurrentUser()).status, 'authenticated');
   assert.notEqual(getClient(), original);
+});
+
+test('a signed-out tab does not look up an account that another tab is still writing', async () => {
+  const { auth, getClient } = fixture();
+  await auth.getCurrentUser();
+  await auth.signOut();
+  getClient().eventCallback({ eventType: 'logout' });
+  let lookups = 0;
+  getClient().getActiveAccount = () => {
+    lookups++;
+    return null;
+  };
+  getClient().eventCallback({ eventType: 'login' });
+  getClient().eventCallback({ eventType: 'account' });
+  assert.equal(lookups, 0);
 });

@@ -819,3 +819,8 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Rakstura īpašības — pāri follows the account. Verified 222 Node, 29 API and 63
   browser tests on Node 22, plus lint, typecheck, formatting, and data, locale
   and generated API checks. Sign-in and cloud responses were simulated.
+
+## Extended trait pairs sync
+
+- The extended page keeps its own account and guest progress. Verified on Node 22
+  with sign-in and cloud responses simulated.

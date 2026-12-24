@@ -44,10 +44,10 @@ export async function buildProgressApi({ check = false } = {}) {
   const similarWords = JSON.parse(await readFile(resolve(root, SIMILAR_WORDS_DATA_PATH), 'utf8'));
   const prefixedVerbs = JSON.parse(await readFile(resolve(root, PREFIXED_VERB_ITEMS_PATH), 'utf8'));
   const traits = JSON.parse(await readFile(resolve(root, 'data/personality/words.json'), 'utf8'));
+  const traitIds = normalizePersonalityWords(traits).map(({ lv, en }) => `${lv}|${en}`);
   const contexts = {
-    'character-traits-match': {
-      itemIds: normalizePersonalityWords(traits).map(({ lv, en }) => `${lv}|${en}`),
-    },
+    'character-traits-match': { itemIds: traitIds },
+    'character-traits-expansion': { itemIds: traitIds },
     'prefixed-coming-verbs': {
       itemIds: normalizePrefixedVerbItems(prefixedVerbs).map(({ id }) => id),
     },

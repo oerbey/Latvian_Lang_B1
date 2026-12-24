@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v53';
+const CACHE_VERSION = 'v54';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -67,6 +67,7 @@ const CORE_ASSETS = [
   './src/lib/progress/duty-dispatcher.js',
   './src/lib/progress/travel-tracker.js',
   './src/lib/progress/character-traits-match.js',
+  './src/lib/progress/character-traits-expansion.js',
   './src/lib/progress/decl6-detective.js',
   './src/lib/progress/queue-progress.js',
   './src/lib/legacy-xp.js',
@@ -126,6 +127,8 @@ const CORE_ASSETS = [
   './src/games/character-traits-expansion/index.js',
   './src/games/character-traits-match/index.js',
   './src/games/character-traits-match/matching.js',
+  './src/games/character-traits-match/sync.css',
+  './src/games/character-traits-match/styles.css',
   './src/lib/personality-data.js',
   './src/games/character-traits-match/legacy-progress.js',
   './src/games/darbibas-vardi-v2/index.js',

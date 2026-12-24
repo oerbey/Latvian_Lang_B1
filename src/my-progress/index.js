@@ -39,6 +39,7 @@ import { readLegacyFormFactory } from '../games/form-factory/legacy-progress.js'
 import { characterTraitsMatchProgress } from '../lib/progress/character-traits-match.js';
 import { readLegacyTraitsMatch } from '../games/character-traits-match/legacy-progress.js';
 import { loadPersonalityWords } from '../lib/personality-data.js';
+import { characterTraitsExpansionProgress } from '../lib/progress/character-traits-expansion.js';
 import { travelTrackerProgress } from '../lib/progress/travel-tracker.js';
 import { readLegacyTravelTracker } from '../games/travel-tracker/legacy-progress.js';
 import { decl6DetectiveProgress } from '../lib/progress/decl6-detective.js';
@@ -76,14 +77,20 @@ const metricLabels = {
   'similar-word-groups': { completion: 'completionTasks' },
 };
 
+async function traitItemContext() {
+  const items = await loadPersonalityWords().catch(() => null);
+  return items ? { itemIds: items.map(({ lv, en }) => `${lv}|${en}`) } : {};
+}
+
 const localAdapters = {
+  'character-traits-expansion': {
+    adapter: characterTraitsExpansionProgress,
+    summaryContext: traitItemContext,
+  },
   'character-traits-match': {
     adapter: characterTraitsMatchProgress,
     legacy: readLegacyTraitsMatch,
-    async summaryContext() {
-      const items = await loadPersonalityWords().catch(() => null);
-      return items ? { itemIds: items.map(({ lv, en }) => `${lv}|${en}`) } : {};
-    },
+    summaryContext: traitItemContext,
   },
   'travel-tracker': {
     adapter: travelTrackerProgress,

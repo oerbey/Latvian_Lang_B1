@@ -79,7 +79,7 @@ function renderSummary(elements, payload) {
   });
 }
 
-/** `account` ({ gameId, adapter, readLegacy }) saves progress to the account instead of the browser. */
+/** Each page passes its own `account` ({ gameId, adapter, readLegacy }), so progress stays apart. */
 export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, account } = {}) {
   const redesigned = Boolean($id('traits-start'));
   const elements = {
@@ -142,7 +142,7 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
   }
 
   function showStartScreen() {
-    if (account && elements.start) {
+    if (elements.start) {
       const board = unfinishedBoard();
       elements.start.textContent =
         board && (board.matchedIds.length || board.wrong) ? 'Turpināt treniņu' : 'Sākt treniņu';
@@ -178,8 +178,8 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
     if (elements.start) elements.start.disabled = true;
     elements.start?.addEventListener('click', () => {
       showScreen(elements, 'play');
-      // An account keeps the dealt board, so Start continues it rather than replacing it.
-      if (!(account && unfinishedBoard())) dealRound();
+      // The dealt board is saved, so Start continues it rather than replacing it.
+      if (!unfinishedBoard()) dealRound();
     });
     elements.replay?.addEventListener('click', () => {
       showScreen(elements, 'play');
@@ -196,33 +196,24 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
       try {
         return { items: await loadPersonalityWords() };
       } catch (error) {
-        if (account) revealWithoutAccount();
+        revealWithoutAccount();
         throw error;
       }
     },
     languages: [{ id: 'en', label: 'Angļu' }],
     defaultLanguage: 'en',
-    storageKeys: account
-      ? undefined
-      : {
-          config: 'traits_match_config',
-          activeSet: 'traits_match_activeSet',
-          cursor: 'traits_match_cursor',
-          recent: 'traits_match_recentSets',
-          stats: 'traits_match_stats',
-        },
-    onProgress: account ? (data) => save?.(data) : undefined,
+    onProgress: (data) => save?.(data),
     defaultConfig: {
       mode: defaultMode,
       size: 10,
       prioritizeMistakes: false,
     },
     minCustomSize: 5,
-    autoStart: !redesigned,
+    // Restoring the saved progress deals the first board.
+    autoStart: false,
     onReady: ({ itemCount }) => {
       if (elements.wordCount) elements.wordCount.textContent = String(itemCount);
       if (elements.start) elements.start.disabled = false;
-      if (!account) return;
       save = connectExerciseProgress(account.gameId, {
         status: mustId('traits-sync-status'),
         dialog: mustId('traits-sync-dialog'),

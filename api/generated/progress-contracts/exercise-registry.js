@@ -148,6 +148,7 @@ export const EXERCISES = Object.freeze([
     'rakstura-ipasibas-expansion.html',
     'board',
     ['wordsPractised', 'coverage'],
+    'cloud',
   ),
   exercise('character-traits', 'Rakstura īpašības', 'character-traits.html', 'checkpoint', [
     'completion',

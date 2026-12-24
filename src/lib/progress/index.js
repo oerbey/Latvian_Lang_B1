@@ -1,4 +1,5 @@
 import { characterTraitsMatchProgress } from './character-traits-match.js';
+import { characterTraitsExpansionProgress } from './character-traits-expansion.js';
 import { travelTrackerProgress } from './travel-tracker.js';
 import { decl6DetectiveProgress } from './decl6-detective.js';
 import { dutyDispatcherProgress } from './duty-dispatcher.js';
@@ -34,6 +35,7 @@ const adapters = new Map([
   ['decl6-detective', decl6DetectiveProgress],
   ['travel-tracker', travelTrackerProgress],
   ['character-traits-match', characterTraitsMatchProgress],
+  ['character-traits-expansion', characterTraitsExpansionProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

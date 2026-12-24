@@ -1,0 +1,28 @@
+.traits-sync-status {
+  margin: 0.75rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.traits-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.traits-sync-dialog:not([open]) {
+  display: none;
+}
+
+.traits-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+/* The screen wrapper is a grid or flex box, which would otherwise ignore `hidden`. */
+#traits-screen[hidden] {
+  display: none !important;
+}

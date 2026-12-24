@@ -10,6 +10,7 @@
 import { initMatchingGame, MATCHING_CONSTANTS } from '../../lib/matching-game.js';
 import { loadPersonalityWords } from '../../lib/personality-data.js';
 import { $id, mustId } from '../../lib/dom.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 
 function renderGroupProgress(container, items) {
   if (!container) return;
@@ -78,7 +79,8 @@ function renderSummary(elements, payload) {
   });
 }
 
-export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL } = {}) {
+/** `account` ({ gameId, adapter, readLegacy }) saves progress to the account instead of the browser. */
+export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, account } = {}) {
   const redesigned = Boolean($id('traits-start'));
   const elements = {
     lvList: mustId('list-lv'),
@@ -132,35 +134,84 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL }
   };
 
   let game = null;
+  let save = null;
+
+  function unfinishedBoard() {
+    const board = game?.snapshot().currentBoard;
+    return board && board.matchedIds.length < board.itemIds.length ? board : null;
+  }
+
+  function showStartScreen() {
+    if (account && elements.start) {
+      const board = unfinishedBoard();
+      elements.start.textContent =
+        board && (board.matchedIds.length || board.wrong) ? 'Turpināt treniņu' : 'Sākt treniņu';
+    }
+    showScreen(elements, 'start');
+  }
+
+  function dealRound() {
+    game?.start();
+    save?.(game.snapshot());
+  }
+
+  /** Show a saved board's score and groups; the engine only redraws its cards. */
+  function restore(saved) {
+    game.restoreProgress(account.adapter.normalize(saved, { itemIds: game.itemIds() }));
+    const board = game.snapshot().currentBoard;
+    renderRoundProgress(elements, {
+      items: game.currentItems(),
+      score: { right: board?.matchedIds.length ?? 0, wrong: board?.wrong ?? 0 },
+    });
+    renderGroupProgress(elements.groupProgress, game.currentItems());
+    if (elements.feedback) elements.feedback.hidden = true;
+    showStartScreen();
+  }
+
+  function revealWithoutAccount() {
+    mustId('traits-sync-status').hidden = true;
+    mustId('traits-screen').hidden = false;
+  }
 
   if (redesigned) {
     showScreen(elements, 'start');
     if (elements.start) elements.start.disabled = true;
     elements.start?.addEventListener('click', () => {
       showScreen(elements, 'play');
-      game?.start();
+      // An account keeps the dealt board, so Start continues it rather than replacing it.
+      if (!(account && unfinishedBoard())) dealRound();
     });
     elements.replay?.addEventListener('click', () => {
       showScreen(elements, 'play');
-      game?.start();
+      dealRound();
     });
     [elements.quit, elements.home].forEach((button) => {
-      button?.addEventListener('click', () => showScreen(elements, 'start'));
+      button?.addEventListener('click', showStartScreen);
     });
   }
 
   game = initMatchingGame({
     elements,
-    dataLoader: async () => ({ items: await loadPersonalityWords() }),
+    dataLoader: async () => {
+      try {
+        return { items: await loadPersonalityWords() };
+      } catch (error) {
+        if (account) revealWithoutAccount();
+        throw error;
+      }
+    },
     languages: [{ id: 'en', label: 'Angļu' }],
     defaultLanguage: 'en',
-    storageKeys: {
-      config: 'traits_match_config',
-      activeSet: 'traits_match_activeSet',
-      cursor: 'traits_match_cursor',
-      recent: 'traits_match_recentSets',
-      stats: 'traits_match_stats',
-    },
+    storageKeys: account
+      ? undefined
+      : {
+          config: 'traits_match_config',
+          activeSet: 'traits_match_activeSet',
+          cursor: 'traits_match_cursor',
+          recent: 'traits_match_recentSets',
+          stats: 'traits_match_stats',
+        },
+    onProgress: account ? (data) => save?.(data) : undefined,
     defaultConfig: {
       mode: defaultMode,
       size: 10,
@@ -171,6 +222,18 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL }
     onReady: ({ itemCount }) => {
       if (elements.wordCount) elements.wordCount.textContent = String(itemCount);
       if (elements.start) elements.start.disabled = false;
+      if (!account) return;
+      save = connectExerciseProgress(account.gameId, {
+        status: mustId('traits-sync-status'),
+        dialog: mustId('traits-sync-dialog'),
+        compare: mustId('traits-sync-compare'),
+        getScreen: () => mustId('traits-screen'),
+        restore,
+        readLegacy: account.readLegacy,
+        describeConflict: (local, cloud) =>
+          `Šajā pārlūkā ${account.adapter.summarize(local).attempts} atbildes · ` +
+          `Mākonī ${account.adapter.summarize(cloud).attempts} atbildes`,
+      });
     },
     onScoreChange: (payload) => {
       renderRoundProgress(elements, payload);

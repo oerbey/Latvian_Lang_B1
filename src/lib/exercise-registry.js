@@ -139,6 +139,7 @@ export const EXERCISES = Object.freeze([
     'rakstura-ipasibas-match.html',
     'board',
     ['wordsPractised', 'coverage'],
+    'cloud',
   ),
   exercise(
     'character-traits-expansion',

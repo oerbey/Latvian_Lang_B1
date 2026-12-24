@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v51';
+const CACHE_VERSION = 'v53';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -66,6 +66,7 @@ const CORE_ASSETS = [
   './src/lib/progress/maini-vai-mainies.js',
   './src/lib/progress/duty-dispatcher.js',
   './src/lib/progress/travel-tracker.js',
+  './src/lib/progress/character-traits-match.js',
   './src/lib/progress/decl6-detective.js',
   './src/lib/progress/queue-progress.js',
   './src/lib/legacy-xp.js',
@@ -124,6 +125,9 @@ const CORE_ASSETS = [
   './src/games/character-traits/index.js',
   './src/games/character-traits-expansion/index.js',
   './src/games/character-traits-match/index.js',
+  './src/games/character-traits-match/matching.js',
+  './src/lib/personality-data.js',
+  './src/games/character-traits-match/legacy-progress.js',
   './src/games/darbibas-vardi-v2/index.js',
   './src/games/darbibas-vardi-v2/logic.js',
   './src/games/darbibas-vardi-v2/legacy-progress.js',
@@ -167,6 +171,12 @@ const CORE_ASSETS = [
   './src/games/sentence-surgery-passive/ui.js',
   './src/games/sentence-surgery-passive/styles.css',
   './src/games/travel-tracker/index.js',
+  './src/games/travel-tracker/state.js',
+  './src/games/travel-tracker/utils.js',
+  './src/games/travel-tracker/loaders.js',
+  './src/games/travel-tracker/events.js',
+  './src/games/travel-tracker/ui.js',
+  './src/lib/i18n-format.js',
   './src/games/travel-tracker/legacy-progress.js',
   './data/words.json',
   './data/words/index.json',

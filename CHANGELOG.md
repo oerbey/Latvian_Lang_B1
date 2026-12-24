@@ -21,6 +21,13 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Save a new word set, set size change, reset or mistake priority in Darbības
+  Vārdi as soon as it is made, not only after the next answer.
+- Restore the blocked Bootstrap script on Rakstura īpašības — pāri (a mistyped
+  integrity hash), and cache the Travel Tracker and trait pair modules that
+  were missing for offline use.
+- Put the Travel Tracker bus and route line on their cities. They were placed
+  against the whole map panel while the map itself was drawn smaller inside it.
 - Stop a sign-in from being lost when other tabs of the site are open. Those tabs
   read the new account before it had fully reached them, and the sign-in library
   then deleted the saved account list.
@@ -34,6 +41,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Rakstura īpašības — pāri now follows the account: word statistics, study
+  settings, the locked set and the unfinished board resume on another device.
+  Earlier browser results stay with the guest.
 - Travel Tracker now follows the account: score, streak, best score, answer
   totals and the next route resume on another device, with guest progress kept
   separate and shown on My Progress.

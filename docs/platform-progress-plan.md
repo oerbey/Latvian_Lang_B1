@@ -12,8 +12,8 @@ now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
 the original Form Factory, Form Factory v2, Endings Builder,
-Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā? and
-Travel Tracker.
+Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā?,
+Travel Tracker and Rakstura īpašības — pāri.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -466,6 +466,14 @@ the shuffle seed with the level and route. A solved or revealed route resumes at
 the next one; hint misses on the current route are not kept. Pressing Start alone
 saves nothing. Restarting clears the score and keeps the best score. The earlier
 browser score and position move to the guest store.
+
+## Step 8 Rakstura īpašības — pāri integration
+
+The trait pair page keeps the matching snapshot: per-word statistics, study
+settings, the locked set and the current board. Start continues an unfinished
+board instead of dealing another. The earlier `traits_match_*` keys, which both
+trait pages wrote, move to this page's guest store only and never to an account.
+The extended page is not connected and still uses those keys.
 
 ## Verification and release
 

@@ -811,3 +811,11 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   the account. Page load, Start and sign-in do not write progress.
 - Verified 221 Node, 29 API and 61 browser tests on Node 22, plus lint, typecheck,
   formatting and generated API checks. Sign-in and cloud responses were simulated.
+
+## Travel Tracker map and trait pairs sync
+
+- The bus and route now share one box with the map, checked at desktop and phone
+  widths.
+- Rakstura īpašības — pāri follows the account. Verified 222 Node, 29 API and 63
+  browser tests on Node 22, plus lint, typecheck, formatting, and data, locale
+  and generated API checks. Sign-in and cloud responses were simulated.

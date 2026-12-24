@@ -45,6 +45,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'travel-tracker',
       'maini-vai-mainies',
       'duty-dispatcher',
+      'character-traits-match',
       'word-quest',
     ],
   );

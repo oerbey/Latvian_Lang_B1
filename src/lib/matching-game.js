@@ -150,7 +150,8 @@ export function initMatchingGame(options) {
     const { settings, lockedSet, currentBoard } = structuredClone(data);
     state.stats = structuredClone(data.stats);
     state.recentSets = structuredClone(data.recentSets);
-    state.currentLang = els.languageSelect.value = settings.language;
+    state.currentLang = settings.language;
+    if (els.languageSelect) els.languageSelect.value = settings.language;
     els.countSelect.value = String(settings.boardSize);
     state.lockedConfig = {
       mode: settings.mode,
@@ -869,17 +870,28 @@ export function initMatchingGame(options) {
 
   els.lockedSizeSelect?.addEventListener('change', (e) => {
     handleSetSizeSelection(e.target.value);
+    notifyProgress();
   });
 
-  els.lockedCustomInput?.addEventListener('change', handleCustomSizeChange);
+  els.lockedCustomInput?.addEventListener('change', () => {
+    handleCustomSizeChange();
+    notifyProgress();
+  });
 
-  els.btnNewMix?.addEventListener('click', () => handleNewMix());
+  els.btnNewMix?.addEventListener('click', () => {
+    handleNewMix();
+    notifyProgress();
+  });
 
-  els.btnResetLocked?.addEventListener('click', handleResetLockedState);
+  els.btnResetLocked?.addEventListener('click', () => {
+    handleResetLockedState();
+    notifyProgress();
+  });
 
   els.prioritizeSwitch?.addEventListener('change', (e) => {
     state.lockedConfig.prioritizeMistakes = !!e.target.checked;
     persistConfig();
+    notifyProgress();
   });
 
   if (els.languageSelect) {
@@ -917,6 +929,7 @@ export function initMatchingGame(options) {
     snapshot,
     restoreProgress,
     itemIds: () => [...state.itemById.keys()],
+    currentItems: () => [...state.current],
     start: () => newGame({ initial: true }),
     newGame: () => newGame(),
   };

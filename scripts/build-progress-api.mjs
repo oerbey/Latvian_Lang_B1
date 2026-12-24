@@ -2,6 +2,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, resolve, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { normalizePersonalityWords } from '../src/lib/personality-data.js';
 import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
 
@@ -42,7 +43,11 @@ export async function buildProgressApi({ check = false } = {}) {
   );
   const similarWords = JSON.parse(await readFile(resolve(root, SIMILAR_WORDS_DATA_PATH), 'utf8'));
   const prefixedVerbs = JSON.parse(await readFile(resolve(root, PREFIXED_VERB_ITEMS_PATH), 'utf8'));
+  const traits = JSON.parse(await readFile(resolve(root, 'data/personality/words.json'), 'utf8'));
   const contexts = {
+    'character-traits-match': {
+      itemIds: normalizePersonalityWords(traits).map(({ lv, en }) => `${lv}|${en}`),
+    },
     'prefixed-coming-verbs': {
       itemIds: normalizePrefixedVerbItems(prefixedVerbs).map(({ id }) => id),
     },

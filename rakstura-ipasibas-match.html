@@ -37,7 +37,8 @@
     <nav data-site-nav></nav>
 
     <main id="main">
-      <div class="traits-app" data-traits-match>
+      <p class="traits-sync-status" id="traits-sync-status" role="status">Ielādē progresu…</p>
+      <div class="traits-app" id="traits-screen" data-traits-match hidden>
         <div id="traits-error" class="traits-error" role="alert" hidden></div>
         <p id="traits-live" class="visually-hidden" role="status" aria-live="polite"></p>
 
@@ -328,11 +329,20 @@
       </div>
     </main>
 
+    <dialog class="traits-sync-dialog" id="traits-sync-dialog" aria-labelledby="traits-sync-title">
+      <h2 id="traits-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="traits-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
+
     <footer class="dp-footer" data-site-footer></footer>
 
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwxHj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
     <script type="module" src="theme.js"></script>

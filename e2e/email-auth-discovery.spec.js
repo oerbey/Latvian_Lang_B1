@@ -32,6 +32,7 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { characterTraitsMatchProgress } from '../src/lib/progress/character-traits-match.js';
 import { travelTrackerProgress } from '../src/lib/progress/travel-tracker.js';
 import { decl6DetectiveProgress } from '../src/lib/progress/decl6-detective.js';
 
@@ -491,7 +492,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(5);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(4);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1707,4 +1708,77 @@ test('Travel Tracker resumes the next route and score in a second browser', asyn
   }
   await page.locator('#site-sign-out').click();
   await expect(score(page)).toHaveText('90');
+});
+
+test('Rakstura īpašības pairs resume the same board in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'character-traits-match',
+    characterTraitsMatchProgress,
+    [],
+  );
+  const pair = async (target, key) => {
+    await target.locator(`#list-lv [data-key="${key}"]`).press('Enter');
+    await target.locator(`#list-tr [data-key="${key}"]`).press('Enter');
+  };
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'traits_match_stats',
+      JSON.stringify({ 'old|pair': { correct: 7, incorrect: 0, lastSeen: 1000 } }),
+    );
+  });
+  await page.goto('/rakstura-ipasibas-match.html');
+  await expect(page.locator('#traits-start')).toBeEnabled();
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#traits-sync-status')).toContainText('tavā kontā');
+  expect(saves).toHaveLength(0);
+
+  await page.locator('#count-select').selectOption('6');
+  await page.locator('#traits-start').click();
+  await pair(page, 0);
+  await expect.poll(() => saves.at(-1)?.data.currentBoard.matchedIds.length).toBe(1);
+  await expect(page.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const board = saves.at(-1).data.currentBoard;
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const summary = other.getByRole('article', { name: 'Rakstura īpašības — pāri', exact: true });
+    await expect(summary.locator('div', { hasText: 'Words practised' }).locator('dd')).toHaveText(
+      '1',
+    );
+    await summary.getByRole('link').click();
+    await expect(other.locator('#traits-start')).toHaveText('Turpināt treniņu');
+    await other.locator('#traits-start').click();
+    await expect(other.locator('#traits-progress-text')).toHaveText('1/6');
+    await expect(other.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
+    expect(saves).toHaveLength(writes);
+    await other.screenshot({ path: testInfo.outputPath('restored-traits.png') });
+    await pair(other, 1);
+    await expect.poll(() => saves.at(-1).data.currentBoard.matchedIds.length).toBe(2);
+    expect(saves.at(-1).data.currentBoard.itemIds).toEqual(board.itemIds);
+    await expect(other.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#traits-start')).toHaveText('Sākt treniņu');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(page.locator('#traits-sync-status')).toContainText('Viesa');
+  expect(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('llb1:progress:v1:character-traits-match:guest')).data
+          .stats['old|pair'].correct,
+    ),
+  ).toBe(7);
 });

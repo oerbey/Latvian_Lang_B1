@@ -1,13 +1,23 @@
 import { darbibasVardsProgress } from '../../lib/progress/darbibas-vards.js';
 import { isCount, isPlainObject } from '../../lib/progress/common.js';
 
-const keys = ['dv_config', 'dv_activeSet', 'dv_cursor', 'dv_recentSets', 'dv_stats'];
 const ids = (value) =>
   Array.isArray(value) ? value.filter((id) => typeof id === 'string' && id) : [];
 
-/** The original matching keys belong to this browser's guest, even when an account opens first. */
 export function readLegacyMatchingProgress(storage, userId) {
+  return readMatchingKeys(storage, 'dv', 'dv_recentSets', userId);
+}
+
+/** Matching-engine keys belong to this browser's guest, even when an account opens first. */
+export function readMatchingKeys(storage, prefix, recentKey, userId) {
   if (userId !== null) return null;
+  const keys = [
+    `${prefix}_config`,
+    `${prefix}_activeSet`,
+    `${prefix}_cursor`,
+    recentKey,
+    `${prefix}_stats`,
+  ];
   const raw = keys.map((key) => storage.getItem(key));
   if (raw.every((value) => value === null)) return null;
   const [config, order, cursor, recentSets, stats] = raw.map((value) => {

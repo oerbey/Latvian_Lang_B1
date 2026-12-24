@@ -804,3 +804,10 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Both tests passed 60 times each in a row, with sign-in simulated. Still to
   check with a real Dev account and several tabs open.
 - The Līdzīgo formu treniņš test now waits for the sign-out redirect.
+
+## Travel Tracker progress sync
+
+- Score, streak, best score, answer totals, shuffle seed and position now follow
+  the account. Page load, Start and sign-in do not write progress.
+- Verified 221 Node, 29 API and 61 browser tests on Node 22, plus lint, typecheck,
+  formatting and generated API checks. Sign-in and cloud responses were simulated.

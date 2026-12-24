@@ -110,7 +110,14 @@ export const EXERCISES = Object.freeze([
     ['xp', 'bestScore'],
     'cloud',
   ),
-  exercise('travel-tracker', 'Travel Tracker', 'travel-tracker.html', 'checkpoint', ['bestScore']),
+  exercise(
+    'travel-tracker',
+    'Travel Tracker',
+    'travel-tracker.html',
+    'checkpoint',
+    ['bestScore'],
+    'cloud',
+  ),
   exercise(
     'maini-vai-mainies',
     'Maini vai mainies?',

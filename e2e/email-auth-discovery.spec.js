@@ -32,6 +32,7 @@ import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
 import { passiveLabProgress } from '../src/lib/progress/passive-lab.js';
 import { mainiVaiMainiesProgress } from '../src/lib/progress/maini-vai-mainies.js';
 import { dutyDispatcherProgress } from '../src/lib/progress/duty-dispatcher.js';
+import { travelTrackerProgress } from '../src/lib/progress/travel-tracker.js';
 import { decl6DetectiveProgress } from '../src/lib/progress/decl6-detective.js';
 
 const tenantId = '11111111-1111-4111-8111-111111111111';
@@ -490,7 +491,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
   await expect(verbs.getByText('1 of 358')).toBeVisible();
-  await expect(page.locator('#progress-catalogue li')).toHaveCount(6);
+  await expect(page.locator('#progress-catalogue li')).toHaveCount(5);
   expect(
     await page.evaluate(() => [
       localStorage.getItem('llb1:progress:v1:word-quest:guest'),
@@ -1635,4 +1636,75 @@ test('Kas ir manā mājā? restores results in a second browser and starts afres
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#decl6-total-xp')).toHaveText('90');
+});
+
+test('Travel Tracker resumes the next route and score in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}, testInfo) => {
+  const { levels } = JSON.parse(
+    await readFile(new URL('../data/travel-tracker/routes.json', import.meta.url), 'utf8'),
+  );
+  const routes = levels.flatMap((level) => level.routes);
+  const solve = async (target) => {
+    const gap = (await target.locator('#tt-gap').textContent()).trim();
+    await target.locator('#tt-input').fill(routes.find((route) => route.gap === gap).answers[0]);
+    await target.locator('#checkBtn').click();
+  };
+  const score = (target) => target.locator('#tt-score strong');
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'travel-tracker',
+    travelTrackerProgress,
+    [],
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem('llb1:travel-tracker:progress', JSON.stringify({ score: 90 }));
+  });
+  await page.goto('/travel-tracker.html');
+  await expect(score(page)).toHaveText('90');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#tt-sync-status')).toContainText('tavā kontā');
+  await expect(score(page)).toHaveText('0');
+  await page.locator('#tt-start').click();
+  expect(saves).toHaveLength(0);
+
+  await solve(page);
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+  expect(saves.at(-1).data.checkpoint).toMatchObject({ levelIndex: 0, routeIndex: 1 });
+  await page.locator('#tt-next').click();
+  const nextGap = await page.locator('#tt-gap').textContent();
+  await expect(page.locator('#tt-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  const writes = saves.length;
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const other = await device.newPage();
+    await other.goto('/my-progress.html');
+    await other.locator('#site-sign-in').click();
+    const summary = other.getByRole('article', { name: 'Travel Tracker' });
+    await expect(summary.getByText('10', { exact: true })).toBeVisible();
+    await summary.getByRole('link', { name: 'Continue Travel Tracker' }).click();
+    await expect(other.locator('#tt-gap')).toHaveText(nextGap);
+    await expect(score(other)).toHaveText('10');
+    expect(saves).toHaveLength(writes);
+    await solve(other);
+    await expect(score(other)).toHaveText('20');
+    await expect.poll(() => saves.at(-1).data.checkpoint.routeIndex).toBe(2);
+    await other.screenshot({ path: testInfo.outputPath('restored-travel.png') });
+    await other.locator('#tt-restart').click();
+    await expect.poll(() => saves.at(-1).data.score).toBe(0);
+    expect(saves.at(-1).data.bestScore).toBe(20);
+    await expect(other.locator('#tt-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await other.locator('#site-sign-out').click();
+    await expect(other.locator('#tt-input')).toBeDisabled();
+    await expect(score(other)).toHaveText('0');
+  } finally {
+    await device.close();
+  }
+  await page.locator('#site-sign-out').click();
+  await expect(score(page)).toHaveText('90');
 });

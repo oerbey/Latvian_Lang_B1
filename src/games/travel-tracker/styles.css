@@ -710,3 +710,29 @@
     animation: none;
   }
 }
+
+.tt-sync-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.tt-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.tt-sync-dialog:not([open]) {
+  display: none;
+}
+
+.tt-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.travel-tracker-layout[hidden] {
+  display: none !important;
+}

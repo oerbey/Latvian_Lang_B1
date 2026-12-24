@@ -10,10 +10,12 @@
  *   loaders.js — Fetch route data JSON and SVG map.
  *   events.js  — Bind keyboard and button event handlers.
  *   ui.js      — DOM rendering (choices, feedback, score display).
- *   Progress persisted via storage.js with clearable session seed.
+ *   Score, seed and position follow the account.
  */
 import { mustId } from '../../lib/dom.js';
-import { clearGameProgress, readGameProgress, writeGameProgress } from '../../lib/storage.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { travelTrackerProgress } from '../../lib/progress/travel-tracker.js';
+import { readLegacyTravelTracker } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import {
@@ -67,6 +69,8 @@ let overlaySvg = null;
 let viewBox = { width: 800, height: 500 };
 let cityCoords = new Map();
 let animationId = null;
+let progress = travelTrackerProgress.createDefault();
+let saveSnapshot = null;
 
 function setI18nLoading(isLoading) {
   if (!document?.body) return;
@@ -97,53 +101,40 @@ function dispatchTrack(event, meta = {}) {
   window.dispatchEvent(new CustomEvent('llb1:track', { detail }));
 }
 
-function saveProgress(overrides = {}) {
-  const payload = {
-    levelIndex: state.levelIndex,
-    routeIndex: state.routeIndex,
-    score: state.score,
-    streak: state.streak,
-    started: state.started,
+/** Save the score and where to resume; only an answer counts as activity. */
+function saveProgress(position = state) {
+  progress.score = state.score;
+  progress.streak = state.streak;
+  progress.bestScore = Math.max(progress.bestScore, state.score);
+  progress.checkpoint = {
     seed: state.seed,
-    ...overrides,
+    levelIndex: position.levelIndex,
+    routeIndex: position.routeIndex,
   };
-  try {
-    writeGameProgress(GAME_ID, payload);
-  } catch (err) {
-    console.warn('Failed to persist travel tracker progress', err);
-  }
+  saveSnapshot?.(progress);
 }
 
-function clearProgress() {
-  try {
-    clearGameProgress(GAME_ID);
-  } catch (err) {
-    console.warn('Failed to clear travel tracker progress', err);
-  }
+function recordAnswer(correct, position) {
+  progress.attempts = (progress.attempts ?? 0) + 1;
+  progress.correct = (progress.correct ?? 0) + Number(correct);
+  progress.lastPlayedAt = new Date().toISOString();
+  saveProgress(position);
 }
 
-function loadProgress() {
-  try {
-    const data = readGameProgress(GAME_ID, {});
-    if (!data || typeof data !== 'object') return;
-    if (Number.isFinite(data.seed) && data.seed !== state.seed) {
-      return;
-    }
-    const maxLevel = Math.max(0, state.levels.length - 1);
-    if (Number.isInteger(data.levelIndex)) {
-      state.levelIndex = Math.min(maxLevel, Math.max(0, data.levelIndex));
-    }
-    const level = getCurrentLevel(state);
-    const maxRoute = Math.max(0, (level?.routes.length ?? 1) - 1);
-    if (Number.isInteger(data.routeIndex)) {
-      state.routeIndex = Math.min(maxRoute, Math.max(0, data.routeIndex));
-    }
-    if (Number.isInteger(data.score)) state.score = data.score;
-    if (Number.isInteger(data.streak)) state.streak = data.streak;
-    if (typeof data.started === 'boolean') state.started = data.started;
-  } catch (err) {
-    console.warn('Failed to restore travel tracker progress', err);
-  }
+/** Show the saved route, or wait for Start when the account has none. */
+function restore(saved) {
+  progress = saved;
+  const { checkpoint } = saved;
+  ui.cancelAnimation();
+  applySeed(state, checkpoint?.seed ?? readSessionSeed());
+  const levelIndex = Math.min(checkpoint?.levelIndex ?? 0, Math.max(0, state.levels.length - 1));
+  const lastRoute = Math.max(0, (state.levels[levelIndex]?.routes.length ?? 1) - 1);
+  state.levelIndex = levelIndex;
+  state.routeIndex = Math.min(checkpoint?.routeIndex ?? 0, lastRoute);
+  state.score = saved.score;
+  state.streak = saved.streak;
+  state.started = Boolean(checkpoint);
+  presentCurrentRoute();
 }
 
 function resetState() {
@@ -261,14 +252,7 @@ function onCorrect(route) {
     ui.animateBus(from, to, () => {});
   }
   ui.updateControls();
-  const nextPos = computeNextPosition(state);
-  saveProgress({
-    levelIndex: nextPos.levelIndex,
-    routeIndex: nextPos.routeIndex,
-    score: state.score,
-    streak: state.streak,
-    started: state.started,
-  });
+  recordAnswer(true, computeNextPosition(state));
   dispatchTrack('correct', {
     levelId: getCurrentLevel(state)?.id ?? null,
     from: route.from,
@@ -287,18 +271,7 @@ function onWrong(route) {
   }
   ui.updateScoreboard();
   ui.updateControls();
-  if (autoRevealed) {
-    const nextPos = computeNextPosition(state);
-    saveProgress({
-      levelIndex: nextPos.levelIndex,
-      routeIndex: nextPos.routeIndex,
-      score: state.score,
-      streak: state.streak,
-      started: state.started,
-    });
-  } else {
-    saveProgress();
-  }
+  recordAnswer(false, autoRevealed ? computeNextPosition(state) : state);
   dispatchTrack('wrong', {
     levelId: getCurrentLevel(state)?.id ?? null,
     from: route.from,
@@ -347,7 +320,6 @@ function advanceRoute() {
   }
   state.routeCompleted = false;
   state.inputLocked = false;
-  saveProgress();
   presentCurrentRoute();
   if (completedLevel && strings.level_complete) {
     ui.setFeedbackMessage(strings.level_complete);
@@ -371,14 +343,12 @@ function handleStart() {
   }
   presentCurrentRoute();
   ui.updateControls();
-  saveProgress();
 }
 
 function handleRestart() {
   const wasStarted = state.started;
   clearSessionSeed();
   applySeed(state, null);
-  clearProgress();
   state.levelIndex = 0;
   state.routeIndex = 0;
   state.score = 0;
@@ -395,8 +365,14 @@ function handleRestart() {
   ui.updateScoreboard();
   presentCurrentRoute();
   ui.updateControls();
-  saveProgress({ started: state.started });
+  if (wasStarted) saveProgress();
   dispatchTrack('reshuffle', { seed: state.seed, started: wasStarted });
+}
+
+/** Reveal the game without account progress when the data cannot be loaded. */
+function showScreen() {
+  mustId('tt-sync-status').hidden = true;
+  mustId('ttScreen').hidden = false;
 }
 
 async function init() {
@@ -443,16 +419,6 @@ async function init() {
       ...level,
       routes: [...(level.routes ?? [])],
     }));
-    applySeed(state, readSessionSeed());
-    state.levelIndex = 0;
-    state.routeIndex = 0;
-    state.score = 0;
-    state.streak = 0;
-    state.attempts = 0;
-    state.routeCompleted = false;
-    state.started = false;
-    state.inputLocked = true;
-
     const mapData = await loadMap(selectors, MAP_PATH);
     overlaySvg = mapData.overlaySvg;
     viewBox = mapData.viewBox;
@@ -468,13 +434,25 @@ async function init() {
       syncChoiceSelection: ui.syncChoiceSelection,
       updateControls: ui.updateControls,
     });
-    loadProgress();
-    state.inputLocked = !state.started;
-    presentCurrentRoute();
-    ui.updateControls();
-    ui.updateScoreboard();
+    if (!state.originalLevels.length) {
+      restore(progress);
+      showScreen();
+      return;
+    }
+    saveSnapshot = connectExerciseProgress(GAME_ID, {
+      status: mustId('tt-sync-status'),
+      dialog: mustId('tt-sync-dialog'),
+      compare: mustId('tt-sync-compare'),
+      getScreen: () => mustId('ttScreen'),
+      restore,
+      readLegacy: readLegacyTravelTracker,
+      describeConflict: (local, cloud) =>
+        `Šajā pārlūkā ${local.score} p. (rekords ${local.bestScore}) · ` +
+        `Mākonī ${cloud.score} p. (rekords ${cloud.bestScore})`,
+    });
   } catch (err) {
     console.error('Failed to boot Travel Tracker', err);
+    showScreen();
     if (selectors.feedbackMessage) {
       selectors.feedbackMessage.textContent = 'Failed to load Travel Tracker.';
     }

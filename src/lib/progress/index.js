@@ -1,3 +1,4 @@
+import { travelTrackerProgress } from './travel-tracker.js';
 import { decl6DetectiveProgress } from './decl6-detective.js';
 import { dutyDispatcherProgress } from './duty-dispatcher.js';
 import { mainiVaiMainiesProgress } from './maini-vai-mainies.js';
@@ -30,6 +31,7 @@ const adapters = new Map([
   ['maini-vai-mainies', mainiVaiMainiesProgress],
   ['duty-dispatcher', dutyDispatcherProgress],
   ['decl6-detective', decl6DetectiveProgress],
+  ['travel-tracker', travelTrackerProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

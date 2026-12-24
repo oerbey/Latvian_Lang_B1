@@ -34,6 +34,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Travel Tracker now follows the account: score, streak, best score, answer
+  totals and the next route resume on another device, with guest progress kept
+  separate and shown on My Progress.
 - Sync Kas ir manā mājā? XP, best streak, best round score and answer totals.
   Show the results in My Progress. Earlier browser results stay with the guest.
 - Sync Kas jādara kam? XP, streak, answer totals and the unsolved tasks of the

@@ -12,7 +12,8 @@ now use it during gameplay. My Progress shows their summaries and links to all
 registered exercises. Step 8 has connected Darbības Vārdi V2, Form Factory v3,
 Sentence Surgery, Līdzīgo formu treniņš, Nākt ar priedēkļiem, Conjugation Sprint,
 the original Form Factory, Form Factory v2, Endings Builder,
-Passive Voice Builder, Maini vai mainies, Kas jādara kam? and Kas ir manā mājā?.
+Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā? and
+Travel Tracker.
 The production baseline predates these changes.
 
 The agreed experience is one email/password login across exercises and browser
@@ -457,6 +458,14 @@ winning or running out of lives or time, so an abandoned round does not count.
 Answer totals count word-form choices, not room searches. The clock pauses while
 the account is checked. The earlier XP, best streak and activity date move to
 the guest store.
+
+## Step 8 Travel Tracker integration
+
+Travel Tracker saves score, streak, best score, answer totals and where to resume:
+the shuffle seed with the level and route. A solved or revealed route resumes at
+the next one; hint misses on the current route are not kept. Pressing Start alone
+saves nothing. Restarting clears the score and keeps the best score. The earlier
+browser score and position move to the guest store.
 
 ## Verification and release
 

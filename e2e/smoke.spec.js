@@ -805,3 +805,32 @@ test('passive voice builder waits for every choice before scoring', async ({ pag
   await expect(page.locator('#pl-tense-select')).toHaveValue('');
   await expect(page.locator('#pl-item-hint-row')).toBeHidden();
 });
+
+test('travel tracker keeps the bus and route on their cities', async ({ page }) => {
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/travel-tracker.html');
+    await page.locator('#tt-start').click();
+    const gap = () =>
+      page.evaluate(() => {
+        const meta = document.querySelector('#tt-route-meta').textContent;
+        const from = meta.split('• ')[1].split(' →')[0].trim();
+        const city = document.querySelector(`[data-city="${from}"]`).getBoundingClientRect();
+        const bus = document.querySelector('#tt-bus').getBoundingClientRect();
+        const line = document.querySelector('.travel-map__route line');
+        const start = new DOMPoint(line.x1.baseVal.value, line.y1.baseVal.value).matrixTransform(
+          line.getScreenCTM(),
+        );
+        const x = city.x + city.width / 2;
+        const y = city.y + city.height / 2;
+        return Math.max(
+          Math.hypot(bus.x + bus.width / 2 - x, bus.bottom - y),
+          Math.hypot(start.x - x, start.y - y),
+        );
+      });
+    await expect.poll(gap).toBeLessThan(2);
+  }
+});

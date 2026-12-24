@@ -185,10 +185,21 @@
   animation: tt-map-pulse 1050ms ease-out;
 }
 
+/* The map, route line and bus share this box, so their city coordinates line up. */
+.travel-map__stage {
+  position: relative;
+  width: min(100%, calc(clamp(340px, 52vh, 520px) * 1.6));
+  aspect-ratio: 8 / 5;
+}
+
+.travel-map__inner,
 .travel-map__inner svg {
   width: 100%;
-  height: auto;
-  max-height: clamp(340px, 52vh, 520px);
+  height: 100%;
+}
+
+.travel-map__inner svg {
+  display: block;
 }
 
 .travel-map__bus {

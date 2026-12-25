@@ -839,3 +839,10 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 
 - Best results and answer totals follow the account; all 21 exercises are
   connected. Verified on Node 22 with sign-in and cloud responses simulated.
+
+## Dev update preparation
+
+- The intermittent My Progress retry test was the cross-tab sign-in bug fixed
+  in `94c1fce`: 19 of 150 runs failed without that fix, 150 of 150 passed with it.
+- Merged `dev` into the feature branch, keeping the branch's files: `dev` held
+  only older copies of the same work.

@@ -686,6 +686,13 @@ export function initMatchingGame(options) {
     }
   }
 
+  function clearBoard() {
+    state.current = [];
+    els.lvList.replaceChildren();
+    els.trList.replaceChildren();
+    onScoreChange?.({ items: [], score: { ...state.score } });
+  }
+
   function newGame(options = {}) {
     els.help.textContent = '';
     state.score = { right: 0, wrong: 0 };
@@ -696,6 +703,8 @@ export function initMatchingGame(options) {
 
     if (state.lockedConfig.mode === MODE_LOCKED) {
       if (!state.lockedOrder.length) {
+        // No set to show: drop the old cards so they cannot be saved or resumed.
+        clearBoard();
         els.help.textContent = mergedTexts.lockedMissing;
         updateLockedUI();
         return;

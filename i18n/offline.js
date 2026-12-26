@@ -35,6 +35,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       loading: 'Ielādē…',
       saved: 'Saglabāts tavā kontā',
       guestSaved: 'Viesa progress',
+      pendingUploads:
+        'Daļa progresa saglabāta tikai šajā ierīcē. Atver vingrinājumu, lai pabeigtu sinhronizāciju.',
+      pendingUpload: 'Saglabāts šajā ierīcē, gaida sinhronizāciju',
       deviceSaved: 'Konta kopija šajā pārlūkā',
       'not-started': 'Nav sākts',
       'not-connected': 'Progresa uzskaite gaidāma drīzumā',
@@ -300,6 +303,10 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         reauth: 'Pieraksties vēlreiz, lai sinhronizētu progresu.',
         conflict: 'Izvēlies, kuru progresu saglabāt.',
         'storage-error': 'Progress šajā pārlūkā nav pieejams.',
+        guestFallback:
+          'Pierakstīšanos neizdevās pārbaudīt. Atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā, nevis tavā kontā.',
+        recoveryRetry: 'Mēģināt vēlreiz',
+        recoveryStartOver: 'Sākt no jauna',
         'local-conflict': 'Progress mainīts citā cilnē. Pārlādē lapu, lai turpinātu.',
         conflictTitle: 'Kuru progresu saglabāt?',
         keepLocal: 'Saglabāt šī pārlūka progresu',
@@ -565,6 +572,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       loading: 'Loading…',
       saved: 'Saved to your account',
       guestSaved: 'Guest progress',
+      pendingUploads:
+        'Some progress is saved only on this device. Open the exercise to finish syncing.',
+      pendingUpload: 'Saved on this device, waiting to sync',
       deviceSaved: 'Account copy on this browser',
       'not-started': 'Not started',
       'not-connected': 'Progress tracking coming soon',
@@ -829,6 +839,10 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         reauth: 'Sign in again to sync progress.',
         conflict: 'Choose which progress to keep.',
         'storage-error': 'Progress is unavailable in this browser.',
+        guestFallback:
+          'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
+        recoveryRetry: 'Try again',
+        recoveryStartOver: 'Start over',
         'local-conflict': 'Progress changed in another tab. Reload to continue.',
         conflictTitle: 'Which progress should we keep?',
         keepLocal: 'Keep browser progress',
@@ -1095,6 +1109,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       loading: 'Загрузка…',
       saved: 'Сохранено в аккаунте',
       guestSaved: 'Гостевой прогресс',
+      pendingUploads:
+        'Часть прогресса сохранена только на этом устройстве. Откройте упражнение, чтобы завершить синхронизацию.',
+      pendingUpload: 'Сохранено на этом устройстве, ожидает синхронизации',
       deviceSaved: 'Копия данных аккаунта в этом браузере',
       'not-started': 'Не начато',
       'not-connected': 'Отслеживание прогресса появится позже',
@@ -1359,6 +1376,10 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         reauth: 'Войдите снова, чтобы синхронизировать прогресс.',
         conflict: 'Выберите, какой прогресс сохранить.',
         'storage-error': 'Прогресс недоступен в этом браузере.',
+        guestFallback:
+          'Не удалось проверить вход. Ответы сохраняются только в гостевом прогрессе этого браузера, не в вашем аккаунте.',
+        recoveryRetry: 'Повторить',
+        recoveryStartOver: 'Начать заново',
         'local-conflict': 'Прогресс изменился в другой вкладке. Перезагрузите страницу.',
         conflictTitle: 'Какой прогресс сохранить?',
         keepLocal: 'Сохранить прогресс браузера',

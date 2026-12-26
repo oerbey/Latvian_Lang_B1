@@ -44,6 +44,10 @@ const syncMessages = {
   conflict: 'Choose which progress to keep.',
   'storage-error': 'Progress is unavailable in this browser.',
   'local-conflict': 'Progress changed in another tab. Reload to continue.',
+  guestFallback:
+    'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
+  recoveryRetry: 'Try again',
+  recoveryStartOver: 'Start over',
 };
 
 (() => {
@@ -202,7 +206,6 @@ const syncMessages = {
       compare: id('cs-sync-comparison'),
       getScreen: () => stage,
       readLegacy: readLegacyConjugationSprint,
-      beforeCheck: reset,
       restore(data) {
         progress = data ?? conjugationSprintProgress.createDefault();
         tenseMode = progress.tenseMode;
@@ -461,7 +464,16 @@ const syncMessages = {
     }
     updateHUD();
 
+    scheduleAdvance();
+  }
+
+  function scheduleAdvance() {
     advanceTimerId = window.setTimeout(() => {
+      // Hold the round while the account is being checked; an owner change resets it instead.
+      if (!canPlay()) {
+        scheduleAdvance();
+        return;
+      }
       advanceTimerId = null;
       if (answeredRounds >= MAX_ROUNDS) {
         finish();

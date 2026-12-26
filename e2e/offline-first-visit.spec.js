@@ -1,0 +1,37 @@
+import { expect, test } from '@playwright/test';
+import { EXERCISES } from '../src/lib/exercise-registry.js';
+
+test.use({ serviceWorkers: 'allow' });
+
+test('every exercise opens offline after visiting only Home', async ({ page, context }) => {
+  test.setTimeout(120_000);
+  await page.goto('/index.html');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller)
+      await new Promise((resolve) =>
+        navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }),
+      );
+  });
+  await context.setOffline(true);
+
+  const problems = [];
+  for (const { href } of EXERCISES) {
+    const other = await context.newPage();
+    other.on('pageerror', (error) => problems.push(`${href}: ${error.message}`));
+    other.on('requestfailed', (request) => {
+      const url = new URL(request.url());
+      if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') {
+        // Preview pictures are large and decorative, so they stay network-only.
+        if (!/^\/(api|assets\/previews)\//.test(url.pathname))
+          problems.push(`${href}: ${url.pathname}`);
+      }
+    });
+    await other.goto(`/${href}`);
+    const status = other.locator('[id$="sync-status"], [id$="SyncStatus"]').first();
+    await expect(status, href).toBeAttached();
+    await expect(status, href).not.toHaveText(/Ielādē|Checking|Loading|Pārbauda/);
+    await other.close();
+  }
+  expect(problems).toEqual([]);
+});

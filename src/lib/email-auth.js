@@ -2,6 +2,9 @@ import { loadAuthSdk } from './auth-sdk.js';
 import { rememberAuthReturn } from './auth-return.js';
 
 const SIGNED_IN_KEY = 'llb1:auth:signed-in';
+// Remembers only that this browser holds an account, so an outage can be reported honestly
+// even when the SDK cannot start. It carries no identity.
+const ACCOUNT_KEY = 'llb1:auth:has-account';
 
 /**
  * Tell other tabs about a finished login through storage, not BroadcastChannel. A tab receives
@@ -29,6 +32,7 @@ export function createEmailAuth({
   returnStorage = () => window.sessionStorage,
   channel = () => (window.BroadcastChannel ? new window.BroadcastChannel('llb1:auth') : null),
   signInSignal = storageSignInSignal,
+  accountStorage = () => window.localStorage,
 } = {}) {
   let initialization;
   let client;
@@ -43,10 +47,26 @@ export function createEmailAuth({
   let signInEvents;
   let unsubscribeSignIn;
   let callbackId;
+  let verificationFailed = false;
 
-  function invalidate(reason) {
-    generation++;
-    session = null;
+  function rememberAccount(present) {
+    try {
+      if (present) accountStorage().setItem(ACCOUNT_KEY, '1');
+      else accountStorage().removeItem(ACCOUNT_KEY);
+    } catch {
+      // Blocked storage only loses the outage warning.
+    }
+  }
+
+  function hasRememberedAccount() {
+    try {
+      return accountStorage().getItem(ACCOUNT_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function notify(reason) {
     for (const listener of listeners) {
       try {
         listener({ reason });
@@ -54,6 +74,29 @@ export function createEmailAuth({
         // A view failure must never prevent logout or other views from invalidating.
       }
     }
+  }
+
+  function invalidate(reason) {
+    generation++;
+    session = null;
+    if (reason === 'signed-out') rememberAccount(false);
+    notify(reason);
+  }
+
+  /** Every view rechecks once when verification works again, even for an unchanged account. */
+  function verified(result) {
+    rememberAccount(result.status === 'authenticated');
+    if (verificationFailed) {
+      verificationFailed = false;
+      notify('verified');
+    }
+    return result;
+  }
+
+  function unverified(status, hasAccount) {
+    verificationFailed = true;
+    const user = currentSessionUser();
+    return !user && hasAccount ? { status, user, unverified: true } : { status, user };
   }
 
   function refreshClient(reason) {
@@ -225,7 +268,7 @@ export function createEmailAuth({
       const account = client.getActiveAccount();
       if (!account) {
         session = null;
-        return { status: 'anonymous', user: null };
+        return verified({ status: 'anonymous', user: null });
       }
       const token = await tokenFor(account, epoch);
       const response = await fetchImpl('/api/authSession', {
@@ -237,11 +280,7 @@ export function createEmailAuth({
         client.getActiveAccount()?.homeAccountId !== account.homeAccountId
       )
         return { status: 'anonymous', user: null };
-      if (!response.ok)
-        return {
-          status: response.status === 401 ? 'reauth' : 'unavailable',
-          user: currentSessionUser(),
-        };
+      if (!response.ok) return unverified(response.status === 401 ? 'reauth' : 'unavailable', true);
       const payload = await response.json();
       if (
         epoch !== generation ||
@@ -251,13 +290,13 @@ export function createEmailAuth({
       if (!/^extid:[a-f0-9]{64}$/.test(payload?.userId || '')) throw new Error('Invalid session');
       const user = { userId: payload.userId };
       session = { account, user };
-      return { status: 'authenticated', user };
+      return verified({ status: 'authenticated', user });
     } catch (error) {
       if (epoch !== generation) return { status: 'anonymous', user: null };
-      return {
-        status: isInteractionRequired(error) ? 'reauth' : 'unavailable',
-        user: currentSessionUser(),
-      };
+      return unverified(
+        isInteractionRequired(error) ? 'reauth' : 'unavailable',
+        client ? Boolean(client.getActiveAccount()) : hasRememberedAccount(),
+      );
     }
   }
 

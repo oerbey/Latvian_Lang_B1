@@ -1,5 +1,7 @@
 import { getCurrentUser, onAuthChange } from './email-auth.js';
 import { createProgressSync } from './progress-sync.js';
+import { createRecoveryControls } from './progress-recovery.js';
+import { getProgressAdapter } from './progress/index.js';
 
 const syncMessages = {
   local: 'Viesa progress tiek saglabāts šajā pārlūkā.',
@@ -15,6 +17,9 @@ const syncMessages = {
   conflict: 'Izvēlies, kuru progresu saglabāt.',
   'storage-error': 'Progress šajā pārlūkā nav pieejams.',
   'local-conflict': 'Progress mainīts citā cilnē. Pārlādē lapu, lai turpinātu.',
+  guestFallback:
+    'Pierakstīšanos neizdevās pārbaudīt. Atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā, nevis tavā kontā.',
+  unsaved: 'Progress netiek saglabāts, jo pārlūka krātuve nav pieejama.',
 };
 
 /** Connect a game screen and conflict dialog to its scoped progress store. */
@@ -37,6 +42,23 @@ export function connectExerciseProgress(
   let authStatus = 'anonymous';
   let generation = 0;
   let saving = false;
+  let unverified = false;
+  let unsaved = false;
+  const recovery = createRecoveryControls(status, {
+    retry: () => void sync.retry(),
+    startOver() {
+      if (sync.discardUnreadable()) return;
+      // Storage itself is blocked: play without saving rather than hide the exercise.
+      unsaved = true;
+      recovery.hide();
+      status.textContent = translate('unsaved', syncMessages.unsaved);
+      restore(getProgressAdapter(gameId).createDefault());
+      const screen = getScreen();
+      screen.hidden = false;
+      screen.inert = false;
+    },
+    translate,
+  });
 
   function setChecking() {
     checking = true;
@@ -49,10 +71,12 @@ export function connectExerciseProgress(
   const sync = createProgressSync(gameId, {
     onChange(view) {
       if (checking) return;
-      const syncStatus =
+      let syncStatus =
         ['offline', 'local'].includes(view.status) && ['unavailable', 'reauth'].includes(authStatus)
           ? authStatus
           : view.status;
+      if (view.userId === null && view.status === 'local' && unverified)
+        syncStatus = 'guestFallback';
       status.textContent = translate(syncStatus, syncMessages[syncStatus]);
       if (syncStatus === 'reauth' && authStatus === 'authenticated')
         window.dispatchEvent(new Event('llb1:auth-required'));
@@ -60,6 +84,21 @@ export function connectExerciseProgress(
         getScreen().hidden = true;
         return;
       }
+      if (view.data === null) {
+        // Reconnecting must not hide an exercise the learner chose to play without saving.
+        if (unsaved) {
+          status.textContent = translate('unsaved', syncMessages.unsaved);
+          getScreen().hidden = false;
+          return;
+        }
+        // The record could not be read; there is nothing safe to restore from.
+        getScreen().hidden = true;
+        applied = undefined;
+        recovery.show();
+        return;
+      }
+      recovery.hide();
+      unsaved = false;
       const data = JSON.stringify(view.data);
       if (!saving && (applied?.owner !== view.userId || applied?.data !== data)) {
         restore(view.data);
@@ -82,6 +121,7 @@ export function connectExerciseProgress(
     const auth = await getCurrentUser();
     if (epoch !== generation) return;
     authStatus = auth.status;
+    unverified = Boolean(auth.unverified);
     checking = false;
     await sync.setSession(auth.user?.userId ?? null, {
       online: auth.status === 'authenticated' && navigator.onLine,
@@ -99,6 +139,7 @@ export function connectExerciseProgress(
       generation++;
       checking = false;
       authStatus = 'anonymous';
+      unverified = false;
       void sync.setSession(null, { online: false });
     } else if (reason === 'signing-in') {
       generation++;

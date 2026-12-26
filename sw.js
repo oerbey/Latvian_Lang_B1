@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v57';
+const CACHE_VERSION = 'v58';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -35,6 +35,50 @@ const CORE_ASSETS = [
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/logo.svg',
+  './assets/img/passive-lab/lab.svg',
+  './assets/img/travel-tracker/bus.svg',
+  './assets/icons/duotone-light/book.svg',
+  './assets/icons/duotone-light/bulb.svg',
+  './assets/icons/duotone-light/check.svg',
+  './assets/icons/duotone-light/close.svg',
+  './assets/icons/duotone-light/gamepad.svg',
+  './assets/icons/duotone-light/globe.svg',
+  './assets/icons/duotone-light/headphones.svg',
+  './assets/icons/duotone-light/heart.svg',
+  './assets/icons/duotone-light/home.svg',
+  './assets/icons/duotone-light/info.svg',
+  './assets/icons/duotone-light/map.svg',
+  './assets/icons/duotone-light/microphone.svg',
+  './assets/icons/duotone-light/moon.svg',
+  './assets/icons/duotone-light/mute.svg',
+  './assets/icons/duotone-light/pause.svg',
+  './assets/icons/duotone-light/pencil.svg',
+  './assets/icons/duotone-light/play.svg',
+  './assets/icons/duotone-light/refresh.svg',
+  './assets/icons/duotone-light/search.svg',
+  './assets/icons/duotone-light/settings.svg',
+  './assets/icons/duotone-light/speaker.svg',
+  './assets/icons/duotone-light/star.svg',
+  './assets/icons/duotone-light/stats.svg',
+  './assets/icons/duotone-light/stop.svg',
+  './assets/icons/duotone-light/sun.svg',
+  './assets/icons/duotone-light/trophy.svg',
+  './assets/icons/duotone-light/undo.svg',
+  './assets/icons/duotone-light/user.svg',
+  './assets/img/duty-dispatcher/office.svg',
+  './assets/img/duty-dispatcher/role-child.svg',
+  './assets/img/duty-dispatcher/role-customer.svg',
+  './assets/img/duty-dispatcher/role-doctor.svg',
+  './assets/img/duty-dispatcher/role-manager.svg',
+  './assets/img/duty-dispatcher/role-parent.svg',
+  './assets/img/duty-dispatcher/role-student.svg',
+  './assets/img/duty-dispatcher/role-teacher.svg',
+  './assets/img/duty-dispatcher/role-user.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-happy.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-neutral.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-thinking.svg',
+  './assets/img/travel-tracker/latvia.svg',
   './src/lib/aria.js',
   './src/lib/constants.js',
   './src/lib/dom.js',
@@ -70,6 +114,35 @@ const CORE_ASSETS = [
   './src/lib/progress/character-traits-expansion.js',
   './src/lib/progress/character-traits.js',
   './src/lib/progress/week1.js',
+  './data/endings-builder/offline.js',
+  './data/week1.offline.js',
+  './scripts/homepage.js',
+  './scripts/nav-config.js',
+  './scripts/nav.js',
+  './src/games/decl6-detective/data.js',
+  './src/games/decl6-detective/styles.css',
+  './src/games/duty-dispatcher/data.js',
+  './src/games/duty-dispatcher/handlers.js',
+  './src/games/duty-dispatcher/styles.css',
+  './src/games/duty-dispatcher/ui.js',
+  './src/games/endings-builder/data.js',
+  './src/games/endings-builder/dnd.js',
+  './src/games/endings-builder/endings-resolver.js',
+  './src/games/endings-builder/game-shell.js',
+  './src/games/endings-builder/handlers.js',
+  './src/games/endings-builder/norm.js',
+  './src/games/endings-builder/rounds.js',
+  './src/games/endings-builder/styles.css',
+  './src/games/endings-builder/ui.js',
+  './src/games/maini-vai-mainies/styles.css',
+  './src/games/passive-lab/data.js',
+  './src/games/passive-lab/i18n.js',
+  './src/games/passive-lab/styles.css',
+  './src/games/passive-lab/ui.js',
+  './src/games/travel-tracker/styles.css',
+  './src/lib/game-base.js',
+  './src/lib/icon.js',
+  './src/lib/progress-recovery.js',
   './src/lib/progress/english-latvian-arcade.js',
   './src/lib/status.js',
   './src/lib/clickables.js',
@@ -352,9 +425,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // --- Strategy 3: Static assets — cache-first ---
+  // SVG maps are fetched as text, so they carry no request destination.
   if (
     url.origin === self.location.origin &&
-    ['script', 'style', 'image', 'font'].includes(request.destination)
+    (['script', 'style', 'image', 'font'].includes(request.destination) ||
+      url.pathname.endsWith('.svg'))
   ) {
     event.respondWith(
       caches.match(request).then((cached) => {

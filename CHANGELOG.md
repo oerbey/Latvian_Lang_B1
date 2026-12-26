@@ -21,6 +21,17 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- A sign-in that recovers is now picked up by the exercises as well as the header. While an account cannot be verified, exercises warn that answers are saved only as guest progress.
+- My Progress no longer reports answers as saved while they still wait to upload.
+- An older cloud response can no longer silently replace a newer saved result.
+- A damaged or blocked browser save no longer stops an exercise from opening; the unreadable record is kept unless the learner chooses to start over.
+- Resetting a locked matching set clears the old cards.
+- Reconnecting no longer restarts an active Conjugation Sprint.
+- Exercises open offline after a visit to the home page alone.
+- Older Word Quest saves now appear on My Progress.
+
+### Fixed
+
 - Save a new word set, set size change, reset or mistake priority in Darbības
   Vārdi as soon as it is made, not only after the next answer.
 - Restore the blocked Bootstrap script on Rakstura īpašības — pāri (a mistyped

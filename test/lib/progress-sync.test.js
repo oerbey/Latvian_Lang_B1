@@ -288,3 +288,65 @@ test('corrupt local data stays intact and failed persistence cannot schedule a c
   assert.equal(blocked.view().status, 'storage-error');
   assert.equal(blocked.view().pending, false);
 });
+
+for (const [label, remoteXp] of [
+  ['different', 50],
+  ['identical', 80],
+]) {
+  test(`an older cloud revision with ${label} data is retried, then left to the learner`, async (t) => {
+    let reads = 0;
+    const { sync, until, values } = setup(t, {
+      retryDelays: [0, 0],
+      load: async () => {
+        reads += 1;
+        return loaded(remoteXp, 4);
+      },
+    });
+    const key = `llb1:progress:v1:word-quest:${owner}`;
+    values.set(key, JSON.stringify({ data: snapshot(80), revision: 5, pending: false }));
+    void sync.setSession(owner);
+    const view = await until('conflict');
+    assert.equal(reads, 3);
+    assert.equal(view.data.xp, 80);
+    assert.equal(JSON.parse(values.get(key)).revision, 5);
+  });
+}
+
+test('a stale read followed by a current one keeps the acknowledged save', async (t) => {
+  const reads = [loaded(50, 4), loaded(80, 5)];
+  const { sync, until, values } = setup(t, { retryDelays: [0], load: async () => reads.shift() });
+  const key = `llb1:progress:v1:word-quest:${owner}`;
+  values.set(key, JSON.stringify({ data: snapshot(80), revision: 5, pending: false }));
+  void sync.setSession(owner);
+  const view = await until('saved');
+  assert.equal(view.data.xp, 80);
+  assert.equal(reads.length, 0);
+});
+
+test('an unreadable record is kept aside only when the learner starts over', async (t) => {
+  const { sync, values } = setup(t);
+  const key = 'llb1:progress:v1:word-quest:guest';
+  values.set(key, '{oops');
+  const removable = { removeItem: (name) => values.delete(name) };
+  await sync.setSession(null);
+  assert.equal(sync.view().status, 'storage-error');
+  assert.equal(sync.view().data, null);
+  assert.equal(sync.saveLocal(snapshot(1)), false);
+  assert.equal(values.get(key), '{oops');
+  // Without a way to remove the record, nothing changes.
+  assert.equal(sync.discardUnreadable(), false);
+  assert.equal(values.get(key), '{oops');
+
+  const fixed = createProgressSync(gameId, {
+    storage: {
+      getItem: (name) => values.get(name) ?? null,
+      setItem: (name, value) => values.set(name, value),
+      ...removable,
+    },
+  });
+  t.after(fixed.dispose);
+  await fixed.setSession(null);
+  assert.equal(fixed.discardUnreadable(), true);
+  assert.equal(values.get(`${key}:damaged`), '{oops');
+  assert.equal(fixed.view().status, 'local');
+});

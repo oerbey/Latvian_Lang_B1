@@ -218,3 +218,11 @@ test('answer totals never overflow into an inaccurate or infinite summary', () =
   assert.equal(wordQuest.summarize(legacy).attempts, null);
   assert.equal(wordQuest.summarize(legacy).accuracy, null);
 });
+
+test('a version 0 Word Quest save can be summarized without inventing counters', async () => {
+  const { wordQuestProgress } = await import('../../../src/lib/progress/word-quest.js');
+  const summary = wordQuestProgress.summarize({ schemaVersion: 0, xp: 12 });
+  assert.equal(summary.xp, 12);
+  assert.equal(summary.attempts, null);
+  assert.throws(() => wordQuestProgress.summarize({ schemaVersion: 2 }));
+});

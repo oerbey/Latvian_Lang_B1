@@ -30,11 +30,12 @@ container. No database mutations were performed by the agent.
 
 ## Application flow
 
-Current source adds undeployed platform login/progress Steps 1–6. Production remains the
-accepted October 16 release above. See the
-[platform checkpoints](platform-progress-plan.md) for implementation and test
-status. Word Quest and original Darbības Vārdi now save from gameplay. The new summary endpoint derives
-account metrics without exposing raw learning state.
+Production remains the accepted October 16 release above, which syncs Word Quest
+only. Dev has the platform login/progress work: all 21 exercises save from gameplay
+under one shared sign-in, and a summary endpoint derives account metrics without
+exposing raw learning state. See the
+[platform checkpoints](platform-progress-plan.md) for implementation, test and
+acceptance status.
 
 - Sign in / Create account launches the hosted email/password flow with the
   existing Dev SPA/API registrations and delegated scope. Credentials remain
@@ -98,8 +99,8 @@ app account. Enable the `login_hint` optional **ID** claim in Token configuratio
 for the Dev SPA (and the separate production SPA during setup). Sign in again to
 obtain the new claim. Email addresses are never substituted for this hint. If the
 claim is absent, provider logout retains its account picker; local logout still
-clears the session. The deployed baseline uses service worker v30; current source
-stages v34 with the shared login/progress modules and My Progress entry page.
+clears the session. Production uses service worker v30; current source uses v58,
+which caches every exercise with its modules, styles and data for offline use.
 See [Microsoft's promptless logout guidance](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/logout#promptless-logout).
 
 Guest play works offline after assets are cached, including refresh and visited
@@ -107,7 +108,11 @@ battle data. If authentication/configuration cannot be verified on a reload,
 the page opens the separate guest namespace; account-local snapshots remain
 stored and become available when that account can be verified again. An existing
 signed-in page can continue locally through an outage; cloud writes resume only
-after its session/cloud revision have been checked.
+after its session/cloud revision have been checked. While an account cannot be
+verified, exercises say that answers are saved only as guest progress; when
+verification recovers they switch to the account without moving guest data into it.
+If the cloud returns an older revision than this browser has already saved, the
+read is retried and then offered to the learner as a conflict.
 
 ## Dev acceptance after merge
 

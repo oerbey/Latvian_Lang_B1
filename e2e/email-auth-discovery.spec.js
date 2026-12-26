@@ -1777,7 +1777,11 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
   } finally {
     await device.close();
   }
-  await page.locator('#site-sign-out').click();
+  await Promise.all([
+    page.waitForURL('**/auth-probe.html', { waitUntil: 'commit' }),
+    page.locator('#site-sign-out').click(),
+  ]);
+  await page.waitForURL('**/rakstura-ipasibas-match.html');
   await expect(page.locator('#traits-sync-status')).toContainText('Viesa');
   expect(
     await page.evaluate(
@@ -2012,5 +2016,154 @@ test('Word Catcher keeps best results across browsers and starts afresh', async 
   } finally {
     await device.close();
   }
+  expect(errors).toEqual([]);
+});
+
+test('a sign-in that recovers on focus moves the exercise to the account', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+
+  let down = true;
+  await context.route('**/api/authSession', (route) =>
+    down
+      ? route.fulfill({ status: 503, json: {} })
+      : route.fulfill({ json: { userId: `extid:${'a'.repeat(64)}` } }),
+  );
+  await page.reload();
+  await expect(page.locator('#cs-sync-status')).toContainText('not to your account');
+  down = false;
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  // "not to your account" also contains that phrase, so match the whole signed-in message.
+  await expect(page.locator('#cs-sync-status')).toHaveText(
+    /^Progress (saved|will be saved) to your account\.$/,
+  );
+  await expect(page.locator('#choices button').first()).toBeEnabled();
+
+  const { prompt } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+});
+
+test('My Progress shows an answer still waiting to upload, then syncs it', async ({
+  page,
+  context,
+}, testInfo) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+  const { prompt } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
+  // Leave before the delayed upload fires.
+  await page.goto('/my-progress.html');
+  expect(saves).toHaveLength(0);
+  const card = page.getByRole('article', { name: 'Conjugation Sprint' });
+  await expect(card.getByText('Saved on this device, waiting to sync')).toBeVisible();
+  await expect(page.locator('#progress-notice')).toContainText('finish syncing');
+  await page.screenshot({ path: testInfo.outputPath('pending-upload.png') });
+  await card.getByRole('link').click();
+  await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
+});
+
+test('reconnecting keeps the active Conjugation Sprint round', async ({ page, context }) => {
+  const { connectDevice } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  for (const pace of ['untimed', 'timed']) {
+    await page.goto('/conjugation-sprint.html');
+    await page.locator('#paceMode').selectOption(pace);
+    if (pace === 'timed') await page.locator('#startTimed').click();
+    const { prompt } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+    await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
+    await expect(page.locator('#round')).toHaveText('round 2/20');
+    const score = await page.locator('#score').textContent();
+    await context.setOffline(true);
+    await context.setOffline(false);
+    await expect(page.locator('#cs-sync-status')).toContainText('this browser');
+    await expect(page.locator('#round')).toHaveText('round 2/20');
+    await expect(page.locator('#score')).toHaveText(score);
+  }
+});
+
+test('a damaged save keeps the exercise usable after an explicit fresh start', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice } = exerciseProgressFixture('duty-dispatcher', null, undefined);
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    if (!sessionStorage.getItem('damaged-once')) {
+      sessionStorage.setItem('damaged-once', '1');
+      localStorage.setItem('llb1:progress:v1:duty-dispatcher:guest', '{oops');
+    }
+  });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/duty-dispatcher.html');
+  await expect(page.locator('[data-progress-recovery]')).toBeVisible();
+  await page.getByRole('button', { name: 'Mēģināt vēlreiz' }).click();
+  await expect(page.locator('[data-progress-recovery]')).toBeVisible();
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('[data-progress-recovery]')).toHaveCount(0);
+  await expect(page.locator('#ddStart')).toBeEnabled();
+  expect(
+    await page.evaluate(() =>
+      localStorage.getItem('llb1:progress:v1:duty-dispatcher:guest:damaged'),
+    ),
+  ).toBe('{oops');
+  expect(errors).toEqual([]);
+});
+
+test('blocked browser storage offers to continue without saving', async ({ page, context }) => {
+  const { connectDevice } = exerciseProgressFixture('duty-dispatcher', null, undefined);
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    const read = Storage.prototype.getItem;
+    Storage.prototype.getItem = function getItem(key) {
+      if (key.startsWith('llb1:progress:v1:duty-dispatcher')) throw new Error('blocked');
+      return read.call(this, key);
+    };
+  });
+  await page.goto('/duty-dispatcher.html');
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('#dd-sync-status')).toContainText('netiek saglabāts');
+  await expect(page.locator('#ddStart')).toBeEnabled();
+});
+
+test('resetting a locked trait set clears the board so a new size can be saved', async ({
+  page,
+}) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('dialog', (dialog) => dialog.accept());
+  await page.goto('/rakstura-ipasibas-match.html');
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
+  await page.locator('label[for="mode-locked-set"]').click();
+  await page.locator('#btn-new-mix').click();
+  await page.locator('#btn-reset-locked').click();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(0);
+  await page.locator('#count-select').selectOption('6');
+  await page.reload();
+  await expect(page.locator('#count-select')).toHaveValue('6');
+  // A fresh set of the chosen size is dealt; the ten cleared cards do not come back.
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(6);
   expect(errors).toEqual([]);
 });

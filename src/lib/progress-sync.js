@@ -126,6 +126,20 @@ export function createProgressSync(
     const current = operation.scope;
     const local = current.record;
     const matches = sameData(local.data, remote.data);
+    const behind =
+      local.revision > 0 && remote.revision < local.revision && (remote.revision > 0 || matches);
+    if (behind) {
+      // Usually a stale read, so ask again before asking the learner which copy to keep.
+      operation.ready = false;
+      if (operation.retries < retryDelays.length) {
+        publish(current, 'retrying');
+        schedule(operation, reconcile, retryDelays[operation.retries++]);
+      } else {
+        current.conflict = { data: remote.data, revision: remote.revision, id: ++conflictId };
+        publish(current, 'conflict');
+      }
+      return;
+    }
     if (
       (local.pending || (remote.revision === 0 && local.revision > 0)) &&
       !matches &&
@@ -315,9 +329,27 @@ export function createProgressSync(
     return true;
   }
 
+  /** Explicit choice for a record that cannot be read: keep a copy and start over. */
+  function discardUnreadable() {
+    if (!scope || scope.record || scope.status !== 'storage-error') return false;
+    try {
+      openProgressStore(
+        gameId,
+        scope.userId,
+        storage ?? globalThis.localStorage,
+        adapter,
+      ).quarantine();
+    } catch {
+      return false;
+    }
+    void setSession(scope.userId);
+    return true;
+  }
+
   return {
     view,
     setSession,
+    discardUnreadable,
     saveLocal,
     resolveConflict,
     reset: () => saveLocal(adapter.createDefault()),

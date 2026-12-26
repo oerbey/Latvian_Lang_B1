@@ -846,3 +846,12 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
   in `94c1fce`: 19 of 150 runs failed without that fix, 150 of 150 passed with it.
 - Merged `dev` into the feature branch, keeping the branch's files: `dev` held
   only older copies of the same work.
+
+## Dev review fixes
+
+- Fixed all eight findings from the Dev review and the logout test race, each with a unit or
+  browser test. See CHANGELOG `Unreleased`.
+- A page that cannot verify a known account warns that answers go to guest progress; it does not
+  block play.
+- Preview pictures on related-exercise cards are not cached for offline use (about 3.6 MB).
+- Not yet on Dev or production.

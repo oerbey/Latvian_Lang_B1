@@ -417,3 +417,37 @@ test('a signed-out tab does not look up an account that another tab is still wri
   getClient().eventCallback({ eventType: 'account' });
   assert.equal(lookups, 0);
 });
+
+test('a failed verification is reported, and recovery notifies views exactly once', async () => {
+  let down = true;
+  const stored = new Map();
+  const { auth } = fixture({
+    accountStorage: () => ({
+      getItem: (key) => stored.get(key) ?? null,
+      setItem: (key, value) => stored.set(key, value),
+      removeItem: (key) => stored.delete(key),
+    }),
+    fetchImpl: async (url) => {
+      if (url.endsWith('Config'))
+        return Response.json({
+          redirectPath: '/auth-probe.html',
+          authority: 'https://test.ciamlogin.com/',
+          clientId: 'app',
+          scope: 'api://api/progress.access',
+          knownAuthorities: ['test.ciamlogin.com'],
+        });
+      return down ? new Response('{}', { status: 503 }) : Response.json({ userId: owner });
+    },
+  });
+  const reasons = [];
+  auth.onAuthChange(({ reason }) => reasons.push(reason));
+  assert.deepEqual(await auth.getCurrentUser(), {
+    status: 'unavailable',
+    user: null,
+    unverified: true,
+  });
+  down = false;
+  assert.equal((await auth.getCurrentUser()).status, 'authenticated');
+  await auth.getCurrentUser();
+  assert.deepEqual(reasons, ['verified']);
+});

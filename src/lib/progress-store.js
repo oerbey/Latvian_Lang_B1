@@ -17,9 +17,18 @@ export function openProgressStore(gameId, userId, storage, adapter, readLegacy) 
     return null;
   }
 
+  /** Move an unreadable record aside so a fresh one can be written; nothing is destroyed. */
+  function quarantine() {
+    const damaged = storage.getItem(key);
+    if (damaged === null) return;
+    storage.setItem(`${key}:damaged`, damaged);
+    storage.removeItem(key);
+  }
+
   return {
     isCurrent,
     write,
+    quarantine,
     read({ migrateLegacy = true } = {}) {
       raw = storage.getItem(key);
       if (raw === null) {

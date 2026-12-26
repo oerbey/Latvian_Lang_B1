@@ -407,11 +407,40 @@ async function refresh() {
   const entries = new Map(result.exercises.map((entry) => [entry.gameId, entry]));
   if (
     tracked.some((exercise) => !['saved', 'not-started'].includes(entries.get(exercise.id)?.status))
-  )
+  ) {
+    // Pending records replace the cloud figures before the gaps are filled from this browser.
+    for (const exercise of tracked)
+      if (hasPending(exercise, verifiedOwner)) entries.delete(exercise.id);
     return showDevice('partial', verifiedOwner, signal, entries);
+  }
 
-  view = { status: 'account', entries };
+  showAccount(verifiedOwner, entries);
+}
+
+/** A cloud summary cannot know about answers this browser has not uploaded yet. */
+async function showAccount(owner, entries) {
+  const signal = request.signal;
+  let waiting = false;
+  await Promise.all(
+    tracked.map(async (exercise) => {
+      if (!hasPending(exercise, owner)) return;
+      waiting = true;
+      const entry = await deviceEntry(exercise, owner);
+      entries.set(exercise.id, { ...entry, status: 'saved', source: 'pendingUpload' });
+    }),
+  );
+  if (signal.aborted) return;
+  view = { status: waiting ? 'pendingUploads' : 'account', entries };
   render();
+}
+
+function hasPending(exercise, owner) {
+  try {
+    const { adapter } = localAdapters[exercise.id];
+    return openProgressStore(exercise.id, owner, window.localStorage, adapter).read().pending;
+  } catch {
+    return false;
+  }
 }
 
 language.addEventListener('change', renderLanguage);
@@ -439,12 +468,11 @@ window.addEventListener('pageshow', (event) => {
   }
 });
 window.addEventListener('storage', (event) => {
-  if (
-    event.key?.startsWith('llb1:progress:v1:') &&
-    event.key.endsWith(':guest') &&
-    (view.status === 'guest' || view.status === 'offlineGuest')
-  )
-    void refresh();
+  if (!event.key?.startsWith('llb1:progress:v1:')) return;
+  const guestView = view.status === 'guest' || view.status === 'offlineGuest';
+  // Another tab finishing an upload changes what is still waiting.
+  const uploading = view.status === 'pendingUploads' && event.key.endsWith(`:${verifiedOwner}`);
+  if ((guestView && event.key.endsWith(':guest')) || uploading) void refresh();
 });
 
 renderLanguage();

@@ -1,5 +1,6 @@
 import { getCurrentUser, onAuthChange } from '../../lib/email-auth.js';
 import { createProgressSync } from '../../lib/progress-sync.js';
+import { createRecoveryControls } from '../../lib/progress-recovery.js';
 import { darbibasVardsProgress as adapter } from '../../lib/progress/darbibas-vards.js';
 import { readLegacyMatchingProgress } from './legacy-progress.js';
 
@@ -17,6 +18,8 @@ const statuses = {
   unavailable: 'Cloud progress is unavailable. Progress is saved on this device.',
   'storage-error': 'Progress could not be saved or loaded on this device.',
   'local-conflict': 'Progress changed in another tab. Reload to continue.',
+  guestFallback:
+    'Sign-in could not be checked. Progress is saved only as a guest on this device, not to your account.',
 };
 
 function describe(summary) {
@@ -42,6 +45,12 @@ export function createMatchingAccountProgress() {
   let checkingAuth = true;
   let authStatus = 'anonymous';
   let savingLocally = false;
+  let unverified = false;
+  const recovery = createRecoveryControls(status, {
+    retry: () => void sync.retry(),
+    startOver: () => void sync.discardUnreadable(),
+    translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
+  });
 
   const sync = createProgressSync('darbibas-vards', {
     onChange(view) {
@@ -66,7 +75,16 @@ export function createMatchingAccountProgress() {
       view.status === 'offline' && ['reauth', 'unavailable'].includes(authStatus)
         ? authStatus
         : view.status;
-    status.textContent = checkingAuth ? 'Checking sign-in…' : statuses[displayStatus];
+    status.textContent = checkingAuth
+      ? 'Checking sign-in…'
+      : unverified && view.userId === null && view.status === 'local'
+        ? statuses.guestFallback
+        : statuses[displayStatus];
+    if (!checkingAuth && view.status === 'storage-error' && view.data === null) {
+      recovery.show();
+      return;
+    }
+    recovery.hide();
     if (displayStatus === 'reauth' && authStatus === 'authenticated') {
       window.dispatchEvent(new Event('llb1:auth-required'));
     }
@@ -103,6 +121,7 @@ export function createMatchingAccountProgress() {
     const auth = await getCurrentUser();
     if (generation !== authGeneration) return;
     authStatus = auth.status;
+    unverified = Boolean(auth.unverified);
     checkingAuth = false;
     await sync.setSession(auth.user?.userId ?? null, {
       online: auth.status === 'authenticated' && navigator.onLine,
@@ -117,13 +136,14 @@ export function createMatchingAccountProgress() {
     });
   }
   onAuthChange(({ reason }) => {
-    if (reason === 'refresh') {
+    if (reason === 'refresh' || reason === 'verified') {
       void connect();
       return;
     }
     authGeneration++;
     checkingAuth = reason !== 'signed-out';
     authStatus = 'anonymous';
+    unverified = false;
     void sync.setSession(null, { online: false });
     if (!['signing-in', 'signed-out'].includes(reason)) void connect();
   });

@@ -35,15 +35,20 @@ function validate(data) {
 }
 
 /** Restores a detached copy of the existing wire shape, retaining additional legacy fields. */
+/** Version 0 differs only in its version number. */
+const upgrade = (data) =>
+  isPlainObject(data) && data.schemaVersion === 0 ? { ...data, schemaVersion: 1 } : data;
+
 function normalize(data = null) {
   if (data === null) return createDefault();
-  if (isPlainObject(data) && data.schemaVersion === 0) data = { ...data, schemaVersion: 1 };
+  data = upgrade(data);
   assertValid(validate(data));
   return { ...createDefault(), ...JSON.parse(JSON.stringify(data)), schemaVersion: 1 };
 }
 
 /** Summarize the raw saved data so absent historical counters remain unavailable. */
 function summarize(data, { worldNodeCounts } = {}) {
+  data = upgrade(data);
   assertValid(validate(data));
   const correct = data.totalCorrect ?? null;
   const answerTotal =

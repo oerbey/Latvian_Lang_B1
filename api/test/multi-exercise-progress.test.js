@@ -120,6 +120,11 @@ test('Word Quest retains its existing optional fields, schema handling and size 
       .data,
     data,
   );
+  const summary = await getProgressSummaryHandler(request(), dependencies(container));
+  const quest = summary.jsonBody.exercises.find(({ gameId }) => gameId === 'word-quest');
+  assert.equal(quest.status, 'saved');
+  assert.equal(quest.summary.xp, 12);
+  assert.equal(quest.summary.attempts, null);
   assert.equal(
     (
       await validateSaveRequest({

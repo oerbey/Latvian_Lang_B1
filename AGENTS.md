@@ -8,7 +8,7 @@
 - `data/lv-en/` and `data/lv-ru/` hold Latvian-English and Latvian-Russian forge/unit data for the canvas modes.
 - `schemas/` contains JSON validation schemas for datasets (`words`, `duty-dispatcher`, `maini-vai-mainies`, `travel-tracker`).
 - `scripts/` contains Node build and validation utilities; favor these over editing JSON by hand.
-- `assets/` holds static assets (icons, game images, preview images). `styles.css` and the top-level `.html` files (16 game pages) drive the static UI served by GitHub Pages.
+- `assets/` holds static assets (icons, game images, preview images). `styles.css` and the top-level `.html` files (one per page, 21 exercises) drive the static UI served by GitHub Pages.
 - `test/` mirrors `src/` structure for Node's built-in test runner (`.test.js` suffix).
 - `e2e/` contains Playwright smoke tests (`smoke.spec.js`, `game-pages.spec.js`), configured by `playwright.config.js`.
 

@@ -16,6 +16,7 @@
  */
 
 import { getCurrentUser, onAuthChange } from '../../lib/email-auth.js';
+import { createRecoveryControls } from '../../lib/progress-recovery.js';
 import { createProgressSync } from '../../lib/progress-sync.js';
 import { wordQuestProgress } from '../../lib/progress/word-quest.js';
 import { WORD_QUEST_NODE_COUNTS } from '../../lib/progress/word-quest-worlds.js';
@@ -30,6 +31,8 @@ let state = wordQuestProgress.createDefault();
 let gameplayGeneration = 0;
 let authGeneration = 0;
 let authStatus = 'checking';
+let authUnverified = false;
+let recovery = null;
 let lastView;
 let savingLocally = false;
 
@@ -118,7 +121,17 @@ function renderProgress(view) {
     'local-conflict': 'Progress changed in another tab. Refresh to load it.',
   };
   $id('wq-auth-label').textContent = view.userId ? 'Signed in' : 'Playing locally';
-  $id('wq-sync-status').textContent = messages[status];
+  $id('wq-sync-status').textContent =
+    authUnverified && view.userId === null && view.status === 'local'
+      ? 'Sign-in could not be checked. Progress is saved only as a guest in this browser, not to your account.'
+      : messages[status];
+  recovery ??= createRecoveryControls($id('wq-sync-status'), {
+    retry: () => void sync.retry(),
+    startOver: () => void sync.discardUnreadable(),
+    translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
+  });
+  if (view.data === null && view.status === 'storage-error') recovery.show();
+  else recovery.hide();
   setGameReady(status !== 'checking' && !hasConflict);
   if (status === 'reauth' && previous?.status !== 'reauth') {
     window.dispatchEvent(new Event('llb1:auth-required'));
@@ -133,6 +146,7 @@ async function initializeCloudSync() {
   const auth = await getCurrentUser();
   if (epoch !== authGeneration) return;
   authStatus = auth.status;
+  authUnverified = Boolean(auth.unverified);
   await sync.setSession(auth.user?.userId ?? null, {
     online: auth.status === 'authenticated' && navigator.onLine,
   });
@@ -852,12 +866,13 @@ function init() {
 
   // Clear the active battle immediately when shared navigation changes the owner.
   onAuthChange(({ reason }) => {
-    if (reason === 'refresh') {
+    if (reason === 'refresh' || reason === 'verified') {
       void initializeCloudSync();
       return;
     }
     authGeneration++;
     authStatus = 'anonymous';
+    authUnverified = false;
     void sync.setSession(null, { online: false });
     if (reason === 'signing-in') setGameReady(false);
     if (!['signed-out', 'signing-in'].includes(reason)) void initializeCloudSync();

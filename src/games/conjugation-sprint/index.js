@@ -46,6 +46,9 @@ const syncMessages = {
   'local-conflict': 'Progress changed in another tab. Reload to continue.',
   guestFallback:
     'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
+  guestReauth:
+    'Sign in again to sync. Until then, answers are saved only as a guest in this browser.',
+  unsaved: 'Progress is not being saved because browser storage is unavailable.',
   recoveryRetry: 'Try again',
   recoveryStartOver: 'Start over',
 };

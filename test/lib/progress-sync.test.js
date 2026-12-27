@@ -323,30 +323,91 @@ test('a stale read followed by a current one keeps the acknowledged save', async
   assert.equal(reads.length, 0);
 });
 
-test('an unreadable record is kept aside only when the learner starts over', async (t) => {
-  const { sync, values } = setup(t);
-  const key = 'llb1:progress:v1:word-quest:guest';
-  values.set(key, '{oops');
-  const removable = { removeItem: (name) => values.delete(name) };
+const guestKey = 'llb1:progress:v1:word-quest:guest';
+function fakeStorage(values, overrides = {}) {
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+    removeItem: (key) => values.delete(key),
+    ...overrides,
+  };
+}
+
+test('starting over keeps a copy of the unreadable record, and a repeated click does nothing', async (t) => {
+  const values = new Map([[guestKey, '{oops']]);
+  const { sync } = setup(t, { storage: fakeStorage(values) });
   await sync.setSession(null);
   assert.equal(sync.view().status, 'storage-error');
   assert.equal(sync.view().data, null);
   assert.equal(sync.saveLocal(snapshot(1)), false);
-  assert.equal(values.get(key), '{oops');
-  // Without a way to remove the record, nothing changes.
-  assert.equal(sync.discardUnreadable(), false);
-  assert.equal(values.get(key), '{oops');
+  assert.equal(values.get(guestKey), '{oops');
 
-  const fixed = createProgressSync(gameId, {
-    storage: {
-      getItem: (name) => values.get(name) ?? null,
-      setItem: (name, value) => values.set(name, value),
-      ...removable,
-    },
-  });
-  t.after(fixed.dispose);
-  await fixed.setSession(null);
-  assert.equal(fixed.discardUnreadable(), true);
-  assert.equal(values.get(`${key}:damaged`), '{oops');
-  assert.equal(fixed.view().status, 'local');
+  sync.startOver();
+  assert.equal(values.get(`${guestKey}:damaged`), '{oops');
+  assert.equal(sync.view().status, 'local');
+  assert.equal(sync.saveLocal(snapshot(7)), true);
+  sync.startOver();
+  assert.equal(sync.view().status, 'local');
+  assert.equal(sync.view().data.xp, 7);
 });
+
+test('a repeated start over waits for the account instead of playing without saving', async (t) => {
+  const key = `llb1:progress:v1:word-quest:${owner}`;
+  const values = new Map([[key, '{oops']]);
+  const response = deferred();
+  const { sync, until } = setup(t, {
+    storage: fakeStorage(values),
+    load: () => response.promise,
+  });
+  await sync.setSession(owner);
+  void sync.startOver();
+  void sync.startOver();
+  assert.equal(sync.view().status, 'checking');
+  response.resolve(loaded(80, 5));
+  const view = await until('saved');
+  assert.equal(view.data.xp, 80);
+  assert.equal(view.conflict, null);
+});
+
+test('a record that becomes readable again is not set aside by starting over', async (t) => {
+  const good = JSON.stringify({ data: snapshot(9), revision: null, pending: false });
+  const values = new Map([[guestKey, good]]);
+  let blocked = true;
+  const { sync } = setup(t, {
+    storage: fakeStorage(values, {
+      getItem(key) {
+        if (blocked) throw new Error('blocked');
+        return values.get(key) ?? null;
+      },
+    }),
+  });
+  await sync.setSession(null);
+  blocked = false;
+  sync.startOver();
+  assert.equal(sync.view().data.xp, 9);
+  assert.equal(values.has(`${guestKey}:damaged`), false);
+});
+
+for (const [label, broken, readLegacy] of [
+  ['blocked storage', { getItem: () => assert.fail('blocked') }],
+  [
+    'full storage with old progress to convert',
+    { setItem: () => assert.fail('full') },
+    () => ({ data: snapshot(3), revision: null, pending: false }),
+  ],
+])
+  test(`${label} lets one owner continue without saving, across reconnects`, async (t) => {
+    const { sync } = setup(t, { storage: fakeStorage(new Map(), broken), readLegacy });
+    await sync.setSession(null);
+    assert.equal(sync.view().status, 'storage-error');
+    sync.startOver();
+    assert.equal(sync.view().status, 'unsaved');
+    assert.equal(sync.saveLocal(snapshot(5)), false);
+    await sync.setSession(null);
+    assert.equal(sync.view().status, 'unsaved');
+    assert.equal(sync.view().data.xp, 5);
+    // Another owner in the same tab must not inherit those answers.
+    sync.setOnline(false);
+    await sync.setSession(owner);
+    assert.notEqual(sync.view().data?.xp, 5);
+  });

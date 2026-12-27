@@ -73,6 +73,8 @@ let dateFormat;
 let view = { status: 'checking', entries: new Map() };
 let request;
 let verifiedOwner = null;
+let followTimer;
+let outdated = false;
 
 const metricLabels = {
   'character-traits': { completion: 'completionWords' },
@@ -381,6 +383,7 @@ function showReauth() {
 }
 
 async function refresh() {
+  outdated = false;
   const signal = beginCheck();
   if (!navigator.onLine)
     return showDevice(verifiedOwner ? 'offlineAccount' : 'offlineGuest', verifiedOwner, signal);
@@ -467,13 +470,21 @@ window.addEventListener('pageshow', (event) => {
     void refresh();
   }
 });
+// Another tab's save or finished upload changes what this page should show. Each answer writes
+// twice, and a page nobody is looking at can wait, so changes are gathered before reloading.
+function followOtherTabs() {
+  clearTimeout(followTimer);
+  followTimer = setTimeout(() => {
+    if (outdated && !document.hidden) void refresh();
+  }, 300);
+}
 window.addEventListener('storage', (event) => {
-  if (!event.key?.startsWith('llb1:progress:v1:')) return;
-  const guestView = view.status === 'guest' || view.status === 'offlineGuest';
-  // Another tab finishing an upload changes what is still waiting.
-  const uploading = view.status === 'pendingUploads' && event.key.endsWith(`:${verifiedOwner}`);
-  if ((guestView && event.key.endsWith(':guest')) || uploading) void refresh();
+  if (view.status === 'reauth' || !event.key?.startsWith('llb1:progress:v1:')) return;
+  if (!event.key.endsWith(`:${verifiedOwner ?? 'guest'}`)) return;
+  outdated = true;
+  followOtherTabs();
 });
+document.addEventListener('visibilitychange', followOtherTabs);
 
 renderLanguage();
 void refresh();

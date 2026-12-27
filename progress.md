@@ -854,4 +854,7 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - A page that cannot verify a known account warns that answers go to guest progress; it does not
   block play.
 - Preview pictures on related-exercise cards are not cached for offline use (about 3.6 MB).
-- Not yet on Dev or production.
+- On Dev since 2026-12-26; not on production.
+- A second review found eight further problems, mostly in the new recovery path (repeated or
+  blocked "Start over", stale board after sign-out, My Progress across tabs). Each is fixed with a
+  test. "Start over" now lives in `progress-sync.js`, so all exercises share one behaviour.

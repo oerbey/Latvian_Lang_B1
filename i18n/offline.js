@@ -305,6 +305,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         'storage-error': 'Progress šajā pārlūkā nav pieejams.',
         guestFallback:
           'Pierakstīšanos neizdevās pārbaudīt. Atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā, nevis tavā kontā.',
+        guestReauth:
+          'Pieraksties vēlreiz, lai sinhronizētu progresu. Līdz tam atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā.',
+        unsaved: 'Progress netiek saglabāts, jo pārlūka krātuve nav pieejama.',
         recoveryRetry: 'Mēģināt vēlreiz',
         recoveryStartOver: 'Sākt no jauna',
         'local-conflict': 'Progress mainīts citā cilnē. Pārlādē lapu, lai turpinātu.',
@@ -841,6 +844,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         'storage-error': 'Progress is unavailable in this browser.',
         guestFallback:
           'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
+        guestReauth:
+          'Sign in again to sync. Until then, answers are saved only as a guest in this browser.',
+        unsaved: 'Progress is not being saved because browser storage is unavailable.',
         recoveryRetry: 'Try again',
         recoveryStartOver: 'Start over',
         'local-conflict': 'Progress changed in another tab. Reload to continue.',
@@ -1378,6 +1384,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         'storage-error': 'Прогресс недоступен в этом браузере.',
         guestFallback:
           'Не удалось проверить вход. Ответы сохраняются только в гостевом прогрессе этого браузера, не в вашем аккаунте.',
+        guestReauth:
+          'Войдите снова, чтобы синхронизировать прогресс. До этого ответы сохраняются только в гостевом прогрессе этого браузера.',
+        unsaved: 'Прогресс не сохраняется, потому что хранилище браузера недоступно.',
         recoveryRetry: 'Повторить',
         recoveryStartOver: 'Начать заново',
         'local-conflict': 'Прогресс изменился в другой вкладке. Перезагрузите страницу.',

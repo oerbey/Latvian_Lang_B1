@@ -119,20 +119,24 @@ function renderProgress(view) {
     unavailable: 'Cloud progress is unavailable. Refresh to retry.',
     'storage-error': 'Progress could not be saved or loaded on this device.',
     'local-conflict': 'Progress changed in another tab. Refresh to load it.',
+    unsaved: 'Progress is not being saved because browser storage is unavailable.',
   };
   $id('wq-auth-label').textContent = view.userId ? 'Signed in' : 'Playing locally';
   $id('wq-sync-status').textContent =
     authUnverified && view.userId === null && view.status === 'local'
-      ? 'Sign-in could not be checked. Progress is saved only as a guest in this browser, not to your account.'
+      ? authStatus === 'reauth'
+        ? 'Sign in again to sync. Until then, progress is saved only as a guest in this browser.'
+        : 'Sign-in could not be checked. Progress is saved only as a guest in this browser, not to your account.'
       : messages[status];
   recovery ??= createRecoveryControls($id('wq-sync-status'), {
     retry: () => void sync.retry(),
-    startOver: () => void sync.discardUnreadable(),
+    startOver: () => void sync.startOver(),
     translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
   });
-  if (view.data === null && view.status === 'storage-error') recovery.show();
+  const unreadable = view.data === null && view.status === 'storage-error';
+  if (unreadable) recovery.show();
   else recovery.hide();
-  setGameReady(status !== 'checking' && !hasConflict);
+  setGameReady(status !== 'checking' && !hasConflict && !unreadable);
   if (status === 'reauth' && previous?.status !== 'reauth') {
     window.dispatchEvent(new Event('llb1:auth-required'));
   }
@@ -142,6 +146,7 @@ async function initializeCloudSync() {
   const epoch = ++authGeneration;
   void sync.setOnline(false);
   setGameReady(false);
+  recovery?.hide();
   $id('wq-sync-status').textContent = 'Checking sign-in…';
   const auth = await getCurrentUser();
   if (epoch !== authGeneration) return;

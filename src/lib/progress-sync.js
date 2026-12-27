@@ -244,7 +244,8 @@ export function createProgressSync(
 
   function resume() {
     stop();
-    if (!scope?.record || ['local-conflict', 'storage-error'].includes(scope.status)) return;
+    if (!scope?.record || ['local-conflict', 'storage-error', 'unsaved'].includes(scope.status))
+      return;
     if (scope.userId === null || !online) {
       publish(scope, scope.userId === null ? 'local' : 'offline');
       return;
@@ -267,6 +268,7 @@ export function createProgressSync(
 
   function setSession(userId, { online: connected = online } = {}) {
     stop();
+    const unsaved = scope?.status === 'unsaved' && scope.userId === userId ? scope.record : null;
     online = connected;
     scope = { userId, record: null, conflict: null, status: 'checking' };
     try {
@@ -279,7 +281,9 @@ export function createProgressSync(
       );
       scope.record = scope.store.read();
     } catch {
-      publish(scope, 'storage-error');
+      // Reconnecting must not interrupt an owner who already chose to play without saving.
+      if (unsaved) continueUnsaved(unsaved.data);
+      else publish(scope, 'storage-error');
       return;
     }
     return resume();
@@ -293,6 +297,11 @@ export function createProgressSync(
       ['local-conflict', 'storage-error'].includes(current.status)
     )
       return false;
+    if (current.status === 'unsaved') {
+      current.record = { ...current.record, data: adapter.normalize(data) };
+      onChange(view());
+      return false;
+    }
     const next = {
       ...current.record,
       data: adapter.normalize(data),
@@ -329,27 +338,35 @@ export function createProgressSync(
     return true;
   }
 
-  /** Explicit choice for a record that cannot be read: keep a copy and start over. */
-  function discardUnreadable() {
-    if (!scope || scope.record || scope.status !== 'storage-error') return false;
+  /**
+   * Explicit choice for a record that cannot be read. A readable copy is kept aside; if storage
+   * still refuses a fresh record, play continues in memory under the 'unsaved' status.
+   */
+  function startOver() {
+    // A repeated click arrives after the first one has already recovered the session.
+    if (!scope || scope.record || scope.status !== 'storage-error') return;
+    // Read once more first, so a record that has become readable is never set aside.
+    let pending = setSession(scope.userId);
+    if (scope.record) return pending;
     try {
-      openProgressStore(
-        gameId,
-        scope.userId,
-        storage ?? globalThis.localStorage,
-        adapter,
-      ).quarantine();
+      scope.store?.quarantine();
     } catch {
-      return false;
+      // Blocked or full storage is handled below.
     }
-    void setSession(scope.userId);
-    return true;
+    pending = setSession(scope.userId);
+    if (!scope.record) continueUnsaved(adapter.createDefault());
+    return pending;
+  }
+
+  function continueUnsaved(data) {
+    scope.record = { data, revision: null, pending: false };
+    publish(scope, 'unsaved');
   }
 
   return {
     view,
     setSession,
-    discardUnreadable,
+    startOver,
     saveLocal,
     resolveConflict,
     reset: () => saveLocal(adapter.createDefault()),

@@ -293,6 +293,8 @@
       "conflict": "Izvēlies, kuru progresu saglabāt.",
       "storage-error": "Progress šajā pārlūkā nav pieejams.",
       "guestFallback": "Pierakstīšanos neizdevās pārbaudīt. Atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā, nevis tavā kontā.",
+      "guestReauth": "Pieraksties vēlreiz, lai sinhronizētu progresu. Līdz tam atbildes tiek saglabātas tikai viesa progresā šajā pārlūkā.",
+      "unsaved": "Progress netiek saglabāts, jo pārlūka krātuve nav pieejama.",
       "recoveryRetry": "Mēģināt vēlreiz",
       "recoveryStartOver": "Sākt no jauna",
       "local-conflict": "Progress mainīts citā cilnē. Pārlādē lapu, lai turpinātu.",

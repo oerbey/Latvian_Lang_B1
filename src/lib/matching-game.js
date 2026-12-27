@@ -939,7 +939,12 @@ export function initMatchingGame(options) {
     restoreProgress,
     itemIds: () => [...state.itemById.keys()],
     currentItems: () => [...state.current],
-    start: () => newGame({ initial: true }),
+    start() {
+      // After a reset there is no locked set, and the play screen has no way to create one.
+      if (state.lockedConfig.mode === MODE_LOCKED && !state.lockedOrder.length)
+        handleNewMix({ quiet: true });
+      else newGame({ initial: true });
+    },
     newGame: () => newGame(),
   };
 }

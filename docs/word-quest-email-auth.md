@@ -99,7 +99,7 @@ app account. Enable the `login_hint` optional **ID** claim in Token configuratio
 for the Dev SPA (and the separate production SPA during setup). Sign in again to
 obtain the new claim. Email addresses are never substituted for this hint. If the
 claim is absent, provider logout retains its account picker; local logout still
-clears the session. Production uses service worker v30; current source uses v58,
+clears the session. Production uses service worker v30; current source uses a newer cache,
 which caches every exercise with its modules, styles and data for offline use.
 See [Microsoft's promptless logout guidance](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/logout#promptless-logout).
 

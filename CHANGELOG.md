@@ -30,9 +30,11 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - Exercises open offline after a visit to the home page alone.
 - Older Word Quest saves now appear on My Progress.
 - Sentence Surgery now varies the position of the correct answer instead of always listing it first.
-
-### Fixed
-
+- Choosing to start over after a damaged, blocked or full browser save now works in every exercise. If nothing can be stored, play continues with a clear "not saved" message, and clicking twice no longer risks a false progress conflict.
+- Darbības Vārdi no longer leaves an account's board on screen after sign-out when the guest save is damaged.
+- My Progress follows answers saved or uploaded in another tab.
+- Starting a trait-pair game after resetting its locked set deals a new set instead of an empty board.
+- An expired sign-in asks the learner to sign in again, and the new save warnings follow the page's language.
 - Save a new word set, set size change, reset or mistake priority in Darbības
   Vārdi as soon as it is made, not only after the next answer.
 - Restore the blocked Bootstrap script on Rakstura īpašības — pāri (a mistyped

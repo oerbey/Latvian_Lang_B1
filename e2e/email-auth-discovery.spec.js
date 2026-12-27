@@ -26,6 +26,7 @@ import {
 import { prefixedComingVerbsProgress } from '../src/lib/progress/prefixed-coming-verbs.js';
 
 import { conjugationSprintProgress } from '../src/lib/progress/conjugation-sprint.js';
+import { darbibasVardsProgress } from '../src/lib/progress/darbibas-vards.js';
 import { formFactoryProgress } from '../src/lib/progress/form-factory.js';
 import { formFactoryV2Progress } from '../src/lib/progress/form-factory-v2.js';
 import { endingsBuilderProgress } from '../src/lib/progress/endings-builder.js';
@@ -2161,9 +2162,170 @@ test('resetting a locked trait set clears the board so a new size can be saved',
   await page.locator('#btn-reset-locked').click();
   await expect(page.locator('#list-lv .word-card')).toHaveCount(0);
   await page.locator('#count-select').selectOption('6');
+  await page.locator('#traits-start').click();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(6);
   await page.reload();
   await expect(page.locator('#count-select')).toHaveValue('6');
   // A fresh set of the chosen size is dealt; the ten cleared cards do not come back.
   await expect(page.locator('#list-lv .word-card')).toHaveCount(6);
   expect(errors).toEqual([]);
+});
+
+const readRound = (page) => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+async function answerSprint(page) {
+  const { prompt } = await readRound(page);
+  await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
+}
+
+test('double-clicking Start over waits for the account copy without a conflict', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+  await answerSprint(page);
+  await expect(page.locator('#cs-sync-status')).toHaveText('Progress saved to your account.');
+
+  await page.evaluate(
+    (key) => localStorage.setItem(key, '{oops'),
+    `llb1:progress:v1:conjugation-sprint:extid:${'a'.repeat(64)}`,
+  );
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await context.route('**/api/getProgress?gameId=conjugation-sprint', async (route) => {
+    await held;
+    await route.fulfill({ json: saves.at(-1) });
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Start over' }).dblclick();
+  await expect(page.locator('#cs-sync-status')).toHaveText('Loading progress…');
+  await expect(page.locator('[data-progress-recovery]')).toHaveCount(0);
+  await expect(page.locator('#choices')).toBeHidden();
+  release();
+  await expect(page.locator('#cs-sync-status')).toHaveText('Progress saved to your account.');
+  await expect(page.locator('#best')).toHaveText('best 2 · streak 1');
+  await expect(page.locator('#cs-sync-dialog')).toBeHidden();
+});
+
+test('Darbības Vārdi hides the account board when the guest save is damaged', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice } = exerciseProgressFixture(
+    'darbibas-vards',
+    darbibasVardsProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.goto('/darbibas-vards.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#dv-sync-status')).toContainText('Cloud sync is ready');
+  await expect(page.locator('#list-lv')).toBeVisible();
+  await page.evaluate(() => {
+    localStorage.setItem('llb1:progress:v1:darbibas-vards:guest', '{oops');
+    new BroadcastChannel('llb1:auth').postMessage('signed-out');
+  });
+  await expect(page.locator('[data-progress-recovery]')).toBeVisible();
+  await expect(page.locator('#dv-learning-summary')).toBeHidden();
+  await expect(page.locator('#list-lv')).toBeHidden();
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
+  await expect(page.locator('#dv-learning-summary')).toContainText('0 attempts');
+});
+
+for (const [gameId, status, ready] of [
+  ['darbibas-vards', '#dv-sync-status', '#list-lv .word-card'],
+  ['word-quest', '#wq-sync-status', '#wq-btn-play:enabled'],
+  ['conjugation-sprint', '#cs-sync-status', '#choices button'],
+])
+  test(`${gameId} can be played without saving when storage is blocked`, async ({
+    page,
+    context,
+  }) => {
+    const { connectDevice } = exerciseProgressFixture(gameId, null, undefined);
+    await connectDevice(context);
+    await page.addInitScript(() => {
+      const read = Storage.prototype.getItem;
+      Storage.prototype.getItem = function getItem(key) {
+        if (key.startsWith('llb1:progress:v1:')) throw new Error('blocked');
+        return read.call(this, key);
+      };
+    });
+    await page.goto(`/${gameId}.html`);
+    const startOver = page.getByRole('button', { name: 'Start over' });
+    await expect(startOver).toBeVisible();
+    await expect(page.locator(ready).first()).toBeHidden();
+    await startOver.click();
+    await expect(page.locator(status)).toHaveText(
+      'Progress is not being saved because browser storage is unavailable.',
+    );
+    await expect(startOver).toHaveCount(0);
+    await expect(page.locator(ready).first()).toBeVisible();
+  });
+
+test('full storage with old progress to convert still lets the learner play', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice } = exerciseProgressFixture('conjugation-sprint', null, undefined);
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'llb1:progress',
+      JSON.stringify({ games: { 'conjugation-sprint': { data: { bestScore: 42 } } } }),
+    );
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function setItem(key, value) {
+      if (key.startsWith('llb1:progress:v1:')) throw new DOMException('', 'QuotaExceededError');
+      return write.call(this, key, value);
+    };
+  });
+  await page.goto('/conjugation-sprint.html');
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await answerSprint(page);
+  await expect(page.locator('#score')).toHaveText('score 2');
+  await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
+});
+
+test('My Progress follows an answer uploaded from another tab', async ({ page, context }) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+  const dashboard = await context.newPage();
+  await dashboard.goto('/my-progress.html');
+  const card = dashboard.getByRole('article', { name: 'Conjugation Sprint' });
+  await expect(card).toContainText('Not started');
+
+  await answerSprint(page);
+  await expect.poll(() => saves.length).toBe(1);
+  await expect(card).toContainText('100%');
+  await expect(card).not.toContainText('waiting to sync');
+  await expect(dashboard.locator('#progress-notice')).toHaveText(
+    'Cloud progress is saved to your account.',
+  );
+});
+
+test('an expired sign-in asks the learner to sign in again', async ({ page, context }) => {
+  const { connectDevice } = exerciseProgressFixture('duty-dispatcher', null, undefined);
+  await connectDevice(context);
+  await page.goto('/duty-dispatcher.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#dd-sync-status')).toContainText('tavā kontā');
+  await context.route('**/api/authSession', (route) => route.fulfill({ status: 401, json: {} }));
+  await page.reload();
+  await expect(page.locator('#dd-sync-status')).toContainText('Pieraksties vēlreiz');
+  await expect(page.locator('#dd-sync-status')).toContainText('viesa progresā');
 });

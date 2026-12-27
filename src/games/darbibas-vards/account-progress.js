@@ -18,6 +18,9 @@ const statuses = {
   unavailable: 'Cloud progress is unavailable. Progress is saved on this device.',
   'storage-error': 'Progress could not be saved or loaded on this device.',
   'local-conflict': 'Progress changed in another tab. Reload to continue.',
+  unsaved: 'Progress is not being saved because browser storage is unavailable.',
+  guestReauth:
+    'Sign in again to sync. Until then, progress is saved only as a guest on this device.',
   guestFallback:
     'Sign-in could not be checked. Progress is saved only as a guest on this device, not to your account.',
 };
@@ -48,7 +51,7 @@ export function createMatchingAccountProgress() {
   let unverified = false;
   const recovery = createRecoveryControls(status, {
     retry: () => void sync.retry(),
-    startOver: () => void sync.discardUnreadable(),
+    startOver: () => void sync.startOver(),
     translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
   });
 
@@ -78,9 +81,14 @@ export function createMatchingAccountProgress() {
     status.textContent = checkingAuth
       ? 'Checking sign-in…'
       : unverified && view.userId === null && view.status === 'local'
-        ? statuses.guestFallback
+        ? statuses[authStatus === 'reauth' ? 'guestReauth' : 'guestFallback']
         : statuses[displayStatus];
     if (!checkingAuth && view.status === 'storage-error' && view.data === null) {
+      // Never leave the previous owner's board or results on screen.
+      shell.hidden = true;
+      shell.inert = true;
+      appliedView = undefined;
+      if (dialog.open) dialog.close();
       recovery.show();
       return;
     }
@@ -117,6 +125,7 @@ export function createMatchingAccountProgress() {
     checkingAuth = true;
     void sync.setOnline(false);
     shell.inert = true;
+    recovery.hide();
     status.textContent = 'Checking sign-in…';
     const auth = await getCurrentUser();
     if (generation !== authGeneration) return;

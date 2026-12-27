@@ -850,11 +850,19 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 ## Dev review fixes
 
 - Fixed all eight findings from the Dev review and the logout test race, each with a unit or
-  browser test. See CHANGELOG `Unreleased`.
+  browser test. See CHANGELOG 2026-12-27.
 - A page that cannot verify a known account warns that answers go to guest progress; it does not
   block play.
 - Preview pictures on related-exercise cards are not cached for offline use (about 3.6 MB).
-- On Dev since 2026-12-26; not on production.
+- On Dev since 2026-12-26 and on production since 2026-12-27.
 - A second review found eight further problems, mostly in the new recovery path (repeated or
   blocked "Start over", stale board after sign-out, My Progress across tabs). Each is fixed with a
   test. "Start over" now lives in `progress-sync.js`, so all exercises share one behaviour.
+
+## 2026-12-27 - Production release
+
+- The owner accepted Dev. PR #214 merged as `38fcc9e`, the release run passed, the owner approved it,
+  and the owner confirmed the production checks. Step 9 is complete.
+- The release check found that the offline worker could not install on GitHub Pages; fixed first.
+- Open: Similar Word Groups lists its choices in a fixed order, and an exercise stops if browser
+  storage fills up mid-game (seen in the code, not reproduced).

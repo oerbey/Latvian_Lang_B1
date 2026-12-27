@@ -15,8 +15,8 @@ the original Form Factory, Form Factory v2, Endings Builder,
 Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā?,
 Travel Tracker, both Rakstura īpašības pair pages, the Rakstura īpašības quiz,
 Pārvietošanās ar priedēkļiem and English → Latvian Word Catcher, so all 21
-exercises are connected. Step 9 is next.
-The production baseline predates these changes.
+exercises are connected. Step 9 is complete: the owner accepted Dev, and
+production release `38fcc9e` was deployed and accepted on 2026-12-27.
 
 The agreed experience is one email/password login across exercises and browser
 tabs, a My Progress page with summaries and Continue links, and cross-device
@@ -38,7 +38,7 @@ results in `progress.md` and stop at the checkpoint before the next step.
 | 6    | Original Darbības Vārdi pilot                 | A partially matched board and statistics restore after refresh and on another device; guest state stays independent                                         | Implemented |
 | 7    | My Progress page                              | Word Quest and Darbības Vārdi summaries agree with saved state; mobile/accessibility and empty/offline/partial-error states pass                            | Implemented |
 | 8    | Remaining exercise integrations, individually | Each exercise passes adapter, sync, dashboard and cross-device acceptance before the next integration                                                       | Implemented |
-| 9    | Dev acceptance and production release         | Two-account/two-tab/two-browser checks and full CI pass; release uses the existing manual production approval workflow                                      | Pending     |
+| 9    | Dev acceptance and production release         | Two-account/two-tab/two-browser checks and full CI pass; release uses the existing manual production approval workflow                                      | Implemented |
 
 ## Contract interface
 

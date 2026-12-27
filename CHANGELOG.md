@@ -19,6 +19,11 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+## 2026-12-27 — Progress sync across all exercises (`38fcc9e`)
+
+Deployed through the manually approved Azure workflow on 2026-12-27. The owner
+confirmed the production checks the same day.
+
 ### Fixed
 
 - A sign-in that recovers is now picked up by the exercises as well as the header. While an account cannot be verified, exercises warn that answers are saved only as guest progress.

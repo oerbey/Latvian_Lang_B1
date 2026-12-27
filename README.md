@@ -27,18 +27,13 @@ Azure Static Web Apps Free hosting. Guests play locally; signed-in progress is k
 separate per account and can restore across browsers. Microsoft social login,
 account linking and moving guest history into an account are not supported.
 
-**Dev** (the `dev` branch) syncs all 21 exercises with one shared sign-in and shows
-them on My Progress. **Production** does not have this yet: it syncs Word Quest only,
-and its other games keep browser-local progress.
+One shared sign-in syncs all 21 exercises and shows them on My Progress.
 
-### Production
-
-**Release status, accepted 2026-10-18:** Production runs
-`7726f787768b3975c04be3a0692222218f64751e`, deployed through the approved Azure
-release on 2026-10-16. Sign-in, cloud save, refresh/second-browser restore,
-logout/guest separation, password reset and two-account isolation pass. Final
-owner-reported record counts are 2 in `progress_prod`, 1 in `progress_dev`.
-The existing Free hosting plan is retained. GitHub Pages does not deploy the Azure API.
+**Release status, accepted 2026-12-27:** Production runs
+`38fcc9ec4f4bba4b59dc196aa29ce39598251895`, deployed through the approved Azure
+release on 2026-12-27. The owner confirmed existing progress, saving, a second
+browser and two-account separation. The Free hosting plan is retained. GitHub Pages
+updates from `main` for guest play only; it does not deploy the Azure API.
 
 - [Integration and offline behavior](docs/word-quest-email-auth.md)
 - [Production configuration, release and recovery](docs/email-password-production-cutover.md)

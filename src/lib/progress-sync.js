@@ -76,8 +76,7 @@ export function createProgressSync(
       stop();
       publish(current, problem);
     } catch {
-      stop();
-      publish(current, 'storage-error');
+      continueUnsaved(record, { storable: true });
     }
     return false;
   }
@@ -195,8 +194,7 @@ export function createProgressSync(
         return;
       }
     } catch {
-      stop();
-      publish(current, 'storage-error');
+      continueUnsaved(record, { storable: true });
       return;
     }
     operation.saving = true;
@@ -268,7 +266,7 @@ export function createProgressSync(
 
   function setSession(userId, { online: connected = online } = {}) {
     stop();
-    const unsaved = scope?.status === 'unsaved' && scope.userId === userId ? scope.record : null;
+    const unsaved = scope?.status === 'unsaved' && scope.userId === userId ? scope : null;
     online = connected;
     scope = { userId, record: null, conflict: null, status: 'checking' };
     try {
@@ -280,10 +278,18 @@ export function createProgressSync(
         readLegacy,
       );
       scope.record = scope.store.read();
+      // The stored copy is older than what is in memory, unless another tab has replaced it.
+      if (unsaved?.storable && unsaved.store.isCurrent()) {
+        scope.store.write(unsaved.record);
+        scope.record = unsaved.record;
+      }
     } catch {
-      // Reconnecting must not interrupt an owner who already chose to play without saving.
-      if (unsaved) continueUnsaved(unsaved.data);
-      else publish(scope, 'storage-error');
+      // Reconnecting must not interrupt an owner who is playing without saving.
+      if (unsaved) {
+        // Its store still knows which stored copy this progress was based on.
+        scope.store = unsaved.store;
+        continueUnsaved(unsaved.record, unsaved);
+      } else publish(scope, 'storage-error');
       return;
     }
     return resume();
@@ -297,17 +303,22 @@ export function createProgressSync(
       ['local-conflict', 'storage-error'].includes(current.status)
     )
       return false;
-    if (current.status === 'unsaved') {
-      current.record = { ...current.record, data: adapter.normalize(data) };
-      onChange(view());
-      return false;
-    }
     const next = {
       ...current.record,
       data: adapter.normalize(data),
       pending: current.userId !== null,
     };
+    if (current.status === 'unsaved' && !current.storable) {
+      continueUnsaved(next);
+      return false;
+    }
     if (!persist(current, next)) return false;
+    if (current.status === 'unsaved') {
+      // There is room again. Announce this snapshot before syncing, so it is not redrawn.
+      publish(current, 'pending');
+      void resume();
+      return true;
+    }
     if (run?.ready) {
       const operation = run;
       publish(current, 'pending');
@@ -354,12 +365,20 @@ export function createProgressSync(
       // Blocked or full storage is handled below.
     }
     pending = setSession(scope.userId);
-    if (!scope.record) continueUnsaved(adapter.createDefault());
+    if (!scope.record)
+      continueUnsaved({ data: adapter.createDefault(), revision: null, pending: false });
     return pending;
   }
 
-  function continueUnsaved(data) {
-    scope.record = { data, revision: null, pending: false };
+  /**
+   * Keep playing in memory. A storable record came from readable storage that is now full or
+   * blocked, so later saves try again; otherwise an unreadable record is still there to protect.
+   */
+  function continueUnsaved(record, { storable = false } = {}) {
+    stop();
+    scope.record = record;
+    scope.storable = storable;
+    scope.conflict = null;
     publish(scope, 'unsaved');
   }
 

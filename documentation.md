@@ -90,21 +90,19 @@ Reusable modules consumed by games and the core canvas:
 
 ### 2.5 Word Quest Authentication and Progress
 
-The production baseline was deployed on 2026-10-16 at
-`7726f787768b3975c04be3a0692222218f64751e`, with production acceptance completed
-on 2026-10-18. See [the cutover record](docs/email-password-production-cutover.md)
-for live test evidence, environment separation and recovery. The current source
-also includes undeployed platform login/progress Steps 1–6, recorded in the
-[platform progress checkpoints](docs/platform-progress-plan.md).
+Production runs `38fcc9ec4f4bba4b59dc196aa29ce39598251895`, released and
+accepted on 2026-12-27, with shared login and progress sync for all 21 exercises. See
+[the cutover record](docs/email-password-production-cutover.md) for release evidence,
+environment separation and recovery, and the
+[platform progress checkpoints](docs/platform-progress-plan.md) for the design.
 
 - The browser uses the pinned MSAL SDK and hosted External ID email/password
   flow. Microsoft hosts credential entry, verification and password recovery.
   `auth-probe.html` is the retained exact callback URI, now a minimal return page
   using `src/auth-callback.js`; it is not a diagnostic test page.
 - `email-auth.js` initializes MSAL, acquires the progress API access token and
-  asks the API for a verified hashed owner. Current source uses MSAL's shared
-  browser `localStorage` cache and SDK account events; the production baseline
-  uses its earlier per-tab session cache. Application code does not copy tokens
+  asks the API for a verified hashed owner. It uses MSAL's shared
+  browser `localStorage` cache and SDK account events. Application code does not copy tokens
   between stores. Logout sends the active account's provider-issued hint, clears
   cached app accounts and synchronously invalidates stale account views/work.
 - Shared navigation mounts `site-account.js` on every page, with account status,
@@ -306,8 +304,8 @@ E2E tests in `e2e/`:
 - `manifest.json`: Install metadata and icons
 - `scripts/page-init.js`: Service worker registration and update prompt
 
-Service worker v35 in current source precaches the shared account/progress modules and
-the My Progress dashboard. The accepted production baseline is v30. Private
+The service worker precaches every exercise with its modules, styles and data. The sign-in
+SDK is optional there because GitHub Pages does not have it. Private
 APIs, `/.auth` and callback HTML/JS bypass caches. Guest play can work offline
 after assets are cached. If identity cannot be verified on reload, Word Quest
 opens the guest namespace; account-local progress remains stored for the next

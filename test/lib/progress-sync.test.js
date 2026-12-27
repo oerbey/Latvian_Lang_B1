@@ -285,8 +285,8 @@ test('corrupt local data stays intact and failed persistence cannot schedule a c
   blocked.setOnline(false);
   await blocked.setSession(owner);
   assert.equal(blocked.saveLocal(snapshot(5)), false);
-  assert.equal(blocked.view().status, 'storage-error');
-  assert.equal(blocked.view().pending, false);
+  assert.equal(blocked.view().status, 'unsaved');
+  assert.equal(blocked.view().data.xp, 5);
 });
 
 for (const [label, remoteXp] of [
@@ -411,3 +411,87 @@ for (const [label, broken, readLegacy] of [
     await sync.setSession(owner);
     assert.notEqual(sync.view().data?.xp, 5);
   });
+
+function fillableStorage(values) {
+  const state = { full: false, blocked: false };
+  const storage = fakeStorage(values, {
+    getItem(key) {
+      if (state.blocked) throw new Error('blocked');
+      return values.get(key) ?? null;
+    },
+    setItem(key, value) {
+      if (state.full) throw new Error('full');
+      values.set(key, value);
+    },
+  });
+  return { state, storage };
+}
+
+test('storage filling up keeps the account snapshot in memory and uploads it once there is room', async (t) => {
+  const key = `llb1:progress:v1:word-quest:${owner}`;
+  const values = new Map([
+    [key, JSON.stringify({ data: snapshot(10), revision: 1, pending: false })],
+  ]);
+  const { state, storage } = fillableStorage(values);
+  const writes = [];
+  const { sync, until } = setup(t, {
+    storage,
+    load: async () => loaded(10, 1),
+    save: async (_gameId, data, revision) => {
+      writes.push([data.xp, revision]);
+      return { status: 'saved', item: item(data.xp, revision + 1) };
+    },
+  });
+  await sync.setSession(owner);
+  state.full = true;
+  assert.equal(sync.saveLocal(snapshot(20)), false);
+  assert.equal(sync.view().status, 'unsaved');
+  // Reconnecting keeps the newer snapshot, although the older one is still readable.
+  await sync.setSession(owner);
+  assert.equal(sync.view().status, 'unsaved');
+  assert.equal(sync.view().data.xp, 20);
+  assert.deepEqual(writes, []);
+
+  state.full = false;
+  assert.equal(sync.saveLocal(snapshot(30)), true);
+  await until('saved');
+  assert.deepEqual(writes, [[30, 1]]);
+  assert.equal(JSON.parse(values.get(key)).data.xp, 30);
+});
+
+test('reconnecting stores the unsaved snapshot, but never over a newer one from another tab', async (t) => {
+  for (const otherTab of [false, true]) {
+    const values = new Map();
+    const { state, storage } = fillableStorage(values);
+    const { sync } = setup(t, { storage });
+    await sync.setSession(null);
+    sync.saveLocal(snapshot(1));
+    state.full = true;
+    sync.saveLocal(snapshot(2));
+    // Losing storage altogether for a while must not lose track of the stored copy.
+    state.blocked = true;
+    await sync.setSession(null);
+    assert.equal(sync.view().status, 'unsaved');
+    state.blocked = false;
+    if (otherTab)
+      values.set(guestKey, JSON.stringify({ data: snapshot(9), revision: null, pending: false }));
+    state.full = false;
+    await sync.setSession(null);
+    assert.equal(sync.view().status, 'local');
+    assert.equal(sync.view().data.xp, otherTab ? 9 : 2);
+    assert.equal(JSON.parse(values.get(guestKey)).data.xp, otherTab ? 9 : 2);
+  }
+});
+
+test('a damaged record that cannot be copied is never overwritten by later saves', async (t) => {
+  const values = new Map([[guestKey, '{oops']]);
+  const { state, storage } = fillableStorage(values);
+  const { sync } = setup(t, { storage });
+  state.full = true;
+  await sync.setSession(null);
+  sync.startOver();
+  assert.equal(sync.view().status, 'unsaved');
+  state.full = false;
+  assert.equal(sync.saveLocal(snapshot(4)), false);
+  assert.equal(values.get(guestKey), '{oops');
+});

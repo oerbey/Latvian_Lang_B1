@@ -2,8 +2,11 @@
 
 ## Deployment boundary
 
-Current release status, 2026-10-18: production is deployed at
-`7726f787768b3975c04be3a0692222218f64751e` through the approved October 16 release.
+Current release status, 2026-12-27: production runs
+`38fcc9ec4f4bba4b59dc196aa29ce39598251895`, which syncs all 21 exercises, and the
+owner has accepted it. The rest of this section records the first email/password
+release, `7726f787768b3975c04be3a0692222218f64751e`, deployed on October 16 and
+accepted on October 18.
 Owner login/save/restores/logout/guest/reset/isolation checks pass. Final counts
 are 2 in production, 1 in Dev, with Dev unchanged. See
 [the cutover record](email-password-production-cutover.md) for evidence and limits.
@@ -30,10 +33,8 @@ container. No database mutations were performed by the agent.
 
 ## Application flow
 
-Production remains the accepted October 16 release above, which syncs Word Quest
-only. Dev has the platform login/progress work: all 21 exercises save from gameplay
-under one shared sign-in, and a summary endpoint derives account metrics without
-exposing raw learning state. See the
+All 21 exercises save from gameplay under one shared sign-in, and a summary endpoint
+derives account metrics without exposing raw learning state. See the
 [platform checkpoints](platform-progress-plan.md) for implementation, test and
 acceptance status.
 
@@ -51,9 +52,8 @@ acceptance status.
   and the fixed callback path. `/api/authSession` validates the access token and
   returns only the hashed owner key used for local namespaces. Both use no-store.
 - Tokens use `X-Latvian-Authorization`, never URLs, logs, game storage or the
-  platform-reserved Authorization header. Current source lets MSAL own shared
-  browser localStorage token caching (the deployed baseline uses sessionStorage)
-  and silent renewal; interaction-required failures ask for explicit sign-in.
+  platform-reserved Authorization header. MSAL owns shared browser
+  localStorage token caching and silent renewal; interaction-required failures ask for explicit sign-in.
   A write is not replayed automatically after expired/forbidden authentication.
 - Both progress handlers validate tokens before accessing Cosmos. The former SWA
   authenticated route gates and principal parser are removed together; old SWA
@@ -70,7 +70,7 @@ The server derives `extid:` + SHA-256(verified tid + NUL + verified oid) and wri
 `identityProvider: external-id` and `ownershipSchemaVersion: 2`. Request-supplied
 owner/provider/schema metadata never chooses a partition.
 
-The deployed baseline uses the following keys. Current source migrates each
+The October release used the following keys. The current release migrates each
 owner into the shared browser store on first use and retains these legacy keys
 as a backup. See the [Word Quest integration notes](platform-progress-plan.md#step-5-word-quest-integration).
 
@@ -99,8 +99,8 @@ app account. Enable the `login_hint` optional **ID** claim in Token configuratio
 for the Dev SPA (and the separate production SPA during setup). Sign in again to
 obtain the new claim. Email addresses are never substituted for this hint. If the
 claim is absent, provider logout retains its account picker; local logout still
-clears the session. Production uses service worker v30; current source uses a newer cache,
-which caches every exercise with its modules, styles and data for offline use.
+clears the session. The service worker
+caches every exercise with its modules, styles and data for offline use.
 See [Microsoft's promptless logout guidance](https://learn.microsoft.com/en-us/entra/msal/javascript/browser/logout#promptless-logout).
 
 Guest play works offline after assets are cached, including refresh and visited

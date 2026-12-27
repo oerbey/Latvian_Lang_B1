@@ -21,6 +21,16 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Similar Word Groups now varies the position of the correct answer instead of listing the choices in question order.
+- An exercise no longer freezes when browser storage fills up mid-game. Play continues with a "not saved" message, and saving resumes once there is room.
+
+## 2026-12-27 — Progress sync across all exercises (`38fcc9e`)
+
+Deployed through the manually approved Azure workflow on 2026-12-27. The owner
+confirmed the production checks the same day.
+
+### Fixed
+
 - A sign-in that recovers is now picked up by the exercises as well as the header. While an account cannot be verified, exercises warn that answers are saved only as guest progress.
 - My Progress no longer reports answers as saved while they still wait to upload.
 - An older cloud response can no longer silently replace a newer saved result.

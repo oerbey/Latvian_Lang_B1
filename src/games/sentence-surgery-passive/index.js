@@ -21,6 +21,7 @@ import {
 import {
   createReviewQueue,
   createRoundViewModel,
+  withShuffledChoices,
   createUnsolvedQueue,
   filterItemsByTopic,
   gradeChoice,
@@ -179,8 +180,9 @@ function loadNextRound({ focus = true } = {}) {
     return;
   }
 
-  state.currentItem = nextItem;
-  state.currentRound = createRoundViewModel(nextItem);
+  // Shuffle once here so the order holds through retries and language changes.
+  state.currentItem = withShuffledChoices(nextItem);
+  state.currentRound = createRoundViewModel(state.currentItem);
   state.lastItemId = nextItem.id;
   state.roundNumber += 1;
   state.attemptedChoices = new Set();

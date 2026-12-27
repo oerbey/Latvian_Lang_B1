@@ -102,6 +102,11 @@ function getChoices(item) {
   return [...candidates];
 }
 
+/** The dataset lists the correct form first, so reorder the choices for each new round. */
+export function withShuffledChoices(item, random = Math.random) {
+  return { ...item, choices: shuffledCopy(getChoices(item), random) };
+}
+
 export function createRoundViewModel(item, { selectedChoice = '' } = {}) {
   if (!item || typeof item !== 'object') {
     throw new Error('A normalized Sentence Surgery item is required');

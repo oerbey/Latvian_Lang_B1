@@ -9,6 +9,7 @@ import {
   gradeChoice,
   ORDER_SEQUENTIAL,
   ORDER_SHUFFLE,
+  withShuffledChoices,
 } from '../../../src/games/sentence-surgery-passive/logic.js';
 
 const queueItems = [
@@ -99,4 +100,16 @@ test('grading accepts only the exact target form, not another auxiliary tense', 
   assert.equal(gradeChoice(roundItem, 'tiks').correct, false);
   assert.equal(gradeChoice(roundItem, 'tika').correct, false);
   assert.equal(gradeChoice(roundItem, '').correct, false);
+});
+
+test('choices are reordered per round without losing any or changing the item', () => {
+  const item = { id: 'a', choices: ['tika', 'tiek', 'tiks'] };
+  const firstPlaces = new Set();
+  for (const sample of [0, 0.4, 0.99]) {
+    const shuffled = withShuffledChoices(item, () => sample);
+    assert.deepEqual([...shuffled.choices].sort(), [...item.choices].sort());
+    firstPlaces.add(shuffled.choices.indexOf('tika'));
+  }
+  assert.ok(firstPlaces.size > 1);
+  assert.deepEqual(item.choices, ['tika', 'tiek', 'tiks']);
 });

@@ -29,6 +29,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - Reconnecting no longer restarts an active Conjugation Sprint.
 - Exercises open offline after a visit to the home page alone.
 - Older Word Quest saves now appear on My Progress.
+- Sentence Surgery now varies the position of the correct answer instead of always listing it first.
 
 ### Fixed
 

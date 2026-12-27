@@ -67,7 +67,8 @@
           </aside>
         </header>
 
-        <section class="swg-workspace" aria-labelledby="swgTaskHeading">
+        <p id="swgSyncStatus" class="swg-sync-status" role="status">Ielādē progresu…</p>
+        <section id="swgWorkspace" class="swg-workspace" aria-labelledby="swgTaskHeading" hidden>
           <div class="swg-card swg-card--task">
             <div class="swg-task-head">
               <div>
@@ -107,6 +108,19 @@
         <section class="swg-reference" id="swgReference" aria-label="Pilna vārdu karte"></section>
       </div>
     </main>
+
+    <dialog id="swgSyncDialog" class="swg-card swg-sync-dialog" aria-labelledby="swgSyncTitle">
+      <h2 id="swgSyncTitle">Kuru progresu saglabāt?</h2>
+      <p id="swgSyncComparison"></p>
+      <div class="swg-actions">
+        <button class="btn btn-primary" type="button" data-progress-choice="local">
+          Saglabāt šī pārlūka progresu
+        </button>
+        <button class="btn btn-outline-secondary" type="button" data-progress-choice="cloud">
+          Izmantot mākoņa progresu
+        </button>
+      </div>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

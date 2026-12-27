@@ -10,7 +10,7 @@ from September 2026 onward.
 
 ## Highlights
 
-- **16 game pages** covering verbs, grammar, sentence repair, vocabulary,
+- **21 exercises** covering verbs, grammar, sentence repair, vocabulary,
   and character-trait practice
 - PWA support with service-worker caching and offline fallbacks
 - Latvian / English / Russian UI translations (`i18n/`)
@@ -20,13 +20,18 @@ from September 2026 onward.
 - Comprehensive CI: lint, format, typecheck, unit tests, data/i18n
   validation, and Playwright E2E
 
-## Word Quest accounts and cloud saves
+## Accounts and cloud saves
 
-Word Quest supports hosted email/password accounts through Microsoft Entra
-External ID on Azure Static Web Apps Free hosting. Guests play locally; signed-in
-progress is kept separate per account and can restore across browsers. Other
-games retain their existing local progress. Microsoft social login, account
-linking and progress migration are outside this release.
+Accounts use hosted email/password sign-in through Microsoft Entra External ID on
+Azure Static Web Apps Free hosting. Guests play locally; signed-in progress is kept
+separate per account and can restore across browsers. Microsoft social login,
+account linking and moving guest history into an account are not supported.
+
+**Dev** (the `dev` branch) syncs all 21 exercises with one shared sign-in and shows
+them on My Progress. **Production** does not have this yet: it syncs Word Quest only,
+and its other games keep browser-local progress.
+
+### Production
 
 **Release status, accepted 2026-10-18:** Production runs
 `7726f787768b3975c04be3a0692222218f64751e`, deployed through the approved Azure
@@ -38,6 +43,7 @@ The existing Free hosting plan is retained. GitHub Pages does not deploy the Azu
 - [Integration and offline behavior](docs/word-quest-email-auth.md)
 - [Production configuration, release and recovery](docs/email-password-production-cutover.md)
 - [Implementation plan and acceptance history](docs/email-password-authentication-plan.md)
+- [Platform progress expansion: contracts and implementation checkpoints](docs/platform-progress-plan.md)
 
 ## Game Entry Points
 
@@ -89,22 +95,24 @@ automated browser tests use synthetic authentication instead.
 
 ## Development Commands
 
-| Command                     | Description                                   |
-| --------------------------- | --------------------------------------------- |
-| `npm run start`             | Serve locally on port 5173                    |
-| `npm test`                  | Run Node.js unit tests                        |
-| `npm test --prefix api`     | Run API authentication and progress tests     |
-| `npm run build:auth-client` | Stage the pinned public MSAL SDK and license  |
-| `npm run verify:cloud:dev`  | Check Dev API health and anonymous rejection  |
-| `npm run test:watch`        | Unit tests in watch mode                      |
-| `npm run test:coverage`     | Unit tests with coverage                      |
-| `npm run test:e2e`          | Playwright E2E smoke tests (Chromium)         |
-| `npm run lint`              | ESLint (with Prettier compat)                 |
-| `npm run format`            | Apply Prettier formatting                     |
-| `npm run format:check`      | Check Prettier formatting (CI)                |
-| `npm run typecheck`         | TypeScript checking via `tsconfig.check.json` |
-| `npm run validate:data`     | Validate JSON datasets against schemas        |
-| `npm run validate:i18n`     | Check locale files for key parity             |
+| Command                         | Description                                                         |
+| ------------------------------- | ------------------------------------------------------------------- |
+| `npm run start`                 | Serve locally on port 5173                                          |
+| `npm test`                      | Run Node.js unit tests                                              |
+| `npm test --prefix api`         | Run API authentication and progress tests                           |
+| `npm run build:auth-client`     | Stage the pinned public MSAL SDK and license                        |
+| `npm run build:progress-api`    | Generate the API-local shared progress contracts and vocabulary IDs |
+| `npm run validate:progress-api` | Check generated API contracts against their sources                 |
+| `npm run verify:cloud:dev`      | Check Dev API health and anonymous rejection                        |
+| `npm run test:watch`            | Unit tests in watch mode                                            |
+| `npm run test:coverage`         | Unit tests with coverage                                            |
+| `npm run test:e2e`              | Playwright E2E smoke tests (Chromium)                               |
+| `npm run lint`                  | ESLint (with Prettier compat)                                       |
+| `npm run format`                | Apply Prettier formatting                                           |
+| `npm run format:check`          | Check Prettier formatting (CI)                                      |
+| `npm run typecheck`             | TypeScript checking via `tsconfig.check.json`                       |
+| `npm run validate:data`         | Validate JSON datasets against schemas                              |
+| `npm run validate:i18n`         | Check locale files for key parity                                   |
 
 ## Data Build Pipeline
 

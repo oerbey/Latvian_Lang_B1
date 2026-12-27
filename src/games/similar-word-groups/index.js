@@ -1,12 +1,15 @@
 import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
-import { assetUrl } from '../../lib/paths.js';
-import { buildTasks, fillBlank, isCorrectChoice, normalizeSimilarWordData } from './logic.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
+import { fillBlank, isCorrectChoice, loadSimilarWordGroups } from './logic.js';
 
-const DATA_PATH = 'data/similar-word-groups.json';
+const GAME_ID = 'similar-word-groups';
+let saveProgress;
 
 const selectors = {
+  workspace: mustId('swgWorkspace'),
   title: mustId('swgTitle'),
   level: mustId('swgLevel'),
   reference: mustId('swgReference'),
@@ -25,12 +28,13 @@ const selectors = {
 };
 
 const state = {
-  payload: null,
   groups: [],
   tasks: [],
   index: 0,
   score: 0,
-  attempts: 0,
+  progress: similarWordGroupsProgress.createDefault(),
+  wrongChoices: [],
+  outcome: null,
   answered: false,
   completedIds: new Set(),
 };
@@ -114,14 +118,27 @@ function disableChoices() {
   });
 }
 
-function completeTask(task, correct) {
-  if (!state.answered) {
-    if (correct) {
-      state.score += 1;
-      updateScore();
-    }
-    state.completedIds.add(task.id);
+function persist() {
+  state.progress = {
+    ...state.progress,
+    completedItemIds: [...state.completedIds],
+    roundScore: state.score,
+    checkpoint: {
+      taskId: currentTask().id,
+      wrongChoices: state.wrongChoices,
+      outcome: state.outcome,
+    },
+  };
+  saveProgress(state.progress);
+}
+
+function completeTask(task, outcome) {
+  state.outcome = outcome;
+  if (outcome === 'correct') {
+    state.score += 1;
+    updateScore();
   }
+  state.completedIds.add(task.id);
   setAnswered(true);
   updateGroupList();
 }
@@ -154,34 +171,49 @@ function revealCorrectChoice(task) {
 }
 
 function handleChoice(button, task) {
-  if (state.answered) return;
+  if (
+    selectors.workspace.hidden ||
+    selectors.workspace.inert ||
+    state.answered ||
+    button.disabled ||
+    currentTask() !== task
+  )
+    return;
+  const choice = button.dataset.answer;
+  const correct = isCorrectChoice(choice, task);
+  state.progress.attempts += 1;
+  if (correct) state.progress.correct += 1;
+  state.progress.lastPlayedAt = new Date().toISOString();
 
   selectors.choiceArea.querySelectorAll('button').forEach((choiceButton) => {
     choiceButton.classList.remove('is-selected');
   });
   button.classList.add('is-selected');
 
-  if (isCorrectChoice(button.dataset.answer, task)) {
+  if (correct) {
     showCorrect(task);
-    completeTask(task, true);
+    completeTask(task, 'correct');
     revealCorrectChoice(task);
     disableChoices();
+    persist();
     return;
   }
 
-  state.attempts += 1;
+  state.wrongChoices.push(choice);
   button.classList.add('is-wrong');
   button.disabled = true;
 
-  if (state.attempts >= 2) {
+  if (state.wrongChoices.length >= 2) {
     revealAnswer(task);
-    completeTask(task, false);
+    completeTask(task, 'revealed');
     revealCorrectChoice(task);
     disableChoices();
+    persist();
     return;
   }
 
   showWrong(task);
+  persist();
 }
 
 function renderChoices(task) {
@@ -198,7 +230,8 @@ function renderCurrentTask() {
   const task = currentTask();
   if (!task) return;
 
-  state.attempts = 0;
+  state.wrongChoices = [];
+  state.outcome = null;
   clearFeedback();
   setAnswered(false);
   updateProgress();
@@ -251,36 +284,69 @@ function renderGroupList() {
   });
 }
 
+function restoreProgress(snapshot) {
+  state.progress = snapshot ?? similarWordGroupsProgress.createDefault();
+  state.completedIds = new Set(state.progress.completedItemIds);
+  state.score = state.progress.roundScore;
+  const checkpoint = state.progress.checkpoint;
+  const savedIndex = state.tasks.findIndex(({ id }) => id === checkpoint?.taskId);
+  const unfinishedIndex = state.tasks.findIndex(({ id }) => !state.completedIds.has(id));
+  state.index = savedIndex >= 0 ? savedIndex : Math.max(0, unfinishedIndex);
+  updateScore();
+  renderCurrentTask();
+  if (savedIndex < 0) return;
+
+  const task = currentTask();
+  state.wrongChoices = checkpoint.wrongChoices.filter(
+    (choice) => task.choices.includes(choice) && choice !== task.answer,
+  );
+  for (const button of selectors.choiceArea.querySelectorAll('button')) {
+    if (state.wrongChoices.includes(button.dataset.answer)) {
+      button.classList.add('is-wrong');
+      button.disabled = true;
+    }
+  }
+  // An edited dataset can invalidate a revealed result's two recorded choices.
+  state.outcome =
+    checkpoint.outcome === 'revealed' && state.wrongChoices.length !== 2
+      ? null
+      : checkpoint.outcome;
+  if (state.outcome === 'correct') showCorrect(task);
+  else if (state.outcome === 'revealed') revealAnswer(task);
+  else if (state.wrongChoices.length) showWrong(task);
+  if (state.outcome) {
+    setAnswered(true);
+    revealCorrectChoice(task);
+    disableChoices();
+  }
+}
+
 function restart() {
   state.index = 0;
   state.score = 0;
-  state.attempts = 0;
-  state.completedIds.clear();
   updateScore();
   renderCurrentTask();
+  persist();
 }
 
 function nextTask() {
   if (!state.answered || state.index >= state.tasks.length - 1) return;
   state.index += 1;
   renderCurrentTask();
-}
-
-async function fetchJSON(path) {
-  const response = await fetch(assetUrl(path), { cache: 'no-store' });
-  if (!response.ok) {
-    throw new Error(`Failed to load ${path}: ${response.status}`);
-  }
-  return response.json();
+  persist();
 }
 
 function renderGameToText() {
+  if (selectors.workspace.hidden) return JSON.stringify({ task: null });
   const task = currentTask();
   return JSON.stringify({
     index: state.index,
     score: state.score,
     total: state.tasks.length,
-    completed: state.completedIds.size,
+    completed: state.tasks.filter(({ id }) => state.completedIds.has(id)).length,
+    attempts: state.progress.attempts,
+    correct: state.progress.correct,
+    outcome: state.outcome,
     task: task
       ? {
           id: task.id,
@@ -294,6 +360,8 @@ function renderGameToText() {
 }
 
 window.render_similar_word_groups_to_text = renderGameToText;
+window.render_game_to_text = renderGameToText;
+window.advanceTime = renderGameToText;
 
 async function bootstrap() {
   showLoading('Ielādē līdzīgo formu treniņu...');
@@ -301,16 +369,23 @@ async function bootstrap() {
     selectors.next.addEventListener('click', nextTask);
     selectors.restart.addEventListener('click', restart);
 
-    state.payload = await fetchJSON(DATA_PATH);
-    state.groups = normalizeSimilarWordData(state.payload);
-    state.tasks = buildTasks(state.groups);
+    const { payload, groups, tasks } = await loadSimilarWordGroups();
+    state.groups = groups;
+    state.tasks = tasks;
 
-    setText(selectors.title, state.payload.title);
-    setText(selectors.level, state.payload.level);
+    setText(selectors.title, payload.title);
+    setText(selectors.level, payload.level);
     renderReference();
     renderGroupList();
-    updateScore();
-    renderCurrentTask();
+    saveProgress = connectExerciseProgress(GAME_ID, {
+      status: mustId('swgSyncStatus'),
+      dialog: mustId('swgSyncDialog'),
+      compare: mustId('swgSyncComparison'),
+      getScreen: () => selectors.workspace,
+      restore: restoreProgress,
+      describeConflict: (local, cloud) =>
+        `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,
+    });
   } catch (err) {
     const safeError = err instanceof Error ? err : new Error('Neizdevās ielādēt uzdevumu.');
     console.error(safeError);

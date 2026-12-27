@@ -9,6 +9,8 @@
  *  - Exposes PACE_MODES ('timed' / 'untimed') for the UI layer.
  */
 
+import { SPRINT_PACE_MODES, SPRINT_TENSES } from '../../lib/progress/conjugation-sprint.js';
+
 const PRONOUNS = ['es', 'tu', 'viņš/viņa', 'mēs', 'jūs', 'viņi/viņas'];
 const SLOT_BY_PRONOUN = {
   es: '1s',
@@ -18,10 +20,10 @@ const SLOT_BY_PRONOUN = {
   jūs: '2p',
   'viņi/viņas': '3p',
 };
-const TENSES = ['present', 'past', 'future'];
+const TENSES = SPRINT_TENSES;
 const INVALID_FORMS = new Set(['', '-', '–', '—']);
 
-export const PACE_MODES = ['timed', 'untimed'];
+export const PACE_MODES = SPRINT_PACE_MODES;
 
 function shuffle(values) {
   const arr = [...values];

@@ -38,7 +38,8 @@
 
     <main id="main">
       <div class="eb-app">
-        <div class="eb-wrapper" id="ebRoot" data-screen="start">
+        <p class="eb-sync-status" id="eb-sync-status" role="status">Ielādē progresu…</p>
+        <div class="eb-wrapper" id="ebRoot" data-screen="start" hidden>
           <section class="eb-screen eb-start" data-eb-screen="start" aria-labelledby="eb-title">
             <header class="eb-hero">
               <span class="eb-eyebrow">Morfoloģijas treniņš</span>
@@ -185,6 +186,15 @@
         </div>
       </div>
     </main>
+
+    <dialog class="eb-sync-dialog" id="eb-sync-dialog" aria-labelledby="eb-sync-title">
+      <h2 id="eb-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="eb-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

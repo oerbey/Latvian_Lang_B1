@@ -444,3 +444,22 @@ html[data-bs-theme='dark'] .swg-choice.is-wrong {
     width: fit-content;
   }
 }
+
+.swg-workspace[hidden],
+.swg-sync-dialog:not([open]) {
+  display: none;
+}
+
+.swg-sync-status {
+  margin-block: 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.swg-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  color: var(--swg-ink);
+}
+
+.swg-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}

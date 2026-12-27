@@ -52,6 +52,8 @@ jobs:
         run: npm run validate:data
       - name: Validate i18n
         run: npm run validate:i18n
+      - name: Validate generated progress API contracts
+        run: npm run validate:progress-api
 
   api-quality:
     name: API Quality + Unit
@@ -76,7 +78,7 @@ jobs:
   e2e:
     name: E2E (Playwright)
     needs: [quality, api-quality]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
 
 const homepagePreviewCards = [
   { title: 'Darbības Vārdi', preview: 'verbs_preview.png', href: 'darbibas-vards.html' },
@@ -658,6 +659,7 @@ test('sentence surgery fits mobile and desktop themes with reduced motion', asyn
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/sentence-surgery-passive.html');
+  await expect(page.locator('#sspv-choices button').first()).toBeVisible();
   const desktopLayout = await page.evaluate(() => {
     const round = document.querySelector('#sspv-round').getBoundingClientRect();
     return {
@@ -760,4 +762,75 @@ test('sentence surgery fits mobile and desktop themes with reduced motion', asyn
     return next.top - feedback.bottom;
   });
   expect(feedbackGap).toBeLessThanOrEqual(20);
+});
+
+test('passive voice builder waits for every choice before scoring', async ({ page }) => {
+  const items = JSON.parse(
+    await readFile(new URL('../data/passive-lab/items.json', import.meta.url), 'utf8'),
+  );
+  await page.goto('/passive-lab.html');
+  const patients = page.locator('.passive-lab-patient-option');
+  await expect(patients.first()).toBeVisible();
+  await expect(page.locator('.passive-lab-patient-option[aria-pressed="true"]')).toHaveCount(0);
+  await expect(page.locator('#pl-tense-select')).toHaveValue('');
+  await expect(page.locator('#pl-ending-select')).toHaveValue('');
+  await expect(page.locator('#pl-item-hint-row')).toBeHidden();
+
+  await page.locator('#pl-builder-check').click();
+  await expect(page.locator('#pl-score-value')).toHaveText('0');
+  await expect(page.locator('#pl-result-sentence')).toHaveText('—');
+  await expect(page.locator('#pl-item-hint-row')).toBeHidden();
+
+  const active = await page.locator('#pl-active-sentence').textContent();
+  const item = items.find((entry) => entry.active === active);
+  const tense = { tiek: 'present', tika: 'past', tiks: 'future' }[
+    (await page.locator('#pl-tense-target-label').textContent()).split('· ')[1]
+  ];
+  const ending = { 'm.sg': '-ts', 'f.sg': '-ta', 'm.pl': '-ti', 'f.pl': '-tas' }[
+    `${item.patient.gender}.${item.patient.number}`
+  ];
+  const choosePatient = () =>
+    patients.filter({ hasText: new RegExp(`^${item.patient.form} \\(`) }).click();
+  await choosePatient();
+  await page.locator('#pl-tense-select').selectOption(tense);
+  await page.locator('#pl-ending-select').selectOption(ending === '-ts' ? '-ta' : '-ts');
+  await page.locator('#pl-builder-check').click();
+  await expect(page.locator('#pl-item-hint-row')).toBeVisible();
+
+  await page.locator('#pl-ending-select').selectOption(ending);
+  await page.locator('#pl-builder-check').click();
+  // Three points: four for this mode, less one for the earlier miss.
+  await expect(page.locator('#pl-score-value')).toHaveText('3');
+  await page.locator('#pl-next').click();
+  await expect(page.locator('#pl-tense-select')).toHaveValue('');
+  await expect(page.locator('#pl-item-hint-row')).toBeHidden();
+});
+
+test('travel tracker keeps the bus and route on their cities', async ({ page }) => {
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/travel-tracker.html');
+    await page.locator('#tt-start').click();
+    const gap = () =>
+      page.evaluate(() => {
+        const meta = document.querySelector('#tt-route-meta').textContent;
+        const from = meta.split('• ')[1].split(' →')[0].trim();
+        const city = document.querySelector(`[data-city="${from}"]`).getBoundingClientRect();
+        const bus = document.querySelector('#tt-bus').getBoundingClientRect();
+        const line = document.querySelector('.travel-map__route line');
+        const start = new DOMPoint(line.x1.baseVal.value, line.y1.baseVal.value).matrixTransform(
+          line.getScreenCTM(),
+        );
+        const x = city.x + city.width / 2;
+        const y = city.y + city.height / 2;
+        return Math.max(
+          Math.hypot(bus.x + bus.width / 2 - x, bus.bottom - y),
+          Math.hypot(start.x - x, start.y - y),
+        );
+      });
+    await expect.poll(gap).toBeLessThan(2);
+  }
 });

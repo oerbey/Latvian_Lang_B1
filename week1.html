@@ -29,6 +29,7 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/games/week1/sync.css" />
   </head>
   <body class="week1-page game-theme theme-week1">
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -74,7 +75,9 @@
           </aside>
         </section>
 
-        <div id="wrap" class="week1-layout">
+        <p class="week1-sync-status" id="week1-sync-status" role="status">Ielādē progresu…</p>
+
+        <div id="wrap" class="week1-layout" hidden>
           <section class="week1-panel week1-panel--board">
             <div class="week1-toolbar-shell">
               <div class="week1-toolbar-shell__header">
@@ -147,6 +150,15 @@
         </div>
       </div>
     </main>
+
+    <dialog class="week1-sync-dialog" id="week1-sync-dialog" aria-labelledby="week1-sync-title">
+      <h2 id="week1-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="week1-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary" data-site-footer></footer>
 

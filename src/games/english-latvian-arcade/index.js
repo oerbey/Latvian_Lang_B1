@@ -11,11 +11,14 @@
  *
  * Scoring: points for correct catches, lives lost for wrong ones or misses.
  * Uses data/lv-en/ vocabulary units and logic.js for round building.
+ * Best results and answer totals follow the account; a round is never resumed.
  */
 import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { assetUrl } from '../../lib/paths.js';
 import { clamp, shuffle } from '../../lib/utils.js';
+import { englishLatvianArcadeProgress } from '../../lib/progress/english-latvian-arcade.js';
 import { buildRound, normalizeLvEnUnits } from './logic.js';
 
 const UNIT_INDEX_PATH = 'data/lv-en/units.json';
@@ -53,7 +56,23 @@ const elements = {
   rightTouchButton: /** @type {HTMLButtonElement} */ (mustId('arcade-right')),
   liveRegion: mustId('arcade-live'),
   canvasWrap: mustId('arcade-canvas-wrap'),
+  shell: mustId('arcade-shell'),
 };
+
+let progress = englishLatvianArcadeProgress.createDefault();
+let saveSnapshot = null;
+
+/** The game is held while account progress is being checked or chosen. */
+const isHeld = () => elements.shell.hidden || elements.shell.inert;
+
+function recordAnswer(isCorrect) {
+  progress.attempts += 1;
+  progress.correct += Number(isCorrect);
+  progress.bestScore = Math.max(progress.bestScore, state.score);
+  progress.bestStreak = Math.max(progress.bestStreak, state.streak);
+  progress.lastPlayedAt = new Date().toISOString();
+  saveSnapshot?.(progress);
+}
 
 const context = elements.canvas.getContext('2d');
 if (!context) {
@@ -281,6 +300,7 @@ function resolveCatch(card) {
     state.streak += 1;
     state.bestStreak = Math.max(state.bestStreak, state.streak);
     state.round += 1;
+    recordAnswer(true);
     queueNextRound('Correct! New prompt incoming.', 'success');
     return;
   }
@@ -288,6 +308,7 @@ function resolveCatch(card) {
   state.streak = 0;
   state.lives -= 1;
   state.round += 1;
+  recordAnswer(false);
   queueNextRound('Wrong Latvian word. You lost a life.', 'error');
 }
 
@@ -295,6 +316,7 @@ function resolveMiss() {
   state.streak = 0;
   state.lives -= 1;
   state.round += 1;
+  recordAnswer(false);
   queueNextRound('Missed the correct word. You lost a life.', 'warning');
 }
 
@@ -384,6 +406,7 @@ function updatePlay(deltaSeconds) {
 }
 
 function update(deltaSeconds) {
+  if (isHeld()) return;
   if (state.mode === 'play') {
     updatePlay(deltaSeconds);
     return;
@@ -785,6 +808,7 @@ function renderGameToText() {
 }
 
 function handleKeyDown(event) {
+  if (isHeld()) return;
   const key = event.key.toLowerCase();
 
   if (key === 'arrowleft' || key === 'a') {
@@ -826,6 +850,31 @@ function handleKeyUp(event) {
   if (key === 'arrowright' || key === 'd') {
     state.input.right = false;
   }
+}
+
+/** Adopt the owner's results and return to the start screen. */
+function restore(saved) {
+  progress = saved;
+  Object.assign(state, {
+    mode: 'menu',
+    prompt: null,
+    cards: [],
+    round: 0,
+    score: 0,
+    streak: 0,
+    bestStreak: 0,
+    lives: INITIAL_LIVES,
+  });
+  const best = saved.bestScore
+    ? ` Best score ${saved.bestScore}, best streak ${saved.bestStreak}.`
+    : '';
+  setMessage(
+    `Loaded ${state.entries.length} English->Latvian pairs.${best} Press Start.`,
+    'success',
+  );
+  updateHud();
+  // The canvas is measured only after the sync layer has shown it again.
+  queueMicrotask(resizeCanvasDisplay);
 }
 
 function loop(timestamp) {
@@ -1025,8 +1074,19 @@ async function init() {
       stepWithExternalClock(ms);
     };
 
+    saveSnapshot = connectExerciseProgress('english-latvian-arcade', {
+      status: mustId('arcade-sync-status'),
+      dialog: mustId('arcade-sync-dialog'),
+      compare: mustId('arcade-sync-compare'),
+      getScreen: () => elements.shell,
+      restore,
+      describeConflict: (local, cloud) =>
+        `Šajā pārlūkā labākais rezultāts ${local.bestScore} · Mākonī ${cloud.bestScore}`,
+    });
     requestAnimationFrame(loop);
   } catch (error) {
+    elements.shell.hidden = false;
+    mustId('arcade-sync-status').hidden = true;
     state.mode = 'error';
     setMessage('Could not load vocabulary. Check console and reload.', 'error');
     updateHud();

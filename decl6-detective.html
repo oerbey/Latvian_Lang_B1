@@ -52,7 +52,13 @@
         aria-atomic="true"
       ></div>
 
-      <section id="decl6-stage" class="decl6-stage" aria-label="6th declension detective board">
+      <p class="decl6-sync-status" id="decl6-sync-status" role="status">Ielādē progresu…</p>
+      <section
+        id="decl6-stage"
+        class="decl6-stage"
+        aria-label="6th declension detective board"
+        hidden
+      >
         <div id="decl6-board-panel" class="decl6-board-panel">
           <canvas
             id="decl6-canvas"
@@ -166,6 +172,15 @@
         </aside>
       </section>
     </main>
+
+    <dialog class="decl6-sync-dialog" id="decl6-sync-dialog" aria-labelledby="decl6-sync-title">
+      <h2 id="decl6-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="decl6-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary mt-4" data-site-footer></footer>
 

@@ -3,11 +3,14 @@
  *
  * Screen flow: start (deck picker) → play (cloze card + answer chips) →
  * summary. Reuses data/form-factory/items.json; all game rules live in
- * logic.js so they stay unit-testable.
+ * logic.js so they stay unit-testable. Account progress restores results and
+ * the last deck; every visit starts a fresh round from the deck picker.
  */
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
-import { readGameProgress, writeGameProgress } from '../../lib/storage.js';
+import { formFactoryV2Progress } from '../../lib/progress/form-factory-v2.js';
+import { readLegacyFormFactoryV2 } from './legacy-progress.js';
 import {
   buildExplanation,
   buildOptions,
@@ -21,31 +24,6 @@ import {
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory-v2';
 const ROUND_SIZE = 10;
-
-function readStoredBest() {
-  try {
-    const progress = readGameProgress(GAME_ID, { bestScore: 0, bestStreak: 0 });
-    return {
-      bestScore: Number.isFinite(progress.bestScore) ? progress.bestScore : 0,
-      bestStreak: Number.isFinite(progress.bestStreak) ? progress.bestStreak : 0,
-    };
-  } catch {
-    return { bestScore: 0, bestStreak: 0 };
-  }
-}
-
-function persistBest(state) {
-  try {
-    writeGameProgress(GAME_ID, {
-      bestScore: state.bestScore,
-      bestStreak: state.bestStreak,
-      lastAccuracy: calculateAccuracy(state.correct, state.answered),
-      lastPlayedISO: new Date().toISOString(),
-    });
-  } catch (err) {
-    console.warn('Unable to persist Form Factory v2 progress', err);
-  }
-}
 
 function getElements(root) {
   const q = (selector) => root.querySelector(selector);
@@ -86,7 +64,6 @@ function getElements(root) {
 
 function initFormFactoryV2(root) {
   const els = getElements(root);
-  const stored = readStoredBest();
   const state = {
     items: [],
     deck: [],
@@ -98,14 +75,12 @@ function initFormFactoryV2(root) {
     answered: 0,
     locked: true,
     current: null,
-    deckFilter: 'all',
-    bestScore: stored.bestScore,
-    bestStreak: stored.bestStreak,
+    progress: formFactoryV2Progress.createDefault(),
+    saveProgress: null,
   };
 
   bindControls(els, state);
-  renderStartBest(els, state);
-  showScreen(els, 'start');
+  showStart(els, state);
   showLoading('Loading Form Factory v2 data...');
 
   fetch(assetUrl(DATA_PATH), { cache: 'no-store' })
@@ -121,9 +96,24 @@ function initFormFactoryV2(root) {
       els.deckButtons.forEach((button) => {
         button.disabled = false;
       });
+      state.saveProgress = connectExerciseProgress(GAME_ID, {
+        status: document.getElementById('ffv2-sync-status'),
+        dialog: document.getElementById('ffv2-sync-dialog'),
+        compare: document.getElementById('ffv2-sync-compare'),
+        getScreen: () => root,
+        restore(progress) {
+          state.progress = progress;
+          showStart(els, state);
+        },
+        readLegacy: readLegacyFormFactoryV2,
+        describeConflict: (local, cloud) =>
+          `Labākais rezultāts šajā pārlūkā: ${local.bestScore}. Mākonī: ${cloud.bestScore}.`,
+      });
     })
     .catch((err) => {
       console.error(err);
+      document.getElementById('ffv2-sync-status').hidden = true;
+      root.hidden = false;
       showError(els, 'Neizdevās ielādēt datus. Pārbaudi savienojumu un mēģini vēlreiz.');
     })
     .finally(() => hideLoading());
@@ -136,25 +126,22 @@ function bindControls(els, state) {
   els.deckButtons.forEach((button) => {
     button.disabled = true;
     button.addEventListener('click', () => {
-      if (!state.items.length) return;
-      state.deckFilter = button.dataset.deck || 'all';
+      if (!canPlay(els, state)) return;
+      if (state.progress.deck !== button.dataset.deck) {
+        state.progress = { ...state.progress, deck: button.dataset.deck };
+        state.saveProgress(state.progress);
+      }
       startRound(els, state);
     });
   });
   els.next?.addEventListener('click', () => advance(els, state));
-  els.quit?.addEventListener('click', () => {
-    showScreen(els, 'start');
-    renderStartBest(els, state);
-  });
+  els.quit?.addEventListener('click', () => showStart(els, state));
   els.replay?.addEventListener('click', () => startRound(els, state));
-  els.changeDeck?.addEventListener('click', () => {
-    showScreen(els, 'start');
-    renderStartBest(els, state);
-  });
+  els.changeDeck?.addEventListener('click', () => showStart(els, state));
   document.addEventListener('keydown', (event) => {
-    if (state.locked || !state.current) return;
+    if (!canPlay(els, state) || state.locked || !state.current) return;
     if (!['1', '2', '3', '4'].includes(event.key)) return;
-    if (event.target?.closest?.('input, textarea, [contenteditable="true"]')) return;
+    if (event.target?.closest?.('input, textarea, dialog, [contenteditable="true"]')) return;
     const button = els.options?.querySelectorAll('button')[Number(event.key) - 1];
     if (button && !button.disabled) {
       event.preventDefault();
@@ -163,9 +150,16 @@ function bindControls(els, state) {
   });
 }
 
+function canPlay(els, state) {
+  return state.items.length > 0 && !els.root.hidden && !els.root.inert;
+}
+
 function startRound(els, state) {
   hideError(els);
-  state.deck = createDeck(state.items, { levelFilter: state.deckFilter, size: ROUND_SIZE });
+  state.deck = createDeck(state.items, {
+    levelFilter: state.progress.deck ?? 'all',
+    size: ROUND_SIZE,
+  });
   if (!state.deck.length) {
     showError(els, 'Šai kopai nav derīgu uzdevumu.');
     return;
@@ -233,7 +227,7 @@ function renderOptions(els, state) {
 
 function submitAnswer(els, state, answer, sourceButton) {
   const item = state.current;
-  if (!item || state.locked) return;
+  if (!canPlay(els, state) || !item || state.locked) return;
   const correct = isCorrectAnswer(answer, item);
   state.locked = true;
   state.answered += 1;
@@ -245,9 +239,15 @@ function submitAnswer(els, state, answer, sourceButton) {
   } else {
     state.streak = 0;
   }
-  state.bestScore = Math.max(state.bestScore, state.score);
-  state.bestStreak = Math.max(state.bestStreak, state.streak);
-  persistBest(state);
+  state.progress = {
+    ...state.progress,
+    bestScore: Math.max(state.progress.bestScore, state.score),
+    bestStreak: Math.max(state.progress.bestStreak, state.streak),
+    attempts: (state.progress.attempts ?? 0) + 1,
+    correct: (state.progress.correct ?? 0) + Number(correct),
+    lastPlayedAt: new Date().toISOString(),
+  };
+  state.saveProgress(state.progress);
   updateHud(els, state);
 
   els.options?.querySelectorAll('button').forEach((button) => {
@@ -286,7 +286,7 @@ function finishRound(els, state) {
   setText(els.summaryScore, `${state.score}/${state.deck.length}`);
   setText(els.summaryAccuracy, `${accuracy}%`);
   setText(els.summaryStreak, String(state.roundBestStreak));
-  setText(els.summaryBest, String(state.bestScore));
+  setText(els.summaryBest, String(state.progress.bestScore));
   setText(els.summaryMessage, summaryMessage(accuracy));
   showScreen(els, 'summary');
 }
@@ -311,11 +311,19 @@ function updateHud(els, state) {
   }
 }
 
-function renderStartBest(els, state) {
+function showStart(els, state) {
+  const { bestScore, bestStreak, deck } = state.progress;
+  // Number keys must not answer a question left behind by an abandoned round.
+  state.current = null;
+  state.locked = true;
+  showScreen(els, 'start');
+  els.deckButtons.forEach((button) => {
+    button.querySelector('[data-last-deck]').hidden = button.dataset.deck !== deck;
+  });
   setText(
     els.startBest,
-    state.bestScore || state.bestStreak
-      ? `Labākais rezultāts: ${state.bestScore} · Labākā sērija: ${state.bestStreak}`
+    bestScore || bestStreak
+      ? `Labākais rezultāts: ${bestScore} · Labākā sērija: ${bestStreak}`
       : 'Spēlē pirmo raundu, lai sāktu krāt rezultātus.',
   );
 }
@@ -345,7 +353,7 @@ function setText(element, value) {
 function renderGameToText(state) {
   return JSON.stringify({
     game: GAME_ID,
-    deck: state.deckFilter,
+    deck: state.progress.deck,
     round: {
       index: state.current ? state.index + 1 : state.answered,
       total: state.deck.length,
@@ -362,6 +370,9 @@ function renderGameToText(state) {
     score: state.score,
     streak: state.streak,
     accuracy: calculateAccuracy(state.correct, state.answered),
+    attempts: state.progress.attempts,
+    bestScore: state.progress.bestScore,
+    bestStreak: state.progress.bestStreak,
   });
 }
 

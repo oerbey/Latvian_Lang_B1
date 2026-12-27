@@ -10,7 +10,15 @@
  *   drawForge()        — Render the forge UI (clue, base, prefix buttons).
  *   ALL_PREFIXES       — Array of all Latvian verb prefixes used as distractors.
  */
-import { getState, shuffle, choice, now, triggerRedraw, updateState } from './state.js';
+import {
+  getState,
+  shuffle,
+  choice,
+  now,
+  triggerRedraw,
+  updateState,
+  reportAnswer,
+} from './state.js';
 import { clickables, resetClicks } from './clickables.js';
 import { setStatus } from './status.js';
 import { $id } from './dom.js';
@@ -150,6 +158,7 @@ export function drawForge() {
       });
       state.roundIndex += 1;
     });
+    reportAnswer({ mode: 'FORGE', ok });
     if (ok) {
       setStatus(`Pareizi: ${formed}`);
       confetti(y !== undefined ? y : H / 2);

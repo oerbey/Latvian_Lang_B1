@@ -206,3 +206,29 @@
     display: flex;
   }
 }
+
+.lv-en-arcade-sync-status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lv-en-arcade-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.lv-en-arcade-sync-dialog:not([open]) {
+  display: none;
+}
+
+.lv-en-arcade-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.lv-en-arcade-shell[hidden] {
+  display: none !important;
+}

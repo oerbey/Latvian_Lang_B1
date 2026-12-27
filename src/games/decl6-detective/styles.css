@@ -21,6 +21,32 @@
   font-family: 'Nunito Sans', 'Avenir Next', 'Trebuchet MS', sans-serif;
 }
 
+.decl6-stage[hidden] {
+  display: none !important;
+}
+
+.decl6-sync-status {
+  color: var(--decl6-muted);
+  font-size: 0.9rem;
+}
+
+.decl6-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--dp-border);
+  border-radius: 12px;
+  background: var(--dp-surface);
+  color: var(--dp-text);
+}
+
+.decl6-sync-dialog:not([open]) {
+  display: none;
+}
+
+.decl6-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
 .decl6-main {
   padding-bottom: 3rem;
 }

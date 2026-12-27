@@ -7,8 +7,7 @@
  * and the answer/explanation display.
  */
 
-import { formatNumber } from '../../lib/i18n-format.js';
-import { formatLastPlayed } from './progress.js';
+import { formatDateTime, formatNumber } from '../../lib/i18n-format.js';
 import { updateIcon } from '../../lib/icon.js';
 
 export function updateScoreboard(nodes, progress) {
@@ -19,7 +18,7 @@ export function updateScoreboard(nodes, progress) {
     nodes.streakValue.textContent = formatNumber(progress.streak ?? 0);
   }
   if (nodes.lastPlayedValue) {
-    nodes.lastPlayedValue.textContent = formatLastPlayed(progress.lastPlayedISO);
+    nodes.lastPlayedValue.textContent = formatDateTime(progress.lastPlayedAt);
   }
 }
 

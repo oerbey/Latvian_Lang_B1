@@ -4,15 +4,16 @@
  * Loads prompt data from data/form-factory/items.json and offers two modes:
  * multiple choice recognition and stem + ending construction.
  */
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
+import { FORM_FACTORY_ROUND_SIZE, formFactoryProgress } from '../../lib/progress/form-factory.js';
 import { sanitizeText } from '../../lib/sanitize.js';
-import { readGameProgress, writeGameProgress } from '../../lib/storage.js';
 import { shuffle } from '../../lib/utils.js';
+import { readLegacyFormFactory } from './legacy-progress.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory';
-const ROUND_SIZE = 12;
 const ENDINGS = ['-dams', '-dama', '-damies', '-damās', '-dami', '-damas'];
 const HYPHEN_EDGE_RE = /^[\u2010-\u2015-]+|[\u2010-\u2015-]+$/gu;
 
@@ -111,7 +112,7 @@ export function normalizeItems(payload) {
   }));
 }
 
-export function createRoundDeck(items, rng = Math.random, limit = ROUND_SIZE) {
+export function createRoundDeck(items, rng = Math.random, limit = FORM_FACTORY_ROUND_SIZE) {
   const usableItems = Array.isArray(items) ? items.filter(isUsableItem) : [];
   if (!usableItems.length) return [];
   const size = Math.max(1, Math.min(limit, usableItems.length));
@@ -198,37 +199,35 @@ async function loadFormFactoryData() {
   return response.json();
 }
 
-function readStoredProgress() {
-  try {
-    const progress = readGameProgress(GAME_ID, {
-      bestScore: 0,
-      bestStreak: 0,
-      lastAccuracy: 0,
-      lastPlayedISO: null,
-    });
-    return {
-      bestScore: Number.isFinite(progress.bestScore) ? progress.bestScore : 0,
-      bestStreak: Number.isFinite(progress.bestStreak) ? progress.bestStreak : 0,
-      lastAccuracy: Number.isFinite(progress.lastAccuracy) ? progress.lastAccuracy : 0,
-      lastPlayedISO: typeof progress.lastPlayedISO === 'string' ? progress.lastPlayedISO : null,
-    };
-  } catch (err) {
-    console.warn('Unable to read Form Factory progress', err);
-    return { bestScore: 0, bestStreak: 0, lastAccuracy: 0, lastPlayedISO: null };
-  }
+function persistProgress(state) {
+  state.saveProgress({
+    ...state.progress,
+    round: {
+      itemIds: state.deck.map(({ id }) => id),
+      answered: state.answered,
+      correct: state.correct,
+      streak: state.streak,
+    },
+  });
 }
 
-function persistProgress(state) {
-  try {
-    writeGameProgress(GAME_ID, {
-      bestScore: state.bestScore,
-      bestStreak: state.bestStreak,
-      lastAccuracy: calculateAccuracy(state),
-      lastPlayedISO: new Date().toISOString(),
-    });
-  } catch (err) {
-    console.warn('Unable to persist Form Factory progress', err);
+function restoreProgress(els, state, progress, itemsById) {
+  state.progress = progress;
+  syncModeControls(els, state);
+  const { round } = progress;
+  const deck = round?.itemIds.map((id) => itemsById.get(id));
+  // An edited dataset can retire a saved task. Keep lifetime results and deal a new round.
+  if (!deck || deck.some((item) => !item)) {
+    startRound(els, state);
+    return;
   }
+  state.deck = deck;
+  state.index = round.answered;
+  state.answered = round.answered;
+  state.correct = round.correct;
+  state.score = round.correct;
+  state.streak = round.streak;
+  renderCurrentRound(els, state);
 }
 
 function calculateAccuracy(state) {
@@ -273,21 +272,19 @@ function getElements(root) {
 
 function initFormFactory(root) {
   const els = getElements(root);
-  const stored = readStoredProgress();
   const state = {
     items: [],
     deck: [],
     index: 0,
-    mode: 'choice',
     score: 0,
     streak: 0,
     correct: 0,
     answered: 0,
     locked: true,
     current: null,
-    selectedEnding: '',
-    bestScore: stored.bestScore,
-    bestStreak: stored.bestStreak,
+    submittedAnswer: null,
+    progress: formFactoryProgress.createDefault(),
+    saveProgress: null,
   };
 
   bindControls(els, state);
@@ -303,11 +300,22 @@ function initFormFactory(root) {
         throw new Error('Form Factory data has no usable items.');
       }
       state.items = items;
-      state.locked = false;
-      startRound(els, state);
+      const itemsById = new Map(items.map((item) => [item.id, item]));
+      state.saveProgress = connectExerciseProgress(GAME_ID, {
+        status: document.getElementById('ff-sync-status'),
+        dialog: document.getElementById('ff-sync-dialog'),
+        compare: document.getElementById('ff-sync-compare'),
+        getScreen: () => root,
+        restore: (progress) => restoreProgress(els, state, progress, itemsById),
+        readLegacy: readLegacyFormFactory,
+        describeConflict: (local, cloud) =>
+          `Labākais rezultāts šajā pārlūkā: ${local.bestScore}. Mākonī: ${cloud.bestScore}.`,
+      });
     })
     .catch((err) => {
       console.error(err);
+      document.getElementById('ff-sync-status').hidden = true;
+      root.hidden = false;
       showError(
         els,
         'Neizdevās ielādēt Form Factory datus. Pārbaudi savienojumu un mēģini vēlreiz.',
@@ -323,8 +331,13 @@ function initFormFactory(root) {
 function bindControls(els, state) {
   els.modeChoice?.addEventListener('change', () => setMode(els, state, 'choice'));
   els.modeBuild?.addEventListener('change', () => setMode(els, state, 'build'));
-  els.restart?.addEventListener('click', () => startRound(els, state));
+  els.restart?.addEventListener('click', () => {
+    if (!canPlay(els, state)) return;
+    startRound(els, state);
+    persistProgress(state);
+  });
   els.next?.addEventListener('click', () => {
+    if (!canPlay(els, state) || !state.submittedAnswer) return;
     if (state.index >= state.deck.length - 1) {
       finishRound(els, state);
       return;
@@ -348,29 +361,36 @@ function bindControls(els, state) {
     selectEnding(els, state, ending);
   });
   document.addEventListener('keydown', (event) => {
-    if (state.mode !== 'choice' || state.locked || isInteractiveTarget(event.target)) return;
+    if (!canPlay(els, state) || state.progress.mode !== 'choice' || state.locked) return;
+    if (isInteractiveTarget(event.target)) return;
     if (!['1', '2', '3', '4'].includes(event.key)) return;
     const button = els.choices?.querySelectorAll('button')[Number(event.key) - 1];
     if (!button) return;
     event.preventDefault();
-    submitAnswer(els, state, button.dataset.answer || button.textContent || '', button);
+    submitAnswer(els, state, button.dataset.answer || button.textContent || '');
   });
 }
 
 function setMode(els, state, mode) {
-  state.mode = mode === 'build' ? 'build' : 'choice';
+  if (!canPlay(els, state) || state.progress.mode === mode) return;
+  state.progress = { ...state.progress, mode };
   syncModeControls(els, state);
-  if (els.choicePanel) els.choicePanel.hidden = state.mode !== 'choice';
-  if (els.buildPanel) els.buildPanel.hidden = state.mode !== 'build';
   renderAnswerArea(els, state);
+  persistProgress(state);
 }
 
 function syncModeControls(els, state) {
-  const choiceActive = state.mode === 'choice';
+  const choiceActive = state.progress.mode === 'choice';
   if (els.modeChoice) els.modeChoice.checked = choiceActive;
   if (els.modeBuild) els.modeBuild.checked = !choiceActive;
   els.modeChoiceLabel?.classList.toggle('is-active', choiceActive);
   els.modeBuildLabel?.classList.toggle('is-active', !choiceActive);
+  if (els.choicePanel) els.choicePanel.hidden = !choiceActive;
+  if (els.buildPanel) els.buildPanel.hidden = choiceActive;
+}
+
+function canPlay(els, state) {
+  return state.items.length > 0 && !els.root.hidden && !els.root.inert;
 }
 
 function startRound(els, state) {
@@ -383,7 +403,6 @@ function startRound(els, state) {
   state.answered = 0;
   state.locked = false;
   state.current = null;
-  state.selectedEnding = '';
   if (!state.deck.length) {
     showError(els, 'Nav derīgu Form Factory uzdevumu.');
     return;
@@ -395,7 +414,7 @@ function renderCurrentRound(els, state) {
   const item = state.deck[state.index];
   state.current = item || null;
   state.locked = false;
-  state.selectedEnding = '';
+  state.submittedAnswer = null;
   updateHud(els, state);
 
   if (!item) {
@@ -420,11 +439,12 @@ function renderCurrentRound(els, state) {
 }
 
 function renderAnswerArea(els, state) {
-  if (state.mode === 'choice') {
+  if (state.progress.mode === 'choice') {
     renderChoices(els, state);
   } else {
     renderBuildMode(els, state);
   }
+  if (state.submittedAnswer) lockAnswerControls(els, state);
 }
 
 function renderChoices(els, state) {
@@ -439,7 +459,7 @@ function renderChoices(els, state) {
     button.dataset.answer = choice;
     button.textContent = choice;
     button.setAttribute('aria-label', choice);
-    button.addEventListener('click', () => submitAnswer(els, state, choice, button));
+    button.addEventListener('click', () => submitAnswer(els, state, choice));
     els.choices.appendChild(button);
   });
   requestAnimationFrame(() => els.choices?.querySelector('button')?.focus());
@@ -475,8 +495,7 @@ function renderBuildMode(els, state) {
 }
 
 function selectEnding(els, state, ending) {
-  if (state.locked || !ENDINGS.includes(ending) || !state.current) return;
-  state.selectedEnding = ending;
+  if (!canPlay(els, state) || state.locked || !ENDINGS.includes(ending) || !state.current) return;
   setText(els.selectedEnding, ending);
   if (els.input) {
     els.input.value = buildAnswerFromParts(state.current.stemHint, ending);
@@ -488,7 +507,7 @@ function selectEnding(els, state, ending) {
 }
 
 function submitBuildAnswer(els, state) {
-  if (state.locked) return;
+  if (!canPlay(els, state) || state.locked) return;
   const value = els.input?.value || '';
   if (!normalizeAnswer(value)) {
     setFeedback(els, 'Ieraksti vai saliec atbildi.', 'wrong');
@@ -498,12 +517,13 @@ function submitBuildAnswer(els, state) {
   submitAnswer(els, state, value);
 }
 
-function submitAnswer(els, state, answer, sourceButton = null) {
+function submitAnswer(els, state, answer) {
   const item = state.current;
-  if (!item || state.locked) return;
+  if (!canPlay(els, state) || !item || state.locked) return;
   const correct = isCorrectAnswer(answer, item);
   state.locked = true;
   state.answered += 1;
+  state.submittedAnswer = answer;
 
   if (correct) {
     state.score += 1;
@@ -513,27 +533,33 @@ function submitAnswer(els, state, answer, sourceButton = null) {
     state.streak = 0;
   }
 
-  state.bestScore = Math.max(state.bestScore, state.score);
-  state.bestStreak = Math.max(state.bestStreak, state.streak);
+  state.progress = {
+    ...state.progress,
+    bestScore: Math.max(state.progress.bestScore, state.score),
+    bestStreak: Math.max(state.progress.bestStreak, state.streak),
+    attempts: (state.progress.attempts ?? 0) + 1,
+    correct: (state.progress.correct ?? 0) + Number(correct),
+    lastPlayedAt: new Date().toISOString(),
+  };
   persistProgress(state);
   updateHud(els, state);
   setFeedback(els, buildFeedback(item, correct), correct ? 'right' : 'wrong');
-  lockAnswerControls(els, state, answer, sourceButton);
+  lockAnswerControls(els, state);
   if (els.next) els.next.disabled = false;
 }
 
-function lockAnswerControls(els, state, answer, sourceButton) {
+function lockAnswerControls(els, state) {
+  const answer = normalizeAnswer(state.submittedAnswer);
+  const correct = isCorrectAnswer(answer, state.current);
   els.choices?.querySelectorAll('button').forEach((button) => {
     button.disabled = true;
-    const buttonCorrect = isCorrectAnswer(
-      button.dataset.answer || button.textContent || '',
-      state.current,
-    );
+    const option = button.dataset.answer || button.textContent || '';
+    const buttonCorrect = isCorrectAnswer(option, state.current);
     if (buttonCorrect) button.classList.add('is-correct');
-    if (button === sourceButton && !buttonCorrect) button.classList.add('is-wrong');
+    if (normalizeAnswer(option) === answer && !buttonCorrect) button.classList.add('is-wrong');
   });
-  if (state.mode === 'build' && els.input) {
-    const correct = isCorrectAnswer(answer, state.current);
+  if (state.progress.mode === 'build' && els.input) {
+    els.input.value = state.submittedAnswer;
     els.input.disabled = true;
     els.input.setAttribute('aria-invalid', String(!correct));
     els.input.classList.toggle('is-correct', correct);
@@ -548,16 +574,23 @@ function lockAnswerControls(els, state, answer, sourceButton) {
 function finishRound(els, state) {
   state.locked = true;
   state.current = null;
+  state.submittedAnswer = null;
   setText(els.roundHint, 'Raunds pabeigts.');
   setText(els.lemma, 'Raunds pabeigts');
   setText(els.translation, '');
   setText(els.subject, `${state.score}/${state.deck.length}`);
   setText(els.subjectMeta, `Precizitāte: ${calculateAccuracy(state)}%`);
+  setText(els.reflexiveBadge, '');
   setText(els.example, 'Spied “Sākt no jauna”, lai sajauktu uzdevumus vēlreiz.');
   setFeedback(els, `Raunds pabeigts: ${state.score} pareizi no ${state.deck.length}.`, 'info');
   if (els.next) els.next.disabled = true;
   els.choices?.replaceChildren();
-  if (els.input) els.input.value = '';
+  if (els.input) {
+    els.input.value = '';
+    els.input.disabled = true;
+  }
+  if (els.checkBuild) els.checkBuild.disabled = true;
+  els.endings?.replaceChildren();
   setText(els.selectedEnding, '?');
   updateHud(els, state);
 }
@@ -569,7 +602,8 @@ function updateHud(els, state) {
   const total = state.deck.length || state.items.length || 0;
   const current = state.current ? Math.min(state.index + 1, total) : state.answered;
   setText(els.progress, `${current}/${total}`);
-  setText(els.best, `Labākais rezultāts: ${state.bestScore}; labākā sērija: ${state.bestStreak}`);
+  const { bestScore, bestStreak } = state.progress;
+  setText(els.best, `Labākais rezultāts: ${bestScore}; labākā sērija: ${bestStreak}`);
 }
 
 function setFeedback(els, message, tone) {
@@ -595,14 +629,16 @@ function setText(element, value) {
 }
 
 function isInteractiveTarget(target) {
-  return Boolean(target?.closest?.('button, input, select, textarea, a, [contenteditable="true"]'));
+  return Boolean(
+    target?.closest?.('button, input, select, textarea, a, dialog, [contenteditable="true"]'),
+  );
 }
 
 function renderGameToText(state) {
   const item = state.current;
   return JSON.stringify({
     game: 'form-factory',
-    mode: state.mode,
+    mode: state.progress.mode,
     round: {
       index: state.current ? state.index + 1 : state.answered,
       total: state.deck.length,
@@ -610,6 +646,7 @@ function renderGameToText(state) {
     },
     prompt: item
       ? {
+          id: item.id,
           lemma: item.lemma,
           subject: item.subject,
           reflexive: item.reflexive,
@@ -619,6 +656,9 @@ function renderGameToText(state) {
     score: state.score,
     streak: state.streak,
     accuracy: calculateAccuracy(state),
+    attempts: state.progress.attempts,
+    bestScore: state.progress.bestScore,
+    bestStreak: state.progress.bestStreak,
   });
 }
 

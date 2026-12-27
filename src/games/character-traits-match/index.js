@@ -5,6 +5,15 @@
  * Uses the shared initTraitsMatching() engine from matching.js with MODE_ALL by default.
  */
 import { MATCHING_CONSTANTS } from '../../lib/matching-game.js';
+import { characterTraitsMatchProgress } from '../../lib/progress/character-traits-match.js';
+import { readLegacyTraitsMatch } from './legacy-progress.js';
 import { initTraitsMatching } from './matching.js';
 
-initTraitsMatching({ defaultMode: MATCHING_CONSTANTS.MODE_ALL });
+initTraitsMatching({
+  defaultMode: MATCHING_CONSTANTS.MODE_ALL,
+  account: {
+    gameId: 'character-traits-match',
+    adapter: characterTraitsMatchProgress,
+    readLegacy: readLegacyTraitsMatch,
+  },
+});

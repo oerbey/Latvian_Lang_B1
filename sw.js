@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v30';
+const CACHE_VERSION = 'v61';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -23,6 +23,10 @@ const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 const CORE_ASSETS = [
   './',
   './index.html',
+  './my-progress.html',
+  './src/my-progress/index.js',
+  './src/my-progress/styles.css',
+  './i18n/offline.js',
   './styles.css',
   './theme.js',
   './scripts/page-init.js',
@@ -31,6 +35,50 @@ const CORE_ASSETS = [
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/icons/logo.svg',
+  './assets/img/passive-lab/lab.svg',
+  './assets/img/travel-tracker/bus.svg',
+  './assets/icons/duotone-light/book.svg',
+  './assets/icons/duotone-light/bulb.svg',
+  './assets/icons/duotone-light/check.svg',
+  './assets/icons/duotone-light/close.svg',
+  './assets/icons/duotone-light/gamepad.svg',
+  './assets/icons/duotone-light/globe.svg',
+  './assets/icons/duotone-light/headphones.svg',
+  './assets/icons/duotone-light/heart.svg',
+  './assets/icons/duotone-light/home.svg',
+  './assets/icons/duotone-light/info.svg',
+  './assets/icons/duotone-light/map.svg',
+  './assets/icons/duotone-light/microphone.svg',
+  './assets/icons/duotone-light/moon.svg',
+  './assets/icons/duotone-light/mute.svg',
+  './assets/icons/duotone-light/pause.svg',
+  './assets/icons/duotone-light/pencil.svg',
+  './assets/icons/duotone-light/play.svg',
+  './assets/icons/duotone-light/refresh.svg',
+  './assets/icons/duotone-light/search.svg',
+  './assets/icons/duotone-light/settings.svg',
+  './assets/icons/duotone-light/speaker.svg',
+  './assets/icons/duotone-light/star.svg',
+  './assets/icons/duotone-light/stats.svg',
+  './assets/icons/duotone-light/stop.svg',
+  './assets/icons/duotone-light/sun.svg',
+  './assets/icons/duotone-light/trophy.svg',
+  './assets/icons/duotone-light/undo.svg',
+  './assets/icons/duotone-light/user.svg',
+  './assets/img/duty-dispatcher/office.svg',
+  './assets/img/duty-dispatcher/role-child.svg',
+  './assets/img/duty-dispatcher/role-customer.svg',
+  './assets/img/duty-dispatcher/role-doctor.svg',
+  './assets/img/duty-dispatcher/role-manager.svg',
+  './assets/img/duty-dispatcher/role-parent.svg',
+  './assets/img/duty-dispatcher/role-student.svg',
+  './assets/img/duty-dispatcher/role-teacher.svg',
+  './assets/img/duty-dispatcher/role-user.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-happy.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-neutral.svg',
+  './assets/img/maini-vai-mainies/avatars/avatar-thinking.svg',
+  './assets/img/travel-tracker/latvia.svg',
   './src/lib/aria.js',
   './src/lib/constants.js',
   './src/lib/dom.js',
@@ -43,10 +91,77 @@ const CORE_ASSETS = [
   './src/lib/storage.js',
   './src/lib/cloud-progress.js',
   './src/lib/email-auth.js',
+  './src/lib/auth-sdk.js',
+  './src/lib/auth-return.js',
+  './src/lib/site-account.js',
+  './src/lib/exercise-registry.js',
+  './src/lib/progress/index.js',
+  './src/lib/progress/adaptive-learning.js',
+  './src/lib/progress/form-factory-v3.js',
+  './src/lib/progress/sentence-surgery-passive.js',
+  './src/lib/progress/similar-word-groups.js',
+  './src/lib/progress/prefixed-coming-verbs.js',
+  './src/lib/progress/task-progress.js',
+  './src/lib/progress/conjugation-sprint.js',
+  './src/lib/progress/form-factory.js',
+  './src/lib/progress/form-factory-v2.js',
+  './src/lib/progress/endings-builder.js',
+  './src/lib/progress/passive-lab.js',
+  './src/lib/progress/maini-vai-mainies.js',
+  './src/lib/progress/duty-dispatcher.js',
+  './src/lib/progress/travel-tracker.js',
+  './src/lib/progress/character-traits-match.js',
+  './src/lib/progress/character-traits-expansion.js',
+  './src/lib/progress/character-traits.js',
+  './src/lib/progress/week1.js',
+  './data/endings-builder/offline.js',
+  './data/week1.offline.js',
+  './scripts/homepage.js',
+  './scripts/nav-config.js',
+  './scripts/nav.js',
+  './src/games/decl6-detective/data.js',
+  './src/games/decl6-detective/styles.css',
+  './src/games/duty-dispatcher/data.js',
+  './src/games/duty-dispatcher/handlers.js',
+  './src/games/duty-dispatcher/styles.css',
+  './src/games/duty-dispatcher/ui.js',
+  './src/games/endings-builder/data.js',
+  './src/games/endings-builder/dnd.js',
+  './src/games/endings-builder/endings-resolver.js',
+  './src/games/endings-builder/game-shell.js',
+  './src/games/endings-builder/handlers.js',
+  './src/games/endings-builder/norm.js',
+  './src/games/endings-builder/rounds.js',
+  './src/games/endings-builder/styles.css',
+  './src/games/endings-builder/ui.js',
+  './src/games/maini-vai-mainies/styles.css',
+  './src/games/passive-lab/data.js',
+  './src/games/passive-lab/i18n.js',
+  './src/games/passive-lab/styles.css',
+  './src/games/passive-lab/ui.js',
+  './src/games/travel-tracker/styles.css',
+  './src/lib/game-base.js',
+  './src/lib/icon.js',
+  './src/lib/progress-recovery.js',
+  './src/lib/progress/english-latvian-arcade.js',
+  './src/lib/status.js',
+  './src/lib/clickables.js',
+  './src/games/week1/sync.css',
+  './src/lib/progress/decl6-detective.js',
+  './src/lib/progress/queue-progress.js',
+  './src/lib/legacy-xp.js',
+  './src/lib/exercise-progress-sync.js',
+  './src/lib/progress-store.js',
+  './src/lib/progress-sync.js',
+  './src/lib/progress/common.js',
+  './src/lib/progress/word-quest.js',
+  './src/lib/progress/darbibas-vards.js',
+  './src/lib/progress/darbibas-vardi-v2.js',
+  './src/lib/progress/word-quest-worlds.js',
   './src/lib/auth-probe-errors.js',
-  './assets/vendor/msal-browser/msal-browser.min.js',
   './word-quest.html',
   './src/games/word-quest/main.js',
+  './src/games/word-quest/legacy-progress.js',
   './src/games/word-quest/styles.css',
   './src/lib/utils.js',
   './src/lib/words-data.js',
@@ -57,6 +172,14 @@ const CORE_ASSETS = [
   './character-traits.html',
   './conjugation-sprint.html',
   './darbibas-vards.html',
+  './assets/app.js',
+  './assets/styles.css',
+  './src/games/darbibas-vards/account-progress.js',
+  './src/games/darbibas-vards/legacy-progress.js',
+  './src/lib/matching-game.js',
+  './src/lib/matching-game/constants.js',
+  './src/lib/matching-game/render.js',
+  './src/lib/matching-game/storage.js',
   './darbibas-vardi-v2.html',
   './decl6-detective.html',
   './duty-dispatcher.html',
@@ -75,28 +198,47 @@ const CORE_ASSETS = [
   './travel-tracker.html',
   './week1.html',
   './src/games/conjugation-sprint/index.js',
+  './src/games/conjugation-sprint/logic.js',
+  './src/games/conjugation-sprint/legacy-progress.js',
+  './src/games/conjugation-sprint/styles.css',
   './src/games/character-traits/index.js',
+  './src/games/character-traits/legacy-progress.js',
+  './src/games/character-traits/styles.css',
   './src/games/character-traits-expansion/index.js',
   './src/games/character-traits-match/index.js',
+  './src/games/character-traits-match/matching.js',
+  './src/games/character-traits-match/sync.css',
+  './src/games/character-traits-match/styles.css',
+  './src/lib/personality-data.js',
+  './src/games/character-traits-match/legacy-progress.js',
   './src/games/darbibas-vardi-v2/index.js',
   './src/games/darbibas-vardi-v2/logic.js',
+  './src/games/darbibas-vardi-v2/legacy-progress.js',
   './src/games/darbibas-vardi-v2/styles.css',
   './src/games/decl6-detective/index.js',
+  './src/games/decl6-detective/legacy-progress.js',
   './src/games/duty-dispatcher/index.js',
+  './src/games/duty-dispatcher/legacy-progress.js',
   './src/games/english-latvian-arcade/index.js',
   './src/games/english-latvian-arcade/logic.js',
   './src/games/english-latvian-arcade/styles.css',
   './src/games/endings-builder/index.js',
+  './src/games/endings-builder/legacy-progress.js',
   './src/games/form-factory/index.js',
+  './src/games/form-factory/legacy-progress.js',
   './src/games/form-factory-v2/index.js',
   './src/games/form-factory-v2/logic.js',
+  './src/games/form-factory-v2/legacy-progress.js',
   './src/games/form-factory-v2/styles.css',
   './src/games/form-factory-v3/index.js',
   './src/games/form-factory-v3/logic.js',
+  './src/games/form-factory-v3/legacy-progress.js',
   './src/games/form-factory-v3/styles.css',
   './src/games/form-factory/styles.css',
   './src/games/maini-vai-mainies/index.js',
+  './src/games/maini-vai-mainies/legacy-progress.js',
   './src/games/passive-lab/index.js',
+  './src/games/passive-lab/legacy-progress.js',
   './src/games/prefixed-coming-verbs/index.js',
   './src/games/prefixed-coming-verbs/logic.js',
   './src/games/prefixed-coming-verbs/styles.css',
@@ -112,6 +254,13 @@ const CORE_ASSETS = [
   './src/games/sentence-surgery-passive/ui.js',
   './src/games/sentence-surgery-passive/styles.css',
   './src/games/travel-tracker/index.js',
+  './src/games/travel-tracker/state.js',
+  './src/games/travel-tracker/utils.js',
+  './src/games/travel-tracker/loaders.js',
+  './src/games/travel-tracker/events.js',
+  './src/games/travel-tracker/ui.js',
+  './src/lib/i18n-format.js',
+  './src/games/travel-tracker/legacy-progress.js',
   './data/words.json',
   './data/words/index.json',
   './data/words/chunk-01.json',
@@ -162,12 +311,24 @@ const CORE_ASSETS = [
 ];
 
 /**
+ * Built only when deploying to Azure. GitHub Pages does not have it, and one missing core asset
+ * would stop the whole worker from installing there.
+ */
+const SIGN_IN_SDK = './assets/vendor/msal-browser/msal-browser.min.js';
+
+/**
  * install — Pre-cache all core assets when the worker is first registered.
  * The browser waits until every URL in CORE_ASSETS is cached before
  * activating this version.
  */
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all([cache.addAll(CORE_ASSETS), cache.add(SIGN_IN_SDK).catch(() => {})]),
+      ),
+  );
 });
 
 /**
@@ -275,9 +436,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // --- Strategy 3: Static assets — cache-first ---
+  // SVG maps are fetched as text, so they carry no request destination.
   if (
     url.origin === self.location.origin &&
-    ['script', 'style', 'image', 'font'].includes(request.destination)
+    (['script', 'style', 'image', 'font'].includes(request.destination) ||
+      url.pathname.endsWith('.svg'))
   ) {
     event.respondWith(
       caches.match(request).then((cached) => {

@@ -9,7 +9,8 @@
  *   • Arrow / WASD keys move between rooms in a 3×4 scene grid.
  *   • Objects appear as clickable hotspots; correct picks earn points.
  *   • Hearts (MAX_HEARTS) track lives; a 3-minute timer adds pressure.
- *   • Progress (XP, streak) persists via progress.js / storage.js.
+ *   • XP, best streak, best round score and answer totals follow the account.
+ *     Every visit starts a fresh investigation.
  */
 import { mustId, on } from '../../lib/dom.js';
 import { shuffle } from '../../lib/utils.js';
@@ -17,7 +18,9 @@ import { sanitizeText } from '../../lib/sanitize.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadItems } from './data.js';
-import { readProgress, persistProgress } from './progress.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { decl6DetectiveProgress } from '../../lib/progress/decl6-detective.js';
+import { readLegacyDecl6Detective } from './legacy-progress.js';
 
 (() => {
   const DATA_PATH = 'data/decl6-detective/items.json';
@@ -87,6 +90,8 @@ import { readProgress, persistProgress } from './progress.js';
   const firstScene = roomRects[0]?.scene ?? 'virtuve';
 
   const nodes = {
+    stage: mustId('decl6-stage'),
+    syncStatus: mustId('decl6-sync-status'),
     boardPanel: mustId('decl6-board-panel'),
     canvas: mustId('decl6-canvas'),
     overlay: mustId('decl6-overlay'),
@@ -131,7 +136,8 @@ import { readProgress, persistProgress } from './progress.js';
     round: 0,
     timeLeftMs: TOTAL_TIME_MS,
     totalXp: 0,
-    lastPlayedISO: null,
+    progress: decl6DetectiveProgress.createDefault(),
+    saveProgress: null,
     selectedScene: firstScene,
     sceneUnlocked: false,
     caseSolved: false,
@@ -163,16 +169,60 @@ import { readProgress, persistProgress } from './progress.js';
       .trim();
   }
 
-  function saveProgress(touchLastPlayed = false) {
-    const persisted = persistProgress(
-      {
-        xp: state.totalXp,
-        streak: state.bestStreak,
-        lastPlayedISO: state.lastPlayedISO,
-      },
-      touchLastPlayed,
-    );
-    state.lastPlayedISO = persisted.lastPlayedISO;
+  /** Block play and pause the clock while the account is checked or a conflict is open. */
+  function canPlay() {
+    const stage = nodes.stage;
+    return !stage.hidden && !stage.inert;
+  }
+
+  function save() {
+    state.progress = {
+      ...state.progress,
+      xp: state.totalXp,
+      bestStreak: state.bestStreak,
+    };
+    state.saveProgress(state.progress);
+  }
+
+  function recordAnswer(correct) {
+    state.progress = {
+      ...state.progress,
+      attempts: (state.progress.attempts ?? 0) + 1,
+      correct: (state.progress.correct ?? 0) + Number(correct),
+      lastPlayedAt: new Date().toISOString(),
+    };
+    save();
+  }
+
+  // Only a finished round counts towards the best score.
+  function recordRoundScore() {
+    if (state.score <= state.progress.bestScore) return;
+    state.progress = { ...state.progress, bestScore: state.score };
+    save();
+  }
+
+  function restore(progress) {
+    state.progress = progress;
+    Object.assign(state, {
+      mode: 'menu',
+      totalXp: progress.xp,
+      bestStreak: progress.bestStreak,
+      currentItem: null,
+      currentOptions: [],
+      score: 0,
+      streak: 0,
+      hearts: MAX_HEARTS,
+      solved: 0,
+      round: 0,
+      timeLeftMs: TOTAL_TIME_MS,
+      selectedScene: firstScene,
+      sceneUnlocked: false,
+      caseSolved: false,
+    });
+    state.disabledOptions = new Set();
+    state.usedIds.clear();
+    setFeedback('Sāc izmeklēšanu, lai saņemtu pirmo pavedienu.');
+    syncHud();
   }
 
   function setFeedback(message, announce = false) {
@@ -219,7 +269,7 @@ import { readProgress, persistProgress } from './progress.js';
       `Lieta slēgta! Atrisināji ${state.solved}/${ROUND_TARGET} pavedienus ar ${state.score} punktiem.`,
       true,
     );
-    saveProgress(true);
+    recordRoundScore();
     state.needsUiSync = true;
   }
 
@@ -228,7 +278,7 @@ import { readProgress, persistProgress } from './progress.js';
     state.mode = 'gameover';
     state.caseSolved = true;
     setFeedback(reason, true);
-    saveProgress(false);
+    recordRoundScore();
     state.needsUiSync = true;
   }
 
@@ -237,7 +287,6 @@ import { readProgress, persistProgress } from './progress.js';
     state.timeLeftMs = Math.max(0, state.timeLeftMs - timeMs);
     state.streak = 0;
     setFeedback(message, true);
-    saveProgress(false);
 
     if (state.hearts <= 0) {
       enterGameOver('Izmeklēšana pārtraukta: beidzās mēģinājumi.');
@@ -343,6 +392,8 @@ import { readProgress, persistProgress } from './progress.js';
     const isCorrect = normalizeAnswer(option) === normalizeAnswer(state.currentItem.answer);
     if (!isCorrect) {
       state.disabledOptions.add(option);
+      state.streak = 0;
+      recordAnswer(false);
       applyPenalty({ hearts: 1, timeMs: 5000, message: `Nepareizi: “${option}”. Mēģini vēlreiz.` });
       state.needsUiSync = true;
       return;
@@ -360,7 +411,7 @@ import { readProgress, persistProgress } from './progress.js';
     state.caseSolved = true;
 
     setFeedback(`Lieta atrisināta! Pareizi: ${state.currentItem.answer}. +${points} punkti.`, true);
-    saveProgress(true);
+    recordAnswer(true);
     state.needsUiSync = true;
   }
 
@@ -599,7 +650,7 @@ import { readProgress, persistProgress } from './progress.js';
   }
 
   function update(ms) {
-    if (state.mode !== 'playing') return;
+    if (state.mode !== 'playing' || !canPlay()) return;
     state.timeLeftMs = Math.max(0, state.timeLeftMs - ms);
     if (state.timeLeftMs <= 0) {
       enterGameOver('Izmeklēšana pārtraukta: laiks beidzās.');
@@ -702,6 +753,7 @@ import { readProgress, persistProgress } from './progress.js';
     });
 
     on(document, 'keydown', (event) => {
+      if (!canPlay() || event.target?.closest?.('dialog')) return;
       const key = event.key.toLowerCase();
 
       if (key === 'f') {
@@ -754,11 +806,6 @@ import { readProgress, persistProgress } from './progress.js';
     nodes.start.disabled = true;
 
     try {
-      const progress = readProgress();
-      state.totalXp = progress.xp ?? 0;
-      state.bestStreak = progress.streak ?? 0;
-      state.lastPlayedISO = progress.lastPlayedISO ?? null;
-
       const items = await loadItems(DATA_PATH);
       state.items = (Array.isArray(items) ? items : []).filter(
         (item) =>
@@ -778,6 +825,16 @@ import { readProgress, persistProgress } from './progress.js';
       syncHud();
       renderCanvas();
       requestAnimationFrame(loop);
+
+      state.saveProgress = connectExerciseProgress('decl6-detective', {
+        status: nodes.syncStatus,
+        dialog: mustId('decl6-sync-dialog'),
+        compare: mustId('decl6-sync-compare'),
+        getScreen: () => nodes.stage,
+        restore,
+        readLegacy: readLegacyDecl6Detective,
+        describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
+      });
 
       window.render_game_to_text = renderGameToText;
       window.__decl6SelectScene = (scene) => {
@@ -800,6 +857,8 @@ import { readProgress, persistProgress } from './progress.js';
       };
     } catch (error) {
       console.error(error);
+      nodes.syncStatus.hidden = true;
+      nodes.stage.hidden = false;
       const safeError = error instanceof Error ? error : new Error('Failed to initialize game');
       showFatalError(safeError);
     } finally {

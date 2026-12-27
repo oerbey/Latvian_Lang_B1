@@ -320,3 +320,16 @@ test('word quest prefixed coming world matches target verb meanings', async ({ p
   await expect(page.locator('#wq-feedback-text')).toHaveText('Correct!');
   await expect(page.locator('#wq-feedback-detail')).toContainText(gameState.battle.challenge.word);
 });
+
+test('Sentence Surgery does not leave the correct answer first', async ({ page }) => {
+  // A fixed random source makes the shuffle move the dataset's first choice to the end.
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto('/sentence-surgery-passive.html');
+  const choices = page.locator('#sspv-choices button');
+  await expect(choices.first()).toBeVisible();
+  const { round } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await expect(choices.first()).not.toHaveAttribute('data-choice', round.targetToken);
+  await expect(choices.last()).toHaveAttribute('data-choice', round.targetToken);
+});

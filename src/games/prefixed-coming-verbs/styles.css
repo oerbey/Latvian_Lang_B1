@@ -404,3 +404,22 @@ html[data-bs-theme='dark'] .pcv-choice.is-wrong {
     width: fit-content;
   }
 }
+
+.pcv-workspace[hidden],
+.pcv-sync-dialog:not([open]) {
+  display: none;
+}
+
+.pcv-sync-status {
+  margin-block: 0 0.75rem;
+  font-size: 0.9rem;
+}
+
+.pcv-sync-dialog {
+  width: min(32rem, calc(100% - 2rem));
+  color: var(--text);
+}
+
+.pcv-sync-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}

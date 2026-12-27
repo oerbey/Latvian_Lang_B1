@@ -38,7 +38,8 @@
 
     <main id="main" class="cs-main">
       <div class="dp-container cs-shell">
-        <section class="cs-stage" aria-labelledby="cs-page-title">
+        <p id="cs-sync-status" class="cs-sync-status" role="status">Loading progress…</p>
+        <section id="cs-stage" class="cs-stage" aria-labelledby="cs-page-title" hidden>
           <div class="cs-stage__glow cs-stage__glow--one" aria-hidden="true"></div>
           <div class="cs-stage__glow cs-stage__glow--two" aria-hidden="true"></div>
 
@@ -159,6 +160,19 @@
         </section>
       </div>
     </main>
+
+    <dialog id="cs-sync-dialog" class="cs-sync-dialog" aria-labelledby="cs-sync-title">
+      <h2 id="cs-sync-title">Which progress should we keep?</h2>
+      <p id="cs-sync-comparison"></p>
+      <div class="cs-actions">
+        <button class="dp-btn dp-btn--primary" type="button" data-progress-choice="local">
+          Keep browser progress
+        </button>
+        <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+          Use cloud progress
+        </button>
+      </div>
+    </dialog>
 
     <footer class="dp-footer" data-site-footer></footer>
 

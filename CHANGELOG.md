@@ -19,8 +19,138 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+### Fixed
+
+- A sign-in that recovers is now picked up by the exercises as well as the header. While an account cannot be verified, exercises warn that answers are saved only as guest progress.
+- My Progress no longer reports answers as saved while they still wait to upload.
+- An older cloud response can no longer silently replace a newer saved result.
+- A damaged or blocked browser save no longer stops an exercise from opening; the unreadable record is kept unless the learner chooses to start over.
+- Resetting a locked matching set clears the old cards.
+- Reconnecting no longer restarts an active Conjugation Sprint.
+- Exercises open offline after a visit to the home page alone.
+- Older Word Quest saves now appear on My Progress.
+- Sentence Surgery now varies the position of the correct answer instead of always listing it first.
+- Choosing to start over after a damaged, blocked or full browser save now works in every exercise. If nothing can be stored, play continues with a clear "not saved" message, and clicking twice no longer risks a false progress conflict.
+- Darbības Vārdi no longer leaves an account's board on screen after sign-out when the guest save is damaged.
+- My Progress follows answers saved or uploaded in another tab.
+- Starting a trait-pair game after resetting its locked set deals a new set instead of an empty board.
+- The offline worker installs on GitHub Pages again. It required the sign-in library, which only the Azure sites have, so returning visitors kept old scripts.
+- An expired sign-in asks the learner to sign in again, and the new save warnings follow the page's language.
+- Save a new word set, set size change, reset or mistake priority in Darbības
+  Vārdi as soon as it is made, not only after the next answer.
+- Restore the blocked Bootstrap script on Rakstura īpašības — pāri (a mistyped
+  integrity hash), and cache the Travel Tracker and trait pair modules that
+  were missing for offline use.
+- Put the Travel Tracker bus and route line on their cities. They were placed
+  against the whole map panel while the map itself was drawn smaller inside it.
+- Stop a sign-in from being lost when other tabs of the site are open. Those tabs
+  read the new account before it had fully reached them, and the sign-in library
+  then deleted the saved account list.
+- Passive Voice Builder no longer preselects the right patient, tense and ending,
+  which let Check score without any choice. An incomplete answer is not counted,
+  and the hint appears after a first miss.
+- Show the current round number on the Endings Builder prompt card, which
+  previously always read round 1.
+- Wait for the sign-in SDK to finish initialization before reconciling accounts
+  when the browser focuses or restores a page.
+
+### Added
+
+- Sync English → Latvian Word Catcher: best score, best streak and answer
+  totals. All 21 exercises now follow the account.
+- Sync Pārvietošanās ar priedēkļiem: Match and Forge totals, best score, mode,
+  difficulty, deck size and UI language. Each visit starts a fresh round.
+- Sync Rakstura īpašības: mode, completed words, last result and the
+  unfinished quiz round, shown in My Progress.
+- Rakstura īpašības — pāri (paplašināta) now follows the account, separately from
+  the standard page. It starts with empty progress; earlier shared browser
+  results remain with the standard page's guest.
+- Rakstura īpašības — pāri now follows the account: word statistics, study
+  settings, the locked set and the unfinished board resume on another device.
+  Earlier browser results stay with the guest.
+- Travel Tracker now follows the account: score, streak, best score, answer
+  totals and the next route resume on another device, with guest progress kept
+  separate and shown on My Progress.
+- Sync Kas ir manā mājā? XP, best streak, best round score and answer totals.
+  Show the results in My Progress. Earlier browser results stay with the guest.
+- Sync Kas jādara kam? XP, streak, answer totals and the unsolved tasks of the
+  round. Show the results in My Progress. Earlier browser results stay with the
+  guest.
+- Sync Maini vai mainies XP, streak, answer totals and the unsolved sentences of
+  the round. Show the results in My Progress. Earlier browser results stay with
+  the guest.
+- Sync Passive Voice Builder XP, streak, answer totals, mode and the current
+  sentence. Show the results in My Progress. Earlier browser results stay with
+  the guest.
+- Sync Endings Builder practice strength, the strict setting, answer totals and
+  the current prompt. Show accuracy and words practised in My Progress. Earlier
+  browser practice stays with the guest.
+- Sync Form Factory v2 best scores, streaks, answer totals and the last chosen
+  deck. Show the results in My Progress, mark the last deck on the start screen
+  and start fresh rounds when restoring across browsers.
+- Sync original Form Factory results, choice or build mode, and the next
+  unanswered form. Show lifetime results in My Progress and preserve older
+  best results for guest play.
+- Sync Conjugation Sprint best scores, streaks, answer totals, and pace and
+  tense settings. Show the results in My Progress and start fresh sprints
+  when restoring across browsers.
+- Sync Nākt ar priedēkļiem completion, answer totals and the current task.
+  Preserve sentence-builder drafts and show completed tasks in My Progress.
+- Sync Līdzīgo formu treniņš task progress and lifetime answers. Restore the
+  current task and its feedback, and show completed tasks in My Progress.
+- Sync Sentence Surgery repairs, answer counts, topic and order under the
+  shared login. Show repaired sentences in My Progress and resume unfinished
+  repairs with earlier choices preserved.
+- Sync Form Factory v3 mastery, XP, streaks, deck, and round checkpoints. Add
+  its account summary to My Progress and preserve legacy progress for guests.
+- Sync Darbības Vārdi V2 mastery, XP, streaks, preferences and round checkpoints
+  under the shared account. Show V2 in My Progress and preserve legacy progress
+  in the guest save.
+- Add a My Progress dashboard with account summaries for Word Quest and
+  Darbības Vārdi, guest history from this browser, and links to all exercises.
+  Show unavailable progress separately and label local account copies.
+- Sync original Darbības Vārdi account progress and resume partially matched
+  boards across devices. Show accuracy, words practised, and vocabulary coverage,
+  with separate guest history and device-local pronunciation preferences.
+- Add shared per-account and guest progress storage with a sync service for
+  offline edits, revisioned resets, retries and explicit conflict choices.
+  Exercise integration follows in Steps 5 and 6.
+- Add multi-exercise read/write API support for Word Quest and the original
+  Darbības Vārdi, plus an authenticated progress summary endpoint scoped to the
+  verified learner's partition. Summaries distinguish missing/unreadable records
+  and exercises awaiting integration without exposing raw learning state.
+- Generate an API-local package of shared progress contracts and vocabulary IDs,
+  with source-parity CI checks and a standalone deployment-package test. Rebuild
+  it with `npm run build:progress-api` after shared contract or word-data changes.
+- Add shared navigation sign-in/out, account status and a My Progress entry page,
+  with LV/EN/RU account labels. My Progress currently links to existing Word Quest
+  results; other exercise tracking follows the documented checkpoints.
+- Add a progress capability registry for all 21 exercises and pure versioned
+  progress contracts for Word Quest and the original Darbības Vārdi matching
+  exercise, with saved-state fixtures and validation/summary/restore tests. The
+  contracts preserve Word Quest's wire shape and define matching-board resume;
+  login, game storage, API access and deployment remain unchanged. See the
+  [implementation checkpoints](docs/platform-progress-plan.md).
+
 ### Changed
 
+- Move Word Quest to shared synchronization and site navigation sign-in and
+  sign-out. Copy each owner's existing browser progress and pending edits on
+  first use, retain the previous keys as a backup, and cache the shared modules
+  for offline play.
+- Extend the browser progress client to supported exercise IDs, bind returned
+  snapshots/conflicts to the requested game and add owner-checked summary reads.
+  Word Quest retains its wire format, validation and revision behavior. Share
+  world node totals between gameplay and API summaries; service worker v32
+  caches the new public progress modules. Exercise cloud wiring and dashboard
+  summaries remain subsequent checkpoints; no deployment is included.
+- Share the MSAL browser cache across tabs, reinitialize SDK cache state before
+  verifying account changes and propagate logout to open account views. Word Quest
+  cancels stale sync/battle work on shared logout and account changes. Callbacks
+  return to validated published page paths; invalid destinations fall back to
+  Home. Existing per-tab sessions may require sign-in again. The service worker
+  caches the new public modules while authentication/API responses remain
+  uncached. No Azure configuration or production deployment is included.
 - Refresh the README and architecture guide for account/cloud features, API
   development, SDK staging and the three CI jobs. Reconcile main merge versus
   Azure deployment status and label superseded probe/migration instructions as

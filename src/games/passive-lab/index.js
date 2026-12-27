@@ -9,7 +9,8 @@
  *   TYPEIN  — Type the full passive phrase manually.
  *
  * Tense selection: present (tiek), past (tika), future (tiks).
- * Supports i18n via passive-lab/i18n.js. Progress persisted via progress.js.
+ * Supports i18n via passive-lab/i18n.js. XP, streak, mode and the current prompt
+ * follow the account.
  */
 import { mustId } from '../../lib/dom.js';
 import { pickRandom, shuffle } from '../../lib/utils.js';
@@ -17,6 +18,8 @@ import { createGameBase } from '../../lib/game-base.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
+import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { passiveLabProgress } from '../../lib/progress/passive-lab.js';
 import {
   applyTranslations,
   formatString,
@@ -25,7 +28,7 @@ import {
   populateTenseOptions,
 } from './i18n.js';
 import { buildPatientBank, classifyAlternates, loadItems, patientKey } from './data.js';
-import { persistProgress, readProgress } from './progress.js';
+import { readLegacyPassiveLab } from './legacy-progress.js';
 import {
   hideResult,
   renderPatientChoices,
@@ -75,6 +78,7 @@ import {
     resultPanel: mustSelect('.passive-lab-result'),
     resultSentence: mustId('pl-result-sentence'),
     itemHint: mustId('pl-item-hint'),
+    itemHintRow: mustId('pl-item-hint-row'),
     endingHint: mustId('pl-ending-hint'),
     scoreValue: mustId('pl-score-value'),
     streakValue: mustId('pl-streak-value'),
@@ -93,9 +97,8 @@ import {
   let builderAttempts = 0;
   let typeAttempts = 0;
   let solved = false;
-  let xp = 0;
-  let streak = 0;
-  let progress = { xp: 0, streak: 0, lastPlayedISO: null };
+  let progress = passiveLabProgress.createDefault();
+  let saveSnapshot = null;
   let builderSelectedKey = '';
 
   const t = (key, fallback = '') => getTranslation(i18n, key, fallback);
@@ -132,7 +135,6 @@ import {
       gender: entry.gender,
       number: entry.number,
       label: `${entry.form} (${t(`genderLabels.${entry.gender}.${entry.number}`) || `${entry.gender}.${entry.number}`})`,
-      isTarget: entry.key === targetKey,
     }));
   }
 
@@ -143,8 +145,12 @@ import {
 
   function renderPatientChoicesUi() {
     renderPatientChoices(nodes, builderChoices, selectPatient);
-    const preferred = builderChoices.find((choice) => choice.isTarget)?.key;
-    selectPatient(preferred || builderChoices[0]?.key);
+    selectPatient('');
+  }
+
+  // The hint often spells out the ending, so it waits for a first miss on the prompt.
+  function syncHint() {
+    nodes.itemHintRow.hidden = builderAttempts + typeAttempts === 0;
   }
 
   function updateTargetLabelUi() {
@@ -156,11 +162,12 @@ import {
     const attempts = mode === 'typein' ? typeAttempts : builderAttempts;
     const base = BASE_POINTS[mode] ?? BASE_POINTS.typein;
     const points = Math.max(1, base - (attempts - 1));
-    xp += points;
-    streak += 1;
-    const streakBonusTriggered = streak > 0 && streak % STREAK_INTERVAL === 0;
+    progress.xp += points;
+    progress.streak += 1;
+    const { streak } = progress;
+    const streakBonusTriggered = streak % STREAK_INTERVAL === 0;
     if (streakBonusTriggered) {
-      xp += STREAK_BONUS;
+      progress.xp += STREAK_BONUS;
       showReward({
         title: `Streak ${streak}`,
         detail: `Bonus unlocked`,
@@ -169,10 +176,7 @@ import {
         tone: 'success',
       });
     }
-    progress.lastPlayedISO = new Date().toISOString();
-    progress = { xp, streak, lastPlayedISO: progress.lastPlayedISO };
-    persistProgress(progress);
-    updateScoreboard(nodes, progress);
+    recordAnswer(true);
     renderResult();
     nodes.nextButton.disabled = false;
     nodes.builderCheck.disabled = true;
@@ -189,10 +193,9 @@ import {
   }
 
   function handleFailure(detail = {}) {
-    streak = 0;
-    progress = { xp, streak, lastPlayedISO: progress.lastPlayedISO };
-    persistProgress(progress);
-    updateScoreboard(nodes, progress);
+    progress.streak = 0;
+    recordAnswer(false);
+    syncHint();
     updateStatus(t('wrong') || 'Try again!', 'error');
     if (detail.reason === 'ending' && nodes.endingHint) {
       const ending = getEndingForPatient(currentItem.patient);
@@ -225,27 +228,26 @@ import {
   }
 
   function startRound() {
-    if (!items.length) {
-      updateStatus(t('status.noTasks') || 'No tasks available', 'error');
-      return;
-    }
-    currentItem = pickRandom(items);
-    if (!currentItem) return;
-    currentTense = pickRandom(TENSES) || TENSES[0];
+    showPrompt(pickRandom(items), pickRandom(TENSES));
+  }
+
+  function showPrompt(item, tense) {
+    currentItem = item;
+    currentTense = tense;
     builderAttempts = 0;
     typeAttempts = 0;
     solved = false;
     builderChoices = createPatientChoices();
     renderPatientChoicesUi();
     if (nodes.tenseSelect) {
-      nodes.tenseSelect.value = currentTense;
+      nodes.tenseSelect.value = '';
     }
     if (nodes.typeInput) {
       nodes.typeInput.value = '';
       nodes.typeInput.disabled = false;
     }
     if (nodes.endingSelect) {
-      nodes.endingSelect.value = getEndingForPatient(currentItem.patient);
+      nodes.endingSelect.value = '';
     }
     if (nodes.builderCheck) {
       nodes.builderCheck.disabled = false;
@@ -264,8 +266,42 @@ import {
       nodes.endingHint.textContent = '';
     }
     hideResult(nodes);
+    syncHint();
     updateTargetLabelUi();
     updateStatus(t('status.idle') || '', null);
+  }
+
+  function save() {
+    progress.checkpoint = {
+      itemId: solved ? null : currentItem.id,
+      tense: currentTense,
+      builderAttempts,
+      typeAttempts,
+    };
+    saveSnapshot(progress);
+  }
+
+  function recordAnswer(correct) {
+    progress.attempts = (progress.attempts ?? 0) + 1;
+    progress.correct = (progress.correct ?? 0) + Number(correct);
+    progress.lastPlayedAt = new Date().toISOString();
+    updateScoreboard(nodes, progress);
+    save();
+  }
+
+  function restore(saved) {
+    progress = saved;
+    const checkpoint = progress.checkpoint;
+    const item = items.find(({ id }) => id === checkpoint?.itemId);
+    if (item) {
+      showPrompt(item, checkpoint.tense);
+      // Earlier tries on this prompt still reduce its points.
+      builderAttempts = checkpoint.builderAttempts;
+      typeAttempts = checkpoint.typeAttempts;
+      syncHint();
+    } else startRound();
+    toggleMode(progress.mode);
+    updateScoreboard(nodes, progress);
   }
 
   function toggleMode(target) {
@@ -282,10 +318,15 @@ import {
 
   function handleBuilderSubmit() {
     if (solved || !currentItem) return;
-    builderAttempts += 1;
     const selectedTense = nodes.tenseSelect?.value;
     const selectedPatient = builderChoices.find((choice) => choice.key === builderSelectedKey);
     const selectedEnding = nodes.endingSelect?.value;
+    // An incomplete answer is not an attempt.
+    if (!selectedTense || !selectedPatient || !selectedEnding) {
+      updateStatus(t('status.chooseAll') || 'Choose a tense, patient and ending first.', 'error');
+      return;
+    }
+    builderAttempts += 1;
     const endsCorrect = selectedEnding === getEndingForPatient(currentItem.patient);
     const tenseCorrect = selectedTense === currentTense;
     const patientCorrect = selectedPatient?.key === patientKey(currentItem.patient);
@@ -324,7 +365,6 @@ import {
       items = Array.isArray(payload) ? payload : [];
       items.forEach(classifyAlternates);
       patientBank = buildPatientBank(items);
-      startRound();
     } catch (err) {
       console.error(err);
       updateStatus(t('status.loadError') || 'Failed to load items', 'error');
@@ -333,7 +373,11 @@ import {
 
   function setupListeners() {
     nodes.modeButtons.forEach((button) => {
-      button.addEventListener('click', () => toggleMode(button.dataset.mode));
+      button.addEventListener('click', () => {
+        toggleMode(button.dataset.mode);
+        progress.mode = button.dataset.mode;
+        save();
+      });
     });
     if (nodes.builderCheck) {
       nodes.builderCheck.addEventListener('click', handleBuilderSubmit);
@@ -350,7 +394,10 @@ import {
       });
     }
     if (nodes.nextButton) {
-      nodes.nextButton.addEventListener('click', startRound);
+      nodes.nextButton.addEventListener('click', () => {
+        startRound();
+        save();
+      });
     }
   }
 
@@ -361,12 +408,24 @@ import {
       populateTenseOptions(nodes, i18n, TENSES);
       setI18nLoading(false);
     }
-    progress = readProgress();
-    xp = progress.xp;
-    streak = progress.streak;
-    updateScoreboard(nodes, progress);
-    toggleMode('builder');
+    const screen = mustSelect('.passive-lab-app');
+    const status = mustId('pl-sync-status');
+    if (!items.length) {
+      status.hidden = true;
+      screen.hidden = false;
+      updateStatus(t('status.loadError') || 'Failed to load items', 'error');
+      return;
+    }
     setupListeners();
+    saveSnapshot = connectExerciseProgress('passive-lab', {
+      status,
+      dialog: mustId('pl-sync-dialog'),
+      compare: mustId('pl-sync-compare'),
+      getScreen: () => screen,
+      restore,
+      readLegacy: readLegacyPassiveLab,
+      describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
+    });
   }
 
   async function loadStrings() {
@@ -384,6 +443,8 @@ import {
       initUI,
       onError: (err) => {
         console.error('Failed to initialize Passive Lab', err);
+        document.getElementById('pl-sync-status').hidden = true;
+        document.querySelector('.passive-lab-app').hidden = false;
         const safeError = err instanceof Error ? err : new Error('Failed to load Passive Lab.');
         showFatalError(safeError);
         setI18nLoading(false);

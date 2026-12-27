@@ -41,9 +41,19 @@ export async function loadPersonalityWords() {
   const url = assetUrl('data/personality/words.json');
   const res = await fetch(url);
   if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
-  const payload = await res.json();
+  const rows = normalizePersonalityWords(await res.json());
+  if (!rows.length) throw new Error('Dati nav atrasti.');
+  return rows;
+}
+
+/**
+ * Keep the usable entries of the raw word list.
+ * @param {unknown} payload
+ * @returns {Array<{id: string, lv: string, en: string, enVariants: string[], group: string, notes: string}>}
+ */
+export function normalizePersonalityWords(payload) {
   const source = Array.isArray(payload) ? payload : [];
-  const rows = source
+  return source
     .map((item) => {
       if (!item || typeof item !== 'object') return null;
       const id = typeof item.id === 'string' ? item.id.trim() : '';
@@ -62,6 +72,4 @@ export async function loadPersonalityWords() {
       };
     })
     .filter(Boolean);
-  if (!rows.length) throw new Error('Dati nav atrasti.');
-  return rows;
 }

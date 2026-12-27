@@ -387,3 +387,474 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - Requested live production acceptance is complete for deployed SHA 7726f787768b3975c04be3a0692222218f64751e. Registration/email verification was accepted on Dev; no separate fresh production signup or live cross-environment bearer transfer was reported/performed. Keep those evidence limits explicit instead of claiming additional live tests.
 - Finalize README, architecture, active authentication plan/integration/status/cutover guides and the dated changelog release. Keep Free hosting, existing approved release workflow and Microsoft-only recovery SHA recorded. No further authentication implementation or deployment is needed for this rollout; hand off the documentation PR for owner merge.
 - Final documentation verification on Node 20: root 159/API 13/all 38 Playwright tests pass; data/i18n, formatting and diff checks pass, and 21 local documentation link targets resolve. The PR contains documentation only; it does not change application code, Azure configuration or deployment.
+
+## 2026-11-14 - Platform progress Step 1: registry and contracts
+
+- User approved the platform progress roadmap with the original Darbības Vārdi
+  matching exercise as the first pilot, shared browser-tab login, summary/resume
+  reporting and separate guest/account progress. Work proceeds one numbered step
+  at a time; this checkpoint implements Step 1 only.
+- Created `feature/platform-progress-contracts` from the clean current checkout.
+  Added an immutable registry covering all 21 published exercises, with distinct
+  version/trait-variant IDs, target resume policies and meaningful summary metrics.
+  Only Word Quest is marked as currently cloud-connected.
+- Added pure progress adapters and fixtures for Word Quest and Darbības Vārdi.
+  Word Quest retains its existing wire shape and unknown fields; absent historical
+  metrics remain unavailable. The matching contract defines per-word statistics,
+  settings, locked-set order/cursor/priority, recent sets and partial/completed
+  board state, with device speech preferences excluded. Dataset restoration keeps
+  historical statistics without crediting removed words to current coverage.
+- Persisted the full roadmap, contracts, all-exercise inventory, guest migration
+  boundaries and acceptance checkpoints in `docs/platform-progress-plan.md`.
+  Added the README link and an implemented-only Unreleased changelog entry.
+- Verification uses cached Node 20.20.2. Root/API tests, lint, typecheck,
+  formatting, data/i18n validation and all 38 Playwright checks pass. The browser
+  suite required an approved sandbox escalation for its configured local server
+  on port 4173. Final contract boundary tests also cover safe answer totals.
+- No live game wiring, authentication, API behavior, saved data, Azure settings
+  or deployment changed. No commit or remote PR has been created. Next checkpoint:
+  Step 2, platform-wide login/navigation with cross-tab session updates and a
+  validated callback return destination.
+
+## 2026-11-14 - Platform progress Step 2: shared login
+
+- Continued on `feature/platform-progress-contracts`, retaining Step 1's changes.
+  Added shared account status, Sign in/Create account, Sign out and My Progress
+  controls through the existing navigation module. Account labels follow the
+  page's LV/EN/RU language, including runtime language changes. The progress entry
+  page links to Word Quest; per-exercise summary cards remain Step 7.
+- Switched the pinned MSAL client's cache from per-tab sessionStorage to its
+  shared browser localStorage mode. Added on-demand SDK loading with retry,
+  synchronous session-change subscriptions, credential-free cross-tab logout
+  signals and focus/page-restoration reconciliation. No application token store
+  or account identity was added to browser-owned progress data. Existing per-tab
+  sessions may require a new sign-in; account progress records remain intact.
+- Kept the registered callback URI and logout hint behavior. Return destinations
+  use tab-scoped session storage and exact published-page allowlisting; query/hash,
+  callback/API and external destinations cannot be selected. Successful callback
+  consumes the destination; absent/invalid state returns Home. Error pages retain
+  safe error codes and a validated return link.
+- Added the minimal Word Quest subscriber needed now to abort stale loads/saves,
+  close conflict choices, clear battles and select guest state on shared logout
+  or owner changes. Same-owner renewal follows its existing reconnection path.
+  Added a post-JSON-parse session-generation check so a delayed session response
+  cannot restore a signed-out owner. Shared sync extraction remains Step 5.
+- The real-SDK multi-tab test reproduced MSAL's asynchronous cache-import race:
+  a background tab could look up tokens before their cache entries were imported.
+  Reinitializing the SDK client before new-account verification resolves it.
+  First-time initialization is also serialized with Web Locks where supported.
+- Bumped service worker assets to v31, retaining callback/private-API cache bypass.
+  Regenerated offline bundles with `npm run build:offline` and formatted the
+  output; only the i18n bundle changes, also bringing its previously stale
+  Sentence Surgery keys into line with the existing locale sources.
+- Node 20.20.2 verification: 180 root unit tests, 13 API tests and the complete
+  42-test Playwright suite pass. Focused final mobile checks pass for light/dark
+  contrast, navigation reachability, safe exercise return and runtime Russian
+  labels. Reviewed phone screenshots in Playwright output. Lint, format check,
+  typecheck, data/i18n validation and diff checks pass. Browser tests used the
+  approved local-server sandbox escalation; hosted identity/API responses were
+  fixtures, not live owner credentials or cloud writes.
+- Updated the roadmap, README, architecture/integration notes and Unreleased
+  changelog. No Azure resources/settings, API behavior, cloud records or deployment
+  changed. No commit or PR has been created. Stop at the Step 2 checkpoint; next
+  is Step 3, multi-exercise API validation/read/write and owner-scoped summaries.
+
+## 2026-11-14 - Platform progress Step 3: multi-exercise API and summaries
+
+- Continued on `feature/platform-progress-contracts`, retaining the earlier
+  checkpoints. Read/write endpoints now accept registered IDs with implemented
+  adapters: `word-quest` and `darbibas-vards`. Other exercises fail validation
+  before storage access. Matching payloads use the shared versioned validator
+  and 256 KiB limit; Word Quest retains its accepted optional/legacy data fields,
+  schema handling, 64 KiB limit, public envelope and record IDs.
+- Added authenticated `GET /api/getProgressSummary`, querying only canonical
+  enabled-game records in the verified owner's explicit Cosmos partition.
+  Parameterized queries ignore browser-supplied owner IDs. The response includes
+  all 21 catalogue entries with saved/not-started/not-connected/unavailable
+  states and derived metrics, excluding raw learning snapshots and private
+  storage/ownership fields. Storage outages produce generic HTTP 503 responses;
+  unsupported/corrupt individual records do not hide healthy exercise rows.
+- API readiness is separate from game rollout: the matching game remains marked
+  planned and locally saved until Step 6. Cloud summary reads are available in
+  the transport, but the My Progress dashboard remains Step 7. Shared browser
+  transport validates owner plus requested exercise on snapshots/conflicts,
+  validates summary membership/status and discards cancelled decoded responses.
+- Extracted Word Quest node counts into a portable shared module so gameplay and
+  summary completion use the same world sizes. Matching coverage is derived
+  against current vocabulary IDs, with no inference of missing historical
+  activity or mastery from exposure.
+- Azure deploys the API independently, so added `build:progress-api` to generate
+  the committed `api/generated/progress-contracts/` package from shared source
+  modules and word data. The API imports only that local ESM package. Added
+  `validate:progress-api`, a CI parity check, a standalone-package test without
+  website sources, and the generation step in `build:all`. Regenerated using
+  `npm run build:progress-api`; no generated file was hand-edited. Service worker
+  v32 caches new public transport dependencies and still bypasses private APIs.
+- Node 20.20.2 verification: 186 root tests, 21 API tests and all 42 Playwright
+  tests pass, including existing cross-tab auth, conflicts and offline guest
+  restore. API tests verify two games/two owners, malformed/oversized payloads,
+  canonical partition queries, computed summaries, missing/unsupported records,
+  authorization before storage and a forced concurrent ETag update race. Lint,
+  typecheck, format check, data/i18n validation, generated-source parity and diff
+  checks pass. Browser regression used the approved local-server escalation.
+- Updated roadmap/API contracts, README, architecture/integration notes and the
+  Unreleased changelog. No live Cosmos reads/writes, identity settings, Azure
+  resources or deployment were performed. No commit or PR has been created.
+  Stop at Step 3; next is Step 4, owner-scoped local storage and reusable sync.
+
+## 2026-11-21 - Platform progress Step 4
+
+- Added shared browser storage keyed by exercise and verified owner, with a
+  separate guest key. Each record stores the snapshot, base revision, and
+  pending flag together. Existing exercises continue to use their current keys.
+- Added a reusable sync service that saves locally before uploading, keeps
+  pending changes through refresh, debounces writes, and rechecks revisions
+  after transient failures. An authentication failure pauses sync until the
+  caller supplies a reverified session.
+- Added explicit local/cloud conflict choices tied to the current conflict,
+  revisioned resets, and request cancellation on account or connectivity
+  changes. The service detects newer local records from another tab before
+  writes and acknowledgements. Server revisions govern cloud concurrency.
+- Verified on Node 20 with 196 unit tests and 21 API tests. Ten new tests cover
+  guest/account isolation, offline refresh, overlapping edits, conflict choices,
+  lost acknowledgements, reauthentication, reset, account switching, stale tab
+  acknowledgements, and corrupt or unavailable browser storage. Lint, typecheck,
+  formatting, and data, locale, and generated API validation passed.
+- The service is ready for the Word Quest integration in Step 5. This
+  checkpoint involved local code and tests only.
+
+## 2026-11-21 - Platform progress Step 5
+
+- Connected Word Quest to the shared progress store and sync service. Site
+  navigation handles account actions while the game shows sync status and
+  resolves conflicts. Switching owners clears the active battle. Reconnecting
+  with the same progress keeps an active battle open.
+- Added first-use migration from the old Word Quest keys for the same guest or
+  verified owner. Pending snapshots retain their known base revision. When the
+  old snapshot and pending metadata differ, migration uses the latest game
+  snapshot. Old keys remain available as a backup.
+- Added a browser regression for migration, pending save acknowledgement,
+  refresh and guest restore. Updated existing authentication tests to use
+  shared navigation. Cached the shared sync and migration modules in service
+  worker v33. Regenerated the API package after updating legacy Word Quest
+  snapshot normalization. The API save and load format stayed compatible.
+- Node 20 checks passed for 196 unit tests and 21 API tests, lint, formatting,
+  typecheck, and validation of data, locales and generated API contracts.
+- The full browser run passed 42 checks. The conflict test timed out because it
+  tried to continue the battle after the conflict dialog opened. Updated it to
+  submit one answer and verify the dialog immediately. The corrected conflict
+  and legacy migration tests passed on rerun.
+
+## Darbības Vārdi progress integration (Step 6)
+
+- Connected the original matching page to shared account sync with an opt-in
+  engine snapshot and restore hook. The board restores matched pairs, score,
+  language, board size, and locked set position. Pronunciation stays on the
+  device and the translation column reshuffles on restore.
+- Added per-exercise sync status, conflict choices, and lifetime attempts,
+  accuracy, practised words, and vocabulary coverage. Browser and API coverage
+  use the same 358 distinct vocabulary IDs.
+- The guest store copies valid old matching history on first use and retains
+  the original keys as a backup. Account progress has a separate owner key.
+  Updated the exercise registry and regenerated its API package.
+- Ran the develop-web-game harness and inspected the board output and the
+  cross-device Playwright restoration screenshot. The static server logged
+  its expected missing authentication endpoint and the existing ignored
+  CSP meta directive. No new page errors appeared in the authenticated flow.
+- Verified 196 unit tests and 21 API tests on Node 20. Lint, typecheck,
+  formatting, and data, locale, and generated API validation passed.
+- Parallel browser checks exposed a cross-tab sign-in timing issue. The
+  completed callback now sends an account-data-free refresh signal after
+  MSAL finishes restoring the session. Receiving tabs reverify the session
+  before enabling account progress. The new auth unit test passed, bringing
+  the unit suite to 197 tests.
+- Final browser regression passed all 44 tests, including the independent
+  browser restore, nonzero locked cursor, guest isolation, and cross-tab auth.
+  Browser tests used a fixture API and identity provider. The next checkpoint
+  is the My Progress dashboard.
+
+## My Progress dashboard (Step 7)
+
+- Replaced the entry page with Word Quest and Darbības Vārdi summaries from
+  one authenticated request. The catalogue links to all 21 exercises and
+  marks planned integrations as coming soon.
+- Added read-only guest summaries, including legacy history. Verified
+  accounts can see labelled local account copies during a cloud outage.
+  Account changes cancel outstanding requests and clear the previous
+  learner's metrics. The dashboard supports English, Latvian and Russian,
+  with offline assets precached by service worker v35.
+- Playwright covers empty, saved, partial-error and offline states, mobile
+  widths in all three languages, unchanged legacy saves, and guest and
+  account isolation on logout with a pending response. Inspected both
+  mobile guest and desktop account screenshots.
+- Stabilized the existing Word Quest pending-save logout test by waiting
+  for its held request. Queued answers can update the status text while
+  that request is in flight.
+- Verified 197 Node tests, 21 API tests, and all 46 Playwright tests. Lint,
+  typecheck, formatting, and data, locale, and generated API validation passed.
+  A separate service-worker check opened My Progress offline and followed
+  Continue back to Word Quest with the same guest XP after restoration.
+  Browser account tests used a fixture API and identity provider.
+
+## Darbības Vārdi V2 account progress (Step 8)
+
+- Added an independent V2 progress contract for mastery, preferences, activity
+  and a checkpoint with queued verbs, retries, XP and streaks. Continue rebuilds
+  the next unanswered verb prompt from the current deck. Ending a round clears
+  the checkpoint while retaining lifetime results.
+- Reused the shared scoped store and sync service. The old V2 save migrates to
+  the guest namespace only. The API derives mastery from the same normalized
+  verb IDs and mastery rule as the browser.
+- Added V2 to My Progress in all three locale packs and precached its progress
+  modules in service worker v36. The separate browser test verifies that
+  restoring a round adds no answers, XP or writes and that signing out
+  restores the migrated guest history.
+- Inspected the local gameplay harness and the cross-browser checkpoint
+  screenshot. The static harness server returned its expected 404 for
+  authentication configuration. Full account tests use a fixture API and
+  identity provider.
+- Verified 200 Node tests, 22 API tests, lint, formatting, typecheck, and
+  data, locale and generated API validation. Updated the Word Quest legacy
+  migration browser assertion to wait for the fixture's committed revision
+  because a reconnection can supersede the transient save confirmation.
+
+## Form Factory v3 account progress (Step 8)
+
+- Added a scoped snapshot for Form Factory v3 mastery records, XP, streaks,
+  selected deck and round state. Continue rebuilds the next unanswered form
+  and restores the retry queue and counters. Explicitly ending the round
+  clears its checkpoint while keeping lifetime results.
+- Reused the V2 adaptive validation and account sync flow. The deployment
+  packages the same normalized form IDs as the exercise, including extension
+  items, and My Progress labels the resulting metric as forms mastered. The
+  old Form Factory v3 save stays with the guest and is retained as a backup.
+- Added fixture coverage for account save, My Progress, second-browser restore
+  and guest restoration. Inspected the gameplay harness screenshot and state
+  after a correct answer. The only console error in the harness was the
+  expected missing auth-config route on its static server.
+
+## Sentence Surgery account progress (Step 8)
+
+- Added a scoped snapshot for completed repairs, lifetime answers, streak,
+  topic, ordering and queue position. Unfinished repairs restore wrong choices
+  and the revealed hint. Successful repairs advance the saved checkpoint to
+  the next sentence without counting the same answer twice.
+- Reused the exercise sync controller and added a translated conflict dialog.
+  Older Sentence Surgery saves migrate to the guest store with their original
+  data kept as a backup. The interface language remains a device preference.
+- My Progress summarizes completed sentences against the current 52-item deck.
+  Verified the account and guest flows with two independent browser contexts,
+  and inspected the gameplay and restored checkpoint screenshots. The static
+  harness's only console error was its expected missing authentication route.
+- Verified 200 Node tests, 24 API tests, and all 49 browser tests locally.
+  Updated the hosted desktop layout test to wait until the account check
+  finishes and the repair is visible before measuring its position.
+
+## Līdzīgo formu treniņš account progress (Step 8)
+
+- Added a scoped snapshot for finished tasks, lifetime attempts and correct
+  answers, and the current task's round score, wrong choices and feedback.
+  Restart begins a fresh round while preserving lifetime progress. The
+  previous exercise kept its progress only in the open page.
+- My Progress summarizes completed tasks from the current dataset. The API
+  and browser use the same normalized task IDs. Guest and account saves use
+  distinct keys, with the shared conflict and synchronization behavior.
+- Verified 200 Node and 25 API tests plus lint, typecheck, formatting, data,
+  locales and generated API contracts. The browser test restored an unfinished
+  task and a revealed answer on a second browser, kept lifetime results after
+  restarting, and restored the guest's earlier results after sign-out.
+- Inspected the local gameplay harness and restored account screenshots. The
+  harness logged the existing CSP meta warning and its static server's missing
+  authentication endpoint.
+
+## Nākt ar priedēkļiem account progress (Step 8)
+
+- Added an account-scoped snapshot for finished items, lifetime answer totals,
+  and the current task. Sentence-builder checkpoints preserve the ordered
+  draft and previous feedback. Editing the draft does not count as an attempt.
+- Scoped guest saves to the browser. The previous exercise kept results in
+  memory for the open page. Restart starts a new round while keeping lifetime
+  completion and answer totals.
+- Reused the sequential exercise summary rules. The dashboard and API derive
+  completed tasks from the same 16 item IDs used by the exercise.
+- Verified 200 Node and 26 API tests plus lint, typecheck, formatting, data,
+  locale and generated API checks. In a second browser, the draft and earlier
+  feedback restored without an extra attempt. Finishing the draft updated the
+  account totals, and signing out restored the guest's earlier answer.
+- Inspected the local gameplay harness and the restored-builder screenshot.
+  The static harness logged the existing CSP meta warning and its missing
+  authentication endpoint.
+
+## Conjugation Sprint account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, submitted answers,
+  pace and tense settings. Restoring opens a fresh sprint with the saved
+  settings. Reset clears the previous timer and delayed advance.
+- Preserved the legacy best results and pace as guest progress. The old
+  record has no answer counters and its timestamp was also written on
+  settings changes. New submitted answers provide the lifetime dashboard
+  counts and last-played date. Skips and timeouts affect the running score.
+- Verified 202 Node, 27 API and 52 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. A second browser
+  restored account results and preferences with a fresh timer. Signing out
+  restored the guest's earlier best results.
+- Inspected gameplay and the restored account in Chromium. The static
+  gameplay server logged the existing CSP meta warning and a missing
+  authentication endpoint.
+
+## Original Form Factory account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, selected practice mode,
+  lifetime answers and the round's ordered task IDs and counters. Restoring
+  opens the next unanswered form. Restart deals a new round and preserves
+  lifetime results.
+- Copied older best scores, streaks and activity dates into the guest store.
+  Earlier accuracy represented the last round, so lifetime accuracy uses
+  newly submitted answers.
+- Verified 204 Node, 28 API and 53 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. Chromium restored
+  the exact next form and practice mode in a second browser, kept lifetime
+  totals on restart, and restored the guest's best results after sign-out.
+- Inspected gameplay and the restored round in Chromium. The static
+  gameplay server logged its missing authentication endpoint.
+
+## Form Factory v2 account progress (Step 8)
+
+- Added a scoped snapshot for best score, best streak, lifetime answers and the
+  last chosen deck. Restoring opens the deck picker with that deck marked;
+  choosing a deck deals a fresh round.
+- Copied older best scores, streaks and activity dates into the guest store.
+  Earlier accuracy represented the last round, so lifetime accuracy uses newly
+  submitted answers.
+- Leaving a round now clears its question. Number keys could previously answer
+  the hidden question from the deck picker, which would have counted as an attempt.
+- Made the Sentence Surgery sign-out browser check wait for the return
+  navigation; it could read the page while it was being replaced.
+- Verified 207 Node, 29 API and 54 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. A second browser
+  restored the results and marked deck, then dealt a fresh round. Signing out
+  restored the guest's earlier best results.
+
+## Endings Builder account progress (Step 8)
+
+- Added a scoped snapshot for per-form practice strength, the strict setting,
+  answer totals and the current prompt. Restoring shows the start screen with
+  that prompt ready and writes nothing.
+- Copied earlier practice, from the shared store or the oldest `eb-*` keys, into
+  the guest store. It held no answer totals.
+- Answers, skipping and the strict switch are blocked while the account is being
+  checked or a save conflict is open.
+- Fixed the prompt card, which always read round 1.
+- Verified 210 Node, 29 API and 55 browser tests, plus lint, typecheck,
+  formatting, and data, locale and generated API checks, on Node 22. The browser
+  run used the preinstalled Chromium and served Bootstrap locally from the npm
+  package because the CDN was unreachable. Sign-in and cloud responses were
+  simulated; no Dev account was used.
+
+## Passive Voice Builder account progress (Step 8)
+
+- Added a scoped snapshot for XP, streak, answer totals, mode and the current
+  sentence, tense and tries used. Restoring writes nothing.
+- Copied the earlier XP, streak and activity date into the guest store. It held
+  no answer totals.
+- Verified 212 Node, 29 API and 56 browser tests on Node 22, plus lint,
+  typecheck, formatting, and data, locale and generated API checks. No single
+  full browser run after the last change was clean: the shared sign-in, offline
+  refresh and dashboard retry tests each failed intermittently and passed when
+  repeated. The sign-in test also failed 5 of 30 times on the previous commit.
+  Sign-in and cloud responses were simulated.
+
+## Maini vai mainies account progress (Step 8)
+
+- Added a scoped snapshot for XP, streak, answer totals and the unsolved
+  sentences of the round with the misses on the current one.
+- Copied the earlier XP, streak and activity date into the guest store. It held
+  no answer totals.
+- Verified 214 Node and 29 API tests on Node 22, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. The full browser run
+  passed 56 of 57; the Līdzīgo formu treniņš test read the page during its
+  sign-out reload, and passed 9 of 10 repeats. Sign-in and cloud responses were
+  simulated.
+
+## Kas jādara kam? account progress (Step 8)
+
+- Added account progress for XP, streak, answer totals and the unsolved tasks of
+  the round, sharing the snapshot with Maini vai mainies. The two and Passive
+  Voice Builder now share one reader for their earlier browser saves.
+- The task counter keeps its place in the full round after restoring.
+- Verified 216 Node and 29 API tests on Node 22, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. Sign-in and cloud
+  responses were simulated.
+
+## Kas ir manā mājā? account progress (Step 8)
+
+- Added account progress for XP, best streak, best round score and answer
+  totals. Each visit starts a fresh investigation and the clock pauses while the
+  account is checked. Earlier browser results stay with the guest.
+- Verified 218 Node and 29 API tests on Node 22, plus lint, typecheck,
+  formatting, and data, locale and generated API checks. Sign-in and cloud
+  responses were simulated.
+
+## Intermittent browser tests
+
+- The sign-in test was catching a real fault: with other tabs open, a login could
+  end signed out. A signed-out tab no longer looks up the account when the sign-in
+  library reports another tab's login; it restarts the library only after a
+  storage notice written behind the account data.
+- Both tests passed 60 times each in a row, with sign-in simulated. Still to
+  check with a real Dev account and several tabs open.
+- The Līdzīgo formu treniņš test now waits for the sign-out redirect.
+
+## Travel Tracker progress sync
+
+- Score, streak, best score, answer totals, shuffle seed and position now follow
+  the account. Page load, Start and sign-in do not write progress.
+- Verified 221 Node, 29 API and 61 browser tests on Node 22, plus lint, typecheck,
+  formatting and generated API checks. Sign-in and cloud responses were simulated.
+
+## Travel Tracker map and trait pairs sync
+
+- The bus and route now share one box with the map, checked at desktop and phone
+  widths.
+- Rakstura īpašības — pāri follows the account. Verified 222 Node, 29 API and 63
+  browser tests on Node 22, plus lint, typecheck, formatting, and data, locale
+  and generated API checks. Sign-in and cloud responses were simulated.
+
+## Extended trait pairs sync
+
+- The extended page keeps its own account and guest progress. Verified on Node 22
+  with sign-in and cloud responses simulated.
+
+## Rakstura īpašības sync
+
+- The quiz follows the account and resumes its unfinished round. Verified on
+  Node 22 with sign-in and cloud responses simulated.
+
+## Pārvietošanās ar priedēkļiem sync
+
+- Results and preferences follow the account. Verified on Node 22 with sign-in
+  and cloud responses simulated.
+
+## Word Catcher sync
+
+- Best results and answer totals follow the account; all 21 exercises are
+  connected. Verified on Node 22 with sign-in and cloud responses simulated.
+
+## Dev update preparation
+
+- The intermittent My Progress retry test was the cross-tab sign-in bug fixed
+  in `94c1fce`: 19 of 150 runs failed without that fix, 150 of 150 passed with it.
+- Merged `dev` into the feature branch, keeping the branch's files: `dev` held
+  only older copies of the same work.
+
+## Dev review fixes
+
+- Fixed all eight findings from the Dev review and the logout test race, each with a unit or
+  browser test. See CHANGELOG `Unreleased`.
+- A page that cannot verify a known account warns that answers go to guest progress; it does not
+  block play.
+- Preview pictures on related-exercise cards are not cached for offline use (about 3.6 MB).
+- On Dev since 2026-12-26; not on production.
+- A second review found eight further problems, mostly in the new recovery path (repeated or
+  blocked "Start over", stale board after sign-out, My Progress across tabs). Each is fixed with a
+  test. "Start over" now lives in `progress-sync.js`, so all exercises share one behaviour.

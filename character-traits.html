@@ -42,7 +42,9 @@
         <div id="traits-error" class="ct-error" role="alert" hidden></div>
         <p id="live-region" class="visually-hidden" role="status" aria-live="polite"></p>
 
-        <section class="ct-screen" aria-labelledby="ct-title">
+        <p class="ct-sync-status" id="ct-sync-status" role="status">Ielādē progresu…</p>
+
+        <section class="ct-screen" id="ctScreen" aria-labelledby="ct-title" hidden>
           <header class="ct-hero">
             <span class="ct-eyebrow">Vārdu krājuma treniņš</span>
             <h1 id="ct-title" class="ct-title">Kāds es esmu?</h1>
@@ -110,6 +112,15 @@
         </section>
       </div>
     </main>
+
+    <dialog class="ct-sync-dialog" id="ct-sync-dialog" aria-labelledby="ct-sync-title">
+      <h2 id="ct-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="ct-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary mt-4" data-site-footer></footer>
 

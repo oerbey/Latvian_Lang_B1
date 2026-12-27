@@ -35,3 +35,19 @@ test('every exercise opens offline after visiting only Home', async ({ page, con
   }
   expect(problems).toEqual([]);
 });
+
+test('the offline worker installs on a host without the sign-in library', async ({
+  page,
+  context,
+}) => {
+  await context.route('**/assets/vendor/**', (route) => route.fulfill({ status: 404 }));
+  await page.goto('/index.html');
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        return registration?.active?.state ?? null;
+      }),
+    )
+    .toBe('activated');
+});

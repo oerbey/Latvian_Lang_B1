@@ -34,6 +34,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - Darbības Vārdi no longer leaves an account's board on screen after sign-out when the guest save is damaged.
 - My Progress follows answers saved or uploaded in another tab.
 - Starting a trait-pair game after resetting its locked set deals a new set instead of an empty board.
+- The offline worker installs on GitHub Pages again. It required the sign-in library, which only the Azure sites have, so returning visitors kept old scripts.
 - An expired sign-in asks the learner to sign in again, and the new save warnings follow the page's language.
 - Save a new word set, set size change, reset or mistake priority in Darbības
   Vārdi as soon as it is made, not only after the next answer.

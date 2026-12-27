@@ -5,7 +5,8 @@ import { dirname, join, normalize } from 'node:path';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = (path) => readFileSync(join(root, path), 'utf8');
-const assets = new Set([...read('sw.js').matchAll(/'\.\/([^']+)'/g)].map(([, path]) => path));
+const coreAssets = read('sw.js').match(/const CORE_ASSETS = \[([\s\S]*?)\];/)[1];
+const assets = new Set([...coreAssets.matchAll(/'\.\/([^']+)'/g)].map(([, path]) => path));
 
 /** Every script, stylesheet and static import a cached page needs, found by walking it. */
 function requirements(page) {
@@ -32,11 +33,12 @@ test('the offline cache holds everything each cached page imports', () => {
   assert.deepEqual([...new Set(missing)], []);
 });
 
-test('the offline cache lists only files that exist', () => {
+// One missing file stops the whole worker from installing. The sign-in SDK is built only for
+// Azure, so requiring it would leave GitHub Pages visitors on their old cached scripts.
+test('the offline cache requires only files that every host has', () => {
   assert.deepEqual(
-    // The sign-in SDK is built at deploy time, so a fresh checkout does not have it.
     [...assets].filter(
-      (path) => !path.startsWith('assets/vendor/') && !existsSync(join(root, path)),
+      (path) => path.startsWith('assets/vendor/') || !existsSync(join(root, path)),
     ),
     [],
   );

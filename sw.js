@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v60';
+const CACHE_VERSION = 'v61';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -159,7 +159,6 @@ const CORE_ASSETS = [
   './src/lib/progress/darbibas-vardi-v2.js',
   './src/lib/progress/word-quest-worlds.js',
   './src/lib/auth-probe-errors.js',
-  './assets/vendor/msal-browser/msal-browser.min.js',
   './word-quest.html',
   './src/games/word-quest/main.js',
   './src/games/word-quest/legacy-progress.js',
@@ -312,12 +311,24 @@ const CORE_ASSETS = [
 ];
 
 /**
+ * Built only when deploying to Azure. GitHub Pages does not have it, and one missing core asset
+ * would stop the whole worker from installing there.
+ */
+const SIGN_IN_SDK = './assets/vendor/msal-browser/msal-browser.min.js';
+
+/**
  * install — Pre-cache all core assets when the worker is first registered.
  * The browser waits until every URL in CORE_ASSETS is cached before
  * activating this version.
  */
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all([cache.addAll(CORE_ASSETS), cache.add(SIGN_IN_SDK).catch(() => {})]),
+      ),
+  );
 });
 
 /**

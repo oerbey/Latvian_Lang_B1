@@ -333,3 +333,18 @@ test('Sentence Surgery does not leave the correct answer first', async ({ page }
   await expect(choices.first()).not.toHaveAttribute('data-choice', round.targetToken);
   await expect(choices.last()).toHaveAttribute('data-choice', round.targetToken);
 });
+
+test('similar word groups do not list the choices in question order', async ({ page }) => {
+  // A fixed random source makes the shuffle move the first word of the group to the end.
+  await page.addInitScript(() => {
+    Math.random = () => 0;
+  });
+  await page.goto('/similar-word-groups.html');
+  const choices = page.locator('.swg-choice');
+  await expect(choices.first()).toBeVisible();
+  const { task } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await expect(choices.last()).toHaveAttribute('data-answer', task.answer);
+  expect(await choices.evaluateAll((all) => all.map((b) => b.dataset.answer))).toEqual(
+    task.choices,
+  );
+});

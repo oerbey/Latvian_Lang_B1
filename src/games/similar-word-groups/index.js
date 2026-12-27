@@ -2,6 +2,7 @@ import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { shuffle } from '../../lib/utils.js';
 import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
 import { fillBlank, isCorrectChoice, loadSimilarWordGroups } from './logic.js';
 
@@ -33,6 +34,7 @@ const state = {
   index: 0,
   score: 0,
   progress: similarWordGroupsProgress.createDefault(),
+  choices: [],
   wrongChoices: [],
   outcome: null,
   answered: false,
@@ -218,7 +220,9 @@ function handleChoice(button, task) {
 
 function renderChoices(task) {
   clearElement(selectors.choiceArea);
-  task.choices.forEach((choice) => {
+  // The data lists a group's words in question order, which would give the answers away.
+  state.choices = shuffle(task.choices);
+  state.choices.forEach((choice) => {
     const button = createButton(choice, 'swg-choice');
     button.dataset.answer = choice;
     button.addEventListener('click', () => handleChoice(button, task));
@@ -352,7 +356,7 @@ function renderGameToText() {
           id: task.id,
           groupId: task.groupId,
           answer: task.answer,
-          choices: task.choices,
+          choices: state.choices,
           meaningEn: task.meaningEn,
         }
       : null,

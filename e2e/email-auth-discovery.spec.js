@@ -2329,3 +2329,45 @@ test('an expired sign-in asks the learner to sign in again', async ({ page, cont
   await expect(page.locator('#dd-sync-status')).toContainText('Pieraksties vēlreiz');
   await expect(page.locator('#dd-sync-status')).toContainText('viesa progresā');
 });
+
+test('storage filling up mid-game keeps the round and saves again once there is room', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture(
+    'conjugation-sprint',
+    conjugationSprintProgress,
+    undefined,
+  );
+  await connectDevice(context);
+  await page.addInitScript(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function setItem(key, value) {
+      if (window.storageFull && key.startsWith('llb1:progress:v1:'))
+        throw new DOMException('', 'QuotaExceededError');
+      return write.call(this, key, value);
+    };
+  });
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cs-sync-status')).toContainText('to your account');
+  await answerSprint(page);
+  await expect(page.locator('#round')).toHaveText('round 2/20');
+  await expect.poll(() => saves.length).toBe(1);
+
+  await page.evaluate(() => (window.storageFull = true));
+  await answerSprint(page);
+  await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
+  await expect(page.locator('#round')).toHaveText('round 3/20');
+  // Reconnecting must not bring back the older stored copy.
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(page.locator('#choices button').first()).toBeEnabled();
+  await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
+  await expect(page.locator('#round')).toHaveText('round 3/20');
+
+  await page.evaluate(() => (window.storageFull = false));
+  await answerSprint(page);
+  await expect(page.locator('#cs-sync-status')).toHaveText('Progress saved to your account.');
+  await expect(page.locator('#round')).toHaveText('round 4/20');
+  expect(saves.at(-1).data.attempts).toBe(3);
+});

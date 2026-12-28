@@ -19,6 +19,11 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+## 2026-12-28 — Similar word choices and full-storage recovery (`5e7f50f`)
+
+Deployed through the manually approved Azure workflow on 2026-12-28. The owner
+confirmed that production works the same day.
+
 ### Fixed
 
 - Similar Word Groups now varies the position of the correct answer instead of listing the choices in question order.

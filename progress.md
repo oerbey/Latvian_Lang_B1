@@ -864,5 +864,6 @@ Original prompt: [$develop-web-game](/Users/onurerbey/.codex/skills/develop-web-
 - The owner accepted Dev. PR #214 merged as `38fcc9e`, the release run passed, the owner approved it,
   and the owner confirmed the production checks. Step 9 is complete.
 - The release check found that the offline worker could not install on GitHub Pages; fixed first.
-- Fixed after the release, not yet on Dev or production: Similar Word Groups varied choices, and
-  play continuing when browser storage fills up mid-game (reproduced first).
+- Fixed after that release and released on 2026-12-28 (PR #215, `5e7f50f`; the owner confirmed
+  production works): Similar Word Groups varies its choices, and play continues when browser
+  storage fills up mid-game (reproduced first).

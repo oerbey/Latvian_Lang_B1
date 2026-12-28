@@ -90,8 +90,8 @@ Reusable modules consumed by games and the core canvas:
 
 ### 2.5 Word Quest Authentication and Progress
 
-Production runs `38fcc9ec4f4bba4b59dc196aa29ce39598251895`, released and
-accepted on 2026-12-27, with shared login and progress sync for all 21 exercises. See
+Production runs `5e7f50f60f64571eed74a47b1872dbde1f136456`, released and
+accepted on 2026-12-28, with shared login and progress sync for all 21 exercises. See
 [the cutover record](docs/email-password-production-cutover.md) for release evidence,
 environment separation and recovery, and the
 [platform progress checkpoints](docs/platform-progress-plan.md) for the design.

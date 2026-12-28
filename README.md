@@ -29,10 +29,10 @@ account linking and moving guest history into an account are not supported.
 
 One shared sign-in syncs all 21 exercises and shows them on My Progress.
 
-**Release status, accepted 2026-12-27:** Production runs
-`38fcc9ec4f4bba4b59dc196aa29ce39598251895`, deployed through the approved Azure
-release on 2026-12-27. The owner confirmed existing progress, saving, a second
-browser and two-account separation. The Free hosting plan is retained. GitHub Pages
+**Release status, accepted 2026-12-28:** Production runs
+`5e7f50f60f64571eed74a47b1872dbde1f136456`, deployed through the approved Azure
+release on 2026-12-28. The full account checks (existing progress, saving, a second
+browser and two-account separation) passed on the previous release. The Free hosting plan is retained. GitHub Pages
 updates from `main` for guest play only; it does not deploy the Azure API.
 
 - [Integration and offline behavior](docs/word-quest-email-auth.md)

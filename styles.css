@@ -24,83 +24,79 @@
    theme switching (light/dark mode)
    ======================================== */
 
+/* Pages and exercises share the palette of the home page (--dp-*, further down). */
 :root {
-  --bg: #f7f3ea;
-  --surface: #ffffff;
-  --surface-alt: rgba(255, 255, 255, 0.92);
-  --surface-subtle: #f1ece3;
-  --surface-subtle-strong: #e6dfd3;
-  --border: #d8d0c4;
-  --border-soft: #e2dbcf;
-  --text: #1d1a16;
-  --muted: #5d5a54;
-  --accent: #2d4b73;
-  --accent-hover: #244060;
-  --accent-active: #1c334d;
-  --accent-contrast: #fdfbf7;
-  --accent-focus: rgba(45, 75, 115, 0.45);
-  --accent-soft: rgba(45, 75, 115, 0.08);
-  --accent-shadow: rgba(45, 75, 115, 0.18);
-  --feedback-success: #1b6b5c;
-  --feedback-error: #a23a32;
-  --btn-disabled-bg: rgba(139, 129, 116, 0.2);
-  --btn-disabled-fg: rgba(29, 26, 22, 0.55);
-  --start-disabled-border: rgba(139, 129, 116, 0.4);
-  --start-disabled-fg: rgba(139, 129, 116, 0.7);
-  --restart-disabled-fg: rgba(139, 129, 116, 0.7);
-  --choice-selected-bg: #e4dccf;
-  --choice-hover-bg: #ebe4d7;
+  --bg: var(--dp-bg);
+  --surface: var(--dp-surface);
+  --surface-alt: var(--dp-surface-alt);
+  --surface-subtle: var(--dp-surface-subtle);
+  --text: var(--dp-text);
+  --muted: var(--dp-muted);
+  --accent: var(--dp-accent);
+  --accent-hover: var(--dp-accent-hover);
+  --accent-contrast: var(--dp-accent-contrast);
+  --accent-focus: var(--dp-accent-focus);
+  --accent-soft: var(--dp-accent-soft);
+  --accent-shadow: var(--dp-accent-shadow);
+  --bg-gradient: var(--dp-bg-gradient);
+  --bg-texture: var(--dp-bg-texture);
+  --bs-primary: var(--accent);
+  --surface-subtle-strong: #e2e8f0;
+  --border: var(--dp-border);
+  --border-soft: var(--dp-border-soft);
+  --accent-active: #1e40af;
+  --feedback-success: #0f766e;
+  --feedback-error: #b42318;
+  --btn-disabled-bg: rgba(100, 116, 139, 0.18);
+  --btn-disabled-fg: rgba(15, 23, 42, 0.6);
+  --start-disabled-border: rgba(100, 116, 139, 0.4);
+  --start-disabled-fg: rgba(71, 85, 105, 0.85);
+  --restart-disabled-fg: rgba(71, 85, 105, 0.85);
+  --choice-selected-bg: #dbe6fd;
+  --choice-hover-bg: #eaf0fb;
+  --shadow-soft: rgba(15, 23, 42, 0.1);
+  --shadow-strong: rgba(15, 23, 42, 0.18);
+  --bs-primary-rgb: 37, 99, 235;
   --font-body: 'Source Sans 3', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-display: 'Source Serif 4', 'Times New Roman', Times, serif;
-  --shadow-soft: rgba(29, 26, 22, 0.12);
-  --shadow-strong: rgba(29, 26, 22, 0.2);
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
-  --bg-gradient: linear-gradient(180deg, #f7f3ea 0%, #efe6d9 100%);
-  --bg-texture:
-    radial-gradient(circle at 8% 12%, rgba(45, 75, 115, 0.08), transparent 45%),
-    radial-gradient(circle at 86% 18%, rgba(163, 136, 94, 0.1), transparent 48%),
-    radial-gradient(circle at 30% 80%, rgba(45, 75, 115, 0.06), transparent 50%);
-  --bs-primary: var(--accent);
-  --bs-primary-rgb: 45, 75, 115;
 }
 
 [data-bs-theme='dark'] {
-  --bg: #16110d;
-  --surface: #211913;
-  --surface-alt: rgba(33, 25, 19, 0.9);
-  --surface-subtle: rgba(44, 34, 27, 0.96);
-  --surface-subtle-strong: rgba(58, 46, 37, 0.98);
-  --border: #4a3a2d;
-  --border-soft: rgba(221, 208, 191, 0.24);
-  --text: #f5eee4;
-  --muted: #d6c7b6;
-  --accent: #8bb0d7;
-  --accent-hover: #7ca4cc;
-  --accent-active: #6d96bf;
-  --accent-contrast: #10171f;
-  --accent-focus: rgba(139, 176, 215, 0.46);
-  --accent-soft: rgba(139, 176, 215, 0.15);
-  --accent-shadow: rgba(14, 22, 33, 0.28);
-  --feedback-success: #55bea8;
-  --feedback-error: #ec8f79;
-  --btn-disabled-bg: rgba(116, 97, 82, 0.55);
-  --btn-disabled-fg: rgba(236, 229, 219, 0.74);
-  --start-disabled-border: rgba(214, 199, 182, 0.22);
-  --start-disabled-fg: rgba(214, 199, 182, 0.55);
-  --restart-disabled-fg: rgba(214, 199, 182, 0.55);
-  --choice-selected-bg: rgba(139, 176, 215, 0.24);
-  --choice-hover-bg: rgba(69, 55, 43, 0.98);
-  --shadow-soft: rgba(8, 6, 5, 0.42);
-  --shadow-strong: rgba(8, 6, 5, 0.62);
-  --bg-gradient: linear-gradient(180deg, #16110d 0%, #1d1611 56%, #231b15 100%);
-  --bg-texture:
-    radial-gradient(circle at 10% 10%, rgba(139, 176, 215, 0.14), transparent 45%),
-    radial-gradient(circle at 82% 14%, rgba(193, 165, 120, 0.16), transparent 52%),
-    radial-gradient(circle at 35% 78%, rgba(101, 80, 56, 0.16), transparent 46%);
+  --bg: var(--dp-bg);
+  --surface: var(--dp-surface);
+  --surface-alt: var(--dp-surface-alt);
+  --surface-subtle: var(--dp-surface-subtle);
+  --text: var(--dp-text);
+  --muted: var(--dp-muted);
+  --accent: var(--dp-accent);
+  --accent-hover: var(--dp-accent-hover);
+  --accent-contrast: var(--dp-accent-contrast);
+  --accent-focus: var(--dp-accent-focus);
+  --accent-soft: var(--dp-accent-soft);
+  --accent-shadow: var(--dp-accent-shadow);
+  --bg-gradient: var(--dp-bg-gradient);
+  --bg-texture: var(--dp-bg-texture);
   --bs-primary: var(--accent);
-  --bs-primary-rgb: 139, 176, 215;
+  --surface-subtle-strong: #293548;
+  /* Lighter than the home page's border, which is the colour of raised parts in an exercise. */
+  --border: #41506b;
+  --border-soft: var(--dp-border-soft);
+  --accent-active: #2563eb;
+  --feedback-success: #55bea8;
+  --feedback-error: #ffaaa0;
+  --btn-disabled-bg: rgba(71, 85, 105, 0.5);
+  --btn-disabled-fg: rgba(226, 232, 240, 0.74);
+  --start-disabled-border: rgba(148, 163, 184, 0.3);
+  --start-disabled-fg: rgba(203, 213, 225, 0.6);
+  --restart-disabled-fg: rgba(203, 213, 225, 0.6);
+  --choice-selected-bg: rgba(96, 165, 250, 0.24);
+  --choice-hover-bg: #293548;
+  --shadow-soft: rgba(0, 0, 0, 0.3);
+  --shadow-strong: rgba(0, 0, 0, 0.5);
+  --bs-primary-rgb: 96, 165, 250;
 }
 
 /* ========================================
@@ -1255,16 +1251,11 @@ body {
 /* ===========================
      Game theme skins
      =========================== */
+/* Every exercise has the same colours; a skin only sets the faint icon behind the page. */
 body.game-theme {
-  --accent: var(--game-accent);
-  --accent-hover: var(--game-accent-hover);
-  --accent-active: var(--game-accent-active);
-  --accent-focus: var(--game-accent-focus);
-  --accent-soft: var(--game-accent-soft);
-  --accent-shadow: var(--game-accent-shadow);
-  --bs-primary: var(--accent);
-  --bs-primary-rgb: var(--game-accent-rgb);
-  --bg-texture: var(--game-bg-texture);
+  --game-motif:
+    radial-gradient(circle at 32% 28%, var(--dp-accent-shadow), transparent 60%),
+    radial-gradient(circle at 80% 72%, var(--dp-accent-soft), transparent 70%);
   position: relative;
 }
 
@@ -1284,7 +1275,8 @@ body.game-theme::before {
   background-image: var(--game-motif);
   background-repeat: no-repeat;
   background-size: contain;
-  opacity: var(--game-motif-opacity, 0.16);
+  /* Faint enough that the edges of the tilted box cannot be seen. */
+  opacity: 0.16;
   transform: rotate(-6deg);
 }
 
@@ -1293,7 +1285,7 @@ body.game-theme::after {
   height: min(240px, 36vw);
   bottom: 6%;
   left: 6%;
-  background-color: var(--game-icon-color, var(--game-accent));
+  background-color: var(--accent);
   opacity: var(--game-icon-opacity, 0);
   mask-image: var(--game-icon-mask);
   mask-repeat: no-repeat;
@@ -1330,437 +1322,73 @@ body.game-theme > footer {
 }
 
 body.theme-darbibas {
-  --game-accent: #2d4b73;
-  --game-accent-hover: #254061;
-  --game-accent-active: #1f3550;
-  --game-accent-focus: rgba(45, 75, 115, 0.35);
-  --game-accent-soft: rgba(45, 75, 115, 0.12);
-  --game-accent-shadow: rgba(45, 75, 115, 0.22);
-  --game-accent-rgb: 45, 75, 115;
-  --game-bg-texture:
-    radial-gradient(circle at 12% 18%, rgba(45, 75, 115, 0.16), transparent 45%),
-    radial-gradient(circle at 82% 12%, rgba(163, 136, 94, 0.16), transparent 50%),
-    radial-gradient(circle at 20% 82%, rgba(45, 75, 115, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 30% 30%, rgba(45, 75, 115, 0.28), transparent 60%),
-    radial-gradient(circle at 80% 70%, rgba(163, 136, 94, 0.22), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M20%2030h38c8%200%2014%206%2014%2014v50c-5-7-11-11-22-11H20V30z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M100%2030H62c-8%200-14%206-14%2014v50c5-7%2011-11%2022-11h30V30z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-conjugation {
-  --game-accent: #2b5f6f;
-  --game-accent-hover: #235362;
-  --game-accent-active: #1c4654;
-  --game-accent-focus: rgba(43, 95, 111, 0.35);
-  --game-accent-soft: rgba(43, 95, 111, 0.12);
-  --game-accent-shadow: rgba(43, 95, 111, 0.2);
-  --game-accent-rgb: 43, 95, 111;
-  --game-bg-texture:
-    radial-gradient(circle at 18% 12%, rgba(43, 95, 111, 0.16), transparent 45%),
-    radial-gradient(circle at 80% 18%, rgba(114, 173, 185, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 78%, rgba(43, 95, 111, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 32% 28%, rgba(43, 95, 111, 0.3), transparent 60%),
-    radial-gradient(circle at 82% 72%, rgba(114, 173, 185, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M68%2010L34%2066h24l-12%2044%2040-64H62l6-36z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-endings {
-  --game-accent: #6a4b2e;
-  --game-accent-hover: #5b3f26;
-  --game-accent-active: #4a341f;
-  --game-accent-focus: rgba(106, 75, 46, 0.35);
-  --game-accent-soft: rgba(106, 75, 46, 0.12);
-  --game-accent-shadow: rgba(106, 75, 46, 0.2);
-  --game-accent-rgb: 106, 75, 46;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 20%, rgba(106, 75, 46, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 16%, rgba(176, 142, 92, 0.16), transparent 55%),
-    radial-gradient(circle at 22% 82%, rgba(106, 75, 46, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 26% 34%, rgba(106, 75, 46, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 74%, rgba(176, 142, 92, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2218%22%20y%3D%2220%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2228%22%20width%3D%2236%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2236%22%20y%3D%2268%22%20width%3D%2248%22%20height%3D%2236%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-passive {
-  --game-accent: #3a516b;
-  --game-accent-hover: #2f455d;
-  --game-accent-active: #26394d;
-  --game-accent-focus: rgba(58, 81, 107, 0.35);
-  --game-accent-soft: rgba(58, 81, 107, 0.12);
-  --game-accent-shadow: rgba(58, 81, 107, 0.2);
-  --game-accent-rgb: 58, 81, 107;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 16%, rgba(58, 81, 107, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(127, 154, 182, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 80%, rgba(58, 81, 107, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 32% 28%, rgba(58, 81, 107, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 72%, rgba(127, 154, 182, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2246%22%20y%3D%2210%22%20width%3D%2228%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M50%2018h20v10l18%2030c6%2010-1%2024-13%2024H45c-12%200-19-14-13-24l18-30V18z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-travel {
-  --game-accent: #2f6b5b;
-  --game-accent-hover: #285c4f;
-  --game-accent-active: #204c40;
-  --game-accent-focus: rgba(47, 107, 91, 0.35);
-  --game-accent-soft: rgba(47, 107, 91, 0.12);
-  --game-accent-shadow: rgba(47, 107, 91, 0.2);
-  --game-accent-rgb: 47, 107, 91;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 14%, rgba(47, 107, 91, 0.16), transparent 46%),
-    radial-gradient(circle at 80% 16%, rgba(120, 182, 162, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(47, 107, 91, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 30% 28%, rgba(47, 107, 91, 0.3), transparent 60%),
-    radial-gradient(circle at 76% 74%, rgba(120, 182, 162, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M60%2016c-16%200-28%2012-28%2028%200%2022%2028%2056%2028%2056s28-34%2028-56c0-16-12-28-28-28zm0%2038a10%2010%200%201%201%200-20%2010%2010%200%200%201%200%2020z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-prefixed-coming {
-  --game-accent: #27615c;
-  --game-accent-hover: #20534e;
-  --game-accent-active: #19443f;
-  --game-accent-focus: rgba(39, 97, 92, 0.35);
-  --game-accent-soft: rgba(39, 97, 92, 0.12);
-  --game-accent-shadow: rgba(39, 97, 92, 0.2);
-  --game-accent-rgb: 39, 97, 92;
-  --game-bg-texture:
-    radial-gradient(circle at 15% 16%, rgba(39, 97, 92, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(138, 90, 36, 0.14), transparent 54%),
-    radial-gradient(circle at 24% 82%, rgba(39, 97, 92, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 30% 28%, rgba(39, 97, 92, 0.28), transparent 60%),
-    radial-gradient(circle at 78% 72%, rgba(138, 90, 36, 0.2), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M62%2018l32%2032-32%2032-8-8%2018-18H22V44h50L54%2026l8-8z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M36%2084h62v12H36z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.1;
 }
 
 body.theme-maini {
-  --game-accent: #6a3b42;
-  --game-accent-hover: #5b3239;
-  --game-accent-active: #4b2930;
-  --game-accent-focus: rgba(106, 59, 66, 0.35);
-  --game-accent-soft: rgba(106, 59, 66, 0.12);
-  --game-accent-shadow: rgba(106, 59, 66, 0.2);
-  --game-accent-rgb: 106, 59, 66;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 16%, rgba(106, 59, 66, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(189, 125, 135, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(106, 59, 66, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(106, 59, 66, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(189, 125, 135, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M24%2040h56l-10-10%208-8%2024%2024-24%2024-8-8%2010-10H24z%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M96%2080H40l10%2010-8%208-24-24%2024-24%208%208-10%2010h56z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-duty {
-  --game-accent: #4f4a7a;
-  --game-accent-hover: #423d68;
-  --game-accent-active: #373357;
-  --game-accent-focus: rgba(79, 74, 122, 0.35);
-  --game-accent-soft: rgba(79, 74, 122, 0.12);
-  --game-accent-shadow: rgba(79, 74, 122, 0.2);
-  --game-accent-rgb: 79, 74, 122;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(79, 74, 122, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 16%, rgba(145, 140, 195, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(79, 74, 122, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 32%, rgba(79, 74, 122, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 72%, rgba(145, 140, 195, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2228%22%20y%3D%2224%22%20width%3D%2264%22%20height%3D%2280%22%20rx%3D%2210%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2216%22%20width%3D%2232%22%20height%3D%2216%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2252%22%20width%3D%2236%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2242%22%20y%3D%2268%22%20width%3D%2236%22%20height%3D%228%22%20rx%3D%224%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-decl6 {
-  --game-accent: #5d3f2e;
-  --game-accent-hover: #4f3526;
-  --game-accent-active: #422c1f;
-  --game-accent-focus: rgba(93, 63, 46, 0.35);
-  --game-accent-soft: rgba(93, 63, 46, 0.12);
-  --game-accent-shadow: rgba(93, 63, 46, 0.2);
-  --game-accent-rgb: 93, 63, 46;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(93, 63, 46, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(166, 129, 90, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(93, 63, 46, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(93, 63, 46, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(166, 129, 90, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2224%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2266%22%20y%3D%2266%22%20width%3D%2236%22%20height%3D%2212%22%20rx%3D%226%22%20transform%3D%22rotate(45%2066%2066)%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-traits {
-  --game-accent: #6b4f2f;
-  --game-accent-hover: #5b4428;
-  --game-accent-active: #4b3821;
-  --game-accent-focus: rgba(107, 79, 47, 0.35);
-  --game-accent-soft: rgba(107, 79, 47, 0.12);
-  --game-accent-shadow: rgba(107, 79, 47, 0.2);
-  --game-accent-rgb: 107, 79, 47;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(107, 79, 47, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(176, 140, 89, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(107, 79, 47, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(107, 79, 47, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(176, 140, 89, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2244%22%20r%3D%2220%22%20fill%3D%22white%22%2F%3E%3Cpath%20d%3D%22M28%20104c6-22%2028-30%2032-30s26%208%2032%2030H28z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-traits-match {
-  --game-accent: #7a5b2b;
-  --game-accent-hover: #6b4f25;
-  --game-accent-active: #5a4120;
-  --game-accent-focus: rgba(122, 91, 43, 0.35);
-  --game-accent-soft: rgba(122, 91, 43, 0.12);
-  --game-accent-shadow: rgba(122, 91, 43, 0.2);
-  --game-accent-rgb: 122, 91, 43;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(122, 91, 43, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 16%, rgba(189, 152, 93, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(122, 91, 43, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(122, 91, 43, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(189, 152, 93, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2220%22%20y%3D%2226%22%20width%3D%2248%22%20height%3D%2260%22%20rx%3D%2210%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2252%22%20y%3D%2234%22%20width%3D%2248%22%20height%3D%2260%22%20rx%3D%2210%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-traits-expansion {
-  --game-accent: #6b4f2f;
-  --game-accent-hover: #5b4428;
-  --game-accent-active: #4b3821;
-  --game-accent-focus: rgba(107, 79, 47, 0.35);
-  --game-accent-soft: rgba(107, 79, 47, 0.12);
-  --game-accent-shadow: rgba(107, 79, 47, 0.2);
-  --game-accent-rgb: 107, 79, 47;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(107, 79, 47, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(176, 140, 89, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(107, 79, 47, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(107, 79, 47, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(176, 140, 89, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cpath%20d%3D%22M20%2028h80a12%2012%200%200%201%2012%2012v36a12%2012%200%200%201-12%2012H58l-18%2016v-16H20A12%2012%200%200%201%208%2076V40a12%2012%200%200%201%2012-12z%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-week1 {
-  --game-accent: #2f4c68;
-  --game-accent-hover: #284258;
-  --game-accent-active: #213748;
-  --game-accent-focus: rgba(47, 76, 104, 0.35);
-  --game-accent-soft: rgba(47, 76, 104, 0.12);
-  --game-accent-shadow: rgba(47, 76, 104, 0.2);
-  --game-accent-rgb: 47, 76, 104;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 18%, rgba(47, 76, 104, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 16%, rgba(122, 160, 192, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(47, 76, 104, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 28% 34%, rgba(47, 76, 104, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 70%, rgba(122, 160, 192, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2216%22%20y%3D%2224%22%20width%3D%2288%22%20height%3D%2272%22%20rx%3D%2212%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2224%22%20width%3D%2288%22%20height%3D%2220%22%20rx%3D%2212%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2276%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%2220%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
 }
 
 body.theme-lv-en-arcade {
-  --game-accent: #1f567a;
-  --game-accent-hover: #1a4968;
-  --game-accent-active: #163d57;
-  --game-accent-focus: rgba(31, 86, 122, 0.35);
-  --game-accent-soft: rgba(31, 86, 122, 0.12);
-  --game-accent-shadow: rgba(31, 86, 122, 0.2);
-  --game-accent-rgb: 31, 86, 122;
-  --game-bg-texture:
-    radial-gradient(circle at 16% 16%, rgba(31, 86, 122, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 14%, rgba(111, 182, 219, 0.16), transparent 55%),
-    radial-gradient(circle at 24% 82%, rgba(31, 86, 122, 0.1), transparent 50%);
-  --game-motif:
-    radial-gradient(circle at 30% 30%, rgba(31, 86, 122, 0.3), transparent 60%),
-    radial-gradient(circle at 78% 74%, rgba(111, 182, 219, 0.24), transparent 70%);
   --game-icon-mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Crect%20x%3D%2216%22%20y%3D%2252%22%20width%3D%2288%22%20height%3D%2224%22%20rx%3D%2212%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2220%22%20width%3D%2240%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22white%22%2F%3E%3Crect%20x%3D%2254%22%20y%3D%2236%22%20width%3D%2212%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2288%22%20r%3D%2210%22%20fill%3D%22white%22%2F%3E%3Ccircle%20cx%3D%2278%22%20cy%3D%2288%22%20r%3D%2210%22%20fill%3D%22white%22%2F%3E%3C%2Fsvg%3E');
   --game-icon-opacity: 0.12;
-}
-
-body[data-bs-theme='dark'].theme-darbibas {
-  --bg: #141922;
-  --surface: #1f2833;
-  --surface-alt: rgba(33, 43, 55, 0.95);
-  --surface-subtle: #273241;
-  --surface-subtle-strong: #313d4e;
-  --border: #4a586c;
-  --border-soft: rgba(177, 194, 217, 0.42);
-  --text: #f5f8fd;
-  --muted: #d5e0f0;
-  --bg-gradient: linear-gradient(180deg, #141922 0%, #1a222d 100%);
-  --bg-texture:
-    radial-gradient(circle at 10% 9%, rgba(125, 166, 217, 0.16), transparent 46%),
-    radial-gradient(circle at 84% 12%, rgba(176, 151, 114, 0.15), transparent 52%),
-    radial-gradient(circle at 22% 86%, rgba(125, 166, 217, 0.1), transparent 52%);
-  --game-accent: #7da6d9;
-  --game-accent-hover: #6b95c7;
-  --game-accent-active: #5a84b5;
-  --game-accent-focus: rgba(125, 166, 217, 0.5);
-  --game-accent-soft: rgba(125, 166, 217, 0.2);
-  --game-accent-shadow: rgba(125, 166, 217, 0.3);
-  --game-accent-rgb: 125, 166, 217;
-}
-
-body[data-bs-theme='dark'].theme-conjugation {
-  --game-accent: #79c3d4;
-  --game-accent-hover: #67b2c3;
-  --game-accent-active: #58a1b1;
-  --game-accent-focus: rgba(121, 195, 212, 0.5);
-  --game-accent-soft: rgba(121, 195, 212, 0.2);
-  --game-accent-shadow: rgba(121, 195, 212, 0.3);
-  --game-accent-rgb: 121, 195, 212;
-}
-
-body[data-bs-theme='dark'].theme-endings {
-  --game-accent: #d3b48b;
-  --game-accent-hover: #c2a67c;
-  --game-accent-active: #b1976e;
-  --game-accent-focus: rgba(211, 180, 139, 0.5);
-  --game-accent-soft: rgba(211, 180, 139, 0.2);
-  --game-accent-shadow: rgba(211, 180, 139, 0.3);
-  --game-accent-rgb: 211, 180, 139;
-}
-
-body[data-bs-theme='dark'].theme-passive {
-  --game-accent: #9bb6e4;
-  --game-accent-hover: #8aa5d3;
-  --game-accent-active: #7b95c2;
-  --game-accent-focus: rgba(155, 182, 228, 0.5);
-  --game-accent-soft: rgba(155, 182, 228, 0.2);
-  --game-accent-shadow: rgba(155, 182, 228, 0.3);
-  --game-accent-rgb: 155, 182, 228;
-}
-
-body[data-bs-theme='dark'].theme-travel {
-  --game-accent: #7dcbb5;
-  --game-accent-hover: #6bbba5;
-  --game-accent-active: #5bab96;
-  --game-accent-focus: rgba(125, 203, 181, 0.5);
-  --game-accent-soft: rgba(125, 203, 181, 0.2);
-  --game-accent-shadow: rgba(125, 203, 181, 0.3);
-  --game-accent-rgb: 125, 203, 181;
-}
-
-html[data-bs-theme='dark'] body.theme-prefixed-coming {
-  --bg: #101923;
-  --surface: #182431;
-  --surface-alt: rgba(24, 36, 49, 0.94);
-  --surface-subtle: #203140;
-  --surface-subtle-strong: #293b4c;
-  --border: #3a5064;
-  --border-soft: rgba(155, 187, 204, 0.32);
-  --text: #f5f9fb;
-  --muted: #c9d9e2;
-  --bg-gradient: linear-gradient(180deg, #101923 0%, #142231 58%, #172637 100%);
-  --bg-texture:
-    radial-gradient(circle at 12% 10%, rgba(125, 203, 181, 0.16), transparent 46%),
-    radial-gradient(circle at 82% 12%, rgba(215, 184, 126, 0.12), transparent 52%),
-    radial-gradient(circle at 24% 86%, rgba(125, 203, 181, 0.1), transparent 52%);
-  --game-accent: #7dcbb5;
-  --game-accent-hover: #6bbba5;
-  --game-accent-active: #5aab96;
-  --game-accent-focus: rgba(125, 203, 181, 0.5);
-  --game-accent-soft: rgba(125, 203, 181, 0.2);
-  --game-accent-shadow: rgba(125, 203, 181, 0.28);
-  --game-accent-rgb: 125, 203, 181;
-}
-
-body[data-bs-theme='dark'].theme-maini {
-  --game-accent: #d38c97;
-  --game-accent-hover: #c27c87;
-  --game-accent-active: #b26d78;
-  --game-accent-focus: rgba(211, 140, 151, 0.5);
-  --game-accent-soft: rgba(211, 140, 151, 0.2);
-  --game-accent-shadow: rgba(211, 140, 151, 0.3);
-  --game-accent-rgb: 211, 140, 151;
-}
-
-body[data-bs-theme='dark'].theme-duty {
-  --game-accent: #b2a9f0;
-  --game-accent-hover: #a29ae1;
-  --game-accent-active: #938bd2;
-  --game-accent-focus: rgba(178, 169, 240, 0.5);
-  --game-accent-soft: rgba(178, 169, 240, 0.2);
-  --game-accent-shadow: rgba(178, 169, 240, 0.3);
-  --game-accent-rgb: 178, 169, 240;
-}
-
-body[data-bs-theme='dark'].theme-decl6 {
-  --game-accent: #c9a07a;
-  --game-accent-hover: #b9936e;
-  --game-accent-active: #a98662;
-  --game-accent-focus: rgba(201, 160, 122, 0.5);
-  --game-accent-soft: rgba(201, 160, 122, 0.2);
-  --game-accent-shadow: rgba(201, 160, 122, 0.3);
-  --game-accent-rgb: 201, 160, 122;
-}
-
-body[data-bs-theme='dark'].theme-traits {
-  --game-accent: #d7b87e;
-  --game-accent-hover: #c8aa71;
-  --game-accent-active: #b99c64;
-  --game-accent-focus: rgba(215, 184, 126, 0.5);
-  --game-accent-soft: rgba(215, 184, 126, 0.2);
-  --game-accent-shadow: rgba(215, 184, 126, 0.3);
-  --game-accent-rgb: 215, 184, 126;
-}
-
-body[data-bs-theme='dark'].theme-traits-match {
-  --game-accent: #e2c58d;
-  --game-accent-hover: #d3b77f;
-  --game-accent-active: #c5a972;
-  --game-accent-focus: rgba(226, 197, 141, 0.5);
-  --game-accent-soft: rgba(226, 197, 141, 0.2);
-  --game-accent-shadow: rgba(226, 197, 141, 0.3);
-  --game-accent-rgb: 226, 197, 141;
-}
-
-body[data-bs-theme='dark'].theme-traits-expansion {
-  --game-accent: #d2b379;
-  --game-accent-hover: #c4a56d;
-  --game-accent-active: #b59761;
-  --game-accent-focus: rgba(210, 179, 121, 0.5);
-  --game-accent-soft: rgba(210, 179, 121, 0.2);
-  --game-accent-shadow: rgba(210, 179, 121, 0.3);
-  --game-accent-rgb: 210, 179, 121;
-}
-
-html[data-bs-theme='dark'] body.theme-week1 {
-  --game-accent: #8fb5e0;
-  --game-accent-hover: #7fa6cf;
-  --game-accent-active: #7097bf;
-  --game-accent-focus: rgba(143, 181, 224, 0.5);
-  --game-accent-soft: rgba(143, 181, 224, 0.2);
-  --game-accent-shadow: rgba(143, 181, 224, 0.3);
-  --game-accent-rgb: 143, 181, 224;
-}
-
-body[data-bs-theme='dark'].theme-lv-en-arcade {
-  --game-accent: #7dc9f5;
-  --game-accent-hover: #6fb9e6;
-  --game-accent-active: #61aad8;
-  --game-accent-focus: rgba(125, 201, 245, 0.5);
-  --game-accent-soft: rgba(125, 201, 245, 0.2);
-  --game-accent-shadow: rgba(125, 201, 245, 0.3);
-  --game-accent-rgb: 125, 201, 245;
 }
 
 /* ===========================

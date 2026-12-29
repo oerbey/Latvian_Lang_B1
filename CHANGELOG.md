@@ -29,6 +29,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
+- Every exercise uses the colours of the home page, light and dark. Most still had the old cream and brown palette, and some had their own accent colour. Word Quest's background matches too.
 - The home page shows the versions of Darbības Vārdi, Form Factory and Rakstura īpašības — pāri together, one card for each with a line about every version.
 - Translations of practice words follow the site's language. With the site in Latvian, each exercise still offers English or Russian. This replaces the separate language settings of My Progress and Sentence Surgery.
 - Word Quest translates verbs and prefixes into Russian when the site is in Russian.

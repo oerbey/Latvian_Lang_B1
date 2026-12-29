@@ -450,7 +450,7 @@ html[data-bs-theme='dark'] .sspv-page {
 
 html[data-bs-theme='dark'] .sspv-feedback[data-tone='error'] .sspv-feedback__icon,
 html[data-bs-theme='dark'] .sspv-feedback[data-tone='success'] .sspv-feedback__icon {
-  color: #17110d;
+  color: #0c1021;
 }
 
 .sspv-feedback__content {

@@ -7,14 +7,14 @@
 
 /* ── Palette & tokens ─────────────────────────────────────── */
 :root {
-  --wq-bg-deep: #070d1a;
-  --wq-bg: #0a1628;
-  --wq-surface: rgba(16, 28, 56, 0.82);
-  --wq-surface-solid: #0f1d3a;
+  --wq-bg-deep: #0c1021;
+  --wq-bg: #0c1021;
+  --wq-surface: rgba(21, 27, 46, 0.86);
+  --wq-surface-solid: #151b2e;
   --wq-glass: rgba(255, 255, 255, 0.06);
   --wq-glass-border: rgba(255, 255, 255, 0.1);
-  --wq-text: #e8ecf4;
-  --wq-muted: #8b9dc3;
+  --wq-text: #f1f5f9;
+  --wq-muted: #94a3b8;
   --wq-accent: #5eead4;
   --wq-accent-glow: rgba(94, 234, 212, 0.35);
   --wq-gold: #fbbf24;
@@ -33,14 +33,14 @@
 }
 
 [data-bs-theme='light'] .wq-page {
-  --wq-bg-deep: #eef2f7;
-  --wq-bg: #f4f7fb;
+  --wq-bg-deep: #f4f6fa;
+  --wq-bg: #f4f6fa;
   --wq-surface: rgba(255, 255, 255, 0.88);
   --wq-surface-solid: #ffffff;
   --wq-glass: rgba(255, 255, 255, 0.65);
   --wq-glass-border: rgba(0, 0, 0, 0.08);
-  --wq-text: #1a2332;
-  --wq-muted: #5a6b85;
+  --wq-text: #0f172a;
+  --wq-muted: #566479;
   --wq-accent: #0d9488;
   --wq-accent-glow: rgba(13, 148, 136, 0.25);
   --wq-gold: #b45309;
@@ -130,6 +130,10 @@
   margin-bottom: 1.5rem;
   backdrop-filter: blur(12px);
   background: var(--wq-glass);
+}
+
+[data-bs-theme='light'] .wq-title-badge {
+  color: #0f766e;
 }
 
 .wq-title-heading {
@@ -810,19 +814,6 @@
   font-family: var(--wq-font);
   font-size: 1rem;
   font-weight: 500;
-}
-
-/* The shared card and panel take the quest's night palette instead of the site's warm dark one. */
-html[data-bs-theme='dark'] .wq-page :is(.wq-battle-screen, .ex-panel) {
-  --surface: #0f1d3a;
-  --surface-subtle: #182a50;
-  --bg: #0a1628;
-  --border: #34466f;
-  --text: #e8ecf4;
-  --muted: #a5b4d3;
-  --ex-card: var(--surface);
-  --ex-subtle: var(--surface-subtle);
-  --ex-primary-soft: color-mix(in srgb, var(--ex-primary) 14%, var(--surface));
 }
 
 /* ═══════════════════════════

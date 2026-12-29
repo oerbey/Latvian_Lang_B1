@@ -184,7 +184,7 @@
     "explain": {
       "prefix": "⇒"
     },
-    "reportTemplate": "### Kas notika?\n\nApraksti kļūdaino galotni vai noteikumu.\n\n### Konteksts\n- Sakne: (ieraksti)\n- Locījums/skaitlis: (ieraksti)\n- Ierīce/pārlūks: \n",
+    "reportTemplate": "### Kas notika?\n\nApraksti kļūdaino galotni vai noteikumu.\n\n### Konteksts\n- Celms: (ieraksti)\n- Locījums/skaitlis: (ieraksti)\n- Ierīce/pārlūks: \n",
     "cases": {
       "NOM": "Nominatīvs",
       "GEN": "Ģenitīvs",
@@ -518,7 +518,7 @@
   "dutyDispatcher": {
     "eyebrow": "Vajadzības izteiksme",
     "question": "Kam tas jādara?",
-    "instructions": "Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).",
+    "instructions": "Velc pienākuma kartīti pie pareizā adresāta (Datīvs: kam?).",
     "orTap": "Vari arī vienkārši pieskarties cilvēkam.",
     "start": "Sākt",
     "solved": "Atrisinātie uzdevumi",
@@ -667,7 +667,7 @@
     "summaryScore": "Pareizi: {correct} no {asked} ({percent}%)",
     "great": "Lieliski!",
     "good": "Labi, tu labi pārzini rakstura īpašības.",
-    "practise": "Vajag vēl patrennēties.",
+    "practise": "Vajag vēl patrenēties.",
     "rewardDetail": "Pareizi {percent}%",
     "noMistakes": "Nav kļūdu — lieliski!",
     "note": "Piezīme: {note}",
@@ -1108,15 +1108,15 @@
     "stageBuild": "Būve",
     "meaningInfo": "Sasaisti darbības vārdu ar tulkojumu abos virzienos.",
     "formInfo": "Izvēlies pareizo personu un laiku.",
-    "buildInfo": "Saliec formu no saknes un galotnes.",
+    "buildInfo": "Saliec formu no celma un galotnes.",
     "askMeaning": "Ko nozīmē šis darbības vārds?",
     "askVerb": "Kurš darbības vārds tas ir?",
     "askForm": "Izvēlies pareizo formu",
     "askBuild": "Saliec formu no daļām",
     "listen": "Noklausīties izrunu",
-    "stem": "sakne",
+    "stem": "celms",
     "ending": "galotne",
-    "stems": "Saknes varianti",
+    "stems": "Celma varianti",
     "endings": "Galotnes varianti",
     "masteredTotal": "Apgūti kopā",
     "roundWords": "Šī raunda vārdi",
@@ -1135,7 +1135,7 @@
     "empty": "Kavā nav neviena darbības vārda.",
     "dueLeft": "Jau gaida nākamo atkārtojumu: {count}.",
     "allReviewed": "Viss atkārtots. Nāc atpakaļ rīt, lai noturētu sēriju.",
-    "parts": "Sakne {stem} + galotne {ending}."
+    "parts": "Celms {stem} + galotne {ending}."
   },
   "wordQuest": {
     "eyebrow": "B līmeņa piedzīvojums",

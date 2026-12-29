@@ -32,11 +32,11 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           file: 'units/nest-ar-priedekliem.json',
         },
         {
-          name: 'Refleksīvī un dzīves notikumi',
+          name: 'Refleksīvie un dzīves notikumi',
           file: 'units/refleksivie-un-dzives-notikumi.json',
         },
         {
-          name: 'B līmeņa palīgdarbības vārdi',
+          name: 'B līmeņa darbības vārdi',
           file: 'units/b1-paligdarbibas-vardi.json',
         },
         {
@@ -273,17 +273,9 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         },
         {
           base: 'nākt',
-          correct: 'aiz',
-          translations: {
-            en: 'to come from afar',
-          },
-          games: ['forge'],
-        },
-        {
-          base: 'nākt',
           correct: 'pie',
           translations: {
-            en: 'to approach; be due',
+            en: 'to approach; to arrive',
           },
           games: ['forge'],
         },
@@ -371,7 +363,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           base: 'lidot',
           correct: 'at',
           translations: {
-            en: 'to fly back',
+            en: 'to fly here, to arrive by air',
           },
           games: ['forge'],
         },
@@ -435,7 +427,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           base: 'nest',
           correct: 'pie',
           translations: {
-            en: 'to bring to; serve',
+            en: 'to bring (to someone)',
           },
           games: ['forge'],
         },
@@ -771,16 +763,8 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
           {
             translations: {
-              lv: 'aiznākt',
-              en: 'to come from afar',
-            },
-            tags: ['prefix:aiz'],
-            games: ['match'],
-          },
-          {
-            translations: {
               lv: 'pienākt',
-              en: 'to approach; be due',
+              en: 'to approach; to arrive',
             },
             tags: ['prefix:pie'],
             games: ['match'],
@@ -894,7 +878,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           {
             translations: {
               lv: 'atlidot',
-              en: 'to fly back',
+              en: 'to fly here, to arrive by air',
             },
             tags: ['prefix:at'],
             games: ['match'],
@@ -971,7 +955,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           {
             translations: {
               lv: 'pienest',
-              en: 'to bring to; serve',
+              en: 'to bring (to someone)',
             },
             tags: ['prefix:pie'],
             games: ['match'],
@@ -1104,7 +1088,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         ],
       },
       'units/b1-paligdarbibas-vardi.json': {
-        name: 'B līmeņa palīgdarbības vārdi',
+        name: 'B līmeņa darbības vārdi',
         entries: [
           {
             translations: {
@@ -1295,7 +1279,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           file: 'units/refleksivie-un-dzives-notikumi.json',
         },
         {
-          name: 'B līmeņa palīgdarbības vārdi',
+          name: 'B līmeņa darbības vārdi',
           file: 'units/b1-paligdarbibas-vardi.json',
         },
       ],
@@ -1528,14 +1512,6 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         },
         {
           base: 'nākt',
-          correct: 'aiz',
-          translations: {
-            ru: 'прийти издалека',
-          },
-          games: ['forge'],
-        },
-        {
-          base: 'nākt',
           correct: 'pie',
           translations: {
             ru: 'подойти; наступить',
@@ -1626,7 +1602,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           base: 'lidot',
           correct: 'at',
           translations: {
-            ru: 'прилететь обратно',
+            ru: 'прилететь',
           },
           games: ['forge'],
         },
@@ -1706,7 +1682,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           base: 'nest',
           correct: 'uz',
           translations: {
-            ru: 'поднести наверх',
+            ru: 'отнести наверх',
           },
           games: ['forge'],
         },
@@ -2026,14 +2002,6 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
           {
             translations: {
-              lv: 'aiznākt',
-              ru: 'прийти издалека',
-            },
-            tags: ['prefix:aiz'],
-            games: ['match'],
-          },
-          {
-            translations: {
               lv: 'pienākt',
               ru: 'подойти; наступить',
             },
@@ -2149,7 +2117,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           {
             translations: {
               lv: 'atlidot',
-              ru: 'прилететь обратно',
+              ru: 'прилететь',
             },
             tags: ['prefix:at'],
             games: ['match'],
@@ -2226,7 +2194,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           {
             translations: {
               lv: 'pienest',
-              ru: 'поднести; обслужить',
+              ru: 'поднести, принести',
             },
             tags: ['prefix:pie'],
             games: ['match'],
@@ -2242,7 +2210,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           {
             translations: {
               lv: 'uznest',
-              ru: 'поднести наверх',
+              ru: 'отнести наверх',
             },
             tags: ['prefix:uz'],
             games: ['match'],
@@ -2359,7 +2327,7 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         ],
       },
       'units/b1-paligdarbibas-vardi.json': {
-        name: 'B līmeņa palīgdarbības vārdi',
+        name: 'B līmeņa darbības vārdi',
         entries: [
           {
             translations: {

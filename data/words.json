@@ -66,7 +66,14 @@
     "en": "to knit",
     "ru": "вязать",
     "conj": {
-      "present": { "1s": "adu", "2s": "adi", "3s": "ada", "1p": "adām", "2p": "adāt", "3p": "ada" },
+      "present": {
+        "1s": "adu",
+        "2s": "adi",
+        "3s": "ada",
+        "1p": "adām",
+        "2p": "adāt",
+        "3p": "ada"
+      },
       "past": {
         "1s": "adīju",
         "2s": "adīji",
@@ -299,37 +306,6 @@
         "1p": "apgūsim",
         "2p": "apgūsiet",
         "3p": "apgūs"
-      }
-    }
-  },
-  {
-    "lv": "apjiet",
-    "en": "to go around, to bypass",
-    "ru": "обходить, обойти",
-    "conj": {
-      "present": {
-        "1s": "apeju",
-        "2s": "apej",
-        "3s": "apiet",
-        "1p": "apejam",
-        "2p": "apejat",
-        "3p": "apiet"
-      },
-      "past": {
-        "1s": "apgāju",
-        "2s": "apgāji",
-        "3s": "apgāja",
-        "1p": "apgājām",
-        "2p": "apgājāt",
-        "3p": "apgāja"
-      },
-      "future": {
-        "1s": "apiešu",
-        "2s": "apiesi",
-        "3s": "apies",
-        "1p": "apiesim",
-        "2p": "apiesiet",
-        "3p": "apies"
       }
     }
   },
@@ -867,7 +843,7 @@
     "conj": {
       "present": {
         "1s": "augu",
-        "2s": "aug",
+        "2s": "audz",
         "3s": "aug",
         "1p": "augam",
         "2p": "augat",
@@ -989,7 +965,14 @@
     "en": "to be",
     "ru": "быть",
     "conj": {
-      "present": { "1s": "esmu", "2s": "esi", "3s": "ir", "1p": "esam", "2p": "esat", "3p": "ir" },
+      "present": {
+        "1s": "esmu",
+        "2s": "esi",
+        "3s": "ir",
+        "1p": "esam",
+        "2p": "esat",
+        "3p": "ir"
+      },
       "past": {
         "1s": "biju",
         "2s": "biji",
@@ -1170,7 +1153,7 @@
     "conj": {
       "present": {
         "1s": "ciemojos",
-        "2s": "ciemies",
+        "2s": "ciemojies",
         "3s": "ciemojas",
         "1p": "ciemojamies",
         "2p": "ciemojaties",
@@ -1633,8 +1616,22 @@
     "en": "to eat",
     "ru": "есть",
     "conj": {
-      "present": { "1s": "ēdu", "2s": "ēd", "3s": "ēd", "1p": "ēdam", "2p": "ēdat", "3p": "ēd" },
-      "past": { "1s": "ēdu", "2s": "ēdi", "3s": "ēda", "1p": "ēdām", "2p": "ēdāt", "3p": "ēda" },
+      "present": {
+        "1s": "ēdu",
+        "2s": "ēd",
+        "3s": "ēd",
+        "1p": "ēdam",
+        "2p": "ēdat",
+        "3p": "ēd"
+      },
+      "past": {
+        "1s": "ēdu",
+        "2s": "ēdi",
+        "3s": "ēda",
+        "1p": "ēdām",
+        "2p": "ēdāt",
+        "3p": "ēda"
+      },
       "future": {
         "1s": "ēdīšu",
         "2s": "ēdīsi",
@@ -1642,37 +1639,6 @@
         "1p": "ēdīsim",
         "2p": "ēdīsiet",
         "3p": "ēdīs"
-      }
-    }
-  },
-  {
-    "lv": "flizēt",
-    "en": "to tile, to lay tiles",
-    "ru": "облицовывать плиткой",
-    "conj": {
-      "present": {
-        "1s": "flizēju",
-        "2s": "flizē",
-        "3s": "flizē",
-        "1p": "flizējam",
-        "2p": "flizējat",
-        "3p": "flizē"
-      },
-      "past": {
-        "1s": "flizēju",
-        "2s": "flizēji",
-        "3s": "flizēja",
-        "1p": "flizējām",
-        "2p": "flizējāt",
-        "3p": "flizēja"
-      },
-      "future": {
-        "1s": "flizēšu",
-        "2s": "flizēsi",
-        "3s": "flizēs",
-        "1p": "flizēsim",
-        "2p": "flizēsiet",
-        "3p": "flizēs"
       }
     }
   },
@@ -2132,7 +2098,7 @@
         "3p": "iepirkās"
       },
       "future": {
-        "1s": "iepirikšos",
+        "1s": "iepirkšos",
         "2s": "iepirksies",
         "3s": "iepirksies",
         "1p": "iepirksimies",
@@ -2239,7 +2205,14 @@
     "en": "to go (on foot), to walk",
     "ru": "идти, ходить",
     "conj": {
-      "present": { "1s": "eju", "2s": "ej", "3s": "iet", "1p": "ejam", "2p": "ejat", "3p": "iet" },
+      "present": {
+        "1s": "eju",
+        "2s": "ej",
+        "3s": "iet",
+        "1p": "ejam",
+        "2p": "ejat",
+        "3p": "iet"
+      },
       "past": {
         "1s": "gāju",
         "2s": "gāji",
@@ -3226,7 +3199,7 @@
     "conj": {
       "present": {
         "1s": "lieku",
-        "2s": "liek",
+        "2s": "liec",
         "3s": "liek",
         "1p": "liekam",
         "2p": "liekat",
@@ -3287,12 +3260,12 @@
     "ru": "ломаться",
     "conj": {
       "present": {
-        "1s": "lūztu",
-        "2s": "lūzti",
-        "3s": "lūzt",
-        "1p": "lūztam",
-        "2p": "lūztat",
-        "3p": "lūzt"
+        "1s": "lūstu",
+        "2s": "lūsti",
+        "3s": "lūst",
+        "1p": "lūstam",
+        "2p": "lūstat",
+        "3p": "lūst"
       },
       "past": {
         "1s": "lūzu",
@@ -3406,37 +3379,6 @@
     }
   },
   {
-    "lv": "maizēt",
-    "en": "to butter (spread on bread)",
-    "ru": "намазывать (масло на хлеб)",
-    "conj": {
-      "present": {
-        "1s": "maizeju",
-        "2s": "maizē",
-        "3s": "maizē",
-        "1p": "maizējam",
-        "2p": "maizējat",
-        "3p": "maizē"
-      },
-      "past": {
-        "1s": "maizeju",
-        "2s": "maizēji",
-        "3s": "maizēja",
-        "1p": "maizējām",
-        "2p": "maizējāt",
-        "3p": "maizēja"
-      },
-      "future": {
-        "1s": "maizēšu",
-        "2s": "maizēsi",
-        "3s": "maizēs",
-        "1p": "maizēsim",
-        "2p": "maizēsiet",
-        "3p": "maizēs"
-      }
-    }
-  },
-  {
     "lv": "mainīties",
     "en": "to change oneself, to exchange",
     "ru": "меняться, обмениваться",
@@ -3530,68 +3472,6 @@
     }
   },
   {
-    "lv": "majot",
-    "en": "to dwell, to reside (archaic)",
-    "ru": "жить, обитать (устар.)",
-    "conj": {
-      "present": {
-        "1s": "majoju",
-        "2s": "majo",
-        "3s": "majo",
-        "1p": "majojam",
-        "2p": "majojat",
-        "3p": "majo"
-      },
-      "past": {
-        "1s": "majoju",
-        "2s": "majoji",
-        "3s": "majoja",
-        "1p": "majojām",
-        "2p": "majojāt",
-        "3p": "majoja"
-      },
-      "future": {
-        "1s": "majošu",
-        "2s": "majoši",
-        "3s": "majos",
-        "1p": "majosim",
-        "2p": "majosiet",
-        "3p": "majos"
-      }
-    }
-  },
-  {
-    "lv": "majoties",
-    "en": "to dwell oneself (archaic, reflexive)",
-    "ru": "жить (о себе, устар.)",
-    "conj": {
-      "present": {
-        "1s": "majojos",
-        "2s": "majies",
-        "3s": "majojas",
-        "1p": "majojamies",
-        "2p": "majaties",
-        "3p": "majojas"
-      },
-      "past": {
-        "1s": "majojos",
-        "2s": "majies",
-        "3s": "majojās",
-        "1p": "majojāmies",
-        "2p": "majojāties",
-        "3p": "majojās"
-      },
-      "future": {
-        "1s": "majošos",
-        "2s": "majosies",
-        "3s": "majosies",
-        "1p": "majosimies",
-        "2p": "majosieties",
-        "3p": "majosies"
-      }
-    }
-  },
-  {
     "lv": "makšķerēt",
     "en": "to fish (with a rod)",
     "ru": "ловить рыбу (удочкой)",
@@ -3619,130 +3499,6 @@
         "1p": "makšķerēsim",
         "2p": "makšķerēsiet",
         "3p": "makšķerēs"
-      }
-    }
-  },
-  {
-    "lv": "malēties",
-    "en": "to be ground (oneself), to mill oneself",
-    "ru": "молоться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "malējos",
-        "2s": "malējies",
-        "3s": "malējas",
-        "1p": "malējamies",
-        "2p": "malējaties",
-        "3p": "malējas"
-      },
-      "past": {
-        "1s": "malējos",
-        "2s": "malējies",
-        "3s": "malējās",
-        "1p": "malējāmies",
-        "2p": "malējāties",
-        "3p": "malējās"
-      },
-      "future": {
-        "1s": "malēšos",
-        "2s": "malēsies",
-        "3s": "malēsies",
-        "1p": "malēsimies",
-        "2p": "malēsieties",
-        "3p": "malēsies"
-      }
-    }
-  },
-  {
-    "lv": "malināt",
-    "en": "to grind finely, to mill",
-    "ru": "мелко молоть, размалывать",
-    "conj": {
-      "present": {
-        "1s": "malinu",
-        "2s": "malini",
-        "3s": "malina",
-        "1p": "malinām",
-        "2p": "malināt",
-        "3p": "malina"
-      },
-      "past": {
-        "1s": "malināju",
-        "2s": "malināji",
-        "3s": "malināja",
-        "1p": "malinājām",
-        "2p": "malinājāt",
-        "3p": "malināja"
-      },
-      "future": {
-        "1s": "malināšu",
-        "2s": "malināsi",
-        "3s": "malinās",
-        "1p": "malināsim",
-        "2p": "malināsiet",
-        "3p": "malinās"
-      }
-    }
-  },
-  {
-    "lv": "malināties",
-    "en": "to be finely ground (oneself)",
-    "ru": "размалываться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "malinājos",
-        "2s": "malinājies",
-        "3s": "malinājas",
-        "1p": "malinājamies",
-        "2p": "malinājaties",
-        "3p": "malinājas"
-      },
-      "past": {
-        "1s": "malinājos",
-        "2s": "malinājies",
-        "3s": "malinājās",
-        "1p": "malinājāmies",
-        "2p": "malinājāties",
-        "3p": "malinājās"
-      },
-      "future": {
-        "1s": "malināšos",
-        "2s": "malināsies",
-        "3s": "malināsies",
-        "1p": "malināsimies",
-        "2p": "malināsieties",
-        "3p": "malināsies"
-      }
-    }
-  },
-  {
-    "lv": "maloties",
-    "en": "to babble oneself, to prattle (reflexive)",
-    "ru": "болтать (о себе), молоть вздор",
-    "conj": {
-      "present": {
-        "1s": "malojos",
-        "2s": "maloties",
-        "3s": "malojas",
-        "1p": "malojamies",
-        "2p": "maloties",
-        "3p": "malojas"
-      },
-      "past": {
-        "1s": "malojos",
-        "2s": "maloties",
-        "3s": "molojās",
-        "1p": "malojāmies",
-        "2p": "malojāties",
-        "3p": "molojās"
-      },
-      "future": {
-        "1s": "malošos",
-        "2s": "malosies",
-        "3s": "malosies",
-        "1p": "malosimies",
-        "2p": "malosieties",
-        "3p": "malosies"
       }
     }
   },
@@ -3783,12 +3539,12 @@
     "ru": "молоться (о себе), измельчаться",
     "conj": {
       "present": {
-        "1s": "malos",
+        "1s": "maļos",
         "2s": "malies",
-        "3s": "malas",
-        "1p": "malamies",
-        "2p": "malaties",
-        "3p": "malas"
+        "3s": "maļas",
+        "1p": "maļamies",
+        "2p": "maļaties",
+        "3p": "maļas"
       },
       "past": {
         "1s": "malos",
@@ -3810,8 +3566,8 @@
   },
   {
     "lv": "manīties",
-    "en": "to change oneself, to exchange (reflexive)",
-    "ru": "меняться (о себе), обмениваться",
+    "en": "to sneak, to slip through",
+    "ru": "прокрадываться, прошмыгивать",
     "conj": {
       "present": {
         "1s": "manos",
@@ -3871,37 +3627,6 @@
     }
   },
   {
-    "lv": "maksāties",
-    "en": "to cost oneself, to be worth (reflexive)",
-    "ru": "стоить (о себе), окупаться",
-    "conj": {
-      "present": {
-        "1s": "maksājos",
-        "2s": "maksājies",
-        "3s": "maksājas",
-        "1p": "maksājamies",
-        "2p": "maksājaties",
-        "3p": "maksājas"
-      },
-      "past": {
-        "1s": "maksājos",
-        "2s": "maksājies",
-        "3s": "maksājās",
-        "1p": "maksājāmies",
-        "2p": "maksājāties",
-        "3p": "maksājās"
-      },
-      "future": {
-        "1s": "maksāšos",
-        "2s": "maksāsies",
-        "3s": "maksāsies",
-        "1p": "maksāsimies",
-        "2p": "maksāsieties",
-        "3p": "maksāsies"
-      }
-    }
-  },
-  {
     "lv": "manīt",
     "en": "to notice, to perceive",
     "ru": "замечать, примечать",
@@ -3934,8 +3659,8 @@
   },
   {
     "lv": "manīties",
-    "en": "to notice oneself, to mind oneself",
-    "ru": "замечаться, быть замеченным",
+    "en": "to sneak, to slip through",
+    "ru": "прокрадываться, прошмыгивать",
     "conj": {
       "present": {
         "1s": "manos",
@@ -3995,37 +3720,6 @@
     }
   },
   {
-    "lv": "marinēties",
-    "en": "to marinate oneself (to be marinated)",
-    "ru": "мариноваться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "marinējos",
-        "2s": "marinējies",
-        "3s": "marinējas",
-        "1p": "marinējamies",
-        "2p": "marinējaties",
-        "3p": "marinējas"
-      },
-      "past": {
-        "1s": "marinējos",
-        "2s": "marinējies",
-        "3s": "marinējās",
-        "1p": "marinējāmies",
-        "2p": "marinējāties",
-        "3p": "marinējās"
-      },
-      "future": {
-        "1s": "marinēšos",
-        "2s": "marinēsies",
-        "3s": "marinēsies",
-        "1p": "marinēsimies",
-        "2p": "marinēsieties",
-        "3p": "marinēsies"
-      }
-    }
-  },
-  {
     "lv": "mazgāties",
     "en": "to wash oneself, to bathe",
     "ru": "мыться, умываться",
@@ -4053,37 +3747,6 @@
         "1p": "mazgāsimies",
         "2p": "mazgāsieties",
         "3p": "mazgāsies"
-      }
-    }
-  },
-  {
-    "lv": "mācēties",
-    "en": "to be able (archaic/rare reflexive)",
-    "ru": "уметься (устар.)",
-    "conj": {
-      "present": {
-        "1s": "mācējos",
-        "2s": "mācējies",
-        "3s": "mācējas",
-        "1p": "mācējamies",
-        "2p": "mācējaties",
-        "3p": "mācējas"
-      },
-      "past": {
-        "1s": "mācējos",
-        "2s": "mācējies",
-        "3s": "mācējās",
-        "1p": "mācējāmies",
-        "2p": "mācējāties",
-        "3p": "mācējās"
-      },
-      "future": {
-        "1s": "mācēšos",
-        "2s": "mācēsies",
-        "3s": "mācēsies",
-        "1p": "mācēsimies",
-        "2p": "mācēsieties",
-        "3p": "mācēsies"
       }
     }
   },
@@ -4119,595 +3782,6 @@
     }
   },
   {
-    "lv": "mācītiesies",
-    "en": "to learn oneself intensively (very rare, intensive)",
-    "ru": "учиться (очень интенсивно, редк.)",
-    "conj": {
-      "present": {
-        "1s": "mācītiesos",
-        "2s": "mācītiesies",
-        "3s": "mācītiesās",
-        "1p": "mācītiesamies",
-        "2p": "mācītiesaties",
-        "3p": "mācītiesās"
-      },
-      "past": {
-        "1s": "mācītiesos",
-        "2s": "mācītiesies",
-        "3s": "mācītiesās",
-        "1p": "mācītiesāmies",
-        "2p": "mācītiesāties",
-        "3p": "mācītiesās"
-      },
-      "future": {
-        "1s": "mācītiesšos",
-        "2s": "mācītiesies",
-        "3s": "mācītiesies",
-        "1p": "mācītiesimies",
-        "2p": "mācītiesieties",
-        "3p": "mācītiesies"
-      }
-    }
-  },
-  {
-    "lv": "mēģinātīt",
-    "en": "to try hard, to attempt intensively (rare)",
-    "ru": "очень стараться, пытаться (редк.)",
-    "conj": {
-      "present": {
-        "1s": "mēģinātīju",
-        "2s": "mēģinātī",
-        "3s": "mēģināta",
-        "1p": "mēģinātām",
-        "2p": "mēģinātāt",
-        "3p": "mēģināta"
-      },
-      "past": {
-        "1s": "mēģinātīju",
-        "2s": "mēģinātīji",
-        "3s": "mēģinātīja",
-        "1p": "mēģinātījām",
-        "2p": "mēģinātījāt",
-        "3p": "mēģinātīja"
-      },
-      "future": {
-        "1s": "mēģinātīšu",
-        "2s": "mēģinātīsi",
-        "3s": "mēģinātīs",
-        "1p": "mēģinātīsim",
-        "2p": "mēģinātīsiet",
-        "3p": "mēģinātīs"
-      }
-    }
-  },
-  {
-    "lv": "meklētiesies",
-    "en": "to search oneself intensively (very rare, intensive)",
-    "ru": "искаться (интенсивно, редк.)",
-    "conj": {
-      "present": {
-        "1s": "meklētiesos",
-        "2s": "meklētiesies",
-        "3s": "meklētiesās",
-        "1p": "meklētiesamies",
-        "2p": "meklētiesaties",
-        "3p": "meklētiesās"
-      },
-      "past": {
-        "1s": "meklētiesos",
-        "2s": "meklētiesies",
-        "3s": "meklētiesās",
-        "1p": "meklētiesāmies",
-        "2p": "meklētiesāties",
-        "3p": "meklētiesās"
-      },
-      "future": {
-        "1s": "meklētiesšos",
-        "2s": "meklētiesies",
-        "3s": "meklētiesies",
-        "1p": "meklētiesimies",
-        "2p": "meklētiesieties",
-        "3p": "meklētiesies"
-      }
-    }
-  },
-  {
-    "lv": "meloties",
-    "en": "to lie to oneself, to fib (reflexive)",
-    "ru": "лгать себе, обманываться",
-    "conj": {
-      "present": {
-        "1s": "melojos",
-        "2s": "meloties",
-        "3s": "melojas",
-        "1p": "melojamies",
-        "2p": "meloties",
-        "3p": "melojas"
-      },
-      "past": {
-        "1s": "melojos",
-        "2s": "meloties",
-        "3s": "melojās",
-        "1p": "melojāmies",
-        "2p": "melojāties",
-        "3p": "melojās"
-      },
-      "future": {
-        "1s": "melošos",
-        "2s": "melosies",
-        "3s": "melosies",
-        "1p": "melosimies",
-        "2p": "melosieties",
-        "3p": "melosies"
-      }
-    }
-  },
-  {
-    "lv": "mestīt",
-    "en": "to throw repeatedly, to toss about (intensive)",
-    "ru": "бросать много раз, швырять",
-    "conj": {
-      "present": {
-        "1s": "mestīju",
-        "2s": "mestī",
-        "3s": "mesta",
-        "1p": "mestām",
-        "2p": "mestāt",
-        "3p": "mesta"
-      },
-      "past": {
-        "1s": "mestīju",
-        "2s": "mestīji",
-        "3s": "mestīja",
-        "1p": "mestījām",
-        "2p": "mestījāt",
-        "3p": "mestīja"
-      },
-      "future": {
-        "1s": "mestīšu",
-        "2s": "mestīsi",
-        "3s": "mestīs",
-        "1p": "mestīsim",
-        "2p": "mestīsiet",
-        "3p": "mestīs"
-      }
-    }
-  },
-  {
-    "lv": "mestīties",
-    "en": "to toss oneself about, to rush around (intensive)",
-    "ru": "метаться, бросаться (интенсивно)",
-    "conj": {
-      "present": {
-        "1s": "mestījos",
-        "2s": "mestījies",
-        "3s": "mestījas",
-        "1p": "mestījamies",
-        "2p": "mestījaties",
-        "3p": "mestījas"
-      },
-      "past": {
-        "1s": "mestījos",
-        "2s": "mestījies",
-        "3s": "mestījās",
-        "1p": "mestījāmies",
-        "2p": "mestījāties",
-        "3p": "mestījās"
-      },
-      "future": {
-        "1s": "mestīšos",
-        "2s": "mestīsies",
-        "3s": "mestīsies",
-        "1p": "mestīsimies",
-        "2p": "mestīsieties",
-        "3p": "mestīsies"
-      }
-    }
-  },
-  {
-    "lv": "maizīt",
-    "en": "to spread (e.g. butter on bread)",
-    "ru": "намазывать",
-    "conj": {
-      "present": {
-        "1s": "maizu",
-        "2s": "maizi",
-        "3s": "maiza",
-        "1p": "maizām",
-        "2p": "maizāt",
-        "3p": "maiza"
-      },
-      "past": {
-        "1s": "maizīju",
-        "2s": "maizīji",
-        "3s": "maizīja",
-        "1p": "maizījām",
-        "2p": "maizījāt",
-        "3p": "maizīja"
-      },
-      "future": {
-        "1s": "maizīšu",
-        "2s": "maizīsi",
-        "3s": "maizīs",
-        "1p": "maizīsim",
-        "2p": "maizīsiet",
-        "3p": "maizīs"
-      }
-    }
-  },
-  {
-    "lv": "maizīties",
-    "en": "to spread oneself (to become spread)",
-    "ru": "намазываться, размазываться",
-    "conj": {
-      "present": {
-        "1s": "maizos",
-        "2s": "maizies",
-        "3s": "maizās",
-        "1p": "maizāmies",
-        "2p": "maizāties",
-        "3p": "maizās"
-      },
-      "past": {
-        "1s": "maizījos",
-        "2s": "maizījies",
-        "3s": "maizījās",
-        "1p": "maizījāmies",
-        "2p": "maizījāties",
-        "3p": "maizījās"
-      },
-      "future": {
-        "1s": "maizīšos",
-        "2s": "maizīsies",
-        "3s": "maizīsies",
-        "1p": "maizīsimies",
-        "2p": "maizīsieties",
-        "3p": "maizīsies"
-      }
-    }
-  },
-  {
-    "lv": "majināt",
-    "en": "to try, to attempt (archaic/rare)",
-    "ru": "пытаться (устар.)",
-    "conj": {
-      "present": {
-        "1s": "majinu",
-        "2s": "majini",
-        "3s": "majina",
-        "1p": "majinām",
-        "2p": "majināt",
-        "3p": "majina"
-      },
-      "past": {
-        "1s": "majināju",
-        "2s": "majināji",
-        "3s": "majināja",
-        "1p": "majinājām",
-        "2p": "majinājāt",
-        "3p": "majināja"
-      },
-      "future": {
-        "1s": "majināšu",
-        "2s": "majināsi",
-        "3s": "majinās",
-        "1p": "majināsim",
-        "2p": "majināsiet",
-        "3p": "majinās"
-      }
-    }
-  },
-  {
-    "lv": "majināties",
-    "en": "to try oneself (archaic/rare)",
-    "ru": "пытаться (о себе, устар.)",
-    "conj": {
-      "present": {
-        "1s": "majinājos",
-        "2s": "majinājies",
-        "3s": "majinājas",
-        "1p": "majinājamies",
-        "2p": "majinājaties",
-        "3p": "majinājas"
-      },
-      "past": {
-        "1s": "majinājos",
-        "2s": "majinājies",
-        "3s": "majinājās",
-        "1p": "majinājāmies",
-        "2p": "majinājāties",
-        "3p": "majinājās"
-      },
-      "future": {
-        "1s": "majināšos",
-        "2s": "majināsies",
-        "3s": "majināsies",
-        "1p": "majināsimies",
-        "2p": "majināsieties",
-        "3p": "majināsies"
-      }
-    }
-  },
-  {
-    "lv": "makšķerniekot",
-    "en": "to go fishing (as an angler)",
-    "ru": "заниматься рыбалкой",
-    "conj": {
-      "present": {
-        "1s": "makšķerniekoju",
-        "2s": "makšķernieko",
-        "3s": "makšķernieko",
-        "1p": "makšķerniekojam",
-        "2p": "makšķerniekojat",
-        "3p": "makšķernieko"
-      },
-      "past": {
-        "1s": "makšķerniekoju",
-        "2s": "makšķerniekoji",
-        "3s": "makšķerniekoja",
-        "1p": "makšķerniekojām",
-        "2p": "makšķerniekojāt",
-        "3p": "makšķerniekoja"
-      },
-      "future": {
-        "1s": "makšķerniekošu",
-        "2s": "makšķerniekosi",
-        "3s": "makšķerniekos",
-        "1p": "makšķerniekosim",
-        "2p": "makšķerniekosiet",
-        "3p": "makšķerniekos"
-      }
-    }
-  },
-  {
-    "lv": "malēt",
-    "en": "to grind",
-    "ru": "молоть",
-    "conj": {
-      "present": {
-        "1s": "malēju",
-        "2s": "malē",
-        "3s": "malē",
-        "1p": "malējam",
-        "2p": "malējat",
-        "3p": "malē"
-      },
-      "past": {
-        "1s": "malēju",
-        "2s": "malēji",
-        "3s": "malēja",
-        "1p": "malējām",
-        "2p": "malējāt",
-        "3p": "malēja"
-      },
-      "future": {
-        "1s": "malēšu",
-        "2s": "malēsi",
-        "3s": "malēs",
-        "1p": "malēsim",
-        "2p": "malēsiet",
-        "3p": "malēs"
-      }
-    }
-  },
-  {
-    "lv": "malināties",
-    "en": "to be ground, to be milled",
-    "ru": "молоться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "malinos",
-        "2s": "malinies",
-        "3s": "malinās",
-        "1p": "malināmies",
-        "2p": "malināties",
-        "3p": "malinās"
-      },
-      "past": {
-        "1s": "malinājos",
-        "2s": "malinājies",
-        "3s": "malinājās",
-        "1p": "malinājāmies",
-        "2p": "malinājāties",
-        "3p": "malinājās"
-      },
-      "future": {
-        "1s": "malināšos",
-        "2s": "malināsies",
-        "3s": "malināsies",
-        "1p": "malināsimies",
-        "2p": "malināsieties",
-        "3p": "malināsies"
-      }
-    }
-  },
-  {
-    "lv": "malstīt",
-    "en": "to roam, to wander",
-    "ru": "бродить, скитаться",
-    "conj": {
-      "present": {
-        "1s": "malstīju",
-        "2s": "malstī",
-        "3s": "malsta",
-        "1p": "malstām",
-        "2p": "malstāt",
-        "3p": "malsta"
-      },
-      "past": {
-        "1s": "malstīju",
-        "2s": "malstīji",
-        "3s": "malstīja",
-        "1p": "malstījām",
-        "2p": "malstījāt",
-        "3p": "malstīja"
-      },
-      "future": {
-        "1s": "malstīšu",
-        "2s": "malstīsi",
-        "3s": "malstīs",
-        "1p": "malstīsim",
-        "2p": "malstīsiet",
-        "3p": "malstīs"
-      }
-    }
-  },
-  {
-    "lv": "malstīties",
-    "en": "to roam oneself, to wander aimlessly",
-    "ru": "бродить (о себе), блуждать",
-    "conj": {
-      "present": {
-        "1s": "malstījos",
-        "2s": "malstījies",
-        "3s": "malstījas",
-        "1p": "malstījamies",
-        "2p": "malstījaties",
-        "3p": "malstījas"
-      },
-      "past": {
-        "1s": "malstījos",
-        "2s": "malstījies",
-        "3s": "malstījās",
-        "1p": "malstījāmies",
-        "2p": "malstījāties",
-        "3p": "malstījās"
-      },
-      "future": {
-        "1s": "malstīšos",
-        "2s": "malstīsies",
-        "3s": "malstīsies",
-        "1p": "malstīsimies",
-        "2p": "malstīsieties",
-        "3p": "malstīsies"
-      }
-    }
-  },
-  {
-    "lv": "manākt",
-    "en": "to dawn, to get light",
-    "ru": "светать",
-    "conj": {
-      "present": {
-        "1s": "manāku",
-        "2s": "manāc",
-        "3s": "manāk",
-        "1p": "manākam",
-        "2p": "manākat",
-        "3p": "manāk"
-      },
-      "past": {
-        "1s": "manācu",
-        "2s": "manāci",
-        "3s": "manāca",
-        "1p": "manācām",
-        "2p": "manācāt",
-        "3p": "manāca"
-      },
-      "future": {
-        "1s": "manākšu",
-        "2s": "manāksi",
-        "3s": "manāks",
-        "1p": "manāksim",
-        "2p": "manāksiet",
-        "3p": "manāks"
-      }
-    }
-  },
-  {
-    "lv": "manākties",
-    "en": "to get light (oneself), to dawn (reflexive)",
-    "ru": "рассветать (о себе)",
-    "conj": {
-      "present": {
-        "1s": "manākos",
-        "2s": "manākies",
-        "3s": "manākas",
-        "1p": "manākamies",
-        "2p": "manākaties",
-        "3p": "manākas"
-      },
-      "past": {
-        "1s": "manācos",
-        "2s": "manācies",
-        "3s": "manācās",
-        "1p": "manācāmies",
-        "2p": "manācāties",
-        "3p": "manācās"
-      },
-      "future": {
-        "1s": "manākšos",
-        "2s": "manāksies",
-        "3s": "manāksies",
-        "1p": "manāksimies",
-        "2p": "manāksieties",
-        "3p": "manāksies"
-      }
-    }
-  },
-  {
-    "lv": "mandarēt",
-    "en": "to suit, to fit (rare)",
-    "ru": "подходить, устраивать (редк.)",
-    "conj": {
-      "present": {
-        "1s": "mandarēju",
-        "2s": "mandarē",
-        "3s": "mandarē",
-        "1p": "mandarējam",
-        "2p": "mandarējat",
-        "3p": "mandarē"
-      },
-      "past": {
-        "1s": "mandarēju",
-        "2s": "mandarēji",
-        "3s": "mandarēja",
-        "1p": "mandarējām",
-        "2p": "mandarējāt",
-        "3p": "mandarēja"
-      },
-      "future": {
-        "1s": "mandarēšu",
-        "2s": "mandarēsi",
-        "3s": "mandarēs",
-        "1p": "mandarēsim",
-        "2p": "mandarēsiet",
-        "3p": "mandarēs"
-      }
-    }
-  },
-  {
-    "lv": "mandarīties",
-    "en": "to suit oneself, to fit oneself (rare)",
-    "ru": "подходить себе (редк.)",
-    "conj": {
-      "present": {
-        "1s": "mandarējos",
-        "2s": "mandarējies",
-        "3s": "mandarējas",
-        "1p": "mandarējamies",
-        "2p": "mandarējaties",
-        "3p": "mandarējas"
-      },
-      "past": {
-        "1s": "mandarējos",
-        "2s": "mandarējies",
-        "3s": "mandarējās",
-        "1p": "mandarējāmies",
-        "2p": "mandarējāties",
-        "3p": "mandarējās"
-      },
-      "future": {
-        "1s": "mandarēšos",
-        "2s": "mandarēsies",
-        "3s": "mandarēsies",
-        "1p": "mandarēsimies",
-        "2p": "mandarēsieties",
-        "3p": "mandarēsies"
-      }
-    }
-  },
-  {
     "lv": "maksāt",
     "en": "to pay, to cost",
     "ru": "платить, стоить",
@@ -4739,71 +3813,9 @@
     }
   },
   {
-    "lv": "maldināties",
-    "en": "to be misled, to deceive oneself",
-    "ru": "заблуждаться, обманываться",
-    "conj": {
-      "present": {
-        "1s": "maldinos",
-        "2s": "maldinies",
-        "3s": "maldinās",
-        "1p": "maldināmies",
-        "2p": "maldināties",
-        "3p": "maldinās"
-      },
-      "past": {
-        "1s": "maldinājos",
-        "2s": "maldinājies",
-        "3s": "maldinājās",
-        "1p": "maldinājāmies",
-        "2p": "maldinājāties",
-        "3p": "maldinājās"
-      },
-      "future": {
-        "1s": "maldināšos",
-        "2s": "maldināsies",
-        "3s": "maldināsies",
-        "1p": "maldināsimies",
-        "2p": "maldināsieties",
-        "3p": "maldināsies"
-      }
-    }
-  },
-  {
-    "lv": "malstīties",
-    "en": "to wander, to roam (oneself)",
-    "ru": "бродить (о себе), скитаться",
-    "conj": {
-      "present": {
-        "1s": "malstos",
-        "2s": "malsties",
-        "3s": "malstās",
-        "1p": "malstāmies",
-        "2p": "malstāties",
-        "3p": "malstās"
-      },
-      "past": {
-        "1s": "malstījos",
-        "2s": "malstījies",
-        "3s": "malstījās",
-        "1p": "malstījāmies",
-        "2p": "malstījāties",
-        "3p": "malstījās"
-      },
-      "future": {
-        "1s": "malstīšos",
-        "2s": "malstīsies",
-        "3s": "malstīsies",
-        "1p": "malstīsimies",
-        "2p": "malstīsieties",
-        "3p": "malstīsies"
-      }
-    }
-  },
-  {
     "lv": "mānīties",
-    "en": "to deceive oneself, to pretend",
-    "ru": "обманываться, притворяться",
+    "en": "to lie, to cheat",
+    "ru": "врать, обманывать",
     "conj": {
       "present": {
         "1s": "mānos",
@@ -4832,40 +3844,9 @@
     }
   },
   {
-    "lv": "mašīnēt",
-    "en": "to type (on a typewriter)",
-    "ru": "печатать (на машинке)",
-    "conj": {
-      "present": {
-        "1s": "mašīnu",
-        "2s": "mašīni",
-        "3s": "mašīnā",
-        "1p": "mašīnām",
-        "2p": "mašīnāt",
-        "3p": "mašīnā"
-      },
-      "past": {
-        "1s": "mašīnēju",
-        "2s": "mašīņēji",
-        "3s": "mašīnēja",
-        "1p": "mašīņējām",
-        "2p": "mašīņējāt",
-        "3p": "mašīnēja"
-      },
-      "future": {
-        "1s": "mašīnēšu",
-        "2s": "mašīnēsi",
-        "3s": "mašīnēs",
-        "1p": "mašīnēsim",
-        "2p": "mašīnēsiet",
-        "3p": "mašīnēs"
-      }
-    }
-  },
-  {
     "lv": "mēģināties",
-    "en": "to try oneself, to attempt (reflexive)",
-    "ru": "пытаться (о себе), пробовать себя",
+    "en": "to practise (rare)",
+    "ru": "упражняться (редк.)",
     "conj": {
       "present": {
         "1s": "mēģinos",
@@ -4926,8 +3907,8 @@
   },
   {
     "lv": "meklēties",
-    "en": "to seek, to look for oneself",
-    "ru": "искаться, искать себя",
+    "en": "to search (rare; usually meklēt)",
+    "ru": "искать (редк.)",
     "conj": {
       "present": {
         "1s": "meklējos",
@@ -4987,44 +3968,13 @@
     }
   },
   {
-    "lv": "melties",
-    "en": "to pour oneself, to spill (reflexive)",
-    "ru": "литься, проливаться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "melos",
-        "2s": "melies",
-        "3s": "melas",
-        "1p": "melamies",
-        "2p": "melaties",
-        "3p": "melas"
-      },
-      "past": {
-        "1s": "melos",
-        "2s": "melies",
-        "3s": "melās",
-        "1p": "melāmies",
-        "2p": "melāties",
-        "3p": "melās"
-      },
-      "future": {
-        "1s": "melšos",
-        "2s": "melsies",
-        "3s": "melsies",
-        "1p": "melsimies",
-        "2p": "melsieties",
-        "3p": "melsies"
-      }
-    }
-  },
-  {
     "lv": "mest",
     "en": "to throw, to cast",
     "ru": "бросать, кидать",
     "conj": {
       "present": {
         "1s": "metu",
-        "2s": "meti",
+        "2s": "met",
         "3s": "met",
         "1p": "metam",
         "2p": "metat",
@@ -5085,7 +4035,7 @@
     "ru": "разбрасывать, метать",
     "conj": {
       "present": {
-        "1s": "mētu",
+        "1s": "mētāju",
         "2s": "mētā",
         "3s": "mētā",
         "1p": "mētājam",
@@ -5112,8 +4062,8 @@
   },
   {
     "lv": "mētāties",
-    "en": "to toss oneself, to scatter oneself",
-    "ru": "метаться, разбрасываться (о себе)",
+    "en": "to toss about; to lie scattered",
+    "ru": "метаться; валяться",
     "conj": {
       "present": {
         "1s": "mētājos",
@@ -5204,37 +4154,6 @@
     }
   },
   {
-    "lv": "malot",
-    "en": "to grind (colloq.), to babble",
-    "ru": "молоть, болтать",
-    "conj": {
-      "present": {
-        "1s": "maloju",
-        "2s": "malo",
-        "3s": "malo",
-        "1p": "malojam",
-        "2p": "malojat",
-        "3p": "malo"
-      },
-      "past": {
-        "1s": "maloju",
-        "2s": "maloji",
-        "3s": "maloja",
-        "1p": "malojām",
-        "2p": "malojāt",
-        "3p": "maloja"
-      },
-      "future": {
-        "1s": "malošu",
-        "2s": "malosi",
-        "3s": "malos",
-        "1p": "malosim",
-        "2p": "malosiet",
-        "3p": "malos"
-      }
-    }
-  },
-  {
     "lv": "marķēt",
     "en": "to mark (with a sign), to label",
     "ru": "маркировать, помечать",
@@ -5298,8 +4217,8 @@
   },
   {
     "lv": "mēģināties",
-    "en": "to try oneself, to attempt (reflexive)",
-    "ru": "пытаться (о себе), пробовать себя",
+    "en": "to practise (rare)",
+    "ru": "упражняться (редк.)",
     "conj": {
       "present": {
         "1s": "mēģinos",
@@ -5329,8 +4248,8 @@
   },
   {
     "lv": "meklēties",
-    "en": "to seek, to look for oneself",
-    "ru": "искаться, искать себя",
+    "en": "to search (rare; usually meklēt)",
+    "ru": "искать (редк.)",
     "conj": {
       "present": {
         "1s": "meklējos",
@@ -5359,40 +4278,9 @@
     }
   },
   {
-    "lv": "mētātīt",
-    "en": "to toss about (colloq., intensive)",
-    "ru": "разбрасывать, метать (разг.)",
-    "conj": {
-      "present": {
-        "1s": "mētātīju",
-        "2s": "mētātī",
-        "3s": "mētāta",
-        "1p": "mētātām",
-        "2p": "mētātāt",
-        "3p": "mētāta"
-      },
-      "past": {
-        "1s": "mētātīju",
-        "2s": "mētātīji",
-        "3s": "mētātīja",
-        "1p": "mētātījām",
-        "2p": "mētātījāt",
-        "3p": "mētātīja"
-      },
-      "future": {
-        "1s": "mētātīšu",
-        "2s": "mētātīsi",
-        "3s": "mētātīs",
-        "1p": "mētātīsim",
-        "2p": "mētātīsiet",
-        "3p": "mētātīs"
-      }
-    }
-  },
-  {
     "lv": "miegoties",
-    "en": "to doze oneself, to nap (reflexive)",
-    "ru": "дремать (о себе)",
+    "en": "to be drowsy, to be half asleep",
+    "ru": "быть в полусне",
     "conj": {
       "present": {
         "1s": "miegojos",
@@ -5452,37 +4340,6 @@
     }
   },
   {
-    "lv": "mikstināt",
-    "en": "to soften",
-    "ru": "смягчать",
-    "conj": {
-      "present": {
-        "1s": "mikstinu",
-        "2s": "mikstini",
-        "3s": "mikstina",
-        "1p": "mikstinām",
-        "2p": "mikstināt",
-        "3p": "mikstina"
-      },
-      "past": {
-        "1s": "mikstināju",
-        "2s": "mikstināji",
-        "3s": "mikstināja",
-        "1p": "mikstinājām",
-        "2p": "mikstinājāt",
-        "3p": "mikstināja"
-      },
-      "future": {
-        "1s": "mikstināšu",
-        "2s": "mikstināsi",
-        "3s": "mikstinās",
-        "1p": "mikstināsim",
-        "2p": "mikstināsiet",
-        "3p": "mikstinās"
-      }
-    }
-  },
-  {
     "lv": "minēt",
     "en": "to guess, to mention",
     "ru": "угадывать, упоминать",
@@ -5490,10 +4347,10 @@
       "present": {
         "1s": "minu",
         "2s": "mini",
-        "3s": "mina",
-        "1p": "minām",
-        "2p": "mināt",
-        "3p": "mina"
+        "3s": "min",
+        "1p": "minam",
+        "2p": "minat",
+        "3p": "min"
       },
       "past": {
         "1s": "minēju",
@@ -5545,37 +4402,6 @@
     }
   },
   {
-    "lv": "mirdzēties",
-    "en": "to shine oneself, to sparkle (reflexive)",
-    "ru": "сверкаться, блестеть (о себе)",
-    "conj": {
-      "present": {
-        "1s": "mirdzos",
-        "2s": "mirdzies",
-        "3s": "mirdzas",
-        "1p": "mirdzamies",
-        "2p": "mirdzaties",
-        "3p": "mirdzas"
-      },
-      "past": {
-        "1s": "mirdzējos",
-        "2s": "mirdzējies",
-        "3s": "mirdzējās",
-        "1p": "mirdzējāmies",
-        "2p": "mirdzējāties",
-        "3p": "mirdzējās"
-      },
-      "future": {
-        "1s": "mirdzēšos",
-        "2s": "mirdzēsies",
-        "3s": "mirdzēsies",
-        "1p": "mirdzēsimies",
-        "2p": "mirdzēsieties",
-        "3p": "mirdzēsies"
-      }
-    }
-  },
-  {
     "lv": "mirgot",
     "en": "to flicker, to twinkle",
     "ru": "мигать, мерцать",
@@ -5607,443 +4433,9 @@
     }
   },
   {
-    "lv": "mirgoties",
-    "en": "to flicker oneself, to twinkle (reflexive)",
-    "ru": "мерцать, мигать (о себе)",
-    "conj": {
-      "present": {
-        "1s": "mirgojos",
-        "2s": "mirgojies",
-        "3s": "mirgojas",
-        "1p": "mirgojamies",
-        "2p": "mirgojaties",
-        "3p": "mirgojas"
-      },
-      "past": {
-        "1s": "mirgojos",
-        "2s": "mirgojies",
-        "3s": "mirgojās",
-        "1p": "mirgojāmies",
-        "2p": "mirgojāties",
-        "3p": "mirgojās"
-      },
-      "future": {
-        "1s": "mirgošos",
-        "2s": "mirgosies",
-        "3s": "mirgosies",
-        "1p": "mirgosimies",
-        "2p": "mirgosieties",
-        "3p": "mirgosies"
-      }
-    }
-  },
-  {
-    "lv": "maizīt",
-    "en": "to spread (e.g. butter on bread)",
-    "ru": "намазывать",
-    "conj": {
-      "present": {
-        "1s": "maizu",
-        "2s": "maizi",
-        "3s": "maiza",
-        "1p": "maizām",
-        "2p": "maizāt",
-        "3p": "maiza"
-      },
-      "past": {
-        "1s": "maizīju",
-        "2s": "maizīji",
-        "3s": "maizīja",
-        "1p": "maizījām",
-        "2p": "maizījāt",
-        "3p": "maizīja"
-      },
-      "future": {
-        "1s": "maizīšu",
-        "2s": "maizīsi",
-        "3s": "maizīs",
-        "1p": "maizīsim",
-        "2p": "maizīsiet",
-        "3p": "maizīs"
-      }
-    }
-  },
-  {
-    "lv": "maizīties",
-    "en": "to spread oneself (to become spread)",
-    "ru": "намазываться, размазываться",
-    "conj": {
-      "present": {
-        "1s": "maizos",
-        "2s": "maizies",
-        "3s": "maizās",
-        "1p": "maizāmies",
-        "2p": "maizāties",
-        "3p": "maizās"
-      },
-      "past": {
-        "1s": "maizījos",
-        "2s": "maizījies",
-        "3s": "maizījās",
-        "1p": "maizījāmies",
-        "2p": "maizījāties",
-        "3p": "maizījās"
-      },
-      "future": {
-        "1s": "maizīšos",
-        "2s": "maizīsies",
-        "3s": "maizīsies",
-        "1p": "maizīsimies",
-        "2p": "maizīsieties",
-        "3p": "maizīsies"
-      }
-    }
-  },
-  {
-    "lv": "majināt",
-    "en": "to try, to attempt (archaic/rare)",
-    "ru": "пытаться (устар.)",
-    "conj": {
-      "present": {
-        "1s": "majinu",
-        "2s": "majini",
-        "3s": "majina",
-        "1p": "majinām",
-        "2p": "majināt",
-        "3p": "majina"
-      },
-      "past": {
-        "1s": "majināju",
-        "2s": "majināji",
-        "3s": "majināja",
-        "1p": "majinājām",
-        "2p": "majinājāt",
-        "3p": "majināja"
-      },
-      "future": {
-        "1s": "majināšu",
-        "2s": "majināsi",
-        "3s": "majinās",
-        "1p": "majināsim",
-        "2p": "majināsiet",
-        "3p": "majinās"
-      }
-    }
-  },
-  {
-    "lv": "majināties",
-    "en": "to try oneself (archaic/rare)",
-    "ru": "пытаться (о себе, устар.)",
-    "conj": {
-      "present": {
-        "1s": "majinājos",
-        "2s": "majinājies",
-        "3s": "majinājas",
-        "1p": "majinājamies",
-        "2p": "majinājaties",
-        "3p": "majinājas"
-      },
-      "past": {
-        "1s": "majinājos",
-        "2s": "majinājies",
-        "3s": "majinājās",
-        "1p": "majinājāmies",
-        "2p": "majinājāties",
-        "3p": "majinājās"
-      },
-      "future": {
-        "1s": "majināšos",
-        "2s": "majināsies",
-        "3s": "majināsies",
-        "1p": "majināsimies",
-        "2p": "majināsieties",
-        "3p": "majināsies"
-      }
-    }
-  },
-  {
-    "lv": "makšķerniekot",
-    "en": "to go fishing (as an angler)",
-    "ru": "заниматься рыбалкой",
-    "conj": {
-      "present": {
-        "1s": "makšķerniekoju",
-        "2s": "makšķernieko",
-        "3s": "makšķernieko",
-        "1p": "makšķerniekojam",
-        "2p": "makšķerniekojat",
-        "3p": "makšķernieko"
-      },
-      "past": {
-        "1s": "makšķerniekoju",
-        "2s": "makšķerniekoji",
-        "3s": "makšķerniekoja",
-        "1p": "makšķerniekojām",
-        "2p": "makšķerniekojāt",
-        "3p": "makšķerniekoja"
-      },
-      "future": {
-        "1s": "makšķerniekošu",
-        "2s": "makšķerniekosi",
-        "3s": "makšķerniekos",
-        "1p": "makšķerniekosim",
-        "2p": "makšķerniekosiet",
-        "3p": "makšķerniekos"
-      }
-    }
-  },
-  {
-    "lv": "malēt",
-    "en": "to grind",
-    "ru": "молоть",
-    "conj": {
-      "present": {
-        "1s": "malēju",
-        "2s": "malē",
-        "3s": "malē",
-        "1p": "malējam",
-        "2p": "malējat",
-        "3p": "malē"
-      },
-      "past": {
-        "1s": "malēju",
-        "2s": "malēji",
-        "3s": "malēja",
-        "1p": "malējām",
-        "2p": "malējāt",
-        "3p": "malēja"
-      },
-      "future": {
-        "1s": "malēšu",
-        "2s": "malēsi",
-        "3s": "malēs",
-        "1p": "malēsim",
-        "2p": "malēsiet",
-        "3p": "malēs"
-      }
-    }
-  },
-  {
-    "lv": "malināties",
-    "en": "to be ground, to be milled",
-    "ru": "молоться (о себе)",
-    "conj": {
-      "present": {
-        "1s": "malinos",
-        "2s": "malinies",
-        "3s": "malinās",
-        "1p": "malināmies",
-        "2p": "malināties",
-        "3p": "malinās"
-      },
-      "past": {
-        "1s": "malinājos",
-        "2s": "malinājies",
-        "3s": "malinājās",
-        "1p": "malinājāmies",
-        "2p": "malinājāties",
-        "3p": "malinājās"
-      },
-      "future": {
-        "1s": "malināšos",
-        "2s": "malināsies",
-        "3s": "malināsies",
-        "1p": "malināsimies",
-        "2p": "malināsieties",
-        "3p": "malināsies"
-      }
-    }
-  },
-  {
-    "lv": "malstīt",
-    "en": "to roam, to wander",
-    "ru": "бродить, скитаться",
-    "conj": {
-      "present": {
-        "1s": "malstīju",
-        "2s": "malstī",
-        "3s": "malsta",
-        "1p": "malstām",
-        "2p": "malstāt",
-        "3p": "malsta"
-      },
-      "past": {
-        "1s": "malstīju",
-        "2s": "malstīji",
-        "3s": "malstīja",
-        "1p": "malstījām",
-        "2p": "malstījāt",
-        "3p": "malstīja"
-      },
-      "future": {
-        "1s": "malstīšu",
-        "2s": "malstīsi",
-        "3s": "malstīs",
-        "1p": "malstīsim",
-        "2p": "malstīsiet",
-        "3p": "malstīs"
-      }
-    }
-  },
-  {
-    "lv": "malstīties",
-    "en": "to roam oneself, to wander aimlessly",
-    "ru": "бродить (о себе), блуждать",
-    "conj": {
-      "present": {
-        "1s": "malstījos",
-        "2s": "malstījies",
-        "3s": "malstījas",
-        "1p": "malstījamies",
-        "2p": "malstījaties",
-        "3p": "malstījas"
-      },
-      "past": {
-        "1s": "malstījos",
-        "2s": "malstījies",
-        "3s": "malstījās",
-        "1p": "malstījāmies",
-        "2p": "malstījāties",
-        "3p": "malstījās"
-      },
-      "future": {
-        "1s": "malstīšos",
-        "2s": "malstīsies",
-        "3s": "malstīsies",
-        "1p": "malstīsimies",
-        "2p": "malstīsieties",
-        "3p": "malstīsies"
-      }
-    }
-  },
-  {
-    "lv": "manākt",
-    "en": "to dawn, to get light",
-    "ru": "светать",
-    "conj": {
-      "present": {
-        "1s": "manāku",
-        "2s": "manāc",
-        "3s": "manāk",
-        "1p": "manākam",
-        "2p": "manākat",
-        "3p": "manāk"
-      },
-      "past": {
-        "1s": "manācu",
-        "2s": "manāci",
-        "3s": "manāca",
-        "1p": "manācām",
-        "2p": "manācāt",
-        "3p": "manāca"
-      },
-      "future": {
-        "1s": "manākšu",
-        "2s": "manāksi",
-        "3s": "manāks",
-        "1p": "manāksim",
-        "2p": "manāksiet",
-        "3p": "manāks"
-      }
-    }
-  },
-  {
-    "lv": "manākties",
-    "en": "to get light (oneself), to dawn (reflexive)",
-    "ru": "рассветать (о себе)",
-    "conj": {
-      "present": {
-        "1s": "manākos",
-        "2s": "manākies",
-        "3s": "manākas",
-        "1p": "manākamies",
-        "2p": "manākaties",
-        "3p": "manākas"
-      },
-      "past": {
-        "1s": "manācos",
-        "2s": "manācies",
-        "3s": "manācās",
-        "1p": "manācāmies",
-        "2p": "manācāties",
-        "3p": "manācās"
-      },
-      "future": {
-        "1s": "manākšos",
-        "2s": "manāksies",
-        "3s": "manāksies",
-        "1p": "manāksimies",
-        "2p": "manāksieties",
-        "3p": "manāksies"
-      }
-    }
-  },
-  {
-    "lv": "mandarēt",
-    "en": "to suit, to fit (rare)",
-    "ru": "подходить, устраивать (редк.)",
-    "conj": {
-      "present": {
-        "1s": "mandarēju",
-        "2s": "mandarē",
-        "3s": "mandarē",
-        "1p": "mandarējam",
-        "2p": "mandarējat",
-        "3p": "mandarē"
-      },
-      "past": {
-        "1s": "mandarēju",
-        "2s": "mandarēji",
-        "3s": "mandarēja",
-        "1p": "mandarējām",
-        "2p": "mandarējāt",
-        "3p": "mandarēja"
-      },
-      "future": {
-        "1s": "mandarēšu",
-        "2s": "mandarēsi",
-        "3s": "mandarēs",
-        "1p": "mandarēsim",
-        "2p": "mandarēsiet",
-        "3p": "mandarēs"
-      }
-    }
-  },
-  {
-    "lv": "mandarīties",
-    "en": "to suit oneself, to fit oneself (rare)",
-    "ru": "подходить себе (редк.)",
-    "conj": {
-      "present": {
-        "1s": "mandarējos",
-        "2s": "mandarējies",
-        "3s": "mandarējas",
-        "1p": "mandarējamies",
-        "2p": "mandarējaties",
-        "3p": "mandarējas"
-      },
-      "past": {
-        "1s": "mandarējos",
-        "2s": "mandarējies",
-        "3s": "mandarējās",
-        "1p": "mandarējāmies",
-        "2p": "mandarējāties",
-        "3p": "mandarējās"
-      },
-      "future": {
-        "1s": "mandarēšos",
-        "2s": "mandarēsies",
-        "3s": "mandarēsies",
-        "1p": "mandarēsimies",
-        "2p": "mandarēsieties",
-        "3p": "mandarēsies"
-      }
-    }
-  },
-  {
     "lv": "manīties",
-    "en": "to change oneself, to swap",
-    "ru": "меняться (о себе), обмениваться",
+    "en": "to sneak, to slip through",
+    "ru": "прокрадываться, прошмыгивать",
     "conj": {
       "present": {
         "1s": "manos",
@@ -6099,68 +4491,6 @@
         "1p": "mantosim",
         "2p": "mantosiet",
         "3p": "mantos"
-      }
-    }
-  },
-  {
-    "lv": "mantoties",
-    "en": "to be inherited",
-    "ru": "наследоваться",
-    "conj": {
-      "present": {
-        "1s": "mantojos",
-        "2s": "mantojies",
-        "3s": "mantojas",
-        "1p": "mantojamies",
-        "2p": "mantojaties",
-        "3p": "mantojas"
-      },
-      "past": {
-        "1s": "mantojos",
-        "2s": "mantojies",
-        "3s": "mantojās",
-        "1p": "mantojāmies",
-        "2p": "mantojāties",
-        "3p": "mantojās"
-      },
-      "future": {
-        "1s": "mantošos",
-        "2s": "mantosies",
-        "3s": "mantosies",
-        "1p": "mantosimies",
-        "2p": "mantosieties",
-        "3p": "mantosies"
-      }
-    }
-  },
-  {
-    "lv": "malināt",
-    "en": "to grind, to mill",
-    "ru": "молоть, размалывать",
-    "conj": {
-      "present": {
-        "1s": "malinu",
-        "2s": "malini",
-        "3s": "malina",
-        "1p": "malinām",
-        "2p": "malināt",
-        "3p": "malina"
-      },
-      "past": {
-        "1s": "malināju",
-        "2s": "malināji",
-        "3s": "malināja",
-        "1p": "malinājām",
-        "2p": "malinājāt",
-        "3p": "malināja"
-      },
-      "future": {
-        "1s": "malināšu",
-        "2s": "malināsi",
-        "3s": "malinās",
-        "1p": "malināsim",
-        "2p": "malināsiet",
-        "3p": "malinās"
       }
     }
   },
@@ -6294,12 +4624,12 @@
     "ru": "махать, кивать",
     "conj": {
       "present": {
-        "1s": "maju",
-        "2s": "maji",
-        "3s": "maja",
+        "1s": "māju",
+        "2s": "māj",
+        "3s": "māj",
         "1p": "mājam",
         "2p": "mājat",
-        "3p": "maja"
+        "3p": "māj"
       },
       "past": {
         "1s": "māju",
@@ -6320,40 +4650,9 @@
     }
   },
   {
-    "lv": "mātēt",
-    "en": "to shimmer, to gleam",
-    "ru": "мерцать, поблёскивать",
-    "conj": {
-      "present": {
-        "1s": "mātēju",
-        "2s": "mātē",
-        "3s": "mātē",
-        "1p": "mātējam",
-        "2p": "mātējat",
-        "3p": "mātē"
-      },
-      "past": {
-        "1s": "mātēju",
-        "2s": "mātēji",
-        "3s": "mātēja",
-        "1p": "mātējām",
-        "2p": "mātējāt",
-        "3p": "mātēja"
-      },
-      "future": {
-        "1s": "mātēšu",
-        "2s": "mātēsi",
-        "3s": "mātēs",
-        "1p": "mātēsim",
-        "2p": "mātēsiet",
-        "3p": "mātēs"
-      }
-    }
-  },
-  {
     "lv": "maut",
-    "en": "to pull on (clothes), to dash",
-    "ru": "натягивать, нестись",
+    "en": "to moo",
+    "ru": "мычать",
     "conj": {
       "present": {
         "1s": "mauju",
@@ -6364,12 +4663,12 @@
         "3p": "mauj"
       },
       "past": {
-        "1s": "mavu",
-        "2s": "mavi",
-        "3s": "mava",
-        "1p": "mavām",
-        "2p": "mavāt",
-        "3p": "mava"
+        "1s": "māvu",
+        "2s": "māvi",
+        "3s": "māva",
+        "1p": "māvām",
+        "2p": "māvāt",
+        "3p": "māva"
       },
       "future": {
         "1s": "maušu",
@@ -6444,7 +4743,7 @@
     }
   },
   {
-    "lv": "mērot",
+    "lv": "mērīt",
     "en": "to measure",
     "ru": "мерить, измерять",
     "conj": {
@@ -6537,37 +4836,6 @@
     }
   },
   {
-    "lv": "malināt",
-    "en": "to grind, to mill",
-    "ru": "молоть, размалывать",
-    "conj": {
-      "present": {
-        "1s": "malinu",
-        "2s": "malini",
-        "3s": "malina",
-        "1p": "malinām",
-        "2p": "malināt",
-        "3p": "malina"
-      },
-      "past": {
-        "1s": "malināju",
-        "2s": "malināji",
-        "3s": "malināja",
-        "1p": "malinājām",
-        "2p": "malinājāt",
-        "3p": "malināja"
-      },
-      "future": {
-        "1s": "malināšu",
-        "2s": "malināsi",
-        "3s": "malinās",
-        "1p": "malināsim",
-        "2p": "malināsiet",
-        "3p": "malinās"
-      }
-    }
-  },
-  {
     "lv": "maldīties",
     "en": "to be mistaken, to go astray",
     "ru": "заблуждаться, сбиваться с пути",
@@ -6697,12 +4965,12 @@
     "ru": "махать, кивать",
     "conj": {
       "present": {
-        "1s": "maju",
-        "2s": "maji",
-        "3s": "maja",
+        "1s": "māju",
+        "2s": "māj",
+        "3s": "māj",
         "1p": "mājam",
         "2p": "mājat",
-        "3p": "maja"
+        "3p": "māj"
       },
       "past": {
         "1s": "māju",
@@ -6723,40 +4991,9 @@
     }
   },
   {
-    "lv": "mātēt",
-    "en": "to shimmer, to gleam",
-    "ru": "мерцать, поблёскивать",
-    "conj": {
-      "present": {
-        "1s": "mātēju",
-        "2s": "mātē",
-        "3s": "mātē",
-        "1p": "mātējam",
-        "2p": "mātējat",
-        "3p": "mātē"
-      },
-      "past": {
-        "1s": "mātēju",
-        "2s": "mātēji",
-        "3s": "mātēja",
-        "1p": "mātējām",
-        "2p": "mātējāt",
-        "3p": "mātēja"
-      },
-      "future": {
-        "1s": "mātēšu",
-        "2s": "mātēsi",
-        "3s": "mātēs",
-        "1p": "mātēsim",
-        "2p": "mātēsiet",
-        "3p": "mātēs"
-      }
-    }
-  },
-  {
     "lv": "maut",
-    "en": "to pull on (clothes), to dash",
-    "ru": "натягивать, нестись",
+    "en": "to moo",
+    "ru": "мычать",
     "conj": {
       "present": {
         "1s": "mauju",
@@ -6767,12 +5004,12 @@
         "3p": "mauj"
       },
       "past": {
-        "1s": "mavu",
-        "2s": "mavi",
-        "3s": "mava",
-        "1p": "mavām",
-        "2p": "mavāt",
-        "3p": "mava"
+        "1s": "māvu",
+        "2s": "māvi",
+        "3s": "māva",
+        "1p": "māvām",
+        "2p": "māvāt",
+        "3p": "māva"
       },
       "future": {
         "1s": "maušu",
@@ -6847,7 +5084,7 @@
     }
   },
   {
-    "lv": "mērot",
+    "lv": "mērīt",
     "en": "to measure",
     "ru": "мерить, измерять",
     "conj": {
@@ -6941,8 +5178,8 @@
   },
   {
     "lv": "mētāties",
-    "en": "to flounder, to be tossed about",
-    "ru": "метаться, бросаться",
+    "en": "to toss about; to lie scattered",
+    "ru": "метаться; валяться",
     "conj": {
       "present": {
         "1s": "mētājos",
@@ -6967,99 +5204,6 @@
         "1p": "mētāsimies",
         "2p": "mētāsieties",
         "3p": "mētāsies"
-      }
-    }
-  },
-  {
-    "lv": "miegot",
-    "en": "to doze, to nap",
-    "ru": "дремать, вздремнуть",
-    "conj": {
-      "present": {
-        "1s": "miegoju",
-        "2s": "miego",
-        "3s": "miego",
-        "1p": "miegojam",
-        "2p": "miegojat",
-        "3p": "miego"
-      },
-      "past": {
-        "1s": "miegoju",
-        "2s": "miegoji",
-        "3s": "miegoja",
-        "1p": "miegojām",
-        "2p": "miegojāt",
-        "3p": "miegoja"
-      },
-      "future": {
-        "1s": "miegošu",
-        "2s": "miegosi",
-        "3s": "miegos",
-        "1p": "miegosim",
-        "2p": "miegosiet",
-        "3p": "miegos"
-      }
-    }
-  },
-  {
-    "lv": "miglēt",
-    "en": "to mist, to spray",
-    "ru": "опрыскивать, распылять",
-    "conj": {
-      "present": {
-        "1s": "miglēju",
-        "2s": "miglē",
-        "3s": "miglē",
-        "1p": "miglējam",
-        "2p": "miglējat",
-        "3p": "miglē"
-      },
-      "past": {
-        "1s": "miglēju",
-        "2s": "miglēji",
-        "3s": "miglēja",
-        "1p": "miglējām",
-        "2p": "miglējāt",
-        "3p": "miglēja"
-      },
-      "future": {
-        "1s": "miglēšu",
-        "2s": "miglēsi",
-        "3s": "miglēs",
-        "1p": "miglēsim",
-        "2p": "miglēsiet",
-        "3p": "miglēs"
-      }
-    }
-  },
-  {
-    "lv": "mikēt",
-    "en": "to mew, to miaow",
-    "ru": "мяукать",
-    "conj": {
-      "present": {
-        "1s": "mikēju",
-        "2s": "mikē",
-        "3s": "mikē",
-        "1p": "mikējam",
-        "2p": "mikējat",
-        "3p": "mikē"
-      },
-      "past": {
-        "1s": "mikēju",
-        "2s": "mikēji",
-        "3s": "mikēja",
-        "1p": "mikējām",
-        "2p": "mikējāt",
-        "3p": "mikēja"
-      },
-      "future": {
-        "1s": "mikēšu",
-        "2s": "mikēsi",
-        "3s": "mikēs",
-        "1p": "mikēsim",
-        "2p": "mikēsiet",
-        "3p": "mikēs"
       }
     }
   },
@@ -7225,7 +5369,7 @@
     "conj": {
       "present": {
         "1s": "metu",
-        "2s": "meti",
+        "2s": "met",
         "3s": "met",
         "1p": "metam",
         "2p": "metat",
@@ -8325,7 +6469,7 @@
         "3p": "pārdeva"
       },
       "future": {
-        "1s": "pārdoshu",
+        "1s": "pārdošu",
         "2s": "pārdosi",
         "3s": "pārdos",
         "1p": "pārdosim",
@@ -8893,37 +7037,6 @@
     }
   },
   {
-    "lv": "pietiet",
-    "en": "(unclear lemma; needs review)",
-    "ru": "(неясный глагол; нужна проверка)",
-    "conj": {
-      "present": {
-        "1s": "pietieju",
-        "2s": "pietie",
-        "3s": "pietie",
-        "1p": "pietiejam",
-        "2p": "pietiejat",
-        "3p": "pietie"
-      },
-      "past": {
-        "1s": "pietieju",
-        "2s": "pietieji",
-        "3s": "pietieja",
-        "1p": "pietiejām",
-        "2p": "pietiejāt",
-        "3p": "pietieja"
-      },
-      "future": {
-        "1s": "pietiešu",
-        "2s": "pietiesi",
-        "3s": "pieties",
-        "1p": "pietiesim",
-        "2p": "pietiesiet",
-        "3p": "pieties"
-      }
-    }
-  },
-  {
     "lv": "pienākt",
     "en": "to arrive (time/train), to approach; to be due",
     "ru": "прибывать; подходить; наступать (о времени)",
@@ -9044,37 +7157,6 @@
         "1p": "pierunāsim",
         "2p": "pierunāsiet",
         "3p": "pierunās"
-      }
-    }
-  },
-  {
-    "lv": "piesacīties",
-    "en": "to sign up, to register (possibly variant of 'pieteikties')",
-    "ru": "записаться, зарегистрироваться",
-    "conj": {
-      "present": {
-        "1s": "piesakos",
-        "2s": "piesakies",
-        "3s": "piesakās",
-        "1p": "piesakāmies",
-        "2p": "piesakāties",
-        "3p": "piesakās"
-      },
-      "past": {
-        "1s": "pieteicos",
-        "2s": "pieteicies",
-        "3s": "pieteicās",
-        "1p": "pieteicāmies",
-        "2p": "pieteicāties",
-        "3p": "pieteicās"
-      },
-      "future": {
-        "1s": "pieteikšos",
-        "2s": "pieteiksies",
-        "3s": "pieteiksies",
-        "1p": "pieteiksimies",
-        "2p": "pieteiksieties",
-        "3p": "pieteiksies"
       }
     }
   },
@@ -9798,7 +7880,7 @@
     "conj": {
       "present": {
         "1s": "sākos",
-        "2s": "sākies",
+        "2s": "sācies",
         "3s": "sākas",
         "1p": "sākamies",
         "2p": "sākaties",
@@ -10028,7 +8110,7 @@
       },
       "past": {
         "1s": "satikos",
-        "2s": "saticies",
+        "2s": "satikies",
         "3s": "satikās",
         "1p": "satikāmies",
         "2p": "satikāties",
@@ -10888,7 +8970,7 @@
     "conj": {
       "present": {
         "1s": "tiekos",
-        "2s": "tiekies",
+        "2s": "tiecies",
         "3s": "tiekas",
         "1p": "tiekamies",
         "2p": "tiekaties",
@@ -10896,7 +8978,7 @@
       },
       "past": {
         "1s": "tikos",
-        "2s": "ticies",
+        "2s": "tikies",
         "3s": "tikās",
         "1p": "tikāmies",
         "2p": "tikāties",
@@ -10944,7 +9026,7 @@
     }
   },
   {
-    "lv": "tuvooties",
+    "lv": "tuvoties",
     "en": "to approach, to draw near",
     "ru": "приближаться",
     "conj": {
@@ -11320,9 +9402,30 @@
     "en": "to need, should, ought to",
     "ru": "нужно, следует",
     "conj": {
-      "present": { "1s": "", "2s": "", "3s": "vajag", "1p": "", "2p": "", "3p": "vajag" },
-      "past": { "1s": "", "2s": "", "3s": "vajadzēja", "1p": "", "2p": "", "3p": "vajadzēja" },
-      "future": { "1s": "", "2s": "", "3s": "vajadzēs", "1p": "", "2p": "", "3p": "vajadzēs" }
+      "present": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajag",
+        "1p": "",
+        "2p": "",
+        "3p": "vajag"
+      },
+      "past": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajadzēja",
+        "1p": "",
+        "2p": "",
+        "3p": "vajadzēja"
+      },
+      "future": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajadzēs",
+        "1p": "",
+        "2p": "",
+        "3p": "vajadzēs"
+      }
     }
   },
   {
@@ -11457,10 +9560,10 @@
       "present": {
         "1s": "veltu",
         "2s": "velti",
-        "3s": "veltī",
+        "3s": "velta",
         "1p": "veltām",
         "2p": "veltāt",
-        "3p": "veltī"
+        "3p": "velta"
       },
       "past": {
         "1s": "veltīju",
@@ -11513,7 +9616,7 @@
   },
   {
     "lv": "vilkt",
-    "en": "to pull, to draw; (colloq.) to wear",
+    "en": "to pull, to draw; to put on (clothes)",
     "ru": "тянуть, тащить; надевать (разг.)",
     "conj": {
       "present": {
@@ -11764,9 +9867,17 @@
     "en": "to go around; to bypass",
     "ru": "обойти; миновать",
     "conj": {
-      "present": { "1s": "apeju", "2s": "apej", "3s": "apiet" },
-      "past": { "1s": "apgāju" },
-      "future": { "1s": "apiešu" }
+      "present": {
+        "1s": "apeju",
+        "2s": "apej",
+        "3s": "apiet"
+      },
+      "past": {
+        "1s": "apgāju"
+      },
+      "future": {
+        "1s": "apiešu"
+      }
     }
   },
   {
@@ -11774,19 +9885,48 @@
     "en": "to tile",
     "ru": "облицовывать плиткой",
     "conj": {
-      "present": { "1s": "flīzēju", "2s": "flīzē", "3s": "flīzē" },
-      "past": { "1s": "flīzēju" },
-      "future": { "1s": "flīzēšu" }
+      "present": {
+        "1s": "flīzēju",
+        "2s": "flīzē",
+        "3s": "flīzē"
+      },
+      "past": {
+        "1s": "flīzēju"
+      },
+      "future": {
+        "1s": "flīzēšu"
+      }
     }
   },
   {
     "lv": "mājot",
-    "en": "to wave",
-    "ru": "махать рукой",
+    "en": "to live, to dwell",
+    "ru": "жить, обитать",
     "conj": {
-      "present": { "1s": "mājoju", "2s": "mājo", "3s": "mājo" },
-      "past": { "1s": "mājoju" },
-      "future": { "1s": "mājošu" }
+      "present": {
+        "1s": "mājoju",
+        "2s": "mājo",
+        "3s": "mājo",
+        "1p": "mājojam",
+        "2p": "mājojat",
+        "3p": "mājo"
+      },
+      "past": {
+        "1s": "mājoju",
+        "2s": "mājoji",
+        "3s": "mājoja",
+        "1p": "mājojām",
+        "2p": "mājojāt",
+        "3p": "mājoja"
+      },
+      "future": {
+        "1s": "mājošu",
+        "2s": "mājosi",
+        "3s": "mājos",
+        "1p": "mājosim",
+        "2p": "mājosiet",
+        "3p": "mājos"
+      }
     }
   },
   {
@@ -11794,9 +9934,17 @@
     "en": "to mist; to spray",
     "ru": "опрыскивать; распылять",
     "conj": {
-      "present": { "1s": "migloju", "2s": "miglo", "3s": "miglo" },
-      "past": { "1s": "migloju" },
-      "future": { "1s": "miglošu" }
+      "present": {
+        "1s": "migloju",
+        "2s": "miglo",
+        "3s": "miglo"
+      },
+      "past": {
+        "1s": "migloju"
+      },
+      "future": {
+        "1s": "miglošu"
+      }
     }
   },
   {
@@ -11804,9 +9952,17 @@
     "en": "to soften",
     "ru": "смягчать",
     "conj": {
-      "present": { "1s": "mīkstinu", "2s": "mīkstini", "3s": "mīkstina" },
-      "past": { "1s": "mīkstināju" },
-      "future": { "1s": "mīkstināšu" }
+      "present": {
+        "1s": "mīkstinu",
+        "2s": "mīkstini",
+        "3s": "mīkstina"
+      },
+      "past": {
+        "1s": "mīkstināju"
+      },
+      "future": {
+        "1s": "mīkstināšu"
+      }
     }
   },
   {
@@ -11814,9 +9970,17 @@
     "en": "to meow",
     "ru": "мяукать",
     "conj": {
-      "present": { "1s": "ņaudu", "2s": "ņaudi", "3s": "ņaud" },
-      "past": { "1s": "ņaudēju" },
-      "future": { "1s": "ņaudēšu" }
+      "present": {
+        "1s": "ņaudu",
+        "2s": "ņaudi",
+        "3s": "ņaud"
+      },
+      "past": {
+        "1s": "ņaudēju"
+      },
+      "future": {
+        "1s": "ņaudēšu"
+      }
     }
   },
   {
@@ -11824,9 +9988,17 @@
     "en": "to be enough",
     "ru": "хватать; быть достаточным",
     "conj": {
-      "present": { "1s": "pietieku", "2s": "pietiec", "3s": "pietiek" },
-      "past": { "1s": "pietiku" },
-      "future": { "1s": "pietikšu" }
+      "present": {
+        "1s": "pietieku",
+        "2s": "pietiec",
+        "3s": "pietiek"
+      },
+      "past": {
+        "1s": "pietiku"
+      },
+      "future": {
+        "1s": "pietikšu"
+      }
     }
   },
   {
@@ -11834,9 +10006,17 @@
     "en": "to draw from; to take inspiration from",
     "ru": "черпать; брать пример",
     "conj": {
-      "present": { "1s": "smeļos", "2s": "smelies", "3s": "smeļas" },
-      "past": { "1s": "smēlos" },
-      "future": { "1s": "smelšos" }
+      "present": {
+        "1s": "smeļos",
+        "2s": "smelies",
+        "3s": "smeļas"
+      },
+      "past": {
+        "1s": "smēlos"
+      },
+      "future": {
+        "1s": "smelšos"
+      }
     }
   }
 ]

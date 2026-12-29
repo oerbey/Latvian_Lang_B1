@@ -376,7 +376,7 @@ function renderBuilder(els, state, task) {
   els.builder.hidden = false;
   els.check.disabled = true;
   els.check.hidden = false;
-  setSlot(els.buildStem, null, 'sakne');
+  setSlot(els.buildStem, null, 'celms');
   setSlot(els.buildEnding, null, 'galotne');
 
   renderParts(els.stemOptions, task.stemOptions, (value) => selectPart(els, state, 'stem', value));
@@ -412,7 +412,7 @@ function selectPart(els, state, slot, value) {
     button.setAttribute('aria-pressed', String(button.dataset.value === value));
   });
   const isStem = slot === 'stem';
-  setSlot(isStem ? els.buildStem : els.buildEnding, value, isStem ? 'sakne' : 'galotne');
+  setSlot(isStem ? els.buildStem : els.buildEnding, value, isStem ? 'celms' : 'galotne');
   els.check.disabled = !(state.build.stem && state.build.ending);
 }
 
@@ -444,7 +444,7 @@ function submitAssembly(els, state) {
   });
   els.check.hidden = true;
   if (!correct) {
-    setSlot(els.buildStem, state.task.stem, 'sakne');
+    setSlot(els.buildStem, state.task.stem, 'celms');
     setSlot(els.buildEnding, state.task.ending, 'galotne');
   }
   els.buildStem.classList.add(stem === state.task.stem ? 'is-correct' : 'is-wrong');

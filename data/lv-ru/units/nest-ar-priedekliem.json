@@ -44,7 +44,7 @@
     {
       "translations": {
         "lv": "pienest",
-        "ru": "поднести; обслужить"
+        "ru": "поднести, принести"
       },
       "tags": ["prefix:pie"],
       "games": ["match"]
@@ -60,7 +60,7 @@
     {
       "translations": {
         "lv": "uznest",
-        "ru": "поднести наверх"
+        "ru": "отнести наверх"
       },
       "tags": ["prefix:uz"],
       "games": ["match"]

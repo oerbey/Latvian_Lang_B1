@@ -310,37 +310,6 @@
     }
   },
   {
-    "lv": "apjiet",
-    "en": "to go around, to bypass",
-    "ru": "обходить, обойти",
-    "conj": {
-      "present": {
-        "1s": "apeju",
-        "2s": "apej",
-        "3s": "apiet",
-        "1p": "apejam",
-        "2p": "apejat",
-        "3p": "apiet"
-      },
-      "past": {
-        "1s": "apgāju",
-        "2s": "apgāji",
-        "3s": "apgāja",
-        "1p": "apgājām",
-        "2p": "apgājāt",
-        "3p": "apgāja"
-      },
-      "future": {
-        "1s": "apiešu",
-        "2s": "apiesi",
-        "3s": "apies",
-        "1p": "apiesim",
-        "2p": "apiesiet",
-        "3p": "apies"
-      }
-    }
-  },
-  {
     "lv": "apkalpot",
     "en": "to serve, to service",
     "ru": "обслуживать",
@@ -874,7 +843,7 @@
     "conj": {
       "present": {
         "1s": "augu",
-        "2s": "aug",
+        "2s": "audz",
         "3s": "aug",
         "1p": "augam",
         "2p": "augat",
@@ -1184,7 +1153,7 @@
     "conj": {
       "present": {
         "1s": "ciemojos",
-        "2s": "ciemies",
+        "2s": "ciemojies",
         "3s": "ciemojas",
         "1p": "ciemojamies",
         "2p": "ciemojaties",
@@ -1674,37 +1643,6 @@
     }
   },
   {
-    "lv": "flizēt",
-    "en": "to tile, to lay tiles",
-    "ru": "облицовывать плиткой",
-    "conj": {
-      "present": {
-        "1s": "flizēju",
-        "2s": "flizē",
-        "3s": "flizē",
-        "1p": "flizējam",
-        "2p": "flizējat",
-        "3p": "flizē"
-      },
-      "past": {
-        "1s": "flizēju",
-        "2s": "flizēji",
-        "3s": "flizēja",
-        "1p": "flizējām",
-        "2p": "flizējāt",
-        "3p": "flizēja"
-      },
-      "future": {
-        "1s": "flizēšu",
-        "2s": "flizēsi",
-        "3s": "flizēs",
-        "1p": "flizēsim",
-        "2p": "flizēsiet",
-        "3p": "flizēs"
-      }
-    }
-  },
-  {
     "lv": "fotografēt",
     "en": "to photograph, to take photos",
     "ru": "фотографировать",
@@ -2160,7 +2098,7 @@
         "3p": "iepirkās"
       },
       "future": {
-        "1s": "iepirikšos",
+        "1s": "iepirkšos",
         "2s": "iepirksies",
         "3s": "iepirksies",
         "1p": "iepirksimies",
@@ -3096,6 +3034,68 @@
         "1p": "ķemmēsim",
         "2p": "ķemmēsiet",
         "3p": "ķemmēs"
+      }
+    }
+  },
+  {
+    "lv": "labot",
+    "en": "to correct, to fix, to repair, to edit",
+    "ru": "исправлять; чинить; редактировать",
+    "conj": {
+      "present": {
+        "1s": "laboju",
+        "2s": "labo",
+        "3s": "labo",
+        "1p": "labojam",
+        "2p": "labojat",
+        "3p": "labo"
+      },
+      "past": {
+        "1s": "laboju",
+        "2s": "laboji",
+        "3s": "laboja",
+        "1p": "labojām",
+        "2p": "labojāt",
+        "3p": "laboja"
+      },
+      "future": {
+        "1s": "labošu",
+        "2s": "labosi",
+        "3s": "labos",
+        "1p": "labosim",
+        "2p": "labosiet",
+        "3p": "labos"
+      }
+    }
+  },
+  {
+    "lv": "lasīt",
+    "en": "to read",
+    "ru": "читать",
+    "conj": {
+      "present": {
+        "1s": "lasu",
+        "2s": "lasi",
+        "3s": "lasa",
+        "1p": "lasām",
+        "2p": "lasāt",
+        "3p": "lasa"
+      },
+      "past": {
+        "1s": "lasīju",
+        "2s": "lasīji",
+        "3s": "lasīja",
+        "1p": "lasījām",
+        "2p": "lasījāt",
+        "3p": "lasīja"
+      },
+      "future": {
+        "1s": "lasīšu",
+        "2s": "lasīsi",
+        "3s": "lasīs",
+        "1p": "lasīsim",
+        "2p": "lasīsiet",
+        "3p": "lasīs"
       }
     }
   }

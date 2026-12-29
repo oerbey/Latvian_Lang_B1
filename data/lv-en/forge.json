@@ -226,17 +226,9 @@
     },
     {
       "base": "nākt",
-      "correct": "aiz",
-      "translations": {
-        "en": "to come from afar"
-      },
-      "games": ["forge"]
-    },
-    {
-      "base": "nākt",
       "correct": "pie",
       "translations": {
-        "en": "to approach; be due"
+        "en": "to approach; to arrive"
       },
       "games": ["forge"]
     },
@@ -324,7 +316,7 @@
       "base": "lidot",
       "correct": "at",
       "translations": {
-        "en": "to fly back"
+        "en": "to fly here, to arrive by air"
       },
       "games": ["forge"]
     },
@@ -388,7 +380,7 @@
       "base": "nest",
       "correct": "pie",
       "translations": {
-        "en": "to bring to; serve"
+        "en": "to bring (to someone)"
       },
       "games": ["forge"]
     },

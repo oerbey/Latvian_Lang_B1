@@ -16,10 +16,7 @@ import {
   restoreRound,
   ROUND_SIZE,
 } from '../../../src/games/flash-cards/logic.js';
-import {
-  SKIPPED_PREFIX_VERBS,
-  SKIPPED_VERBS,
-} from '../../../src/games/flash-cards/skipped-words.js';
+import { SKIPPED_VERBS } from '../../../src/games/flash-cards/skipped-words.js';
 
 const read = async (path) =>
   JSON.parse(await readFile(new URL(`../../../data/${path}`, import.meta.url), 'utf8'));
@@ -31,7 +28,7 @@ const readUnits = async (folder) => {
 const evening = new Date(2026, 11, 29, 21, 30).getTime();
 const midnight = (day) => new Date(2026, 11, 29 + day).getTime();
 
-test('every deck gives complete cards and leaves out the words that are not checked', async () => {
+test('every deck gives complete cards and leaves out the rare verbs', async () => {
   const words = await read('words.json');
   const decks = {
     verbs: buildVerbCards(words),
@@ -45,7 +42,6 @@ test('every deck gives complete cards and leaves out the words that are not chec
   }
   assert.ok([...decks.verbs, ...decks.prefixes].every(({ ru }) => ru));
   assert.ok(!decks.verbs.some(({ id }) => SKIPPED_VERBS.has(id)));
-  assert.ok(!decks.prefixes.some(({ id }) => SKIPPED_PREFIX_VERBS.has(id)));
   // A word that has left the shared list no longer needs skipping.
   const known = new Set(words.map(({ lv }) => lv.toLocaleLowerCase('lv')));
   assert.deepEqual(

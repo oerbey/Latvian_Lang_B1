@@ -13,7 +13,7 @@
     {
       "id": "pv_002",
       "type": "multiple_choice_sentence_completion",
-      "prompt_lv": "Mums ___ pacelties uz jaunu biroja ēku.",
+      "prompt_lv": "Mums ___ pārcelties uz jaunu biroja ēku.",
       "choices": ["nāksies", "nonāksim", "pārnāksim", "pienāksim"],
       "answer": "nāksies",
       "explanation_en": "'Nāksies' means 'will have to'.",

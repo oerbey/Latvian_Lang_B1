@@ -38,28 +38,18 @@ export function buildRoundBrief({ round, state, strings }) {
   const meaning = round.item.translation?.en || round.item.translation?.lv || '';
 
   return {
-    eyebrow: interpolate(strings.round?.eyebrow || 'Round {round}', {
+    eyebrow: interpolate(strings.round.eyebrow, {
       round: `${state?.roundNumber || 1}`,
     }),
-    title: interpolate(strings.round?.targetTemplate || 'Build the {gram} form.', {
+    title: interpolate(strings.round.targetTemplate, {
       gram: gramLabel,
     }),
-    meta: interpolate(strings.round?.wordTemplate || 'Word: {lemma} ({meaning})', {
+    meta: interpolate(strings.round.wordTemplate, {
       lemma,
       meaning,
     }).trim(),
     gramLabel,
   };
-}
-
-export function applyStrings({ elements, strings }) {
-  const { headingEl, subtitleEl, answerLabelEl, answerInput, keypadEl, pool } = elements;
-  headingEl.textContent = strings.title;
-  subtitleEl.textContent = strings.subtitle;
-  answerLabelEl.textContent = strings.labels.answer;
-  answerInput.setAttribute('placeholder', strings.labels.answerPlaceholder);
-  keypadEl.setAttribute('aria-label', strings.labels.keypad);
-  pool.setAttribute('aria-label', strings.labels.options);
 }
 
 /** @param {'right' | 'wrong' | ''} tone Without a tone the text is a plain hint. */

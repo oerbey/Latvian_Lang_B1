@@ -21,6 +21,7 @@ import {
   makeCloze,
   normalizeItems,
 } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory-v2';
@@ -83,8 +84,9 @@ function initFormFactoryV2(root) {
   };
 
   bindControls(els, state);
+  protectRound(() => !els.screens.play.hidden && state.answered > 0);
   showStart(els, state);
-  showLoading('Loading Form Factory v2 data...');
+  showLoading(t('common.loadingExercise'));
 
   fetch(assetUrl(DATA_PATH), { cache: 'no-store' })
     .then((response) => {
@@ -111,14 +113,14 @@ function initFormFactoryV2(root) {
         },
         readLegacy: readLegacyFormFactoryV2,
         describeConflict: (local, cloud) =>
-          `Labākais rezultāts šajā pārlūkā: ${local.bestScore}. Mākonī: ${cloud.bestScore}.`,
+          t('sync.compareBest', { local: local.bestScore, cloud: cloud.bestScore }),
       });
     })
     .catch((err) => {
       console.error(err);
       document.getElementById('ffv2-sync-status').hidden = true;
       root.hidden = false;
-      showError(els, 'Neizdevās ielādēt datus. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
     })
     .finally(() => hideLoading());
 
@@ -165,7 +167,7 @@ function startRound(els, state) {
     size: ROUND_SIZE,
   });
   if (!state.deck.length) {
-    showError(els, 'Šai kopai nav derīgu uzdevumu.');
+    showError(els, t('common.noTasks'));
     return;
   }
   state.index = 0;
@@ -191,7 +193,7 @@ function renderQuestion(els, state) {
   updateHud(els, state);
   setText(els.subjectChip, item.subject);
   setText(els.verbChip, `${item.lemma}${item.translation ? ` · ${item.translation}` : ''}`);
-  setText(els.reflexChip, item.reflexive ? 'atgriezenisks' : 'neatgriezenisks');
+  setText(els.reflexChip, t(item.reflexive ? 'grammar.reflexive' : 'grammar.nonReflexive'));
 
   const cloze = makeCloze(item);
   if (cloze.before !== null) {
@@ -263,7 +265,8 @@ function submitAnswer(els, state, answer, sourceButton) {
 
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   setText(els.feedbackText, buildExplanation(item, correct));
-  els.next.textContent = state.index >= state.deck.length - 1 ? 'Rezultāti' : 'Tālāk';
+  els.next.textContent =
+    state.index >= state.deck.length - 1 ? t('common.results') : t('common.next');
   els.next.disabled = false;
   els.next.focus({ preventScroll: true });
   revealInCard(els.feedback);
@@ -292,10 +295,10 @@ function finishRound(els, state) {
 }
 
 function summaryMessage(accuracy) {
-  if (accuracy === 100) return 'Perfekti! Visas divdabju formas pareizas.';
-  if (accuracy >= 80) return 'Lieliski! Vēl nedaudz, un būs perfekti.';
-  if (accuracy >= 50) return 'Labi! Atkārto atgriezeniskās formas un mēģini vēlreiz.';
-  return 'Turpini trenēties — atceries: -dams (viņš), -dama (viņa), -damies/-damās (refleksīvie).';
+  if (accuracy === 100) return t('formFactory.perfect');
+  if (accuracy >= 80) return t('formFactory.veryGood');
+  if (accuracy >= 50) return t('formFactory.good');
+  return t('formFactory.keepGoing');
 }
 
 function updateHud(els, state) {
@@ -320,8 +323,8 @@ function showStart(els, state) {
   setText(
     els.startBest,
     bestScore || bestStreak
-      ? `Labākais rezultāts: ${bestScore} · Labākā sērija: ${bestStreak}`
-      : 'Spēlē pirmo raundu, lai sāktu krāt rezultātus.',
+      ? t('formFactory.bestLine', { score: bestScore, streak: bestStreak })
+      : t('formFactory.firstRound'),
   );
 }
 
@@ -389,5 +392,8 @@ function renderGameToText(state) {
 
 if (typeof document !== 'undefined') {
   const root = document.querySelector('[data-form-factory-v2]');
-  if (root) initFormFactoryV2(root);
+  if (root) {
+    await loadLanguage();
+    initFormFactoryV2(root);
+  }
 }

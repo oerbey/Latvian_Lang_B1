@@ -14,14 +14,14 @@
  * Key export:
  *   initMatchingGame(options) — Instantiate and wire up a matching game.
  *
- * Options include: elements, dataLoader, languages, storageKeys, texts, etc.
+ * Options include: elements, dataLoader, languages, storageKeys, pickLanguage, etc.
  */
 import { shuffleInPlace } from './utils.js';
 import { revealInCard } from './exercise-screen.js';
 import { sanitizeText } from './sanitize.js';
 import { showFatalError } from './errors.js';
 import { hideLoading, showLoading } from './loading.js';
-import { DEFAULT_TEXTS, MODE_ALL, MODE_LOCKED } from './matching-game/constants.js';
+import { MODE_ALL, MODE_LOCKED } from './matching-game/constants.js';
 import {
   chooseCard,
   clearSelections,
@@ -37,6 +37,7 @@ import {
 } from './matching-game/render.js';
 import { readState, writeState } from './matching-game/storage.js';
 import { showReward } from './reward.js';
+import { t } from './i18n.js';
 
 export function initMatchingGame(options) {
   const {
@@ -56,7 +57,8 @@ export function initMatchingGame(options) {
     onProgress,
     onReady,
     autoStart = true,
-    texts = {},
+    /** Decides which translation language is shown, given the saved one. */
+    pickLanguage = (saved) => saved,
     speakLang = 'lv-LV',
     getItemId = (item) => `${item.lv}|${item[defaultLanguage] || ''}`,
   } = options;
@@ -68,13 +70,6 @@ export function initMatchingGame(options) {
 
   const isPlainObject = (value) =>
     Boolean(value) && typeof value === 'object' && !Array.isArray(value);
-
-  const mergedTexts = {
-    ...DEFAULT_TEXTS,
-    ...texts,
-    // Preserve nested defaults when callers override only part of locked-note strings.
-    lockedNote: { ...DEFAULT_TEXTS.lockedNote, ...(texts.lockedNote || {}) },
-  };
 
   const state = {
     data: [],
@@ -152,8 +147,8 @@ export function initMatchingGame(options) {
     const { settings, lockedSet, currentBoard } = structuredClone(data);
     state.stats = structuredClone(data.stats);
     state.recentSets = structuredClone(data.recentSets);
-    state.currentLang = settings.language;
-    if (els.languageSelect) els.languageSelect.value = settings.language;
+    state.currentLang = pickLanguage(settings.language);
+    if (els.languageSelect) els.languageSelect.value = state.currentLang;
     els.countSelect.value = String(settings.boardSize);
     state.lockedConfig = {
       mode: settings.mode,
@@ -225,7 +220,7 @@ export function initMatchingGame(options) {
     if (els.btnSpeak) {
       els.btnSpeak.setAttribute('aria-pressed', String(state.speakOn));
       const label = els.btnSpeak.querySelector('.ex-toggle__state');
-      if (label) label.textContent = state.speakOn ? 'Ieslēgta' : 'Izslēgta';
+      if (label) label.textContent = t(state.speakOn ? 'common.onF' : 'common.offF');
     }
     if (els.speakToggle && typeof els.speakToggle === 'object' && 'checked' in els.speakToggle) {
       els.speakToggle.checked = state.speakOn;
@@ -283,26 +278,24 @@ export function initMatchingGame(options) {
       state.matchedIds.add(item.id);
       state.score.right += 1;
       updateScore();
-      showHelp(els, mergedTexts.correct, 'right');
+      showHelp(els, t('matching.right'), 'right');
       if (!state.roundRewarded && state.score.right === state.current.length) {
         state.roundRewarded = true;
-        showHelp(els, mergedTexts.cleared(state.score), 'right');
+        showHelp(els, t('matching.cleared', state.score), 'right');
         els.btnNext?.focus({ preventScroll: true });
         revealInCard(els.help);
-        showReward({ title: 'Viss savienots!', detail: 'Labs darbs.', tone: 'success' });
+        showReward({
+          title: t('matching.allMatched'),
+          detail: t('matching.goodWork'),
+          tone: 'success',
+        });
         onRoundComplete?.({ items: [...state.current], score: { ...state.score } });
       }
     } else {
       state.score.wrong += 1;
       updateScore();
-      const { incorrect } = mergedTexts;
-      showHelp(
-        els,
-        typeof incorrect === 'function'
-          ? incorrect(item.lv, getTranslation(state.current[attempt.tr], state.currentLang))
-          : incorrect,
-        'wrong',
-      );
+      const tr = getTranslation(state.current[attempt.tr], state.currentLang);
+      showHelp(els, t('matching.wrong', { lv: item.lv, tr }), 'wrong');
     }
     recordResult(item, attempt.ok);
     notifyProgress();
@@ -418,8 +411,8 @@ export function initMatchingGame(options) {
     const effectiveTarget = Math.max(minCustomSize, Math.min(desired, poolSize || desired));
     if (els.lockedIndicator) {
       els.lockedIndicator.textContent = state.lockedOrder.length
-        ? `Slēgtajā kopā: ${state.lockedOrder.length} vārdi`
-        : `Slēgtā kopa vēl nav izveidota (mērķis: ${effectiveTarget})`;
+        ? t('matching.inLocked', { count: state.lockedOrder.length })
+        : t('matching.noLocked', { count: effectiveTarget });
     }
     if (els.lockedProgress) {
       if (state.lockedOrder.length) {
@@ -428,8 +421,12 @@ export function initMatchingGame(options) {
           state.lockedOrder.length;
         const showing = sliceInfo?.items?.length || 0;
         els.lockedProgress.textContent = showing
-          ? `Uz dēļa ${showing} no ${state.lockedOrder.length} • Nākamais vārds: ${nextIndex + 1}`
-          : `Nākamais vārds: ${nextIndex + 1} no ${state.lockedOrder.length}`;
+          ? t('matching.lockedShowing', {
+              showing,
+              total: state.lockedOrder.length,
+              next: nextIndex + 1,
+            })
+          : t('matching.lockedNext', { next: nextIndex + 1, total: state.lockedOrder.length });
       } else {
         els.lockedProgress.textContent = '';
       }
@@ -437,9 +434,9 @@ export function initMatchingGame(options) {
     if (els.lockedFeedback) {
       let note = '';
       if (poolSize && desired > poolSize) {
-        note = mergedTexts.lockedNote.capped(poolSize);
+        note = t('matching.capped', { count: poolSize });
       } else if (state.lockedOrder.length && getRequestedBoardSize() > state.lockedOrder.length) {
-        note = mergedTexts.lockedNote.smallSet(state.lockedOrder.length);
+        note = t('matching.smallSet', { count: state.lockedOrder.length });
       }
       els.lockedFeedback.textContent = note;
     }
@@ -555,12 +552,12 @@ export function initMatchingGame(options) {
 
   function handleNewMix(options = {}) {
     if (state.lockedConfig.mode !== MODE_LOCKED && !options.force) {
-      showHelp(els, 'Vispirms izvēlies slēgto kopu.');
+      showHelp(els, t('matching.chooseLocked'));
       return;
     }
     const pool = getCurrentPool();
     if (!pool.length) {
-      showHelp(els, 'Dati nav pieejami šim komplektam.');
+      showHelp(els, t('matching.noData'));
       return;
     }
     const desired = Math.max(minCustomSize, state.lockedConfig.size || minCustomSize);
@@ -574,7 +571,7 @@ export function initMatchingGame(options) {
     persistSetState();
     updateLockedUI();
     if (!options.quiet) {
-      showHelp(els, mergedTexts.lockedReady(newSet.length));
+      showHelp(els, t('matching.lockedReady', { count: newSet.length }));
     }
     if (!options.skipRender) {
       newGame({ initial: true });
@@ -585,7 +582,7 @@ export function initMatchingGame(options) {
     if (
       typeof window !== 'undefined' &&
       window.confirm &&
-      !window.confirm('Notīrīt slēgto kopu un statistiku?')
+      !window.confirm(t('matching.confirmClear'))
     ) {
       return;
     }
@@ -599,7 +596,7 @@ export function initMatchingGame(options) {
     persistRecentSets();
     persistStats();
     updateLockedUI();
-    showHelp(els, 'Slēgtā kopa un statistika notīrīta.');
+    showHelp(els, t('matching.clearedSet'));
     if (state.lockedConfig.mode === MODE_LOCKED) {
       newGame({ initial: true });
     }
@@ -623,7 +620,7 @@ export function initMatchingGame(options) {
       if (!state.lockedOrder.length) {
         // No set to show: drop the old cards so they cannot be saved or resumed.
         clearBoard();
-        showHelp(els, mergedTexts.lockedMissing);
+        showHelp(els, t('matching.lockedMissing'));
         updateLockedUI();
         return;
       }
@@ -636,7 +633,7 @@ export function initMatchingGame(options) {
       }
       const slice = getLockedChunk(boardSize, sliceOptions);
       if (!slice.items.length) {
-        showHelp(els, 'Nav pietiekamu vārdu šim komplektam.');
+        showHelp(els, t('matching.tooFew'));
         return;
       }
       state.lastSliceStart = slice.start;
@@ -654,7 +651,7 @@ export function initMatchingGame(options) {
 
     const pool = getCurrentPool();
     if (!pool.length) {
-      showHelp(els, mergedTexts.dataUnavailable);
+      showHelp(els, t('matching.offline'));
       return;
     }
     const sample = [];
@@ -830,7 +827,7 @@ export function initMatchingGame(options) {
 
   // Bootstrap ----------------------------------------------------
   (async () => {
-    showLoading('Ielādē vārdus…');
+    showLoading(t('common.loadingExercise'));
     try {
       await loadData();
       hydrateStoredState();
@@ -841,12 +838,12 @@ export function initMatchingGame(options) {
         await newGame({ initial: true });
       }
       onReady?.({ itemCount: state.data.length, mode: state.lockedConfig.mode });
-      if (state.usingFallback && mergedTexts.fallbackUsed) {
-        showHelp(els, mergedTexts.fallbackUsed);
+      if (state.usingFallback) {
+        showHelp(els, t('matching.fallback'));
       }
     } catch (e) {
       console.error(e);
-      showHelp(els, mergedTexts.dataUnavailable);
+      showHelp(els, t('matching.offline'));
       const safeError = e instanceof Error ? e : new Error('Failed to load game data.');
       showFatalError(safeError);
     } finally {

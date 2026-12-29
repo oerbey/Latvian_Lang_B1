@@ -12,6 +12,7 @@ import { loadPersonalityWords } from '../../lib/personality-data.js';
 import { $id, mustId } from '../../lib/dom.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { t } from '../../lib/i18n.js';
 
 function renderGroupProgress(container, items) {
   if (!container) return;
@@ -22,9 +23,7 @@ function renderGroupProgress(container, items) {
     },
     { optimists: 0, pesimists: 0, neutral: 0 },
   );
-  container.textContent = `Optimisti: ${counts.optimists || 0} • Pesimisti: ${
-    counts.pesimists || 0
-  } • Neitrāli: ${counts.neutral || 0}`;
+  container.textContent = t('matching.groupCounts', counts);
 }
 
 function renderSummary(elements, { items, score }) {
@@ -35,9 +34,7 @@ function renderSummary(elements, { items, score }) {
   elements.summaryScore.textContent = `${score.right}/${items.length}`;
   elements.summaryMistakes.textContent = String(score.wrong);
   elements.summaryMessage.textContent =
-    accuracy >= 90
-      ? 'Lieliski! Tu ātri atpazini šī komplekta rakstura īpašības.'
-      : 'Labs darbs. Atkārto komplektu vēlreiz, lai nostiprinātu pārus.';
+    accuracy >= 90 ? t('matching.great') : t('matching.repeatSet');
 
   elements.review.replaceChildren();
   items.forEach((item) => {
@@ -46,7 +43,9 @@ function renderSummary(elements, { items, score }) {
     pair.textContent = `${item.lv} — ${item.en}`;
     const group = document.createElement('span');
     group.className = 'ex-label';
-    group.textContent = item.group === 'pesimists' ? 'Pesimisti' : 'Optimisti';
+    group.textContent = t(
+      item.group === 'pesimists' ? 'characterTraits.pesimists' : 'characterTraits.optimists',
+    );
     row.append(pair, group);
     elements.review.appendChild(row);
   });
@@ -126,8 +125,9 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
   function showStartScreen(options) {
     if (elements.start) {
       const board = unfinishedBoard();
-      elements.start.textContent =
-        board && (board.matchedIds.length || board.wrong) ? 'Turpināt treniņu' : 'Sākt treniņu';
+      elements.start.textContent = t(
+        board && (board.matchedIds.length || board.wrong) ? 'common.continue' : 'common.start',
+      );
     }
     showScreen('start', options);
   }
@@ -175,7 +175,7 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
         throw error;
       }
     },
-    languages: [{ id: 'en', label: 'Angļu' }],
+    languages: [{ id: 'en', label: 'English' }],
     defaultLanguage: 'en',
     onProgress: (data) => save?.(data),
     defaultConfig: {
@@ -198,8 +198,10 @@ export function initTraitsMatching({ defaultMode = MATCHING_CONSTANTS.MODE_ALL, 
         restore,
         readLegacy: account.readLegacy,
         describeConflict: (local, cloud) =>
-          `Šajā pārlūkā ${account.adapter.summarize(local).attempts} atbildes · ` +
-          `Mākonī ${account.adapter.summarize(cloud).attempts} atbildes`,
+          t('sync.compareAnswers', {
+            local: account.adapter.summarize(local).attempts,
+            cloud: account.adapter.summarize(cloud).attempts,
+          }),
       });
     },
     onRoundComplete: (payload) => {

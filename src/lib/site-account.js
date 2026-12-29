@@ -1,3 +1,4 @@
+import { loadLanguage } from './i18n.js';
 import { getCurrentUser, onAuthChange, reconcileAccount, signIn, signOut } from './email-auth.js';
 
 const fallback = {
@@ -12,6 +13,7 @@ const fallback = {
   home: 'Home',
   exercises: 'Exercises',
   menu: 'Menu',
+  language: 'Language',
   theme: 'Toggle dark mode',
   signInShort: 'Sign in',
   reauthShort: 'Sign in again',
@@ -21,7 +23,7 @@ const fallback = {
 
 /**
  * Mount one account view; its state comes only from verified authentication, never game storage.
- * `onStrings` receives the header's words now and whenever the page language changes.
+ * `onStrings` receives the header's words now, in English, and again once the texts are loaded.
  */
 export function mountSiteAccount(container, onStrings = () => {}) {
   let strings = fallback;
@@ -125,24 +127,9 @@ export function mountSiteAccount(container, onStrings = () => {}) {
   render();
   void check();
 
-  let localeGeneration = 0;
-  function loadStrings() {
-    const epoch = ++localeGeneration;
-    const language = document.documentElement.lang.split('-')[0];
-    const locale = ['lv', 'ru'].includes(language) ? language : 'en';
-    fetch(new URL(`../../i18n/${locale}.json`, import.meta.url))
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (epoch !== localeGeneration) return;
-        strings = { ...fallback, ...data?.siteAccount };
-        onStrings(strings);
-        render();
-      })
-      .catch(() => {});
-  }
-  new MutationObserver(loadStrings).observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['lang'],
+  void loadLanguage().then((loaded) => {
+    strings = { ...fallback, ...loaded.siteAccount };
+    onStrings(strings);
+    render();
   });
-  loadStrings();
 }

@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -30,16 +31,18 @@
     <link rel="stylesheet" href="src/games/duty-dispatcher/styles.css" />
   </head>
   <body class="ex-page dd-page game-theme theme-duty">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="dd-sync-status" role="status">Ielādē progresu…</p>
+      <p class="ex-sync" id="dd-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <div id="ddScreen" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Vajadzības izteiksme</p>
-            <h1 id="ddTitle" class="ex-title">Kas jādara kam?</h1>
+            <p class="ex-eyebrow" data-i18n="dutyDispatcher.eyebrow">Vajadzības izteiksme</p>
+            <h1 lang="lv" id="ddTitle" class="ex-title">Kas jādara kam?</h1>
           </div>
           <button
             class="ex-open ex-open--help"
@@ -47,40 +50,53 @@
             aria-haspopup="dialog"
             aria-controls="dd-panel"
           >
-            <span class="ex-open__label">Kā spēlēt</span>
+            <span class="ex-open__label" data-i18n="common.howToPlay">Kā spēlēt</span>
           </button>
         </header>
 
         <div class="ex-hud">
-          <p class="ex-hud__round">Uzdevums <span id="ddProgress">0/0</span></p>
-          <span class="ex-chip" id="ddScore">Punkti: 0</span>
-          <span class="ex-chip" id="ddStreak">Sērija: 0</span>
+          <p class="ex-hud__round">
+            <span data-i18n="common.task">Uzdevums</span> <span id="ddProgress">0/0</span>
+          </p>
+          <span class="ex-chip" id="ddScore" data-i18n="dutyDispatcher.score0">Punkti: 0</span>
+          <span class="ex-chip" id="ddStreak" data-i18n="dutyDispatcher.streak0">Sērija: 0</span>
           <progress
             class="ex-progress"
             id="ddProgressBar"
             value="0"
             max="1"
             aria-label="Atrisinātie uzdevumi"
+            data-i18n-attrs="aria-label:dutyDispatcher.solved"
           ></progress>
         </div>
 
         <section class="ex-card" aria-labelledby="ddTitle">
           <div class="ex-question" id="ddIntro">
-            <p class="ex-prompt" id="ddInstructions" tabindex="-1">
+            <p
+              class="ex-prompt"
+              id="ddInstructions"
+              tabindex="-1"
+              data-i18n="dutyDispatcher.instructions"
+            >
               Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).
             </p>
-            <p class="ex-meta">Vari arī vienkārši pieskarties cilvēkam.</p>
+            <p class="ex-meta" data-i18n="dutyDispatcher.orTap">
+              Vari arī vienkārši pieskarties cilvēkam.
+            </p>
           </div>
 
           <div class="ex-stack" id="ddTask" hidden>
             <div class="ex-question" id="ddQuestion">
-              <p class="ex-label" id="ddLabel">Kam tas jādara?</p>
+              <p class="ex-label" id="ddLabel" data-i18n="dutyDispatcher.question">
+                Kam tas jādara?
+              </p>
               <p class="ex-prompt" id="ddScenario" lang="lv" tabindex="-1">—</p>
             </div>
             <p class="dd-duty" id="ddDutyCard" lang="lv" draggable="true">—</p>
             <div
               class="ex-choices dd-roles"
               id="ddRoles"
+              lang="lv"
               role="group"
               aria-labelledby="ddLabel"
             ></div>
@@ -98,8 +114,16 @@
           </div>
 
           <div class="ex-actions">
-            <button class="ex-next" id="ddStart" type="button">Sākt</button>
-            <button class="ex-next ex-waits" id="ddNext" type="button" disabled>
+            <button class="ex-next" id="ddStart" type="button" data-i18n="dutyDispatcher.start">
+              Sākt
+            </button>
+            <button
+              class="ex-next ex-waits"
+              id="ddNext"
+              type="button"
+              disabled
+              data-i18n="common.nextTask"
+            >
               Nākamais uzdevums
             </button>
           </div>
@@ -109,63 +133,100 @@
 
     <dialog class="ex-panel" id="dd-panel" aria-labelledby="dd-panel-title">
       <header class="ex-panel__header">
-        <h2 id="dd-panel-title">Kā spēlēt</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt pamācību">
+        <h2 id="dd-panel-title" data-i18n="common.howToPlay">Kā spēlēt</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt pamācību"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="dd-panel-title">
         <section aria-labelledby="dd-how-heading">
-          <h3 id="dd-how-heading">Uzdevums</h3>
+          <h3 id="dd-how-heading" data-i18n="common.task">Uzdevums</h3>
           <ol class="ex-steps">
-            <li>Izlasi, kas noticis un kas jādara.</li>
-            <li>Pieskaries cilvēkam, kuram tas jādara, vai ievelc kartīti pie viņa.</li>
-            <li>Par pirmo mēģinājumu saņem 10 punktus, par katru kļūdu — par 3 mazāk.</li>
+            <li data-i18n="dutyDispatcher.step1">Izlasi, kas noticis un kas jādara.</li>
+            <li data-i18n="dutyDispatcher.step2">
+              Pieskaries cilvēkam, kuram tas jādara, vai ievelc kartīti pie viņa.
+            </li>
+            <li data-i18n="dutyDispatcher.step3">
+              Par pirmo mēģinājumu saņem 10 punktus, par katru kļūdu — par 3 mazāk.
+            </li>
           </ol>
         </section>
         <section aria-labelledby="dd-rule-heading">
-          <h3 id="dd-rule-heading">Likums</h3>
-          <p><strong>Kam?</strong> (datīvs) + <strong>jā-</strong> + tagadnes 3. persona</p>
-          <table class="ex-table" lang="lv">
+          <h3 id="dd-rule-heading" data-i18n="dutyDispatcher.rule">Likums</h3>
+          <p>
+            <strong>Kam?</strong> <span data-i18n="dutyDispatcher.dative">(datīvs) +</span>
+            <strong>jā-</strong>
+            <span data-i18n="dutyDispatcher.thirdPerson">+ tagadnes 3. persona</span>
+          </p>
+          <table class="ex-table">
             <tbody>
               <tr>
-                <th scope="row">Tagadne</th>
-                <td>Man jāmācās.</td>
+                <th scope="row" data-i18n="grammar.Present">Tagadne</th>
+                <td lang="lv">Man jāmācās.</td>
               </tr>
               <tr>
-                <th scope="row">Pagātne</th>
-                <td>Man bija jāmācās.</td>
+                <th scope="row" data-i18n="grammar.Past">Pagātne</th>
+                <td lang="lv">Man bija jāmācās.</td>
               </tr>
               <tr>
-                <th scope="row">Nākotne</th>
-                <td>Man būs jāmācās.</td>
+                <th scope="row" data-i18n="grammar.Future">Nākotne</th>
+                <td lang="lv">Man būs jāmācās.</td>
               </tr>
             </tbody>
           </table>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
-        <button class="ex-secondary" id="ddRestart" type="button" data-ex-close hidden>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          class="ex-secondary"
+          id="ddRestart"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.startOver"
+        >
           Sākt no jauna
         </button>
       </footer>
     </dialog>
 
     <dialog class="ex-sync-dialog" id="dd-sync-dialog" aria-labelledby="dd-sync-title">
-      <h2 id="dd-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="dd-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="dd-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>
 
     <dialog class="dd-sync-dialog" id="dd-sync-dialog" aria-labelledby="dd-sync-title">
-      <h2 id="dd-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="dd-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="dd-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

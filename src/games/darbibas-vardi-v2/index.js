@@ -30,6 +30,7 @@ import {
   stageForVerb,
   xpForAnswer,
 } from './logic.js';
+import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'darbibas-vardi-v2';
 const SWIPE_THRESHOLD = 60;
@@ -160,6 +161,7 @@ function initGame(root) {
         task: null,
         locked: true,
       });
+      state.language = getTranslationLanguage(state.language);
       renderSettings(els, state);
       renderStart(els, state);
       showScreen(els, state, 'start');
@@ -178,7 +180,7 @@ function initGame(root) {
     });
   };
 
-  showLoading('Ielādē darbības vārdus...');
+  showLoading(t('common.loadingExercise'));
   loadWords({ cache: 'force-cache' })
     .then(({ items }) => {
       state.verbs = normalizeVerbs(items);
@@ -188,7 +190,7 @@ function initGame(root) {
     })
     .catch((err) => {
       console.error(err);
-      showError(els, 'Neizdevās ielādēt vārdu krājumu. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
       els.start.disabled = true;
     })
     .finally(() => hideLoading());
@@ -223,12 +225,12 @@ function setSwitch(button, on) {
   if (!button) return;
   button.setAttribute('aria-pressed', String(on));
   const text = button.querySelector('.ex-toggle__state');
-  if (text) text.textContent = on ? 'Ieslēgta' : 'Izslēgta';
+  if (text) text.textContent = t(on ? 'common.onF' : 'common.offF');
 }
 
 function renderStart(els, state) {
   const summary = describeDeck(state.verbs, state.records);
-  els.start.textContent = state.checkpoint ? 'Turpināt treniņu' : 'Sākt treniņu';
+  els.start.textContent = t(state.checkpoint ? 'common.continue' : 'common.start');
   els.xp.textContent = String(state.xp);
   els.dailyStreak.textContent = String(state.dailyStreak);
   els.bestStreak.textContent = String(state.bestStreak);
@@ -241,11 +243,14 @@ function renderStart(els, state) {
   els.masteryBar.value = mastery;
 
   if (!summary.total) {
-    els.deckNote.textContent = 'Ielādē vārdu krājumu…';
+    els.deckNote.textContent = t('verbsV2.loadingDeck');
   } else if (summary.due) {
-    els.deckNote.textContent = `${summary.total} vārdi`;
+    els.deckNote.textContent = t('verbsV2.wordCount', { count: summary.total });
   } else {
-    els.deckNote.textContent = `${summary.total} vārdi · apgūti ${mastery}%`;
+    els.deckNote.textContent = t('verbsV2.wordCountMastered', {
+      count: summary.total,
+      percent: mastery,
+    });
   }
 }
 
@@ -254,7 +259,7 @@ function renderStart(els, state) {
 function startRound(els, state) {
   const round = buildRound(state.verbs, state.records, { size: ROUND_SIZE });
   if (!round.length) {
-    showError(els, 'Kavā nav neviena darbības vārda.');
+    showError(els, t('verbsV2.empty'));
     return;
   }
   state.queue = round.slice();
@@ -318,7 +323,7 @@ function nextTask(els, state) {
 function renderTask(els, state) {
   const task = state.task;
   els.next.disabled = true;
-  els.stageLabel.textContent = STAGE_LABELS[task.stage];
+  els.stageLabel.textContent = t(STAGE_LABELS[task.stage]);
   els.promptLabel.textContent = task.promptLabel;
   els.prompt.textContent = task.prompt;
   els.speak.hidden = !state.speech;
@@ -492,12 +497,12 @@ function resolveAnswer(els, state, correct) {
 
 function showFeedback(els, state, correct) {
   const message = buildExplanation(state.task, correct);
-  const title = correct ? 'Pareizi!' : 'Vēl ne gluži';
+  const title = t(correct ? 'common.correct' : 'common.notQuite');
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   els.feedbackTitle.textContent = title;
   els.feedbackText.textContent = message;
   els.feedback.hidden = false;
-  els.next.textContent = state.queue.length ? 'Tālāk' : 'Pabeigt';
+  els.next.textContent = t(state.queue.length ? 'common.next' : 'common.finish');
   els.next.disabled = false;
   els.next.focus({ preventScroll: true });
   revealInCard(els.feedback);
@@ -522,8 +527,8 @@ function finishRound(els, state) {
 
   const accuracy = calculateAccuracy(state.correct, state.answered);
   showReward({
-    title: accuracy >= 80 ? 'Lielisks raunds!' : 'Raunds pabeigts',
-    detail: `Precizitāte ${accuracy}%`,
+    title: t(accuracy >= 80 ? 'common.greatRound' : 'common.roundComplete'),
+    detail: t('common.accuracyValue', { percent: accuracy }),
     tone: accuracy >= 80 ? 'success' : 'accent',
     points: state.roundXp,
     pointsLabel: 'XP',
@@ -539,9 +544,7 @@ function renderSummary(els, state) {
   els.summaryStreak.textContent = String(state.roundBestStreak);
   els.summaryMastered.textContent = `${summary.mastered}/${summary.total}`;
   els.summaryMessage.textContent =
-    summary.due > 0
-      ? `${summary.due} vārdi jau gaida nākamo atkārtojumu.`
-      : 'Viss atkārtots. Nāc atpakaļ rīt, lai noturētu sēriju.';
+    summary.due > 0 ? t('verbsV2.dueLeft', { count: summary.due }) : t('verbsV2.allReviewed');
 
   els.review.replaceChildren();
   state.reviewed.forEach((entry) => {
@@ -552,10 +555,8 @@ function renderSummary(els, state) {
 
     const badge = document.createElement('span');
     badge.dataset.direction = entry.toBox > entry.fromBox ? 'up' : 'down';
-    badge.textContent =
-      entry.toBox > entry.fromBox
-        ? `${entry.toBox}/${MAX_BOX} līmenis ↑`
-        : `${entry.toBox}/${MAX_BOX} līmenis ↓`;
+    const level = t('common.level', { level: entry.toBox, max: MAX_BOX });
+    badge.textContent = `${level} ${entry.toBox > entry.fromBox ? '↑' : '↓'}`;
 
     item.append(word, badge);
     els.review.append(item);
@@ -663,7 +664,7 @@ function translateTask(els, state) {
 }
 
 function resetProgress(els, state, panel) {
-  if (!window.confirm('Notīrīt visu saglabāto progresu?')) return;
+  if (!window.confirm(t('common.confirmClear'))) return;
   Object.assign(state, darbibasVardiV2Progress.createDefault(), { queue: [], task: null });
   persist(state);
   renderSettings(els, state);
@@ -671,7 +672,7 @@ function resetProgress(els, state, panel) {
   // The panel is also open during a round, and that round has just been cleared.
   showScreen(els, state, 'start');
   panel.close();
-  announceLive(els.live, 'Progress notīrīts.');
+  announceLive(els.live, t('common.progressCleared'));
 }
 
 function bindSwipe(els, state) {
@@ -732,4 +733,7 @@ function handleKeydown(els, state, event) {
 }
 
 const root = document.querySelector('[data-darbibas-vardi-v2]');
-if (root) initGame(root);
+if (root) {
+  await loadLanguage();
+  initGame(root);
+}

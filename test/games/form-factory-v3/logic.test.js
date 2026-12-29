@@ -31,6 +31,9 @@ import {
 } from '../../../src/games/form-factory-v3/logic.js';
 import { HOME_CATALOGUE } from '../../../scripts/home-catalogue.js';
 import { NAV_ITEMS } from '../../../scripts/nav-config.js';
+import { setStrings } from '../../../src/lib/i18n.js';
+
+setStrings(JSON.parse(readFileSync(new URL('../../../i18n/lv.json', import.meta.url), 'utf8')));
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const html = readFileSync(resolve(__dirname, '../../../form-factory-v3.html'), 'utf8');

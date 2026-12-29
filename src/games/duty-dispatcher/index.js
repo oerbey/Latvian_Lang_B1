@@ -12,13 +12,12 @@
 import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
-import { loadRoles, loadStrings, loadTasks } from './data.js';
+import { loadRoles, loadTasks } from './data.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { dutyDispatcherProgress } from '../../lib/progress/duty-dispatcher.js';
 import { readLegacyDutyDispatcher } from './legacy-progress.js';
 import {
-  applyStrings,
   clearRoleHighlights,
   disableRoles,
   markRole,
@@ -29,14 +28,13 @@ import {
   updateProgress,
 } from './ui.js';
 import { createHandlers } from './handlers.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const ROLES_PATH = 'data/duty-dispatcher/roles.json';
 const TASKS_PATH = 'data/duty-dispatcher/tasks.json';
 const GAME_NAME = 'duty-dispatcher';
 
 const elements = {
-  title: mustId('ddTitle'),
-  instructions: mustId('ddInstructions'),
   intro: mustId('ddIntro'),
   task: mustId('ddTask'),
   question: mustId('ddQuestion'),
@@ -57,7 +55,6 @@ const elements = {
 };
 
 const state = {
-  strings: {},
   roles: [],
   tasks: [],
   order: [],
@@ -102,7 +99,7 @@ const handlers = createHandlers({
   elements,
   setFeedback: (message, tone) => setFeedback(elements, message, tone),
   setHint: (message) => setHint(elements, message),
-  updateMetrics: () => updateMetrics(elements, state.strings, state.score, state.streak),
+  updateMetrics: () => updateMetrics(elements, state.score, state.streak),
   updateProgress: showPosition,
   clearRoleHighlights: () => clearRoleHighlights(elements.rolesGrid),
   disableRoles: () => disableRoles(elements.rolesGrid),
@@ -162,11 +159,11 @@ function restore(saved) {
       state.potential = Math.max(1, 10 - 3 * state.attempts);
     }
   }
-  updateMetrics(elements, state.strings, state.score, state.streak);
+  updateMetrics(elements, state.score, state.streak);
 }
 
 async function bootstrap() {
-  showLoading('Loading game data...');
+  showLoading(t('common.loadingExercise'));
   try {
     elements.start.disabled = true;
     elements.next.disabled = true;
@@ -180,9 +177,7 @@ async function bootstrap() {
       handlers.advance();
     });
 
-    const strings = await loadStrings();
-    state.strings = applyStrings(elements, strings);
-    updateMetrics(elements, state.strings, state.score, state.streak);
+    updateMetrics(elements, state.score, state.streak);
 
     const [roles, tasks] = await Promise.all([loadRoles(ROLES_PATH), loadTasks(TASKS_PATH)]);
     state.roles = Array.isArray(roles) ? roles : [];
@@ -191,7 +186,7 @@ async function bootstrap() {
     const hasTasks = state.tasks.length > 0;
     elements.start.disabled = !hasTasks;
     if (!hasTasks) {
-      setFeedback(elements, 'Nav pieejamu uzdevumu.');
+      setFeedback(elements, t('dutyDispatcher.noTasks'));
       showScreen();
       return;
     }
@@ -203,12 +198,11 @@ async function bootstrap() {
       beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyDutyDispatcher,
-      describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
     });
   } catch (err) {
     console.error('Failed to initialize Duty Dispatcher', err);
     showScreen();
-    setFeedback(elements, 'Neizdevās ielādēt datus.');
+    setFeedback(elements, t('common.loadError'));
     const safeError = err instanceof Error ? err : new Error('Failed to load Duty Dispatcher.');
     showFatalError(safeError);
   } finally {
@@ -216,4 +210,5 @@ async function bootstrap() {
   }
 }
 
+await loadLanguage();
 bootstrap();

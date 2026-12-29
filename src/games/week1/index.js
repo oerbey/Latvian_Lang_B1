@@ -17,8 +17,7 @@ import {
 } from '../../lib/matching-game/render.js';
 import { week1Progress } from '../../lib/progress/week1.js';
 import { showReward } from '../../lib/reward.js';
-import { applyTranslations, formatString } from '../passive-lab/i18n.js';
-import { loadCopy, loadVocabulary } from './data.js';
+import { loadVocabulary } from './data.js';
 import {
   ALL_PREFIXES,
   CHALLENGE_LIVES,
@@ -29,6 +28,7 @@ import {
   mismatchHint,
   resultsToCsv,
 } from './logic.js';
+import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 installGlobalErrorHandlers();
 
@@ -73,10 +73,10 @@ const forge = {
 
 const panel = createExercisePanel('week1-panel');
 
-let copy = null;
-let currentLang = 'lv';
-/** The Latvian page also pairs words with English. */
-let targetLang = 'en';
+const strings = await loadLanguage();
+
+/** The language that words are paired with. */
+let targetLang = getTranslationLanguage();
 let data = null;
 let board = null;
 let task = null;
@@ -119,7 +119,7 @@ function startMatch() {
   };
   renderRound({ elements: match, items, currentLang: targetLang });
   match.trList.lang = targetLang;
-  showHelp(match, items.length ? '' : copy.match.empty);
+  showHelp(match, items.length ? '' : t('week1.match.empty'));
   renderMatchScore();
 }
 
@@ -138,11 +138,15 @@ function chooseMatchCard(card) {
   if (attempt.ok) {
     score.right += 1;
     board.details.push({ type: 'pair', lv: word.lv, [targetLang]: word[targetLang], ok: true });
-    showHelp(match, copy.match.correct, 'right');
+    showHelp(match, t('week1.match.correct'), 'right');
   } else {
     score.wrong += 1;
     if (board.lives !== null) board.lives -= 1;
-    showHelp(match, mismatchHint(word, current[attempt.tr], data.notes, copy.hints), 'wrong');
+    showHelp(
+      match,
+      mismatchHint(word, current[attempt.tr], data.notes, strings.week1.hints),
+      'wrong',
+    );
   }
   renderMatchScore();
 
@@ -169,19 +173,19 @@ function finishMatch(cleared) {
     details,
   });
   if (cleared) {
-    const text = formatString(copy.match.cleared, {
+    const text = t('week1.match.cleared', {
       total: current.length,
       wrong: score.wrong,
       seconds: Math.round(time),
     });
     showHelp(match, text, 'right');
     showReward({
-      title: copy.match.clearedTitle,
-      detail: copy.match.clearedDetail,
+      title: t('week1.match.clearedTitle'),
+      detail: t('week1.match.clearedDetail'),
       tone: 'success',
     });
   } else {
-    const text = formatString(copy.match.lost, { done: score.right, total: current.length });
+    const text = t('week1.match.lost', { done: score.right, total: current.length });
     showHelp(match, text, 'wrong');
     match.screen.querySelectorAll('.word-card').forEach((card) => {
       card.setAttribute('aria-disabled', 'true');
@@ -200,7 +204,7 @@ function startForge() {
   const next = tasks[taskIndex % tasks.length];
   task = next ? { ...next, answered: false, start: performance.now() } : null;
   forge.feedback.dataset.tone = '';
-  forge.feedbackTitle.textContent = task ? '' : copy.forge.empty;
+  forge.feedbackTitle.textContent = task ? '' : t('week1.forge.empty');
   forge.answer.textContent = '';
   forge.note.textContent = '';
   forge.gap.className = 'ex-gap';
@@ -219,7 +223,7 @@ function startForge() {
       return button;
     }),
   );
-  forge.round.textContent = formatString(copy.forge.task, {
+  forge.round.textContent = t('week1.forge.task', {
     number: task ? (taskIndex % tasks.length) + 1 : 0,
     total: tasks.length,
   });
@@ -232,7 +236,7 @@ function startForge() {
 
 function renderForgeScore() {
   const answers = results.filter(({ mode }) => mode === MODES.FORGE);
-  forge.score.textContent = formatString(copy.forge.score, {
+  forge.score.textContent = t('week1.forge.score', {
     correct: answers.filter(({ correct }) => correct).length,
     attempts: answers.length,
   });
@@ -260,8 +264,8 @@ function choosePrefix(prefix) {
   forge.gap.textContent = task.correct;
   forge.gap.classList.add('is-correct');
   forge.feedback.dataset.tone = ok ? 'right' : 'wrong';
-  forge.feedbackTitle.textContent = ok ? copy.forge.correct : copy.forge.wrong;
-  forge.answer.textContent = formatString(copy.forge.answer, { verb, clue: task.clue });
+  forge.feedbackTitle.textContent = t(ok ? 'week1.forge.correct' : 'week1.forge.wrong');
+  forge.answer.textContent = t('week1.forge.answer', { verb, clue: task.clue });
   forge.note.textContent = data.notes[`prefix:${task.correct}`] || '';
   forge.skip.disabled = true;
   forge.next.disabled = false;
@@ -327,7 +331,7 @@ function syncControls() {
   for (const [id, value] of Object.entries(checked)) {
     /** @type {HTMLInputElement} */ (mustId(id)).checked = value;
   }
-  els.language.value = currentLang;
+  els.language.value = targetLang;
 }
 
 function renderPrefixes() {
@@ -341,28 +345,23 @@ function renderPrefixes() {
 }
 
 async function useLanguage(lang) {
-  const loaded = await loadCopy(lang);
-  const target = loaded.lang === 'ru' ? 'ru' : 'en';
-  data = await loadVocabulary(target);
-  copy = loaded.copy;
-  currentLang = loaded.lang;
-  targetLang = target;
-  applyTranslations(copy, currentLang);
+  data = await loadVocabulary(lang);
+  targetLang = lang;
   renderPrefixes();
 }
 
-async function changeLanguage() {
+async function changeTranslationLanguage() {
   const token = ++restoreToken;
   try {
     await useLanguage(els.language.value);
     if (token !== restoreToken) return;
     taskIndex = 0;
     startRound();
-    progress.language = currentLang;
+    progress.language = targetLang;
     save();
   } catch (err) {
     console.error('Failed to change the language', err);
-    els.language.value = currentLang;
+    els.language.value = targetLang;
   }
 }
 
@@ -376,15 +375,15 @@ function restore(saved) {
   restoring = restoring
     .then(async () => {
       if (token !== restoreToken) return;
-      const lang = saved.language ?? 'lv';
-      if (lang !== currentLang) await useLanguage(lang);
+      const lang = getTranslationLanguage(saved.language);
+      if (lang !== targetLang) await useLanguage(lang);
       if (token !== restoreToken) return;
       syncControls();
       startRound();
     })
     .catch((err) => {
       console.error('Failed to restore progress', err);
-      showFatalError(new Error(copy.loadError));
+      showFatalError(new Error(t('week1.loadError')));
     });
 }
 
@@ -427,7 +426,7 @@ function setupEventListeners() {
   onChoice('btn-challenge', () => setDifficulty('challenge'));
   onChoice('deck-auto', () => setDeckSize('auto'));
   onChoice('deck-full', () => setDeckSize('full'));
-  onChoice('language-select', changeLanguage);
+  onChoice('language-select', changeTranslationLanguage);
 
   [match.lvList, match.trList].forEach((list) => {
     list.addEventListener('keydown', (event) => moveBetweenCards(event, match));
@@ -461,11 +460,11 @@ function setupEventListeners() {
 
 async function init() {
   try {
-    await useLanguage(currentLang);
+    await useLanguage(targetLang);
   } catch (err) {
     console.error('Failed to load the exercise', err);
     mustId('week1-sync-status').hidden = true;
-    showFatalError(new Error(copy?.loadError || 'Neizdevās ielādēt datus.'));
+    showFatalError(new Error(t('week1.loadError')));
     return;
   }
   setupEventListeners();
@@ -477,8 +476,10 @@ async function init() {
     beforeCheck: panel.close,
     restore,
     describeConflict: (local, cloud) =>
-      `Šajā pārlūkā ${week1Progress.summarize(local).correct} pareizas atbildes · ` +
-      `Mākonī ${week1Progress.summarize(cloud).correct}`,
+      t('sync.compareCorrect', {
+        local: week1Progress.summarize(local).correct,
+        cloud: week1Progress.summarize(cloud).correct,
+      }),
   });
 }
 

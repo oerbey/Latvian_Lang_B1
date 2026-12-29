@@ -1,15 +1,17 @@
 import { test, expect } from '@playwright/test';
 import { closePanel, inPanel, openPanel, pressStart } from './exercise-screen.js';
 import { readFile } from 'node:fs/promises';
+import { FAMILIES } from '../scripts/home-catalogue.js';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
+import { darbibasVardsProgress } from '../src/lib/progress/darbibas-vards.js';
 
 test('homepage lists every exercise and filters them by skill', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#hero-title')).toBeVisible();
-  const cards = page.locator('#gamesGrid .dp-game-card');
-  await expect(cards).toHaveCount(EXERCISES.length);
+  const links = page.locator('#gamesGrid a');
+  await expect(links).toHaveCount(EXERCISES.length);
   for (const { title, href } of EXERCISES)
-    await expect(cards.and(page.locator(`[href="${href}"]`))).toContainText(title);
+    await expect(links.and(page.locator(`[href="${href}"]`))).toContainText(title);
 
   // Lazy pictures load when reached; a wrong path would leave one without a size.
   for (const thumb of await page.locator('#gamesGrid img').all()) {
@@ -17,11 +19,57 @@ test('homepage lists every exercise and filters them by skill', async ({ page })
     await expect.poll(() => thumb.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   }
 
-  await page.getByRole('button', { name: 'Passive voice' }).click();
-  await expect(cards.filter({ visible: true })).toHaveCount(2);
-  await expect(page.locator('.dp-sr-live')).toHaveText('Passive voice: 2 exercises');
-  await page.getByRole('button', { name: 'All', exact: true }).click();
-  await expect(cards.filter({ visible: true })).toHaveCount(EXERCISES.length);
+  await page.getByRole('button', { name: 'Ciešamā kārta' }).click();
+  await expect(links.filter({ visible: true })).toHaveCount(2);
+  await expect(page.locator('.dp-sr-live')).toHaveText('Ciešamā kārta, vingrinājumi: 2');
+  await page.getByRole('button', { name: 'Visi', exact: true }).click();
+  await expect(links.filter({ visible: true })).toHaveCount(EXERCISES.length);
+});
+
+test('versions of one exercise share a card on the homepage', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#gamesGrid .dp-game-card');
+  const grouped = FAMILIES.reduce((sum, { ids }) => sum + ids.length - 1, 0);
+  await expect(cards).toHaveCount(EXERCISES.length - grouped);
+  for (const { title, ids } of FAMILIES) {
+    const card = cards.filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(card.getByRole('link')).toHaveCount(ids.length);
+  }
+  await page.getByRole('link', { name: 'Form Factory v2' }).click();
+  await expect(page).toHaveURL(/form-factory-v2\.html$/);
+});
+
+test('homepage suggests hard words from an earlier day and leaves today alone', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('#gamesGrid a').first()).toBeVisible();
+  await expect(page.locator('#review')).toBeHidden();
+  const save = (days) => {
+    const data = darbibasVardsProgress.createDefault();
+    data.stats['būt|to be'] = {
+      correct: 1,
+      incorrect: 2,
+      lastSeen: Date.now() - days * 86400000,
+    };
+    return page.evaluate(
+      (record) => localStorage.setItem('llb1:progress:v1:darbibas-vards:guest', record),
+      JSON.stringify({ data, revision: null, pending: false }),
+    );
+  };
+
+  await save(2);
+  await page.reload();
+  const review = page.locator('#reviewList a');
+  await expect(review).toHaveAttribute('href', 'darbibas-vards.html');
+  await expect(review).toContainText('Grūtie vārdi, ko trenēt vēlreiz: 1');
+  // The same exercise is not offered twice.
+  await expect(page.locator('#continue')).toBeHidden();
+
+  await save(0);
+  await page.reload();
+  await expect(page.locator('#continueList a')).toHaveAttribute('href', 'darbibas-vards.html');
+  await expect(page.locator('#review')).toBeHidden();
 });
 
 test('homepage offers a first exercise, then the ones played last', async ({ page }) => {
@@ -35,7 +83,7 @@ test('homepage offers a first exercise, then the ones played last', async ({ pag
   const recent = page.locator('#continueList .dp-game-card');
   await expect(recent).toHaveCount(1);
   await expect(recent).toHaveAttribute('href', 'conjugation-sprint.html');
-  await expect(recent).toContainText('Last played today');
+  await expect(recent).toContainText('Pēdējoreiz spēlēts: šodien');
   await expect(page.locator('#hero-start')).toBeHidden();
 });
 
@@ -63,7 +111,7 @@ test('the phone header stays on one row and its menu opens and closes', async ({
 test('conjugation sprint supports timed and untimed play modes', async ({ page }) => {
   await page.goto('/conjugation-sprint.html');
   const question = page.locator('#qtext');
-  await expect(question).not.toHaveText('Loading…');
+  await expect(question).not.toHaveText('Ielādē…');
 
   const choices = page.locator('#choices button');
   await expect(choices).toHaveCount(4);
@@ -77,13 +125,13 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   await expect(startTimed).toBeHidden();
 
   await inPanel(page, () => page.selectOption('#paceMode', 'timed'));
-  await expect(timer).toContainText('Ready');
+  await expect(timer).toContainText('Gatavs');
   await expect(startTimed).toBeVisible();
   await expect(startTimed).toBeEnabled();
 
   const timedQuestion = await question.innerText();
   expect(timedQuestion).toBeTruthy();
-  await expect(timer).toContainText('Ready');
+  await expect(timer).toContainText('Gatavs');
 
   await startTimed.click();
   const timerBefore = await timer.innerText();
@@ -91,7 +139,7 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   const timerAfter = await timer.innerText();
   expect(timerBefore).not.toEqual(timerAfter);
 
-  await expect(page.locator('#feedback')).toContainText('Time ran out', { timeout: 10000 });
+  await expect(page.locator('#feedback')).toContainText('Laiks beidzās', { timeout: 10000 });
   await expect(question).toHaveText(timedQuestion);
   await page.locator('#next').click();
   await expect(question).not.toHaveText(timedQuestion);
@@ -121,17 +169,15 @@ test('endings builder opens its focused trainer and accepts an ending', async ({
   await expect(page.locator('[data-eb-start]')).toBeEnabled();
 
   await openPanel(page);
-  await expect(page.locator('.eb-howto').first()).toBeVisible();
-  await expect(page.locator('#eb-panel')).toContainText('Latviski');
-  await expect(page.locator('#eb-panel')).toContainText('English');
+  await expect(page.locator('#eb-panel')).toContainText('Kā spēlēt');
   await closePanel(page);
 
   await page.locator('[data-eb-start]').click();
   await expect(page.locator('[data-eb-screen="play"]')).toBeVisible();
-  await expect(page.locator('[data-eb-round]')).toContainText(/Raunds|Round/);
+  await expect(page.locator('[data-eb-round]')).toContainText('Raunds');
   await expect(page.locator('#ebBoard .eb-slot')).toBeVisible();
   await expect(page.locator('#ebOptions .eb-ending').first()).toBeVisible();
-  await expect(page.getByRole('button', { name: /Izlaist|Skip/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Izlaist' })).toBeVisible();
 
   const actionBarBox = await page.locator('.eb-actions').boundingBox();
   const viewport = page.viewportSize();
@@ -513,7 +559,7 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   await expect(page.locator('#sspv-promptTitle')).toBeFocused();
 });
 
-test('sentence surgery settings persist language and support review and reset', async ({
+test('sentence surgery settings keep the site language and support review and reset', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -540,17 +586,12 @@ test('sentence surgery settings persist language and support review and reset', 
 
   await page.locator('#sspv-settingsOpen').click();
   await expect(page.locator('#sspv-settingsDialog')).toBeVisible();
-  await page.locator('#sspv-language').selectOption('ru');
   await page.locator('#sspv-mode').selectOption('sequential');
   await page.locator('#sspv-applySettings').click();
   await expect
     .poll(async () => JSON.parse(await page.evaluate(() => window.render_game_to_text())))
-    .toMatchObject({ language: 'ru', order: 'sequential', reviewMode: false });
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  const storedLanguage = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('llb1:app-state')).language,
-  );
-  expect(storedLanguage).toBe('ru');
+    .toMatchObject({ language: 'en', order: 'sequential', reviewMode: false });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   await page.locator('#sspv-settingsOpen').click();
   await expect(page.locator('#sspv-reviewCompleted')).toBeEnabled();

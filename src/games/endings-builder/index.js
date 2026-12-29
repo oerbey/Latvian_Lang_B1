@@ -7,7 +7,7 @@
  * Practice strength, the strict setting and the current prompt follow the account.
  *
  * Architecture:
- *   data.js      — Load items and i18n strings from JSON.
+ *   data.js      — Load items from JSON.
  *   rounds.js    — Build shuffled round queue from items.
  *   ui.js        — Render prompts, keypad, and feedback.
  *   handlers.js  — Process submit/skip/next actions.
@@ -20,26 +20,21 @@ import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
-import { loadItems, loadStrings } from './data.js';
+import { loadItems } from './data.js';
 import { endingsBuilderProgress } from '../../lib/progress/endings-builder.js';
 import { readLegacyEndingsBuilder } from './legacy-progress.js';
 import { buildOptions, buildRounds } from './rounds.js';
-import {
-  applyStrings,
-  insertChar,
-  renderRound,
-  renderExplanation,
-  setFeedback,
-  setupKeypad,
-} from './ui.js';
+import { insertChar, renderRound, renderExplanation, setFeedback, setupKeypad } from './ui.js';
 import { createHandlers } from './handlers.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const LETTERS = ['ā', 'ē', 'ī', 'ū', 'č', 'ģ', 'ķ', 'ļ', 'ņ', 'š', 'ž'];
+
+const { endingsBuilder: strings } = await loadLanguage();
 
 let items = [];
 let root = null;
 let shell = null;
-let strings = {};
 let progress = endingsBuilderProgress.createDefault();
 let saveSnapshot = null;
 let rounds = [];
@@ -77,7 +72,7 @@ function updateStartOverview() {
   if (strongEl) strongEl.textContent = `${strong}`;
   if (totalEl) totalEl.textContent = `${rounds.length}`;
   const start = root.querySelector('[data-eb-start]');
-  if (start) start.textContent = progress.checkpoint ? 'Turpināt treniņu' : 'Sākt treniņu';
+  if (start) start.textContent = t(progress.checkpoint ? 'common.continue' : 'common.start');
 }
 
 function installAutomationHooks(elements) {
@@ -116,7 +111,7 @@ const mustQuery = (selector) => {
 };
 
 async function init() {
-  showLoading('Loading game data...');
+  showLoading(t('common.loadingExercise'));
   try {
     items = await loadItems();
     root = document.querySelector('.eb-wrapper');
@@ -141,9 +136,6 @@ async function init() {
     };
 
     elements.startButton.disabled = true;
-
-    strings = await loadStrings();
-    applyStrings({ elements, strings });
 
     rounds = buildRounds(items);
 
@@ -230,7 +222,7 @@ async function init() {
       restore,
       readLegacy: readLegacyEndingsBuilder,
       describeConflict: (local, cloud) =>
-        `Atbildes šajā pārlūkā: ${local.attempts ?? 0}. Mākonī: ${cloud.attempts ?? 0}.`,
+        t('sync.compareAnswers', { local: local.attempts ?? 0, cloud: cloud.attempts ?? 0 }),
     });
   } catch (err) {
     console.error('Failed to initialize Endings Builder', err);

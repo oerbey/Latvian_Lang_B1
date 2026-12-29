@@ -8,6 +8,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -34,21 +35,23 @@
     <link rel="stylesheet" href="src/games/darbibas-vardi-v2/styles.css" />
   </head>
   <body class="ex-page dp-page game-theme dv2-page">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="dv2-sync-status" role="status">Pārbauda pierakstīšanos…</p>
+      <p class="ex-sync" id="dv2-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
       <div data-darbibas-vardi-v2 hidden>
         <p id="dv2-live" class="visually-hidden" role="status" aria-live="polite"></p>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Adaptīvais treniņš</p>
-            <h1 id="dv2-title" class="ex-title">Darbības Vārdi V2</h1>
+            <p class="ex-eyebrow" data-i18n="common.adaptive">Adaptīvais treniņš</p>
+            <h1 lang="lv" id="dv2-title" class="ex-title">Darbības Vārdi V2</h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="dv2-panel">
-            <span class="ex-open__label">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
           </button>
         </header>
 
@@ -56,9 +59,14 @@
 
         <section data-screen="start" aria-labelledby="dv2-title">
           <div class="ex-hud">
-            <p id="dv2-deck-note" class="ex-hud__round">Ielādē krājumu…</p>
+            <p id="dv2-deck-note" class="ex-hud__round" data-i18n="verbsV2.loadingDeck">
+              Ielādē krājumu…
+            </p>
             <span class="ex-chip"
-              ><span>Atkārtot tagad: <strong id="dv2-due-count">0</strong></span></span
+              ><span
+                ><span data-i18n="common.reviewNow">Atkārtot tagad:</span>
+                <strong id="dv2-due-count">0</strong></span
+              ></span
             >
             <progress
               id="dv2-mastery-bar"
@@ -66,36 +74,78 @@
               value="0"
               max="100"
               aria-label="Apgūto vārdu daļa"
+              data-i18n-attrs="aria-label:verbsV2.masteredShare"
             ></progress>
           </div>
 
           <div class="ex-card">
             <div class="ex-question">
-              <h2 id="dv2-start-title" class="ex-prompt" tabindex="-1">Tavs nākamais raunds</h2>
-              <p class="ex-meta">
+              <h2
+                id="dv2-start-title"
+                class="ex-prompt"
+                tabindex="-1"
+                data-i18n="verbsV2.nextRound"
+              >
+                Tavs nākamais raunds
+              </h2>
+              <p class="ex-meta" data-i18n="verbsV2.intro">
                 Kļūdas atgriežas tajā pašā raundā, bet zināmie vārdi — pēc vairākām dienām.
               </p>
             </div>
             <ol class="ex-steps">
-              <li><strong>Nozīme</strong> Sasaisti darbības vārdu ar tulkojumu abos virzienos.</li>
-              <li><strong>Forma</strong> Izvēlies pareizo personu un laiku.</li>
-              <li><strong>Būve</strong> Saliec formu no saknes un galotnes.</li>
+              <li>
+                <strong data-i18n="verbsV2.stageMeaning">Nozīme</strong>
+                <span data-i18n="verbsV2.meaningInfo"
+                  >Sasaisti darbības vārdu ar tulkojumu abos virzienos.</span
+                >
+              </li>
+              <li>
+                <strong data-i18n="verbsV2.stageForm">Forma</strong>
+                <span data-i18n="verbsV2.formInfo">Izvēlies pareizo personu un laiku.</span>
+              </li>
+              <li>
+                <strong data-i18n="verbsV2.stageBuild">Būve</strong>
+                <span data-i18n="verbsV2.buildInfo">Saliec formu no saknes un galotnes.</span>
+              </li>
             </ol>
             <div class="ex-actions">
-              <button id="dv2-start" class="ex-next ex-waits" type="button">Sākt treniņu</button>
+              <button
+                id="dv2-start"
+                class="ex-next ex-waits"
+                type="button"
+                data-i18n="common.start"
+              >
+                Sākt treniņu
+              </button>
             </div>
           </div>
         </section>
 
-        <section data-screen="play" aria-label="Uzdevums" hidden>
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
           <div class="ex-hud">
-            <p class="ex-hud__round">Atbildēts <span id="dv2-progress-text">0/0</span></p>
-            <span id="dv2-stage-label" class="ex-chip ex-chip--plain">Nozīme</span>
+            <p class="ex-hud__round">
+              <span data-i18n="common.answered">Atbildēts</span>
+              <span id="dv2-progress-text">0/0</span>
+            </p>
+            <span
+              id="dv2-stage-label"
+              class="ex-chip ex-chip--plain"
+              data-i18n="verbsV2.stageMeaning"
+              >Nozīme</span
+            >
             <span class="ex-chip"
               ><span>XP: <strong id="dv2-round-xp">0</strong></span></span
             >
             <span class="ex-chip"
-              ><span>Sērija: <strong id="dv2-streak">0</strong></span></span
+              ><span
+                ><span data-i18n="common.streak">Sērija:</span>
+                <strong id="dv2-streak">0</strong></span
+              ></span
             >
             <progress
               id="dv2-progress"
@@ -103,12 +153,15 @@
               value="0"
               max="1"
               aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
             ></progress>
           </div>
 
           <article id="dv2-card" class="ex-card dv2-card">
             <div class="ex-question">
-              <p id="dv2-prompt-label" class="ex-label">Ko nozīmē šis darbības vārds?</p>
+              <p id="dv2-prompt-label" class="ex-label" data-i18n="verbsV2.askMeaning">
+                Ko nozīmē šis darbības vārds?
+              </p>
               <div class="dv2-word">
                 <p id="dv2-prompt" class="ex-prompt">—</p>
                 <button
@@ -117,6 +170,7 @@
                   type="button"
                   aria-label="Noklausīties izrunu"
                   hidden
+                  data-i18n-attrs="aria-label:verbsV2.listen"
                 ></button>
               </div>
               <div id="dv2-context" class="ex-tags" hidden>
@@ -130,75 +184,110 @@
               class="ex-choices"
               role="group"
               aria-label="Atbilžu varianti"
+              data-i18n-attrs="aria-label:common.answers"
             ></div>
 
             <div id="dv2-builder" class="ex-stack" hidden>
               <p class="dv2-preview" lang="lv" aria-live="polite">
-                <span id="dv2-build-stem" class="ex-gap" data-empty="true">sakne</span>
-                <span id="dv2-build-ending" class="ex-gap" data-empty="true">galotne</span>
+                <span id="dv2-build-stem" class="ex-gap" data-empty="true" data-i18n="verbsV2.stem"
+                  >sakne</span
+                >
+                <span
+                  id="dv2-build-ending"
+                  class="ex-gap"
+                  data-empty="true"
+                  data-i18n="verbsV2.ending"
+                  >galotne</span
+                >
               </p>
               <div
                 id="dv2-stem-options"
                 class="ex-choices"
                 role="group"
                 aria-label="Saknes varianti"
+                data-i18n-attrs="aria-label:verbsV2.stems"
               ></div>
               <div
                 id="dv2-ending-options"
                 class="ex-choices"
                 role="group"
                 aria-label="Galotnes varianti"
+                data-i18n-attrs="aria-label:verbsV2.endings"
               ></div>
             </div>
 
             <div id="dv2-feedback" class="ex-feedback" hidden>
-              <strong id="dv2-feedback-title" class="ex-feedback__title">Pareizi!</strong>
+              <strong id="dv2-feedback-title" class="ex-feedback__title" data-i18n="common.correct"
+                >Pareizi!</strong
+              >
               <span id="dv2-feedback-text"></span>
             </div>
 
             <div class="ex-actions">
-              <button id="dv2-check" class="ex-next ex-waits" type="button" disabled hidden>
+              <button
+                id="dv2-check"
+                class="ex-next ex-waits"
+                type="button"
+                disabled
+                hidden
+                data-i18n="common.check"
+              >
                 Pārbaudīt
               </button>
-              <button id="dv2-next" class="ex-next" type="button" disabled>Tālāk</button>
+              <button id="dv2-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
             </div>
           </article>
         </section>
 
         <section class="ex-card" data-screen="summary" aria-labelledby="dv2-summary-title" hidden>
           <div class="ex-question">
-            <h2 id="dv2-summary-title" class="ex-prompt" tabindex="-1">Raunds pabeigts</h2>
+            <h2
+              id="dv2-summary-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="common.roundComplete"
+            >
+              Raunds pabeigts
+            </h2>
             <p id="dv2-summary-message" class="ex-meta">—</p>
           </div>
           <dl class="ex-stats">
             <div>
-              <dt>Precizitāte</dt>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
               <dd id="dv2-summary-accuracy">0%</dd>
             </div>
             <div>
-              <dt>Rezultāts</dt>
+              <dt data-i18n="common.result">Rezultāts</dt>
               <dd id="dv2-summary-score">0/0</dd>
             </div>
             <div>
-              <dt>Nopelnīts</dt>
+              <dt data-i18n="verbsV2.earned">Nopelnīts</dt>
               <dd id="dv2-summary-xp">0 XP</dd>
             </div>
             <div>
-              <dt>Labākā sērija</dt>
+              <dt data-i18n="common.bestStreak">Labākā sērija</dt>
               <dd id="dv2-summary-streak">0</dd>
             </div>
             <div>
-              <dt>Apgūti kopā</dt>
+              <dt data-i18n="verbsV2.masteredTotal">Apgūti kopā</dt>
               <dd id="dv2-summary-mastered">0</dd>
             </div>
           </dl>
           <section class="ex-stack" aria-labelledby="dv2-review-heading">
-            <h3 id="dv2-review-heading" class="ex-label">Šī raunda vārdi</h3>
+            <h3 id="dv2-review-heading" class="ex-label" data-i18n="verbsV2.roundWords">
+              Šī raunda vārdi
+            </h3>
             <ul id="dv2-review" class="ex-list ex-review"></ul>
           </section>
           <div class="ex-actions">
-            <button id="dv2-home" class="ex-secondary" type="button">Uz sākumu</button>
-            <button id="dv2-replay" class="ex-next" type="button">Vēl viens raunds</button>
+            <button id="dv2-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="dv2-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
           </div>
         </section>
       </div>
@@ -206,16 +295,28 @@
 
     <dialog class="ex-panel" id="dv2-panel" aria-labelledby="dv2-panel-title">
       <header class="ex-panel__header">
-        <h2 id="dv2-panel-title">Iestatījumi</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+        <h2 id="dv2-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
-        <section aria-labelledby="dv2-language-label">
-          <h3 id="dv2-language-label">Tulkojuma valoda</h3>
+        <section aria-labelledby="dv2-language-label" data-translation-choice>
+          <h3 id="dv2-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
           <div class="ex-segment" role="group" aria-labelledby="dv2-language-label">
-            <button id="dv2-lang-en" type="button" data-language="en" aria-pressed="true">
+            <button
+              id="dv2-lang-en"
+              type="button"
+              data-language="en"
+              aria-pressed="true"
+              data-i18n="common.english"
+            >
               English
             </button>
             <button id="dv2-lang-ru" type="button" data-language="ru" aria-pressed="false">
@@ -224,7 +325,7 @@
           </div>
         </section>
         <section aria-labelledby="dv2-senses-heading">
-          <h3 id="dv2-senses-heading">Skaņa un vibrācija</h3>
+          <h3 id="dv2-senses-heading" data-i18n="verbsV2.senses">Skaņa un vibrācija</h3>
           <button
             id="dv2-speech-toggle"
             class="ex-toggle"
@@ -232,8 +333,8 @@
             aria-pressed="false"
             aria-labelledby="dv2-speech-label"
           >
-            <span id="dv2-speech-label">Izruna</span>
-            <span class="ex-toggle__state">Izslēgta</span>
+            <span id="dv2-speech-label" data-i18n="verbsV2.speech">Izruna</span>
+            <span class="ex-toggle__state" data-i18n="common.offF">Izslēgta</span>
           </button>
           <button
             id="dv2-haptics-toggle"
@@ -242,61 +343,89 @@
             aria-pressed="true"
             aria-labelledby="dv2-haptics-label"
           >
-            <span id="dv2-haptics-label">Vibrācija</span>
-            <span class="ex-toggle__state">Ieslēgta</span>
+            <span id="dv2-haptics-label" data-i18n="verbsV2.haptics">Vibrācija</span>
+            <span class="ex-toggle__state" data-i18n="common.onF">Ieslēgta</span>
           </button>
         </section>
         <section aria-labelledby="dv2-stats-heading">
-          <h3 id="dv2-stats-heading">Tavs progress</h3>
+          <h3 id="dv2-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
           <dl class="ex-stats">
             <div>
               <dt>XP</dt>
               <dd id="dv2-xp">0</dd>
             </div>
             <div>
-              <dt>Dienu sērija</dt>
+              <dt data-i18n="verbsV2.dayStreak">Dienu sērija</dt>
               <dd id="dv2-daily-streak">0</dd>
             </div>
             <div>
-              <dt>Labākā sērija</dt>
+              <dt data-i18n="common.bestStreak">Labākā sērija</dt>
               <dd id="dv2-best-streak">0</dd>
             </div>
             <div>
-              <dt>Mācās</dt>
+              <dt data-i18n="common.learning">Mācās</dt>
               <dd id="dv2-learning-count">0</dd>
             </div>
             <div>
-              <dt>Apgūti</dt>
+              <dt data-i18n="verbsV2.mastered">Apgūti</dt>
               <dd id="dv2-mastered-count">0</dd>
             </div>
             <div>
-              <dt>Vēl nesākti</dt>
+              <dt data-i18n="verbsV2.notStarted">Vēl nesākti</dt>
               <dd id="dv2-fresh-count">0</dd>
             </div>
           </dl>
-          <button id="dv2-reset" class="ex-secondary" type="button">Notīrīt progresu</button>
+          <button
+            id="dv2-reset"
+            class="ex-secondary"
+            type="button"
+            data-i18n="common.clearProgress"
+          >
+            Notīrīt progresu
+          </button>
         </section>
         <section aria-labelledby="dv2-keys-heading">
-          <h3 id="dv2-keys-heading">Ātrā vadība</h3>
-          <p>Taustiņi 1–4 izvēlas atbildi, Enter turpina.</p>
-          <p>Telefonā velc kartīti pa kreisi, lai turpinātu, vai pa labi, lai noklausītos.</p>
+          <h3 id="dv2-keys-heading" data-i18n="verbsV2.keys">Ātrā vadība</h3>
+          <p data-i18n="verbsV2.keysText">Taustiņi 1–4 izvēlas atbildi, Enter turpina.</p>
+          <p data-i18n="verbsV2.swipeText">
+            Telefonā velc kartīti pa kreisi, lai turpinātu, vai pa labi, lai noklausītos.
+          </p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
-        <button id="dv2-quit" class="ex-secondary" type="button" data-ex-close hidden>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="dv2-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
           Beigt raundu
         </button>
       </footer>
     </dialog>
 
     <dialog class="ex-sync-dialog" id="dv2-sync-dialog" aria-labelledby="dv2-sync-title">
-      <h2 id="dv2-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="dv2-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="dv2-sync-comparison"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
         Šīs ierīces progress
       </button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
         Mākoņa progress
       </button>
     </dialog>

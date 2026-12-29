@@ -22,6 +22,7 @@ import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/maini-vai-mainies/items.json';
 const GAME_ID = 'maini-vai-mainies';
@@ -59,7 +60,6 @@ const state = {
   attempts: 0,
   readyForNext: false,
   started: false,
-  strings: {},
 };
 
 function normalizeAnswer(value) {
@@ -110,20 +110,14 @@ function setHint(message = '') {
   }
 }
 
-function formatScore(value) {
-  return `${state.strings.scoreLabel ?? 'Score'}: ${value}`;
-}
-
-function formatStreak(value) {
-  return `${state.strings.streakLabel ?? 'Streak'}: ${value}`;
-}
-
 function updateMetrics() {
   if (selectors.score) {
-    selectors.score.textContent = formatScore(state.progress.xp);
+    selectors.score.textContent = t('mainiVaiMainies.scoreValue', { count: state.progress.xp });
   }
   if (selectors.streak) {
-    selectors.streak.textContent = formatStreak(state.progress.streak);
+    selectors.streak.textContent = t('mainiVaiMainies.streakValue', {
+      count: state.progress.streak,
+    });
   }
   const total = state.order.length;
   selectors.round.textContent = `${Math.min(state.index + 1, total)} / ${total}`;
@@ -188,8 +182,8 @@ function awardScore() {
     progress.xp += 10;
     bonus = 10;
     showReward({
-      title: `Streak ${progress.streak}`,
-      detail: 'Bonus unlocked',
+      title: t('common.bonusStreak', { count: progress.streak }),
+      detail: t('common.bonus'),
       points: bonus,
       pointsLabel: 'xp',
       tone: 'success',
@@ -208,7 +202,7 @@ function handleCorrect(button) {
   state.readyForNext = true;
   const { earned, bonus } = awardScore();
   const bonusText = bonus ? ` (+${bonus})` : '';
-  setFeedback(`${state.strings.correct ?? 'Correct!'} +${earned}${bonusText}`, 'right');
+  setFeedback(`${t('common.correct')} +${earned}${bonusText}`, 'right');
   setHint(item.explain ?? '');
   setAvatar('happy');
   if (selectors.next) {
@@ -228,9 +222,8 @@ function handleWrong(button) {
   updateMetrics();
   highlightSelection(button, false);
   setAvatar('thinking');
-  setFeedback(state.strings.wrong ?? 'Try again!', 'wrong');
-  const hintLabel = state.strings.hintLabel ?? 'Hint';
-  setHint(item.hint ? `${hintLabel}: ${item.hint}` : '');
+  setFeedback(t('common.tryAgain'), 'wrong');
+  setHint(item.hint ? `${t('mainiVaiMainies.hint')}: ${item.hint}` : '');
   window.requestAnimationFrame(() => {
     button?.focus({ preventScroll: true });
     revealInCard(selectors.feedbackBox);
@@ -250,15 +243,15 @@ function advance() {
 function handleComplete() {
   setButtonsDisabled(true);
   setAvatar('happy');
-  setFeedback(state.strings.complete ?? 'Level complete!');
+  setFeedback(t('mainiVaiMainies.complete'));
   setHint('');
   state.started = false;
   selectors.next.disabled = false;
-  selectors.next.textContent = state.strings.restart ?? 'Play again';
+  selectors.next.textContent = t('common.playAgain');
   dispatchAnalytics('complete', {});
   showReward({
-    title: state.strings.complete ?? 'Level complete!',
-    detail: formatScore(state.progress.xp),
+    title: t('mainiVaiMainies.complete'),
+    detail: t('mainiVaiMainies.scoreValue', { count: state.progress.xp }),
     icon: '★',
     tone: 'accent',
   });
@@ -286,7 +279,7 @@ function startSession(order = shuffle(state.items)) {
   state.index = -1;
   state.started = true;
   state.readyForNext = false;
-  selectors.next.textContent = state.strings.next ?? 'Next';
+  selectors.next.textContent = t('mainiVaiMainies.next');
   dispatchAnalytics('start', {});
   advance();
 }
@@ -301,24 +294,6 @@ function restore(saved) {
   updateMetrics();
 }
 
-function applyStrings(strings) {
-  state.strings = {
-    ...strings,
-    scoreLabel: strings?.score ?? 'Score',
-    streakLabel: strings?.streak ?? 'Streak',
-    hintLabel: strings?.hint ?? 'Hint',
-    correct: strings?.correct ?? 'Correct!',
-    wrong: strings?.wrong ?? 'Try again!',
-    complete: strings?.level_complete ?? 'Level complete!',
-  };
-
-  if (selectors.title && strings?.title) selectors.title.textContent = strings.title;
-  if (selectors.instructions && strings?.instructions)
-    selectors.instructions.textContent = strings.instructions;
-  if (selectors.next && strings?.next) selectors.next.textContent = strings.next;
-  updateMetrics();
-}
-
 async function fetchJSON(path) {
   const url = assetUrl(path);
   const res = await fetch(url, { cache: 'no-store' });
@@ -326,23 +301,8 @@ async function fetchJSON(path) {
   return res.json();
 }
 
-async function loadStrings() {
-  const htmlLang = document.documentElement?.lang?.split('-')?.[0]?.toLowerCase() || 'lv';
-  const fallbackOrder = htmlLang === 'lv' ? ['lv', 'en'] : [htmlLang, 'lv', 'en'];
-  for (const code of fallbackOrder) {
-    try {
-      const payload = await fetchJSON(`i18n/${code}.json`);
-      if (payload?.mainiVaiMainies) return payload.mainiVaiMainies;
-      throw new Error(`Missing mainiVaiMainies strings for ${code}`);
-    } catch (err) {
-      console.warn(`Missing strings for ${code}`, err);
-    }
-  }
-  return {};
-}
-
 async function bootstrap() {
-  showLoading('Loading game data...');
+  showLoading(t('common.loadingExercise'));
   try {
     setButtonsDisabled(true);
 
@@ -354,9 +314,6 @@ async function bootstrap() {
         else if (state.readyForNext) advance();
       });
     }
-
-    const strings = await loadStrings();
-    applyStrings(strings);
 
     const items = await fetchJSON(DATA_PATH);
     if (!Array.isArray(items)) {
@@ -371,13 +328,12 @@ async function bootstrap() {
       beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyMainiVaiMainies,
-      describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
     });
   } catch (err) {
     console.error(err);
     document.getElementById('mvm-sync-status').hidden = true;
     document.querySelector('.mvm-app').hidden = false;
-    setFeedback('Neizdevās ielādēt datus.');
+    setFeedback(t('common.loadError'));
     const safeError = err instanceof Error ? err : new Error('Failed to load game data.');
     showFatalError(safeError);
   } finally {
@@ -385,6 +341,7 @@ async function bootstrap() {
   }
 }
 
+await loadLanguage();
 bootstrap().catch((err) => {
   console.error('Failed to init game', err);
   const safeError = err instanceof Error ? err : new Error('Failed to load game data.');

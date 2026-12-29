@@ -13,6 +13,7 @@
  */
 import { installGlobalErrorHandlers } from '../src/lib/errors.js';
 import { upgradeIcons } from '../src/lib/icon.js';
+import { loadLanguage, t } from '../src/lib/i18n.js';
 
 // --- Step 1–2: Global error handling & icon upgrade ---
 installGlobalErrorHandlers();
@@ -54,7 +55,7 @@ function ensureOfflineBanner() {
   banner.className = 'llb1-offline';
   banner.setAttribute('role', 'status');
   banner.setAttribute('aria-live', 'polite');
-  banner.textContent = 'Offline mode';
+  void loadLanguage().then(() => (banner.textContent = t('common.offline')));
   (document.body || document.documentElement).appendChild(banner);
   return banner;
 }
@@ -160,7 +161,8 @@ window.addEventListener('offline', updateOfflineBanner);
 
 // --- Step 7: Service Worker registration ---
 // Register the service worker after the window has fully loaded
-function showUpdatePrompt(registration) {
+async function showUpdatePrompt(registration) {
+  await loadLanguage();
   if (!registration?.waiting) return;
   if (document.getElementById('llb1-sw-update')) return;
 
@@ -169,11 +171,11 @@ function showUpdatePrompt(registration) {
   banner.className = 'llb1-sw-update';
 
   const text = document.createElement('span');
-  text.textContent = 'Update available — Reload';
+  text.textContent = t('common.updateReady');
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = 'Reload';
+  button.textContent = t('common.reload');
   button.addEventListener('click', () => {
     registration.waiting?.postMessage({ type: 'SKIP_WAITING' });
   });
@@ -185,8 +187,14 @@ function showUpdatePrompt(registration) {
 window.addEventListener('load', () => {
   if (!('serviceWorker' in navigator)) return;
 
+  let firstWorker = !navigator.serviceWorker.controller;
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
+    // On a first visit the page is already current, and a reload could interrupt a round.
+    if (firstWorker) {
+      firstWorker = false;
+      return;
+    }
     if (refreshing) return;
     refreshing = true;
     window.location.reload();

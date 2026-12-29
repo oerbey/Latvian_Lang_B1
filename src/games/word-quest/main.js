@@ -22,6 +22,7 @@ import { createProgressSync } from '../../lib/progress-sync.js';
 import { wordQuestProgress } from '../../lib/progress/word-quest.js';
 import { WORD_QUEST_NODE_COUNTS } from '../../lib/progress/word-quest-worlds.js';
 import { readLegacyWordQuestProgress } from './legacy-progress.js';
+import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
 const XP_PER_LEVEL = 120;
 const BASE_XP = 10;
@@ -62,7 +63,7 @@ function describeProgress(value) {
     (total, world) => total + (Array.isArray(world?.completed) ? world.completed.length : 0),
     0,
   );
-  return `Level ${value.level}, ${value.xp} XP, ${completed} completed nodes`;
+  return t('wordQuest.describe', { level: value.level, xp: value.xp, completed });
 }
 
 function resetGameplay() {
@@ -70,6 +71,26 @@ function resetGameplay() {
   currentWorld = null;
   battleState = null;
   showScreen('wq-title-screen');
+}
+
+/** What the title screen says about saving; most texts are the ones every exercise uses. */
+function describeSync({ userId }, status, previousStatus) {
+  if (status === 'local' && userId === null && authUnverified)
+    return t(authStatus === 'reauth' ? 'sync.guestReauth' : 'sync.guestFallback');
+  if (status === 'local' && authStatus === 'unavailable') return t('wordQuest.signInUnavailable');
+  if (status === 'reauth' || (status === 'local' && authStatus === 'reauth'))
+    return t('wordQuest.signInAgain');
+  if (status === 'local') return t('wordQuest.signInHint');
+  if (status === 'ready') return t('wordQuest.newAccount');
+  if (status === 'saved') {
+    if (previousStatus === 'conflict') return t('wordQuest.restored');
+    return t(
+      ['syncing', 'pending'].includes(previousStatus)
+        ? 'wordQuest.savedCloud'
+        : 'wordQuest.syncReady',
+    );
+  }
+  return t(`sync.${status}`);
 }
 
 function renderProgress(view) {
@@ -100,43 +121,13 @@ function renderProgress(view) {
     view.status === 'offline' && ['reauth', 'unavailable'].includes(authStatus)
       ? authStatus
       : view.status;
-  const messages = {
-    local:
-      authStatus === 'unavailable'
-        ? 'Cloud sign-in is unavailable. You can keep playing locally.'
-        : authStatus === 'reauth'
-          ? 'Sign in again to sync. Your local progress is safe.'
-          : 'Sign in to sync progress across devices.',
-    checking: 'Loading cloud progress…',
-    ready: 'New account. Play to start your cloud progress.',
-    pending: 'Changes waiting to sync…',
-    syncing: 'Saving to cloud…',
-    saved:
-      previous?.status === 'conflict'
-        ? 'Cloud progress restored.'
-        : previous?.status === 'syncing' || previous?.status === 'pending'
-          ? 'Saved to cloud.'
-          : 'Cloud sync ready.',
-    conflict: 'Choose which progress to keep.',
-    offline: 'Offline. Local progress is safe.',
-    retrying: 'Cloud unavailable. Retrying…',
-    reauth: 'Sign in again to sync. Your local progress is safe.',
-    unavailable: 'Cloud progress is unavailable. Refresh to retry.',
-    'storage-error': 'Progress could not be saved or loaded on this device.',
-    'local-conflict': 'Progress changed in another tab. Refresh to load it.',
-    unsaved: 'Progress is not being saved because browser storage is unavailable.',
-  };
-  $id('wq-auth-label').textContent = view.userId ? 'Signed in' : 'Playing locally';
-  $id('wq-sync-status').textContent =
-    authUnverified && view.userId === null && view.status === 'local'
-      ? authStatus === 'reauth'
-        ? 'Sign in again to sync. Until then, progress is saved only as a guest in this browser.'
-        : 'Sign-in could not be checked. Progress is saved only as a guest in this browser, not to your account.'
-      : messages[status];
+  $id('wq-sync-status').textContent = describeSync(view, status, previous?.status);
+  $id('wq-auth-label').textContent = t(
+    view.userId ? 'wordQuest.signedIn' : 'wordQuest.playingLocally',
+  );
   recovery ??= createRecoveryControls($id('wq-sync-status'), {
     retry: () => void sync.retry(),
     startOver: () => void sync.startOver(),
-    translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
   });
   const unreadable = view.data === null && view.status === 'storage-error';
   if (unreadable) recovery.show();
@@ -152,7 +143,7 @@ async function initializeCloudSync() {
   void sync.setOnline(false);
   setGameReady(false);
   recovery?.hide();
-  $id('wq-sync-status').textContent = 'Checking sign-in…';
+  $id('wq-sync-status').textContent = t('sync.authChecking');
   const auth = await getCurrentUser();
   if (epoch !== authGeneration) return;
   authStatus = auth.status;
@@ -192,13 +183,15 @@ async function loadJSON(path) {
 // ═══════════════════════════════════════════
 //  WORLD DEFINITIONS
 // ═══════════════════════════════════════════
+/** Verbs and prefixes have translations in both languages; the other worlds only in English. */
+const wordLanguage = getTranslationLanguage();
+
+/** `text` starts the translation keys of the name, description and tags. */
 const WORLDS = [
   {
     id: 'verbs',
+    text: 'verbs',
     emoji: '⚔️',
-    name: 'Verb Battleground',
-    desc: 'Match Latvian verbs with their English translations in rapid battles.',
-    tags: ['Verbs', 'B Level Core'],
     accent: '#5eead4',
     glow: 'rgba(94, 234, 212, 0.3)',
     dataPath: 'data/words.json',
@@ -207,22 +200,18 @@ const WORLDS = [
   },
   {
     id: 'prefixes',
+    text: 'prefix',
     emoji: '🔮',
-    name: 'Prefix Forge',
-    desc: 'Choose the correct prefix to forge the right verb meaning.',
-    tags: ['Prefixes', 'Word Building'],
     accent: '#a78bfa',
     glow: 'rgba(167, 139, 250, 0.3)',
-    dataPath: 'data/lv-en/forge.json',
+    dataPath: `data/lv-${wordLanguage}/forge.json`,
     nodeCount: WORD_QUEST_NODE_COUNTS.prefixes,
     buildChallenges: buildPrefixChallenges,
   },
   {
     id: 'prefixed-coming',
+    text: 'coming',
     emoji: '🧭',
-    name: 'Coming Verb Quest',
-    desc: 'Match pienākt, nonākt, nākt, sanākt, pārnākt, atnākt, and pienākties by logic.',
-    tags: ['Nākt verbs', 'Meaning match'],
     accent: '#7dcbb5',
     glow: 'rgba(125, 203, 181, 0.3)',
     dataPath: 'data/latvian_prefixed_verb_exercise.spec.json',
@@ -231,10 +220,8 @@ const WORLDS = [
   },
   {
     id: 'reflexive',
+    text: 'mirror',
     emoji: '🪞',
-    name: 'Mirror Chamber',
-    desc: 'Decide: reflexive or non-reflexive? The mirror knows!',
-    tags: ['Reflexive', '-ies'],
     accent: '#f472b6',
     glow: 'rgba(244, 114, 182, 0.3)',
     dataPath: 'data/maini-vai-mainies/items.json',
@@ -243,10 +230,8 @@ const WORLDS = [
   },
   {
     id: 'personality',
+    text: 'trait',
     emoji: '🎭',
-    name: 'Trait Temple',
-    desc: 'Sort character traits — optimist or pessimist? Match the meaning!',
-    tags: ['Personality', 'Vocab'],
     accent: '#fbbf24',
     glow: 'rgba(251, 191, 36, 0.3)',
     dataPath: 'data/personality/words.json',
@@ -255,10 +240,8 @@ const WORLDS = [
   },
   {
     id: 'passive',
+    text: 'passive',
     emoji: '🧪',
-    name: 'Passive Lab',
-    desc: 'Transform active sentences into the passive voice.',
-    tags: ['Passive Voice', 'Grammar'],
     accent: '#38bdf8',
     glow: 'rgba(56, 189, 248, 0.3)',
     dataPath: 'data/passive-lab/items.json',
@@ -270,6 +253,8 @@ const WORLDS = [
 // ═══════════════════════════════════════════
 //  UTILITY
 // ═══════════════════════════════════════════
+const worldName = ({ text }) => t(`wordQuest.${text}Name`);
+
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -322,22 +307,23 @@ function focusHeading(id) {
 
 /** Verb challenges: "What does X mean?" with 4 MC options */
 function buildVerbChallenges(data, count) {
-  const verbs = Array.isArray(data) ? data.filter((w) => w.en && w.lv) : [];
+  const verbs = Array.isArray(data) ? data.filter((w) => w[wordLanguage] && w.lv) : [];
   if (verbs.length < 4) return [];
+  const firstMeaning = (verb) => verb[wordLanguage].split(',')[0].trim();
   const selected = pick(verbs, count);
   return selected.map((verb) => {
     const wrongPool = verbs.filter((v) => v.lv !== verb.lv);
-    const wrongs = pick(wrongPool, 3).map((w) => w.en.split(',')[0].trim());
-    const correctAnswer = verb.en.split(',')[0].trim();
+    const wrongs = pick(wrongPool, 3).map(firstMeaning);
+    const correctAnswer = firstMeaning(verb);
     const options = shuffle([correctAnswer, ...wrongs]);
     return {
       type: 'verb',
       word: verb.lv,
-      prompt: `What does <strong>${verb.lv}</strong> mean?`,
-      hint: verb.conj ? `Present 1s: ${verb.conj.present?.['1s'] || '—'}` : '',
+      prompt: t('wordQuest.askMeaning', { word: `<strong lang="lv">${verb.lv}</strong>` }),
+      hint: verb.conj ? t('wordQuest.presentHint', { form: verb.conj.present?.['1s'] || '—' }) : '',
       options,
       correct: correctAnswer,
-      explain: verb.en,
+      explain: verb[wordLanguage],
     };
   });
 }
@@ -357,12 +343,12 @@ function buildPrefixChallenges(data, count) {
     return {
       type: 'prefix',
       word: entry.base,
-      prompt: `Add the prefix to <strong>${entry.base}</strong>:<br/><span
-        class="wq-prompt-hint">${entry.translations.en}</span>`,
+      prompt: `${t('wordQuest.addPrefix', { word: `<strong lang="lv">${entry.base}</strong>` })}<br/><span
+        class="wq-prompt-hint">${entry.translations[wordLanguage]}</span>`,
       hint: `__ + ${entry.base}`,
       options,
       correct: entry.correct,
-      explain: `${entry.correct}${entry.base} = ${entry.translations.en}`,
+      explain: `${entry.correct}${entry.base} = ${entry.translations[wordLanguage]}`,
     };
   });
 }
@@ -380,8 +366,8 @@ function buildPrefixedComingChallenges(data, count) {
     return {
       type: 'meaning',
       word: entry.lemma,
-      prompt: `Match the Latvian verb:<br/><strong>${entry.lemma}</strong>`,
-      hint: entry.example_lv ? `Example: ${entry.example_lv}` : '',
+      prompt: `${t('wordQuest.matchVerb')}<br/><strong lang="lv">${entry.lemma}</strong>`,
+      hint: entry.example_lv ? t('wordQuest.example', { example: entry.example_lv }) : '',
       options,
       correct: entry.meaning_en,
       explain: entry.example_lv
@@ -405,7 +391,7 @@ function buildReflexiveChallenges(data, count) {
       hint: item.hint || '',
       options,
       correct: item.answer,
-      explain: item.explain || `Answer: ${item.answer}`,
+      explain: item.explain || t('wordQuest.answer', { answer: item.answer }),
     };
   });
 }
@@ -421,16 +407,18 @@ function buildPersonalityChallenges(data, count) {
     const wrongs = pick(wrongPool, 3).map((w) => w.en);
     const options = shuffle([word.en, ...wrongs]);
     const traitEmoji = word.group === 'optimists' ? '😊' : '😔';
-    const traitLabel = word.group === 'optimists' ? 'optimist trait' : 'pessimist trait';
+    const traitLabel = t(
+      word.group === 'optimists' ? 'wordQuest.optimistTrait' : 'wordQuest.pesimistTrait',
+    );
     return {
       type: 'personality',
       word: word.lv,
-      prompt: `What does <strong>${word.lv}</strong> mean?<br/><span
+      prompt: `${t('wordQuest.askMeaning', { word: `<strong lang="lv">${word.lv}</strong>` })}<br/><span
         class="wq-prompt-hint">${traitEmoji} ${traitLabel}</span>`,
       hint: word.notes || '',
       options,
       correct: word.en,
-      explain: `${word.lv} (${word.group}) = ${word.en}`,
+      explain: `${word.lv} (${traitLabel}) = ${word.en}`,
     };
   });
 }
@@ -449,15 +437,15 @@ function buildPassiveChallenges(data, count) {
       items.filter((i) => i.id !== item.id),
       2,
     ).map((i) => i.expected[tense]);
-    const wrongTense = tenses.find((t) => t !== tense);
+    const wrongTense = tenses.find((other) => other !== tense);
     const wrongFromSame = item.expected[wrongTense];
     const wrongs = shuffle([...wrongFromOther, wrongFromSame]).slice(0, 3);
     const options = shuffle([correctForm, ...wrongs]);
     return {
       type: 'passive',
       word: item.verb,
-      prompt: `Active: <strong>${item.active}</strong><br/><span
-        class="wq-prompt-hint">Form the <em>${tense}</em> passive:</span>`,
+      prompt: `${t('wordQuest.active')} <strong lang="lv">${item.active}</strong><br/><span
+        class="wq-prompt-hint">${t('wordQuest.formPassive')} <em>${t(`grammar.${tense}`)}</em></span>`,
       hint: item.hint || '',
       options,
       correct: correctForm,
@@ -479,7 +467,7 @@ function renderTitleScreen() {
     $id('wq-title-xp').textContent = state.xp;
     $id('wq-title-streak').textContent = state.bestStreak;
     // Only the label changes: replacing the button's content during a tap would lose the tap.
-    $id('wq-play-label').textContent = 'Continue Quest';
+    $id('wq-play-label').textContent = t('wordQuest.continueQuest');
   }
 }
 
@@ -503,21 +491,23 @@ function renderWorldMap() {
     card.style.animationDelay = `${idx * 80}ms`;
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', `Enter ${world.name}`);
+    card.setAttribute('aria-label', t('wordQuest.enterWorld', { name: worldName(world) }));
 
     const completionText =
       completedCount === world.nodeCount
-        ? '✓ Completed'
+        ? t('wordQuest.completed')
         : completedCount > 0
-          ? 'Continue'
-          : 'Enter';
+          ? t('wordQuest.continue')
+          : t('wordQuest.enter');
 
     card.innerHTML = `
       <div class="wq-world-emoji">${world.emoji}</div>
-      <h2 class="wq-world-name">${world.name}</h2>
-      <p class="wq-world-desc">${world.desc}</p>
+      <h2 class="wq-world-name">${worldName(world)}</h2>
+      <p class="wq-world-desc">${t(`wordQuest.${world.text}Desc`)}</p>
       <div class="wq-world-meta">
-        ${world.tags.map((t) => `<span class="wq-world-tag">${t}</span>`).join('')}
+        ${['Tag1', 'Tag2']
+          .map((tag) => `<span class="wq-world-tag">${t(`wordQuest.${world.text}${tag}`)}</span>`)
+          .join('')}
       </div>
       <div class="wq-world-card-bar-wrap">
         <div class="wq-world-card-bar" style="width:${progress}%"></div>
@@ -549,7 +539,7 @@ function renderWorldNodes(world) {
 
   const ws = state.worlds[world.id] || { completed: [], current: 0 };
 
-  $id('wq-world-title').textContent = `${world.emoji} ${world.name}`;
+  $id('wq-world-title').textContent = `${world.emoji} ${worldName(world)}`;
   const completedCount = ws.completed?.length || 0;
   $id('wq-world-progress-text').textContent = `${completedCount} / ${world.nodeCount}`;
   $id('wq-world-progress-bar').style.width =
@@ -584,13 +574,13 @@ function renderWorldNodes(world) {
     node.setAttribute('role', 'button');
     node.setAttribute('tabindex', isLocked ? '-1' : '0');
     if (isLocked) node.setAttribute('aria-disabled', 'true');
-    const ariaText = isCompleted ? ' (completed)' : isCurrent ? ' (current)' : ' (locked)';
-    node.setAttribute('aria-label', `Node ${i + 1}${ariaText}`);
+    const label = isCompleted ? 'nodeCompleted' : isCurrent ? 'nodeCurrent' : 'nodeLocked';
+    node.setAttribute('aria-label', t(`wordQuest.${label}`, { number: i + 1 }));
 
     const orbText = isCompleted ? '✓' : i + 1;
     node.innerHTML = `
       <div class="wq-node-orb">${orbText}</div>
-      <div class="wq-node-label">Stage ${i + 1}</div>
+      <div class="wq-node-label">${t('wordQuest.stage', { number: i + 1 })}</div>
     `;
 
     if (!isLocked) {
@@ -609,18 +599,29 @@ function renderWorldNodes(world) {
 }
 
 // ─── Battle ───
+const TYPE_LABELS = {
+  verb: 'wordQuest.typeVerb',
+  prefix: 'wordQuest.typePrefix',
+  meaning: 'wordQuest.typeComing',
+  reflexive: 'wordQuest.typeReflexive',
+  personality: 'wordQuest.typeTrait',
+  passive: 'wordQuest.typePassive',
+};
+/** Challenges answered with a translation; the others ask for a Latvian form. */
+const ANSWER_LANGUAGES = { verb: wordLanguage, meaning: 'en', personality: 'en' };
+
 let battleState = null;
 
 async function startBattle(world, nodeIndex) {
   const epoch = ++gameplayGeneration;
   battleState = null;
-  $id('wq-battle-world').textContent = world.name;
-  $id('wq-battle-title').textContent = `Stage ${nodeIndex + 1}`;
+  $id('wq-battle-world').textContent = worldName(world);
+  $id('wq-battle-title').textContent = t('wordQuest.stage', { number: nodeIndex + 1 });
   $id('wq-enemy-label').textContent = '';
   $id('wq-battle-choices').replaceChildren();
   setFeedback('');
   $id('wq-btn-next-battle').disabled = true;
-  $id('wq-battle-prompt').textContent = 'Loading…';
+  $id('wq-battle-prompt').textContent = t('common.loading');
   showScreen('wq-battle-screen');
   focusHeading('wq-battle-prompt');
 
@@ -631,7 +632,7 @@ async function startBattle(world, nodeIndex) {
   } catch (err) {
     if (epoch !== gameplayGeneration) return;
     console.error('Data load error:', err);
-    showBattleProblem('Failed to load challenge data. Please try again.');
+    showBattleProblem(t('wordQuest.loadFailed'));
     return;
   }
 
@@ -639,7 +640,7 @@ async function startBattle(world, nodeIndex) {
     return;
   const challenges = world.buildChallenges(data, CHALLENGES_PER_NODE);
   if (!challenges || challenges.length === 0) {
-    showBattleProblem('No challenges available for this stage.');
+    showBattleProblem(t('wordQuest.noChallenges'));
     return;
   }
 
@@ -662,7 +663,7 @@ async function startBattle(world, nodeIndex) {
 /** Without challenges the only way on is back to the world. */
 function showBattleProblem(message) {
   $id('wq-battle-prompt').textContent = message;
-  $id('wq-btn-next-battle').textContent = 'Back to world';
+  $id('wq-btn-next-battle').textContent = t('wordQuest.toWorld');
   $id('wq-btn-next-battle').disabled = false;
 }
 
@@ -697,16 +698,18 @@ function renderBattleChallenge() {
   battleState.isAnswered = false;
 
   updateBattleScore();
-  $id('wq-battle-round').textContent = `Challenge ${currentIndex + 1} / ${challenges.length}`;
+  $id('wq-battle-round').textContent = t('wordQuest.challengeOf', {
+    current: currentIndex + 1,
+    total: challenges.length,
+  });
   $id('wq-battle-progress').max = challenges.length;
   $id('wq-battle-progress').value = currentIndex;
-  $id('wq-enemy-label').textContent =
-    `${ch.type.charAt(0).toUpperCase()}${ch.type.slice(1)} challenge`;
+  $id('wq-enemy-label').textContent = t(TYPE_LABELS[ch.type]);
   $id('wq-battle-prompt').innerHTML = ch.prompt;
 
   const choicesEl = $id('wq-battle-choices');
   // Screen readers need the language of the answers: some worlds ask for Latvian forms.
-  choicesEl.lang = ['prefix', 'reflexive', 'passive'].includes(ch.type) ? 'lv' : 'en';
+  choicesEl.lang = ANSWER_LANGUAGES[ch.type] ?? 'lv';
   choicesEl.replaceChildren(
     ...ch.options.map((opt, index) => {
       const btn = document.createElement('button');
@@ -720,7 +723,7 @@ function renderBattleChallenge() {
   );
 
   setFeedback('');
-  $id('wq-btn-next-battle').textContent = 'Next challenge';
+  $id('wq-btn-next-battle').textContent = t('wordQuest.nextChallenge');
   $id('wq-btn-next-battle').disabled = true;
   focusHeading('wq-battle-prompt');
 }
@@ -758,7 +761,11 @@ function handleAnswer(chosen, btnEl) {
 
   updateBattleScore();
   $id('wq-battle-progress').value = battleState.currentIndex + 1;
-  setFeedback(isCorrect ? 'Correct!' : 'Wrong!', ch.explain, isCorrect ? 'right' : 'wrong');
+  setFeedback(
+    t(isCorrect ? 'common.correct' : 'wordQuest.wrong'),
+    ch.explain,
+    isCorrect ? 'right' : 'wrong',
+  );
 
   saveState();
 
@@ -766,7 +773,7 @@ function handleAnswer(chosen, btnEl) {
   const next = $id('wq-btn-next-battle');
   const over =
     battleState.lives <= 0 || battleState.currentIndex + 1 >= battleState.challenges.length;
-  next.textContent = over ? 'See the result' : 'Next challenge';
+  next.textContent = t(over ? 'wordQuest.seeResult' : 'wordQuest.nextChallenge');
   next.disabled = false;
   next.focus({ preventScroll: true });
   revealInCard($id('wq-battle-feedback'));
@@ -805,33 +812,33 @@ function showResult(victory) {
     addXP(battleState.xpEarned);
 
     $id('wq-result-icon').textContent = '🏆';
-    $id('wq-result-title').textContent = 'Victory!';
-    $id('wq-result-sub').textContent = 'You defeated this challenge and earned XP!';
+    $id('wq-result-title').textContent = t('wordQuest.victory');
+    $id('wq-result-sub').textContent = t('wordQuest.victoryText');
 
     // Confetti
     spawnConfetti();
   } else {
     $id('wq-result-icon').textContent = '💀';
-    $id('wq-result-title').textContent = 'Defeated…';
-    $id('wq-result-sub').textContent = 'The words were too strong this time. Try again!';
+    $id('wq-result-title').textContent = t('wordQuest.defeat');
+    $id('wq-result-sub').textContent = t('wordQuest.defeatText');
   }
 
   $id('wq-result-stats').innerHTML = `
     <div class="wq-result-stat">
       <span class="wq-result-stat-val">${battleState.correctCount}</span>
-      <span class="wq-result-stat-label">Correct</span>
+      <span class="wq-result-stat-label">${t('wordQuest.statCorrect')}</span>
     </div>
     <div class="wq-result-stat">
       <span class="wq-result-stat-val">${battleState.wrongCount}</span>
-      <span class="wq-result-stat-label">Wrong</span>
+      <span class="wq-result-stat-label">${t('wordQuest.statWrong')}</span>
     </div>
     <div class="wq-result-stat">
       <span class="wq-result-stat-val">+${battleState.xpEarned}</span>
-      <span class="wq-result-stat-label">XP earned</span>
+      <span class="wq-result-stat-label">${t('wordQuest.statXp')}</span>
     </div>
     <div class="wq-result-stat">
       <span class="wq-result-stat-val">${state.level}</span>
-      <span class="wq-result-stat-label">Level</span>
+      <span class="wq-result-stat-label">${t('wordQuest.level')}</span>
     </div>
   `;
 
@@ -864,7 +871,7 @@ function spawnConfetti() {
 
 // ─── Player Bar ───
 function updatePlayerBar() {
-  $id('wq-player-level').textContent = `Lv. ${state.level}`;
+  $id('wq-player-level').textContent = t('wordQuest.lv', { level: state.level });
   const xpLabel = `${state.xp} / ${state.level * XP_PER_LEVEL} XP`;
   $id('wq-player-xp').textContent = xpLabel;
   $id('wq-xp-bar').style.width = `${xpProgress()}%`;
@@ -1019,8 +1026,6 @@ window.advanceTime = (ms = 0) =>
   });
 
 // Boot
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+await loadLanguage();
+protectRound(() => !$id('wq-battle-screen').hidden);
+init();

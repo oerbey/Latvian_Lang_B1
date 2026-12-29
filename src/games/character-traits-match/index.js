@@ -8,6 +8,9 @@ import { MATCHING_CONSTANTS } from '../../lib/matching-game.js';
 import { characterTraitsMatchProgress } from '../../lib/progress/character-traits-match.js';
 import { readLegacyTraitsMatch } from './legacy-progress.js';
 import { initTraitsMatching } from './matching.js';
+import { loadLanguage } from '../../lib/i18n.js';
+
+await loadLanguage();
 
 initTraitsMatching({
   defaultMode: MATCHING_CONSTANTS.MODE_ALL,

@@ -43,8 +43,8 @@ export function createHandlers({
       state.streak += 1;
       if (state.streak > 0 && state.streak % 5 === 0) {
         showReward({
-          title: `Streak ${state.streak}`,
-          detail: 'Clean endings streak.',
+          title: strings.streakTitle.replace('{count}', String(state.streak)),
+          detail: strings.streakDetail,
           points: 10,
           pointsLabel: 'xp',
           tone: 'success',

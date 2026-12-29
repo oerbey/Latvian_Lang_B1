@@ -58,18 +58,18 @@ import { endingsBuilderProgress } from '../lib/progress/endings-builder.js';
 import { readLegacyEndingsBuilder } from '../games/endings-builder/legacy-progress.js';
 import { formFactoryV2Progress } from '../lib/progress/form-factory-v2.js';
 import { readLegacyFormFactoryV2 } from '../games/form-factory-v2/legacy-progress.js';
+import { getLanguage, loadLanguage } from '../lib/i18n.js';
 
 const cards = document.getElementById('progress-cards');
 const catalogue = document.getElementById('progress-catalogue');
 const notice = document.getElementById('progress-notice');
 const retry = document.getElementById('progress-retry');
-const language = document.getElementById('progress-language');
 const tracked = EXERCISES.filter((exercise) => exercise.tracking === 'cloud');
-const translations = window.__LL_I18N__;
-let strings = translations.en.myProgress;
-let numberFormat;
-let percentFormat;
-let dateFormat;
+const { myProgress: strings } = await loadLanguage();
+const locale = getLanguage();
+const numberFormat = new Intl.NumberFormat(locale);
+const percentFormat = new Intl.NumberFormat(locale, { style: 'percent' });
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
 let view = { status: 'checking', entries: new Map() };
 let request;
 let verifiedOwner = null;
@@ -294,19 +294,8 @@ function render() {
   cards.replaceChildren(...tracked.map(exerciseCard));
 }
 
-function renderLanguage() {
-  const locale = language.value;
-  strings = translations[locale].myProgress;
-  document.documentElement.lang = locale;
+function renderPage() {
   document.title = `${strings.title} — Latvian B`;
-  document.getElementById('progress-title').textContent = strings.title;
-  document.getElementById('progress-language-label').textContent = strings.language;
-  document.getElementById('progress-catalogue-title').textContent = strings.catalogue;
-  cards.setAttribute('aria-label', strings.tracked);
-  retry.textContent = strings.retry;
-  numberFormat = new Intl.NumberFormat(locale);
-  percentFormat = new Intl.NumberFormat(locale, { style: 'percent' });
-  dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   catalogue.replaceChildren(
     ...EXERCISES.filter((exercise) => exercise.tracking !== 'cloud').map((exercise) => {
       const row = element('li');
@@ -446,7 +435,6 @@ function hasPending(exercise, owner) {
   }
 }
 
-language.addEventListener('change', renderLanguage);
 retry.addEventListener('click', () => void refresh());
 onAuthChange(({ reason }) => {
   verifiedOwner = null;
@@ -486,5 +474,5 @@ window.addEventListener('storage', (event) => {
 });
 document.addEventListener('visibilitychange', followOtherTabs);
 
-renderLanguage();
+renderPage();
 void refresh();

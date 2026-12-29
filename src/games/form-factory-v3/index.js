@@ -33,6 +33,7 @@ import {
   stageForBox,
   xpForAnswer,
 } from './logic.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory-v3';
@@ -154,7 +155,7 @@ function initFormFactoryV3(root) {
       showScreen(els, state, 'start');
     },
   });
-  showLoading('Ielādē Form Factory v3 datus...');
+  showLoading(t('common.loadingExercise'));
 
   fetch(assetUrl(DATA_PATH), { cache: 'no-store' })
     .then((response) => {
@@ -168,7 +169,7 @@ function initFormFactoryV3(root) {
     })
     .catch((err) => {
       console.error(err);
-      showError(els, 'Neizdevās ielādēt datus. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
     })
     .finally(() => hideLoading());
 
@@ -209,7 +210,7 @@ function startRound(els, state, deckId) {
     size: ROUND_SIZE,
   });
   if (!round.length) {
-    showError(els, 'Šai kopai nav derīgu uzdevumu.');
+    showError(els, t('common.noTasks'));
     return;
   }
   Object.assign(state, emptyRound(), {
@@ -273,7 +274,10 @@ function renderStart(els, state) {
   els.resume.hidden = !state.checkpoint;
   els.resume.disabled = !state.items.length;
   for (const button of els.deckButtons) button.disabled = !state.items.length;
-  if (state.checkpoint) els.resume.textContent = `Turpināt · ${getDeckInfo(state.deckId).label}`;
+  if (state.checkpoint)
+    els.resume.textContent = t('formFactory.resumeDeck', {
+      deck: t(getDeckInfo(state.deckId).label),
+    });
   const summary = describeDeck(state.items, state.records, { deckId: 'all' });
   setText(els.xp, String(state.xp));
   setText(els.rounds, String(state.roundsPlayed));
@@ -285,20 +289,25 @@ function renderStart(els, state) {
 
   const mastery = summary.total ? Math.round((summary.mastered / summary.total) * 100) : 0;
   els.masteryBar.value = mastery;
-  if (!summary.total) setText(els.deckNote, 'Ielādē divdabju krājumu…');
-  else if (summary.due) setText(els.deckNote, `${summary.total} formas`);
-  else setText(els.deckNote, `${summary.total} formas · apgūti ${mastery}%`);
+  if (!summary.total) setText(els.deckNote, t('formFactory.loadingDeck'));
+  else if (summary.due) setText(els.deckNote, t('formFactory.formCount', { count: summary.total }));
+  else
+    setText(
+      els.deckNote,
+      t('formFactory.formCountMastered', { count: summary.total, percent: mastery }),
+    );
 
   DECKS.forEach((deck) => {
     const target = els.deckCounts[deck.id];
-    if (target) setText(target, `${countDeckItems(state.items, deck.id)} formas`);
+    if (target)
+      setText(target, t('formFactory.formCount', { count: countDeckItems(state.items, deck.id) }));
   });
 }
 
 function renderTask(els, state) {
   const { task, current } = state;
   els.next.disabled = true;
-  setText(els.stageLabel, STAGE_LABELS[task.stage]);
+  setText(els.stageLabel, t(STAGE_LABELS[task.stage]));
   setText(els.promptLabel, task.promptLabel);
   setText(els.prompt, task.translation ? `${task.prompt} · ${task.translation}` : task.prompt);
   setText(els.subject, task.subject);
@@ -426,9 +435,9 @@ function showFeedback(els, state, correct) {
   }
   els.feedback.hidden = false;
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
-  setText(els.feedbackTitle, correct ? 'Pareizi!' : 'Vēl ne gluži');
+  setText(els.feedbackTitle, correct ? t('common.correct') : t('common.notQuite'));
   setText(els.feedbackText, buildExplanation(state.current, correct));
-  setText(els.next, state.queue.length ? 'Tālāk' : 'Pabeigt');
+  setText(els.next, state.queue.length ? t('common.next') : t('common.finish'));
   els.next.disabled = false;
   els.next.focus({ preventScroll: true });
   revealInCard(els.feedback);
@@ -467,8 +476,8 @@ function finishRound(els, state) {
   focusTitle(els, state);
 
   showReward({
-    title: state.lastAccuracy >= 80 ? 'Lielisks raunds!' : 'Raunds pabeigts',
-    detail: `Precizitāte ${state.lastAccuracy}%`,
+    title: state.lastAccuracy >= 80 ? t('common.greatRound') : t('common.roundComplete'),
+    detail: t('common.accuracyValue', { percent: state.lastAccuracy }),
     tone: state.lastAccuracy >= 80 ? 'success' : 'accent',
     points: state.roundXp,
     pointsLabel: 'XP',
@@ -477,7 +486,10 @@ function finishRound(els, state) {
 
 function renderSummary(els, state) {
   const summary = describeDeck(state.items, state.records, { deckId: state.deckId });
-  setText(els.summaryTitle, state.lastAccuracy === 100 ? 'Perfekts raunds' : 'Raunds pabeigts');
+  setText(
+    els.summaryTitle,
+    state.lastAccuracy === 100 ? t('common.perfectRound') : t('common.roundComplete'),
+  );
   setText(els.summaryMessage, summaryMessage(state.lastAccuracy, summary.due));
   setText(els.summaryAccuracy, `${state.lastAccuracy}%`);
   setText(els.summaryScore, `${state.correct}/${state.answered}`);
@@ -492,19 +504,18 @@ function renderSummary(els, state) {
     label.textContent = entry.label;
     const badge = document.createElement('span');
     badge.dataset.direction = entry.toBox > entry.fromBox ? 'up' : 'down';
-    badge.textContent = `${entry.toBox}/${MAX_BOX} līmenis ${
-      entry.toBox > entry.fromBox ? '↑' : '↓'
-    }`;
+    const level = t('common.level', { level: entry.toBox, max: MAX_BOX });
+    badge.textContent = `${level} ${entry.toBox > entry.fromBox ? '↑' : '↓'}`;
     item.append(label, badge);
     els.review.append(item);
   });
 }
 
 function summaryMessage(accuracy, due) {
-  if (accuracy === 100) return 'Visas formas izveidotas precīzi.';
-  if (due) return `${due} formas jau gaida nākamo atkārtojumu.`;
-  if (accuracy >= 80) return 'Stabili — nākamajā reizē parādīsies grūtāki posmi.';
-  return 'Kļūdas ir ieliktas atkārtojumu rindā.';
+  if (accuracy === 100) return t('formFactory.allPerfect');
+  if (due) return t('formFactory.dueLeft', { count: due });
+  if (accuracy >= 80) return t('formFactory.steady');
+  return t('formFactory.queued');
 }
 
 function emptyRound() {
@@ -542,14 +553,14 @@ function focusTitle(els, state) {
 }
 
 function resetProgress(els, state, panel) {
-  if (!window.confirm('Notīrīt visu Form Factory v3 progresu?')) return;
+  if (!window.confirm(t('common.confirmClear'))) return;
   Object.assign(state, formFactoryV3Progress.createDefault(), emptyRound());
   persist(state);
   renderStart(els, state);
   // The panel is also open during a round, and that round has just been cleared.
   showScreen(els, state, 'start');
   panel.close();
-  announceLive(els.live, 'Progress notīrīts.');
+  announceLive(els.live, t('common.progressCleared'));
 }
 
 function handleKeydown(els, state, event) {
@@ -636,5 +647,8 @@ function renderGameToText(state) {
 
 if (typeof document !== 'undefined') {
   const root = document.querySelector('[data-form-factory-v3]');
-  if (root) initFormFactoryV3(root);
+  if (root) {
+    await loadLanguage();
+    initFormFactoryV3(root);
+  }
 }

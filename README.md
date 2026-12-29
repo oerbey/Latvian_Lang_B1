@@ -13,9 +13,10 @@ from September 2026 onward.
 - **21 exercises** covering verbs, grammar, sentence repair, vocabulary,
   and character-trait practice
 - PWA support with service-worker caching and offline fallbacks
-- Latvian / English / Russian UI translations (`i18n/`)
+- One Latvian / English / Russian language setting for the whole site (`i18n/`)
 - Mobile-friendly responsive layouts with keyboard and screen-reader support
-- Home page that lists every exercise, filters them by skill and offers the ones played last
+- Home page that lists every exercise, filters them by skill, and
+  suggests what to review today and the ones played last
 - One screen layout for the exercises, with settings and instructions in a side panel
 - Data build pipeline for generated JSON artifacts
 - Comprehensive CI: lint, format, typecheck, unit tests, data/i18n

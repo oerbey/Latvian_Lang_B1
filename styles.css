@@ -5,7 +5,7 @@
  *  1. Google Fonts import (Inter, Source Sans 3, Source Serif 4)
  *  2. Design tokens (CSS custom properties for light & dark themes)
  *  3. Base / reset styles
- *  4. Accessibility helpers (sr-only, skip-to-content, i18n-loading)
+ *  4. Accessibility helpers (sr-only, skip-to-content)
  *  5. iOS / touch / HiDPI / landscape / Windows fixes
  *  6. UI polish on top of Bootstrap
  *  7. Landing page sections (Hero, Skill Tracks, Game Library, Stats, CTA)
@@ -170,10 +170,6 @@ h1 {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
-}
-.i18n-loading [data-i18n-key] {
-  /* Hide untranslated content while i18n resources load */
-  visibility: hidden;
 }
 a {
   color: var(--accent);
@@ -2106,6 +2102,35 @@ body {
   background: var(--dp-accent-soft);
 }
 
+.dp-language {
+  display: flex;
+  margin-left: 0.5rem;
+  padding: 2px;
+  border: 1px solid var(--dp-border);
+  border-radius: 10px;
+}
+
+.dp-language__button {
+  min-width: 36px;
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--dp-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.dp-language__button:hover {
+  color: var(--dp-text);
+}
+
+.dp-language__button[aria-pressed='true'] {
+  background: var(--dp-accent-soft);
+  color: var(--dp-text);
+}
+
 /* Its button sits in the header row; a message, when there is one, wraps below it. */
 .dp-account {
   display: contents;
@@ -2224,6 +2249,16 @@ body {
     background: var(--dp-surface);
     border-bottom: 1px solid var(--dp-border);
     box-shadow: 0 16px 32px var(--dp-shadow-strong);
+  }
+
+  .dp-nav__links.open .dp-language {
+    margin: 0.5rem 0 0;
+  }
+
+  .dp-nav__links.open .dp-language__button {
+    flex: 1;
+    min-height: 44px;
+    font-size: 0.95rem;
   }
 
   .dp-nav__links.open .dp-nav__link {
@@ -2361,8 +2396,76 @@ body {
   font-weight: 600;
 }
 
+#review .dp-game-card__meta,
 #continue .dp-game-card__meta {
   color: var(--dp-accent);
+}
+
+/* Versions of one exercise: a shared heading above one row for each version. */
+.dp-game-card--family {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  gap: 0.6rem 0.9rem;
+}
+
+.dp-game-card--family .dp-game-card__thumb {
+  width: 56px;
+  height: 56px;
+}
+
+.dp-game-card__head {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+h3.dp-game-card__title {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.dp-versions {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dp-version {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 48px;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-surface-subtle);
+  color: var(--dp-text);
+  text-decoration: none;
+}
+
+.dp-version:hover {
+  color: var(--dp-text);
+  box-shadow: inset 0 0 0 1px var(--dp-accent);
+}
+
+.dp-version:focus-visible {
+  outline: 3px solid var(--dp-accent-focus);
+  outline-offset: 2px;
+}
+
+.dp-version__name {
+  font-weight: 600;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.dp-version__desc {
+  color: var(--dp-muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
 }
 
 .dp-filter-bar {

@@ -43,6 +43,8 @@ import { characterTraitsExpansionProgress } from '../src/lib/progress/character-
 import { travelTrackerProgress } from '../src/lib/progress/travel-tracker.js';
 import { decl6DetectiveProgress } from '../src/lib/progress/decl6-detective.js';
 
+test.use({ locale: 'en-US' });
+
 const tenantId = '11111111-1111-4111-8111-111111111111';
 const authority = 'https://example.ciamlogin.com/';
 const issuerHost = `${tenantId}.ciamlogin.com`;
@@ -322,10 +324,7 @@ test('sign-in returns to the original matching exercise and navigation fits a ph
     path: testInfo.outputPath('platform-account-mobile-dark.png'),
     fullPage: false,
   });
-  await page.evaluate(() => {
-    document.documentElement.lang = 'ru';
-  });
-  await expect(page.locator('#site-progress-link')).toHaveText('Мой прогресс');
+  await expect(page.locator('#site-progress-link')).toHaveText('My Progress');
   await page.locator('#menu-toggle').click();
   await page.locator('#site-progress-link').click();
   await expect(page.getByRole('heading', { name: 'My Progress', exact: true })).toBeVisible();
@@ -362,113 +361,118 @@ test('unavailable authentication leaves guest exercises playable and can retry s
   await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
 });
 
-test('Darbības Vārdi restores a partial board across devices and keeps legacy guest stats apart', async ({
-  page,
-  context,
-  browser,
-  baseURL,
-}, testInfo) => {
-  const owner = `extid:${'a'.repeat(64)}`;
-  let record = null;
-  let writes = 0;
-  async function connectDevice(device) {
-    await configureDiscovery(device, issuerHost, 'success');
-    await device.route('**/api/authSession', (route) => route.fulfill({ json: { userId: owner } }));
-    await device.route('**/api/getProgress?gameId=darbibas-vards', (route) =>
-      route.fulfill({
-        body: JSON.stringify(record),
-        contentType: 'application/json',
-      }),
-    );
-    await device.route('**/api/saveProgress', (route) => {
-      const body = route.request().postDataJSON();
-      expect(body.gameId).toBe('darbibas-vards');
-      expect(body.expectedRevision).toBe(record?.revision ?? 0);
-      record = {
-        userId: owner,
-        gameId: body.gameId,
-        revision: body.expectedRevision + 1,
-        data: body.data,
-      };
-      writes++;
-      return route.fulfill({ json: { ok: true, item: record } });
-    });
-  }
-  async function signIn(devicePage) {
-    await devicePage.locator('#site-sign-in').click();
-    await expect(devicePage.locator('#dv-sync-status')).toHaveText(
-      /Cloud sync is ready|Saved to cloud/,
-    );
-  }
-  async function pair(devicePage, left, right) {
-    await devicePage.locator(`#list-lv [data-key="${left}"]`).press('Enter');
-    await devicePage.locator(`#list-tr [data-key="${right}"]`).press('Enter');
-  }
+// Only a Latvian site asks for the language of the word translations.
+test.describe('with the site in Latvian', () => {
+  test.use({ locale: 'lv-LV' });
 
-  await connectDevice(context);
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      'dv_stats',
-      JSON.stringify({
-        'legacy|example': { correct: 7, incorrect: 0, lastSeen: 1000 },
-      }),
+  test('Darbības Vārdi restores a partial board across devices and keeps legacy guest stats apart', async ({
+    page,
+    context,
+    browser,
+    baseURL,
+  }, testInfo) => {
+    const owner = `extid:${'a'.repeat(64)}`;
+    let record = null;
+    let writes = 0;
+    async function connectDevice(device) {
+      await configureDiscovery(device, issuerHost, 'success');
+      await device.route('**/api/authSession', (route) =>
+        route.fulfill({ json: { userId: owner } }),
+      );
+      await device.route('**/api/getProgress?gameId=darbibas-vards', (route) =>
+        route.fulfill({
+          body: JSON.stringify(record),
+          contentType: 'application/json',
+        }),
+      );
+      await device.route('**/api/saveProgress', (route) => {
+        const body = route.request().postDataJSON();
+        expect(body.gameId).toBe('darbibas-vards');
+        expect(body.expectedRevision).toBe(record?.revision ?? 0);
+        record = {
+          userId: owner,
+          gameId: body.gameId,
+          revision: body.expectedRevision + 1,
+          data: body.data,
+        };
+        writes++;
+        return route.fulfill({ json: { ok: true, item: record } });
+      });
+    }
+    async function signIn(devicePage) {
+      await devicePage.locator('#site-sign-in').click();
+      await expect(devicePage.locator('#dv-sync-status')).toHaveText(/tavā kontā/);
+    }
+    async function pair(devicePage, left, right) {
+      await devicePage.locator(`#list-lv [data-key="${left}"]`).press('Enter');
+      await devicePage.locator(`#list-tr [data-key="${right}"]`).press('Enter');
+    }
+
+    await connectDevice(context);
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'dv_stats',
+        JSON.stringify({
+          'legacy|example': { correct: 7, incorrect: 0, lastSeen: 1000 },
+        }),
+      );
+    });
+    await page.goto('/darbibas-vards.html');
+    await expect(page.locator('#dv-learning-summary')).toContainText('Atbildes: 7');
+    await expect(page.locator('#dv-coverage')).toContainText('0 no');
+    await signIn(page);
+    await expect(page.locator('#dv-learning-summary')).toContainText('Atbildes: 0');
+    await inPanel(page, async () => {
+      await page.locator('#count-select').selectOption('6');
+      await page.locator('label[for="mode-locked-set"]').click();
+    });
+    await pair(page, 0, 1);
+    await pair(page, 0, 0);
+    await inPanel(page, () => page.locator('#language-select').selectOption('ru'));
+    await expect(page.locator('#dv-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await expect(page.locator('#dv-learning-summary')).toContainText(
+      'Atbildes: 2 · precizitāte: 50% · trenētie vārdi: 1',
     );
+    await expect(page.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
+    const saved = structuredClone(record.data);
+    expect(saved.lockedSet.cursor).toBe(6);
+    const savesBeforeRestore = writes;
+    const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+    try {
+      await connectDevice(device);
+      const second = await device.newPage();
+      await second.goto('/darbibas-vards.html');
+      await signIn(second);
+      await expect(second.locator('#mode-locked-set')).toBeChecked();
+      await expect(second.locator('#language-select')).toHaveValue('ru');
+      await expect(second.locator('#count-select')).toHaveValue('6');
+      await expect(second.locator('#score')).toHaveText('1/6');
+      await expect(second.locator('#mistakes')).toHaveText('1');
+      await expect(second.locator('#list-tr [data-key="0"]')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      );
+      const current = await second.evaluate(() => JSON.parse(window.render_game_to_text()));
+      expect(current.currentBoard).toEqual(saved.currentBoard);
+      expect(current.lockedSet).toEqual(saved.lockedSet);
+      await second.reload();
+      await expect(second.locator('#score')).toHaveText('1/6');
+      await expect(second.locator('#mistakes')).toHaveText('1');
+      expect(writes).toBe(savesBeforeRestore);
+      await second.locator('#score').scrollIntoViewIfNeeded();
+      await second.screenshot({ path: testInfo.outputPath('restored-matching-board.png') });
+      await pair(second, 1, 1);
+      await expect(second.locator('#dv-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+      expect(record.data.currentBoard.matchedIds).toHaveLength(2);
+    } finally {
+      await device.close();
+    }
+    await page.locator('#site-sign-out').click();
+    await expect(page.locator('#dv-learning-summary')).toContainText('Atbildes: 7');
+    expect(errors).toEqual([]);
   });
-  await page.goto('/darbibas-vards.html');
-  await expect(page.locator('#dv-learning-summary')).toContainText('7 attempts');
-  await expect(page.locator('#dv-coverage')).toContainText('0 of');
-  await signIn(page);
-  await expect(page.locator('#dv-learning-summary')).toContainText('0 attempts');
-  await inPanel(page, async () => {
-    await page.locator('#count-select').selectOption('6');
-    await page.locator('label[for="mode-locked-set"]').click();
-  });
-  await pair(page, 0, 1);
-  await pair(page, 0, 0);
-  await inPanel(page, () => page.locator('#language-select').selectOption('ru'));
-  await expect(page.locator('#dv-sync-status')).toHaveText('Saved to cloud.');
-  await expect(page.locator('#dv-learning-summary')).toContainText(
-    '2 attempts · 50% accuracy · 1 word practised',
-  );
-  await expect(page.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
-  const saved = structuredClone(record.data);
-  expect(saved.lockedSet.cursor).toBe(6);
-  const savesBeforeRestore = writes;
-  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
-  try {
-    await connectDevice(device);
-    const second = await device.newPage();
-    await second.goto('/darbibas-vards.html');
-    await signIn(second);
-    await expect(second.locator('#mode-locked-set')).toBeChecked();
-    await expect(second.locator('#language-select')).toHaveValue('ru');
-    await expect(second.locator('#count-select')).toHaveValue('6');
-    await expect(second.locator('#score')).toHaveText('1/6');
-    await expect(second.locator('#mistakes')).toHaveText('1');
-    await expect(second.locator('#list-tr [data-key="0"]')).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
-    const current = await second.evaluate(() => JSON.parse(window.render_game_to_text()));
-    expect(current.currentBoard).toEqual(saved.currentBoard);
-    expect(current.lockedSet).toEqual(saved.lockedSet);
-    await second.reload();
-    await expect(second.locator('#score')).toHaveText('1/6');
-    await expect(second.locator('#mistakes')).toHaveText('1');
-    expect(writes).toBe(savesBeforeRestore);
-    await second.locator('#score').scrollIntoViewIfNeeded();
-    await second.screenshot({ path: testInfo.outputPath('restored-matching-board.png') });
-    await pair(second, 1, 1);
-    await expect(second.locator('#dv-sync-status')).toHaveText('Saved to cloud.');
-    expect(record.data.currentBoard.matchedIds).toHaveLength(2);
-  } finally {
-    await device.close();
-  }
-  await page.locator('#site-sign-out').click();
-  await expect(page.locator('#dv-learning-summary')).toContainText('7 attempts');
-  expect(errors).toEqual([]);
 });
 
 test('My Progress shows read-only guest history and fits a phone in all three languages', async ({
@@ -512,18 +516,19 @@ test('My Progress shows read-only guest history and fits a phone in all three la
     ]),
   ).toEqual([null, null]);
   await page.screenshot({ path: testInfo.outputPath('my-progress-mobile.png') });
-  const locale = page.locator('#progress-language');
   for (const [code, title] of [
     ['lv', 'Mans progress'],
     ['ru', 'Мой прогресс'],
     ['en', 'My Progress'],
   ]) {
-    await locale.selectOption(code);
+    await page.locator('#menu-toggle').click();
+    await page.locator(`[data-site-language="${code}"]`).click();
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
   }
+  await expect(quest.getByText('17', { exact: true })).toBeVisible();
   await context.setOffline(true);
   await expect(page.locator('#progress-notice')).toContainText('offline');
   await expect(quest.getByText('17', { exact: true })).toBeVisible();
@@ -677,79 +682,86 @@ function exerciseProgressFixture(gameId, adapter, itemIds) {
   return { connectDevice, saves };
 }
 
-test('Darbības Vārdi V2 resumes the next unanswered verb across browsers', async ({
-  page,
-  context,
-  browser,
-  baseURL,
-}, testInfo) => {
-  const words = JSON.parse(await readFile(new URL('../data/words.json', import.meta.url), 'utf8'));
-  const verbs = normalizeVerbs(words);
-  const itemIds = verbs.map(({ id }) => id);
-  const { connectDevice, saves } = exerciseProgressFixture(
-    'darbibas-vardi-v2',
-    darbibasVardiV2Progress,
-    itemIds,
-  );
-  await connectDevice(context);
-  await page.addInitScript(() => {
-    localStorage.setItem(
-      'llb1:progress',
-      JSON.stringify({
-        games: { 'darbibas-vardi-v2': { data: { xp: 140, language: 'en' } } },
-      }),
+// Only a Latvian site asks for the language of the word translations.
+test.describe('with the site in Latvian', () => {
+  test.use({ locale: 'lv-LV' });
+
+  test('Darbības Vārdi V2 resumes the next unanswered verb across browsers', async ({
+    page,
+    context,
+    browser,
+    baseURL,
+  }, testInfo) => {
+    const words = JSON.parse(
+      await readFile(new URL('../data/words.json', import.meta.url), 'utf8'),
     );
+    const verbs = normalizeVerbs(words);
+    const itemIds = verbs.map(({ id }) => id);
+    const { connectDevice, saves } = exerciseProgressFixture(
+      'darbibas-vardi-v2',
+      darbibasVardiV2Progress,
+      itemIds,
+    );
+    await connectDevice(context);
+    await page.addInitScript(() => {
+      localStorage.setItem(
+        'llb1:progress',
+        JSON.stringify({
+          games: { 'darbibas-vardi-v2': { data: { xp: 140, language: 'en' } } },
+        }),
+      );
+    });
+    await page.goto('/darbibas-vardi-v2.html');
+    await expect(page.locator('#dv2-xp')).toHaveText('140');
+    await page.locator('#site-sign-in').click();
+    await expect(page.locator('#dv2-sync-status')).toContainText('tavā kontā');
+    await expect(page.locator('#dv2-xp')).toHaveText('0');
+    await inPanel(page, () => page.locator('[data-language="ru"]').click());
+    await page.locator('#dv2-start').click();
+    const { verbId } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+    const toLatvian = (await page.locator('#dv2-prompt-label').textContent()).startsWith('Kurš');
+    const verb = verbs.find((entry) => entry.id === verbId);
+    const answer = toLatvian ? verb.lv : getTranslation(verb, 'ru');
+    await page.locator('#dv2-options').getByText(answer, { exact: true }).click();
+    await expect(page.locator('#dv2-feedback-title')).toHaveText('Pareizi!');
+    await expect(page.locator('#dv2-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    const saved = structuredClone(saves.at(-1).data);
+    expect(saved.checkpoint.answered).toBe(1);
+    expect(saved.xp).toBe(10);
+    expect(Object.values(saved.records)).toHaveLength(1);
+    const next = verbs.find(({ id }) => id === saved.checkpoint.queue[0]);
+    const savesBeforeRestore = saves.length;
+
+    const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+    try {
+      await connectDevice(device);
+      const second = await device.newPage();
+      await second.goto('/my-progress.html');
+      await second.locator('#site-sign-in').click();
+      const card = second.getByRole('article', { name: 'Darbības Vārdi V2' });
+      await expect(card.getByText(`0 no ${itemIds.length}`)).toBeVisible();
+      await expect(card.getByText('100%', { exact: true })).toBeVisible();
+      await card.getByRole('link', { name: 'Turpināt: Darbības Vārdi V2' }).click();
+      await expect(second.locator('[data-language="ru"]')).toHaveAttribute('aria-pressed', 'true');
+      await expect(second.locator('#dv2-start')).toHaveText('Turpināt treniņu');
+      await second.locator('#dv2-start').click();
+      await expect(second.locator('#dv2-progress-text')).toHaveText('1/10');
+      const restored = await second.evaluate(() => JSON.parse(window.render_game_to_text()));
+      expect(restored.verbId).toBe(next.id);
+      expect(saves).toHaveLength(savesBeforeRestore);
+      await second.screenshot({ path: testInfo.outputPath('restored-v2-checkpoint.png') });
+      await second.locator('#site-sign-out').click();
+      await expect(second.locator('#dv2-xp')).toHaveText('0');
+      await expect(second.locator('#dv2-start')).toHaveText('Sākt treniņu');
+    } finally {
+      await device.close();
+    }
+
+    await page.locator('#site-sign-out').click();
+    await expect(page.locator('#dv2-xp')).toHaveText('140');
+    await expect(page.locator('#dv2-start')).toHaveText('Sākt treniņu');
+    await expect(page.locator('[data-language="en"]')).toHaveAttribute('aria-pressed', 'true');
   });
-  await page.goto('/darbibas-vardi-v2.html');
-  await expect(page.locator('#dv2-xp')).toHaveText('140');
-  await page.locator('#site-sign-in').click();
-  await expect(page.locator('#dv2-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#dv2-xp')).toHaveText('0');
-  await inPanel(page, () => page.locator('[data-language="ru"]').click());
-  await page.locator('#dv2-start').click();
-  const { verbId } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
-  const toLatvian = (await page.locator('#dv2-prompt-label').textContent()).startsWith('Kurš');
-  const verb = verbs.find((entry) => entry.id === verbId);
-  const answer = toLatvian ? verb.lv : getTranslation(verb, 'ru');
-  await page.locator('#dv2-options').getByText(answer, { exact: true }).click();
-  await expect(page.locator('#dv2-feedback-title')).toHaveText('Pareizi!');
-  await expect(page.locator('#dv2-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
-  const saved = structuredClone(saves.at(-1).data);
-  expect(saved.checkpoint.answered).toBe(1);
-  expect(saved.xp).toBe(10);
-  expect(Object.values(saved.records)).toHaveLength(1);
-  const next = verbs.find(({ id }) => id === saved.checkpoint.queue[0]);
-  const savesBeforeRestore = saves.length;
-
-  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
-  try {
-    await connectDevice(device);
-    const second = await device.newPage();
-    await second.goto('/my-progress.html');
-    await second.locator('#site-sign-in').click();
-    const card = second.getByRole('article', { name: 'Darbības Vārdi V2' });
-    await expect(card.getByText(`0 of ${itemIds.length}`)).toBeVisible();
-    await expect(card.getByText('100%', { exact: true })).toBeVisible();
-    await card.getByRole('link', { name: 'Continue Darbības Vārdi V2' }).click();
-    await expect(second.locator('[data-language="ru"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(second.locator('#dv2-start')).toHaveText('Turpināt treniņu');
-    await second.locator('#dv2-start').click();
-    await expect(second.locator('#dv2-progress-text')).toHaveText('1/10');
-    const restored = await second.evaluate(() => JSON.parse(window.render_game_to_text()));
-    expect(restored.verbId).toBe(next.id);
-    expect(saves).toHaveLength(savesBeforeRestore);
-    await second.screenshot({ path: testInfo.outputPath('restored-v2-checkpoint.png') });
-    await second.locator('#site-sign-out').click();
-    await expect(second.locator('#dv2-xp')).toHaveText('0');
-    await expect(second.locator('#dv2-start')).toHaveText('Sākt treniņu');
-  } finally {
-    await device.close();
-  }
-
-  await page.locator('#site-sign-out').click();
-  await expect(page.locator('#dv2-xp')).toHaveText('140');
-  await expect(page.locator('#dv2-start')).toHaveText('Sākt treniņu');
-  await expect(page.locator('[data-language="en"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('Form Factory v3 restores its deck, next form, XP and scheduled retry in a second browser', async ({
@@ -780,7 +792,7 @@ test('Form Factory v3 restores its deck, next form, XP and scheduled retry in a 
   await page.goto('/form-factory-v3.html');
   await expect(page.locator('#ffv3-xp')).toHaveText('240');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#ffv3-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#ffv3-sync-status')).toContainText('to your account');
   await expect(page.locator('#ffv3-xp')).toHaveText('0');
   await page.locator('[data-deck="reflexive"]').click();
   const first = (await readRound(page)).prompt;
@@ -807,7 +819,7 @@ test('Form Factory v3 restores its deck, next form, XP and scheduled retry in a 
     await expect(card.getByText(`0 of ${ids.length}`)).toBeVisible();
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Form Factory v3' }).click();
-    await expect(second.locator('#ffv3-resume')).toContainText('Atgriezeniskie');
+    await expect(second.locator('#ffv3-resume')).toContainText('Reflexive');
     await second.locator('#ffv3-resume').click();
     const restored = await readRound(second);
     expect(restored.deck).toBe('reflexive');
@@ -938,10 +950,10 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
   await connectDevice(context);
   await page.goto('/similar-word-groups.html');
   await choose(page, first.answer).click();
-  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 1');
+  await expect(page.locator('#swgScore')).toHaveText('Correct: 1');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#swgSyncStatus')).toContainText('tavā kontā');
-  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
+  await expect(page.locator('#swgSyncStatus')).toContainText('to your account');
+  await expect(page.locator('#swgScore')).toHaveText('Correct: 0');
   await choose(page, first.answer).click();
   await page.locator('#swgNext').click();
   await choose(page, wrong).click();
@@ -963,20 +975,20 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
     await expect(second.locator('#swgPrompt')).toHaveText(next.meaningEn);
     await expect(choose(second, wrong)).toBeDisabled();
-    await expect(second.locator('#swgFeedback')).toHaveText('Mēģini vēlreiz.');
-    await expect(second.locator('#swgScore')).toHaveText('Pareizi: 1');
+    await expect(second.locator('#swgFeedback')).toHaveText('Try again.');
+    await expect(second.locator('#swgScore')).toHaveText('Correct: 1');
     expect(saves).toHaveLength(writes);
     await second.locator('#swgChoiceArea').scrollIntoViewIfNeeded();
     await second.screenshot({ path: testInfo.outputPath('restored-similar-words.png') });
 
     await choose(second, otherWrong).click();
-    await expect(second.locator('#swgFeedback')).toHaveText('Atbilde atklāta.');
+    await expect(second.locator('#swgFeedback')).toHaveText('Here is the answer.');
     await expect.poll(() => saves.at(-1)?.data.checkpoint.outcome).toBe('revealed');
     await second.reload();
-    await expect(second.locator('#swgFeedback')).toHaveText('Atbilde atklāta.');
+    await expect(second.locator('#swgFeedback')).toHaveText('Here is the answer.');
     await openPanel(second);
     await second.locator('#swgRestart').click();
-    await expect(second.locator('#swgScore')).toHaveText('Pareizi: 0');
+    await expect(second.locator('#swgScore')).toHaveText('Correct: 0');
     await expect.poll(() => saves.at(-1)?.data.roundScore).toBe(0);
     expect(saves.at(-1).data).toMatchObject({
       completedItemIds: [first.id, next.id],
@@ -988,7 +1000,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
   }
   await signOutAndReturn(page);
   await expect(page.locator('#swgPrompt')).toHaveText(first.meaningEn);
-  await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
+  await expect(page.locator('#swgFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
 });
@@ -1017,17 +1029,17 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
   await connectDevice(context);
   await page.goto('/prefixed-coming-verbs.html');
   await choose(page, items[0].answer).click();
-  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 1');
+  await expect(page.locator('#pcvScore')).toHaveText('Correct: 1');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#pcvSyncStatus')).toContainText('tavā kontā');
-  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 0');
+  await expect(page.locator('#pcvSyncStatus')).toContainText('to your account');
+  await expect(page.locator('#pcvScore')).toHaveText('Correct: 0');
   for (const item of items.slice(0, builderIndex)) {
     await choose(page, item.answer).click();
     await page.locator('#pcvNext').click();
   }
   await chunk(page, builder.chunks[0]).click();
   await page.locator('#pcvCheck').click();
-  await expect(page.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
+  await expect(page.locator('#pcvFeedback')).toHaveText('Try again.');
   await chunk(page, builder.chunks[1]).click();
   await expect.poll(() => saves.at(-1)?.data.checkpoint.chunkIndexes).toEqual([0, 1]);
   expect(saves.at(-1).data).toMatchObject({
@@ -1048,20 +1060,20 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
     await expect(card.getByText(`${builderIndex} of ${items.length}`)).toBeVisible();
     await card.getByRole('link', { name: 'Continue Nākt ar priedēkļiem' }).click();
     await expect(second.locator('#pcvProgress')).toHaveText(
-      `Uzdevums ${builderIndex + 1} / ${items.length}`,
+      `Task ${builderIndex + 1} / ${items.length}`,
     );
     await expect(second.locator('.pcv-selected__sentence')).toHaveText(
       builder.chunks.slice(0, 2).join(' '),
     );
     await expect(chunk(second, builder.chunks[0])).toBeDisabled();
-    await expect(second.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
+    await expect(second.locator('#pcvFeedback')).toHaveText('Try again.');
     expect(saves).toHaveLength(writes);
     await second.locator('#pcvBuilderArea').scrollIntoViewIfNeeded();
     await second.screenshot({ path: testInfo.outputPath('restored-prefixed-coming-verbs.png') });
 
     for (const word of builder.chunks.slice(2)) await chunk(second, word).click();
     await second.locator('#pcvCheck').click();
-    await expect(second.locator('#pcvFeedback')).toHaveText('Pareizi!');
+    await expect(second.locator('#pcvFeedback')).toHaveText('Correct!');
     await expect.poll(() => saves.at(-1)?.data.correct).toBe(builderIndex + 1);
     expect(saves.at(-1).data.attempts).toBe(builderIndex + 2);
     await openPanel(second);
@@ -1076,8 +1088,8 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
     page.locator('#site-sign-out').click(),
   ]);
   await page.waitForURL('**/prefixed-coming-verbs.html');
-  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 1');
-  await expect(page.locator('#pcvFeedback')).toHaveText('Pareizi!');
+  await expect(page.locator('#pcvScore')).toHaveText('Correct: 1');
+  await expect(page.locator('#pcvFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
 });
@@ -1191,17 +1203,17 @@ test('original Form Factory resumes the next form with the saved mode and round 
     );
   });
   await page.goto('/form-factory.html');
-  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 10');
+  await expect(page.locator('#ff-best')).toContainText('Best score: 10');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#ff-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 0');
+  await expect(page.locator('#ff-sync-status')).toContainText('to your account');
+  await expect(page.locator('#ff-best')).toContainText('Best score: 0');
   await inPanel(page, () => page.locator('label[for="ff-mode-build"]').click());
   await expect.poll(() => saves.at(-1)?.data.mode).toBe('build');
   expect(saves.at(-1).data.lastPlayedAt).toBeNull();
   const { prompt } = await readGame(page);
   await page.locator('#ff-answer-input').fill(prompt.answer);
   await page.locator('#ff-check-build').click();
-  await expect(page.locator('#ff-feedback')).toContainText('Pareizi!');
+  await expect(page.locator('#ff-feedback')).toContainText('Correct!');
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
   expect(saves.at(-1).data.round).toMatchObject({ answered: 1, correct: 1, streak: 1 });
   const nextId = saves.at(-1).data.round.itemIds[1];
@@ -1243,7 +1255,7 @@ test('original Form Factory resumes the next form with the saved mode and round 
     page.locator('#site-sign-out').click(),
   ]);
   await page.waitForURL('**/form-factory.html');
-  await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 10');
+  await expect(page.locator('#ff-best')).toContainText('Best score: 10');
   await expect(page.locator('#ff-mode-choice')).toBeChecked();
   await expect(page.locator('#ff-progress')).toHaveText('1/12');
 });
@@ -1270,10 +1282,10 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
     );
   });
   await page.goto('/form-factory-v2.html');
-  await expect(page.locator('#ffv2-start-best')).toContainText('Labākais rezultāts: 9');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Best score: 9');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#ffv2-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#ffv2-start-best')).toContainText('Spēlē pirmo raundu');
+  await expect(page.locator('#ffv2-sync-status')).toContainText('to your account');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Play your first round');
   await expect(page.locator('[data-last-deck]:visible')).toHaveCount(0);
 
   await page.locator('[data-deck="plural"]').click();
@@ -1287,7 +1299,7 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
   await page.locator('#ffv2-next').click();
   await expect(page.locator('#ffv2-progress-text')).toHaveText(/^2\//);
-  await expect(page.locator('#ffv2-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#ffv2-sync-status')).toHaveText('Progress saved to your account.');
   const writes = saves.length;
 
   const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
@@ -1300,9 +1312,7 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
     await expect(card.getByText('Best score')).toBeVisible();
     await expect(card.getByText('100%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Form Factory v2', exact: true }).click();
-    await expect(second.locator('#ffv2-start-best')).toHaveText(
-      'Labākais rezultāts: 1 · Labākā sērija: 1',
-    );
+    await expect(second.locator('#ffv2-start-best')).toHaveText('Best score: 1 · Best streak: 1');
     await expect(second.locator('[data-last-deck]:visible')).toHaveCount(1);
     await expect(second.locator('[data-deck="plural"] [data-last-deck]')).toBeVisible();
     expect(saves).toHaveLength(writes);
@@ -1330,7 +1340,7 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
     page.locator('#site-sign-out').click(),
   ]);
   await page.waitForURL('**/form-factory-v2.html');
-  await expect(page.locator('#ffv2-start-best')).toContainText('Labākais rezultāts: 9');
+  await expect(page.locator('#ffv2-start-best')).toContainText('Best score: 9');
   await expect(page.locator('[data-last-deck]:visible')).toHaveCount(0);
 });
 
@@ -1356,9 +1366,9 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
   await page.goto('/endings-builder.html');
   await expect(page.locator('[data-eb-practised]')).toHaveText('2');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#eb-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#eb-sync-status')).toContainText('to your account');
   await expect(page.locator('[data-eb-practised]')).toHaveText('0');
-  await expect(page.locator('[data-eb-start]')).toHaveText('Sākt treniņu');
+  await expect(page.locator('[data-eb-start]')).toHaveText('Start practising');
   expect(saves).toHaveLength(0);
 
   await openPanel(page);
@@ -1372,7 +1382,7 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
   const wrong = second.endings.find((ending) => ending !== second.answer);
   await page.locator('#ebOptions').getByText(wrong, { exact: true }).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
-  await expect(page.locator('#eb-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#eb-sync-status')).toHaveText('Progress saved to your account.');
   const saved = structuredClone(saves.at(-1).data);
   expect(saved.strict).toBe(true);
   expect(saved.correct).toBe(1);
@@ -1389,11 +1399,11 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Endings Builder' }).click();
     await expect(other.locator('[data-eb-strict]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(other.locator('[data-eb-start]')).toHaveText('Turpināt treniņu');
+    await expect(other.locator('[data-eb-start]')).toHaveText('Continue practising');
     await other.locator('[data-eb-start]').click();
     const restored = await readState(other);
     expect(restored.round).toBe(2);
-    await expect(other.locator('[data-eb-round]')).toHaveText('Raunds 2');
+    await expect(other.locator('[data-eb-round]')).toHaveText('Round 2');
     expect(restored.fullForm).toBe(second.fullForm);
     expect(restored.score).toEqual({ attempts: 2, correct: 1, streak: 0 });
     expect(saves).toHaveLength(writes);
@@ -1425,7 +1435,7 @@ test('Passive Voice Builder restores its prompt, mode and XP in a second browser
   await page.goto('/passive-lab.html');
   await expect(page.locator('#pl-score-value')).toHaveText('70');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#pl-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#pl-sync-status')).toContainText('to your account');
   await expect(page.locator('#pl-score-value')).toHaveText('0');
   expect(saves).toHaveLength(0);
 
@@ -1433,7 +1443,7 @@ test('Passive Voice Builder restores its prompt, mode and XP in a second browser
   await page.locator('#pl-type-input').fill('nepareizi');
   await page.locator('#pl-type-check').click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
-  await expect(page.locator('#pl-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#pl-sync-status')).toHaveText('Progress saved to your account.');
   const { itemId, tense } = saves.at(-1).data.checkpoint;
   const item = items.find(({ id }) => id === itemId);
   const writes = saves.length;
@@ -1489,7 +1499,7 @@ test('Maini vai mainies restores the unsolved sentence and XP in a second browse
   await page.goto('/maini-vai-mainies.html');
   await expect(page.locator('#mvmScore')).toContainText('70');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#mvm-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#mvm-sync-status')).toContainText('to your account');
   await expect(page.locator('#mvmScore')).toContainText(': 0');
   expect(saves).toHaveLength(0);
 
@@ -1498,7 +1508,7 @@ test('Maini vai mainies restores the unsolved sentence and XP in a second browse
   const wrong = item.choices.find((choice) => choice !== item.answer);
   await page.locator('.mvm-choice').getByText(wrong, { exact: true }).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
-  await expect(page.locator('#mvm-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#mvm-sync-status')).toHaveText('Progress saved to your account.');
   expect(saves.at(-1).data.checkpoint).toMatchObject({ misses: 1 });
   expect(saves.at(-1).data.checkpoint.queue).toHaveLength(items.length);
   const writes = saves.length;
@@ -1549,7 +1559,7 @@ test('Kas jādara kam? restores the unsolved task and XP in a second browser', a
   await page.goto('/duty-dispatcher.html');
   await expect(page.locator('#ddScore')).toContainText('70');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#dd-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#dd-sync-status')).toContainText('to your account');
   await expect(page.locator('#ddScore')).toContainText(': 0');
   expect(saves).toHaveLength(0);
 
@@ -1563,7 +1573,7 @@ test('Kas jādara kam? restores the unsolved task and XP in a second browser', a
   const wrong = roleIds.find((id) => !task.validRecipients.includes(id));
   await page.locator(`.dd-role[data-role-id="${wrong}"]`).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
-  await expect(page.locator('#dd-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#dd-sync-status')).toHaveText('Progress saved to your account.');
   expect(saves.at(-1).data.checkpoint.queue).toHaveLength(tasks.length);
   const writes = saves.length;
 
@@ -1584,7 +1594,7 @@ test('Kas jādara kam? restores the unsolved task and XP in a second browser', a
     await expect(other.locator('#ddScore')).toContainText(': 7');
     await expect.poll(() => saves.at(-1).data.checkpoint.queue.length).toBe(tasks.length - 1);
     await other.screenshot({ path: testInfo.outputPath('restored-duty.png') });
-    await expect(other.locator('#dd-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await expect(other.locator('#dd-sync-status')).toHaveText('Progress saved to your account.');
     await other.reload();
     await expect(other.locator('#ddProgress')).toHaveText(`2/${tasks.length}`);
     await other.locator('#site-sign-out').click();
@@ -1616,7 +1626,7 @@ test('Kas ir manā mājā? restores results in a second browser and starts afres
   await page.goto('/decl6-detective.html');
   await expect(page.locator('#decl6-total-xp')).toHaveText('90');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#decl6-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#decl6-sync-status')).toContainText('to your account');
   await expect(page.locator('#decl6-total-xp')).toHaveText('0');
   expect(saves).toHaveLength(0);
 
@@ -1626,13 +1636,13 @@ test('Kas ir manā mājā? restores results in a second browser and starts afres
   await page.locator(`.decl6-room[data-scene="${clue.scene}"]`).click();
   await page.locator(`#decl6-options button[data-option="${clue.expectedAnswer}"]`).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
-  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saved to your account.');
   const { score } = (await readState()).stats;
   expect(saves.at(-1).data).toMatchObject({ xp: score, bestStreak: 1, correct: 1, bestScore: 0 });
   // Running out of time ends the round, which is when its score counts.
   await page.evaluate(() => window.advanceTime(200000));
   await expect.poll(() => saves.at(-1).data.bestScore).toBe(score);
-  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saved to your account.');
   const writes = saves.length;
 
   const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
@@ -1688,7 +1698,7 @@ test('Travel Tracker resumes the next route and score in a second browser', asyn
   await page.goto('/travel-tracker.html');
   await expect(score(page)).toHaveText('90');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#tt-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#tt-sync-status')).toContainText('to your account');
   await expect(score(page)).toHaveText('0');
   await page.locator('#tt-start').click();
   expect(saves).toHaveLength(0);
@@ -1698,7 +1708,7 @@ test('Travel Tracker resumes the next route and score in a second browser', asyn
   expect(saves.at(-1).data.checkpoint).toMatchObject({ levelIndex: 0, routeIndex: 1 });
   await page.locator('#tt-next').click();
   const nextGap = await page.locator('#tt-gap').textContent();
-  await expect(page.locator('#tt-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#tt-sync-status')).toHaveText('Progress saved to your account.');
   const writes = saves.length;
 
   const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
@@ -1721,7 +1731,7 @@ test('Travel Tracker resumes the next route and score in a second browser', asyn
     await other.locator('#tt-restart').click();
     await expect.poll(() => saves.at(-1).data.score).toBe(0);
     expect(saves.at(-1).data.bestScore).toBe(20);
-    await expect(other.locator('#tt-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await expect(other.locator('#tt-sync-status')).toHaveText('Progress saved to your account.');
     await other.locator('#site-sign-out').click();
     await expect(other.locator('#tt-input')).toBeDisabled();
     await expect(score(other)).toHaveText('0');
@@ -1757,14 +1767,14 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
   await page.goto('/rakstura-ipasibas-match.html');
   await expect(page.locator('#traits-start')).toBeEnabled();
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#traits-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#traits-sync-status')).toContainText('to your account');
   expect(saves).toHaveLength(0);
 
   await inPanel(page, () => page.locator('#count-select').selectOption('6'));
   await page.locator('#traits-start').click();
   await pair(page, 0);
   await expect.poll(() => saves.at(-1)?.data.currentBoard.matchedIds.length).toBe(1);
-  await expect(page.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#traits-sync-status')).toHaveText('Progress saved to your account.');
   const board = saves.at(-1).data.currentBoard;
   const writes = saves.length;
 
@@ -1779,7 +1789,7 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
       '1',
     );
     await summary.getByRole('link').click();
-    await expect(other.locator('#traits-start')).toHaveText('Turpināt treniņu');
+    await expect(other.locator('#traits-start')).toHaveText('Continue practising');
     await other.locator('#traits-start').click();
     await expect(other.locator('#score')).toHaveText('1/6');
     await expect(other.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
@@ -1788,9 +1798,11 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
     await pair(other, 1);
     await expect.poll(() => saves.at(-1).data.currentBoard.matchedIds.length).toBe(2);
     expect(saves.at(-1).data.currentBoard.itemIds).toEqual(board.itemIds);
-    await expect(other.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await expect(other.locator('#traits-sync-status')).toHaveText(
+      'Progress saved to your account.',
+    );
     await other.locator('#site-sign-out').click();
-    await expect(other.locator('#traits-start')).toHaveText('Sākt treniņu');
+    await expect(other.locator('#traits-start')).toHaveText('Start practising');
   } finally {
     await device.close();
   }
@@ -1799,7 +1811,7 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
     page.locator('#site-sign-out').click(),
   ]);
   await page.waitForURL('**/rakstura-ipasibas-match.html');
-  await expect(page.locator('#traits-sync-status')).toContainText('Viesa');
+  await expect(page.locator('#traits-sync-status')).toContainText('Guest');
   expect(
     await page.evaluate(
       () =>
@@ -1833,7 +1845,7 @@ test('extended trait pairs keep their own locked set across browsers', async ({
   await page.goto('/rakstura-ipasibas-expansion.html');
   await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#traits-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#traits-sync-status')).toContainText('to your account');
   expect(saves).toHaveLength(0);
 
   await inPanel(page, async () => {
@@ -1845,7 +1857,7 @@ test('extended trait pairs keep their own locked set across browsers', async ({
   await page.locator('#list-tr [data-key="0"]').press('Enter');
   await expect.poll(() => saves.at(-1)?.data.currentBoard.matchedIds.length).toBe(1);
   expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(1);
-  await expect(page.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#traits-sync-status')).toHaveText('Progress saved to your account.');
   const saved = structuredClone(saves.at(-1).data);
   const writes = saves.length;
 
@@ -1866,7 +1878,9 @@ test('extended trait pairs keep their own locked set across browsers', async ({
     await other.locator('#list-tr [data-key="1"]').press('Enter');
     await expect.poll(() => saves.at(-1).data.currentBoard.matchedIds.length).toBe(2);
     expect(saves.at(-1).data.lockedSet).toEqual(saved.lockedSet);
-    await expect(other.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    await expect(other.locator('#traits-sync-status')).toHaveText(
+      'Progress saved to your account.',
+    );
     await other.locator('#site-sign-out').click();
     await expect(other.locator('#mode-use-all')).toBeChecked();
     await expect(other.locator('#score')).toHaveText('0/10');
@@ -1897,15 +1911,15 @@ test('character traits resume the unfinished round across browsers', async ({
   await connectDevice(context);
   await page.goto('/character-traits.html');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#ct-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#question-progress')).toHaveText('Jautājums 1 / 10');
+  await expect(page.locator('#ct-sync-status')).toContainText('to your account');
+  await expect(page.locator('#question-progress')).toHaveText('Question 1 / 10');
   expect(saves).toHaveLength(0);
 
   const prompt = await page.locator('#question-text').textContent();
   const word = words.find(({ lv }) => lv === prompt);
   await page.locator(`#choices button[data-value="${word.group}"]`).click();
   await expect.poll(() => saves.at(-1)?.data.checkpoint?.answers.length).toBe(1);
-  await expect(page.locator('#ct-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#ct-sync-status')).toHaveText('Progress saved to your account.');
   const saved = structuredClone(saves.at(-1).data);
   expect(saved.completedItemIds).toEqual([word.id]);
   const writes = saves.length;
@@ -1919,8 +1933,8 @@ test('character traits resume the unfinished round across browsers', async ({
     const card = other.getByRole('article', { name: 'Rakstura īpašības', exact: true });
     await expect(card.getByText(`1 of ${words.length}`)).toBeVisible();
     await card.getByRole('link').click();
-    await expect(other.locator('#question-progress')).toHaveText('Jautājums 2 / 10');
-    await expect(other.locator('#score')).toHaveText('Punkti: 1 / 1');
+    await expect(other.locator('#question-progress')).toHaveText('Question 2 / 10');
+    await expect(other.locator('#score')).toHaveText('Score: 1 / 1');
     await expect(other.locator('#question-text')).toHaveText(
       words.find(({ id }) => id === saved.checkpoint.itemIds[1]).lv,
     );
@@ -1931,62 +1945,67 @@ test('character traits resume the unfinished round across browsers', async ({
     expect(saves.at(-1).data.checkpoint).toBeNull();
     expect(saves.at(-1).data.completedItemIds).toEqual([word.id]);
     await other.locator('#site-sign-out').click();
-    await expect(other.locator('#score')).toHaveText('Punkti: 0 / 0');
+    await expect(other.locator('#score')).toHaveText('Score: 0 / 0');
   } finally {
     await device.close();
   }
   expect(errors).toEqual([]);
 });
 
-test('Pārvietošanās ar priedēkļiem keeps results and preferences across browsers', async ({
-  page,
-  context,
-  browser,
-  baseURL,
-}, testInfo) => {
-  const { connectDevice, saves } = exerciseProgressFixture('week1', week1Progress);
-  const errors = [];
-  page.on('pageerror', (error) => errors.push(error.message));
-  await connectDevice(context);
-  await page.goto('/week1.html');
-  await page.locator('#site-sign-in').click();
-  await expect(page.locator('#week1-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
-  expect(saves).toHaveLength(0);
+// Only a Latvian site asks for the language of the word translations.
+test.describe('with the site in Latvian', () => {
+  test.use({ locale: 'lv-LV' });
 
-  await inPanel(page, async () => {
-    await page.locator('label[for="btn-challenge"]').click();
-    await page.locator('#language-select').selectOption('ru');
+  test('Pārvietošanās ar priedēkļiem keeps results and preferences across browsers', async ({
+    page,
+    context,
+    browser,
+    baseURL,
+  }, testInfo) => {
+    const { connectDevice, saves } = exerciseProgressFixture('week1', week1Progress);
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await connectDevice(context);
+    await page.goto('/week1.html');
+    await page.locator('#site-sign-in').click();
+    await expect(page.locator('#week1-sync-status')).toContainText('tavā kontā');
+    await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+    expect(saves).toHaveLength(0);
+
+    await inPanel(page, async () => {
+      await page.locator('label[for="btn-challenge"]').click();
+      await page.locator('#language-select').selectOption('ru');
+    });
+    await expect.poll(() => saves.at(-1)?.data.language).toBe('ru');
+    await page.locator('label[for="mode-forge"]').click();
+    await expect.poll(() => saves.at(-1).data.mode).toBe('FORGE');
+    expect(saves.at(-1).data.lastPlayedAt).toBeNull();
+    await page.locator('#forge-options button').first().click();
+    await expect.poll(() => saves.at(-1).data.forge.attempts).toBe(1);
+    await expect(page.locator('#week1-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+    const writes = saves.length;
+
+    const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+    try {
+      await connectDevice(device);
+      const other = await device.newPage();
+      await other.goto('/week1.html');
+      await other.locator('#site-sign-in').click();
+      await expect(other.locator('#mode-forge')).toBeChecked();
+      await expect(other.locator('#btn-challenge')).toBeChecked();
+      await expect(other.locator('#language-select')).toHaveValue('ru');
+      await expect(other.locator('#forge-options button')).toHaveCount(5);
+      await expect(other.locator('#forge-clue')).toHaveText(/[а-я]/i);
+      expect(saves).toHaveLength(writes);
+      await other.screenshot({ path: testInfo.outputPath('restored-week1.png') });
+      await other.locator('#site-sign-out').click();
+      await expect(other.locator('#mode-match')).toBeChecked();
+      await expect(other.locator('#language-select')).toHaveValue('en');
+    } finally {
+      await device.close();
+    }
+    expect(errors).toEqual([]);
   });
-  await expect.poll(() => saves.at(-1)?.data.language).toBe('ru');
-  await page.locator('label[for="mode-forge"]').click();
-  await expect.poll(() => saves.at(-1).data.mode).toBe('FORGE');
-  expect(saves.at(-1).data.lastPlayedAt).toBeNull();
-  await page.locator('#forge-options button').first().click();
-  await expect.poll(() => saves.at(-1).data.forge.attempts).toBe(1);
-  await expect(page.locator('#week1-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
-  const writes = saves.length;
-
-  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
-  try {
-    await connectDevice(device);
-    const other = await device.newPage();
-    await other.goto('/week1.html');
-    await other.locator('#site-sign-in').click();
-    await expect(other.locator('#mode-forge')).toBeChecked();
-    await expect(other.locator('#btn-challenge')).toBeChecked();
-    await expect(other.locator('#language-select')).toHaveValue('ru');
-    await expect(other.locator('#forge-options button')).toHaveCount(5);
-    await expect(other.locator('#forge-clue')).toHaveText(/[а-я]/i);
-    expect(saves).toHaveLength(writes);
-    await other.screenshot({ path: testInfo.outputPath('restored-week1.png') });
-    await other.locator('#site-sign-out').click();
-    await expect(other.locator('#mode-match')).toBeChecked();
-    await expect(other.locator('#language-select')).toHaveValue('lv');
-  } finally {
-    await device.close();
-  }
-  expect(errors).toEqual([]);
 });
 
 test('Word Catcher keeps best results across browsers and starts afresh', async ({
@@ -2004,7 +2023,7 @@ test('Word Catcher keeps best results across browsers and starts afresh', async 
   await connectDevice(context);
   await page.goto('/english-latvian-arcade.html');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#arcade-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#arcade-sync-status')).toContainText('to your account');
   await expect(page.locator('#arcade-mode')).toHaveText('Ready');
   expect(saves).toHaveLength(0);
   await page.locator('#start-btn').click();
@@ -2016,7 +2035,7 @@ test('Word Catcher keeps best results across browsers and starts afresh', async 
     }
   });
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
-  await expect(page.locator('#arcade-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
+  await expect(page.locator('#arcade-sync-status')).toHaveText('Progress saved to your account.');
   const saved = structuredClone(saves.at(-1).data);
   const writes = saves.length;
 
@@ -2026,7 +2045,7 @@ test('Word Catcher keeps best results across browsers and starts afresh', async 
     const other = await device.newPage();
     await other.goto('/english-latvian-arcade.html');
     await other.locator('#site-sign-in').click();
-    await expect(other.locator('#arcade-sync-status')).toContainText('tavā kontā');
+    await expect(other.locator('#arcade-sync-status')).toContainText('to your account');
     await expect(other.locator('#arcade-mode')).toHaveText('Ready');
     await expect(other.locator('#arcade-score')).toHaveText('0');
     if (saved.bestScore)
@@ -2139,9 +2158,9 @@ test('a damaged save keeps the exercise usable after an explicit fresh start', a
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/duty-dispatcher.html');
   await expect(page.locator('[data-progress-recovery]')).toBeVisible();
-  await page.getByRole('button', { name: 'Mēģināt vēlreiz' }).click();
+  await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.locator('[data-progress-recovery]')).toBeVisible();
-  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.locator('[data-progress-recovery]')).toHaveCount(0);
   await expect(page.locator('#ddStart')).toBeEnabled();
   expect(
@@ -2163,8 +2182,8 @@ test('blocked browser storage offers to continue without saving', async ({ page,
     };
   });
   await page.goto('/duty-dispatcher.html');
-  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
-  await expect(page.locator('#dd-sync-status')).toContainText('netiek saglabāts');
+  await page.getByRole('button', { name: 'Start over' }).click();
+  await expect(page.locator('#dd-sync-status')).toContainText('not being saved');
   await expect(page.locator('#ddStart')).toBeEnabled();
 });
 
@@ -2247,7 +2266,7 @@ test('Darbības Vārdi hides the account board when the guest save is damaged', 
   await connectDevice(context);
   await page.goto('/darbibas-vards.html');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#dv-sync-status')).toContainText('Cloud sync is ready');
+  await expect(page.locator('#dv-sync-status')).toContainText('to your account');
   await expect(page.locator('#list-lv')).toBeVisible();
   await page.evaluate(() => {
     localStorage.setItem('llb1:progress:v1:darbibas-vards:guest', '{oops');
@@ -2258,7 +2277,7 @@ test('Darbības Vārdi hides the account board when the guest save is damaged', 
   await expect(page.locator('#list-lv')).toBeHidden();
   await page.getByRole('button', { name: 'Start over' }).click();
   await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
-  await expect(page.locator('#dv-learning-summary')).toContainText('0 attempts');
+  await expect(page.locator('#dv-learning-summary')).toContainText('Answers: 0');
 });
 
 for (const [gameId, status, ready] of [
@@ -2344,11 +2363,11 @@ test('an expired sign-in asks the learner to sign in again', async ({ page, cont
   await connectDevice(context);
   await page.goto('/duty-dispatcher.html');
   await page.locator('#site-sign-in').click();
-  await expect(page.locator('#dd-sync-status')).toContainText('tavā kontā');
+  await expect(page.locator('#dd-sync-status')).toContainText('to your account');
   await context.route('**/api/authSession', (route) => route.fulfill({ status: 401, json: {} }));
   await page.reload();
-  await expect(page.locator('#dd-sync-status')).toContainText('Pieraksties vēlreiz');
-  await expect(page.locator('#dd-sync-status')).toContainText('viesa progresā');
+  await expect(page.locator('#dd-sync-status')).toContainText('Sign in again');
+  await expect(page.locator('#dd-sync-status')).toContainText('only as a guest');
 });
 
 test('storage filling up mid-game keeps the round and saves again once there is room', async ({

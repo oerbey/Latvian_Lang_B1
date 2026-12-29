@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -33,34 +34,36 @@
     <link rel="stylesheet" href="src/games/passive-lab/styles.css" />
   </head>
   <body class="ex-page passive-lab-page game-theme theme-passive">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="pl-sync-status" role="status">Ielādē progresu…</p>
+      <p class="ex-sync" id="pl-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <section class="passive-lab-app" aria-labelledby="pl-title" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow" data-i18n-key="heroBadge">B līmeņa prakse</p>
-            <h1 id="pl-title" class="ex-title" data-i18n-key="title">
+            <p class="ex-eyebrow" data-i18n="passiveLab.heroBadge">B līmeņa prakse</p>
+            <h1 id="pl-title" class="ex-title" data-i18n="passiveLab.title">
               Ciešamās Kārtas Laboratorija
             </h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="pl-panel">
-            <span class="ex-open__label" data-i18n-key="panel.title">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="passiveLab.panel.title">Iestatījumi</span>
           </button>
         </header>
 
         <div class="ex-hud">
           <span class="ex-chip">
             <span
-              ><span data-i18n-key="score">Punkti</span>:
+              ><span data-i18n="passiveLab.score">Punkti</span>:
               <strong id="pl-score-value">0</strong></span
             >
           </span>
           <span class="ex-chip">
             <span
-              ><span data-i18n-key="streak">Sērija</span>:
+              ><span data-i18n="passiveLab.streak">Sērija</span>:
               <strong id="pl-streak-value">0</strong></span
             >
           </span>
@@ -68,30 +71,35 @@
 
         <article class="ex-card">
           <div class="ex-question">
-            <p class="ex-label" data-i18n-key="labels.active">Aktīvais teikums</p>
-            <h2 id="pl-active-sentence" class="ex-prompt" tabindex="-1">—</h2>
+            <p class="ex-label" data-i18n="passiveLab.labels.active">Aktīvais teikums</p>
+            <h2 id="pl-active-sentence" lang="lv" class="ex-prompt" tabindex="-1">—</h2>
             <p class="ex-meta">
-              <span data-i18n-key="labels.tense">Laiks</span>:
+              <span data-i18n="passiveLab.labels.tense">Laiks</span>:
               <strong id="pl-tense-target-label">Tagadne — tiek</strong>
             </p>
           </div>
 
           <div class="ex-stack" data-mode-panel="builder">
             <div class="ex-field" role="group" aria-labelledby="pl-patient-label">
-              <span id="pl-patient-label" class="ex-field__label" data-i18n-key="patientLabel"
+              <span
+                id="pl-patient-label"
+                class="ex-field__label"
+                data-i18n="passiveLab.patientLabel"
                 >Pacients (Nom.)</span
               >
-              <div id="pl-builder-patients" class="ex-choices"></div>
+              <div id="pl-builder-patients" lang="lv" class="ex-choices"></div>
             </div>
             <div class="passive-lab-selects">
               <div class="ex-field">
-                <label for="pl-tense-select" data-i18n-key="labels.tense">Laiks</label>
+                <label for="pl-tense-select" data-i18n="passiveLab.labels.tense">Laiks</label>
                 <select id="pl-tense-select" class="form-select"></select>
               </div>
               <div class="ex-field">
-                <label for="pl-ending-select" data-i18n-key="labels.ending">Divdabja galotne</label>
+                <label for="pl-ending-select" data-i18n="passiveLab.labels.ending"
+                  >Divdabja galotne</label
+                >
                 <select id="pl-ending-select" class="form-select">
-                  <option value="" disabled data-i18n-key="labels.choose">Izvēlies…</option>
+                  <option value="" disabled data-i18n="passiveLab.labels.choose">Izvēlies…</option>
                   <option value="-ts">-ts</option>
                   <option value="-ta">-ta</option>
                   <option value="-ti">-ti</option>
@@ -102,7 +110,7 @@
           </div>
 
           <div class="ex-field" data-mode-panel="typein">
-            <label for="pl-type-input" data-i18n-key="instructions_typein">
+            <label for="pl-type-input" data-i18n="passiveLab.instructions_typein">
               Ieraksti teikumu ciešamajā kārtā (tiek/tika/tiks + divdabis).
             </label>
             <input
@@ -121,7 +129,7 @@
             <strong id="pl-result-sentence" lang="lv"></strong>
             <span id="pl-ending-hint"></span>
             <span id="pl-item-hint-row" hidden>
-              <span data-i18n-key="hint">Padoms</span>: <span id="pl-item-hint"></span>
+              <span data-i18n="passiveLab.hint">Padoms</span>: <span id="pl-item-hint"></span>
             </span>
           </div>
 
@@ -131,7 +139,7 @@
               type="button"
               class="ex-next"
               data-mode-panel="builder"
-              data-i18n-key="check"
+              data-i18n="passiveLab.check"
             >
               Pārbaudīt
             </button>
@@ -140,11 +148,11 @@
               type="button"
               class="ex-next"
               data-mode-panel="typein"
-              data-i18n-key="check"
+              data-i18n="passiveLab.check"
             >
               Pārbaudīt
             </button>
-            <button id="pl-next" type="button" class="ex-next" data-i18n-key="next" disabled>
+            <button id="pl-next" type="button" class="ex-next" disabled data-i18n="passiveLab.next">
               Nākamais uzdevums
             </button>
           </div>
@@ -154,52 +162,62 @@
 
     <dialog class="ex-panel" id="pl-panel" aria-labelledby="pl-panel-title">
       <header class="ex-panel__header">
-        <h2 id="pl-panel-title" data-i18n-key="panel.title">Iestatījumi</h2>
+        <h2 id="pl-panel-title" data-i18n="passiveLab.panel.title">Iestatījumi</h2>
         <button
           class="ex-close"
           type="button"
           data-ex-close
           aria-label="Aizvērt iestatījumus"
-          data-i18n-key="panel.close"
-          data-i18n-attr="aria-label"
+          data-i18n-attrs="aria-label:passiveLab.panel.close"
         >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
         <section aria-labelledby="pl-mode-heading">
-          <h3 id="pl-mode-heading" data-i18n-key="panel.mode">Treniņa režīms</h3>
+          <h3 id="pl-mode-heading" data-i18n="passiveLab.panel.mode">Treniņa režīms</h3>
           <div class="ex-segment" role="group" aria-labelledby="pl-mode-heading">
-            <button type="button" data-mode="builder" data-i18n-key="builder">Būvēt teikumu</button>
-            <button type="button" data-mode="typein" data-i18n-key="typein">Rakstīt pats</button>
+            <button type="button" data-mode="builder" data-i18n="passiveLab.builder">
+              Būvēt teikumu
+            </button>
+            <button type="button" data-mode="typein" data-i18n="passiveLab.typein">
+              Rakstīt pats
+            </button>
           </div>
         </section>
         <section aria-labelledby="pl-help-heading">
-          <h3 id="pl-help-heading" data-i18n-key="panel.help">Kā spēlēt</h3>
-          <p data-i18n-key="instructions_builder">
+          <h3 id="pl-help-heading" data-i18n="passiveLab.panel.help">Kā spēlēt</h3>
+          <p data-i18n="passiveLab.instructions_builder">
             Izvēlies laiku, pacientu un pareizo divdabja galotni.
           </p>
-          <p data-i18n-key="instructions_typein">
+          <p data-i18n="passiveLab.instructions_typein">
             Ieraksti teikumu ciešamajā kārtā (tiek/tika/tiks + divdabis).
           </p>
         </section>
         <section aria-labelledby="pl-last-heading">
-          <h3 id="pl-last-heading" data-i18n-key="labels.lastPlayed">Pēdējā spēle</h3>
+          <h3 id="pl-last-heading" data-i18n="passiveLab.labels.lastPlayed">Pēdējā spēle</h3>
           <p id="pl-last-played-value">—</p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close data-i18n-key="panel.done">
+        <button class="ex-next" type="button" data-ex-close data-i18n="passiveLab.panel.done">
           Turpināt
         </button>
       </footer>
     </dialog>
 
     <dialog class="passive-lab-sync-dialog" id="pl-sync-dialog" aria-labelledby="pl-sync-title">
-      <h2 id="pl-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="pl-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="pl-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

@@ -34,7 +34,7 @@
 
 - Use ES modules with top-level `const`/`let`; prefer pure helpers near their usage.
 - Favor descriptive camelCase for variables and functions (`tenseMode`, `buildChoiceButtons`).
-- Keep UI text in Latvian/English strings close to components or in `i18n/` when shared.
+- Keep UI text in `i18n/lv.json`, `en.json` and `ru.json`, and read it with `t()` or `data-i18n` (see `documentation.md` 2.3).
 - Format files with `npm run format`; Prettier is configured with `printWidth: 100`, single quotes, trailing commas (see `.prettierrc.json`).
 - Match existing two-space indentation.
 

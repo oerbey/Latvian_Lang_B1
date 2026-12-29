@@ -8,6 +8,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -35,46 +36,56 @@
     <link rel="stylesheet" href="src/games/travel-tracker/styles.css" />
   </head>
   <body class="ex-page travel-tracker-page game-theme theme-travel">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="tt-sync-status" role="status">Ielādē progresu…</p>
+      <p class="ex-sync" id="tt-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <div id="ttScreen" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow" data-i18n-key="eyebrow">Priedēkļi ceļā</p>
-            <h1 class="ex-title" id="travelTrackerTitle" data-i18n-key="title">Travel Tracker</h1>
+            <p class="ex-eyebrow" data-i18n="travelTracker.eyebrow">Priedēkļi ceļā</p>
+            <h1 class="ex-title" id="travelTrackerTitle" data-i18n="travelTracker.title">
+              Travel Tracker
+            </h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="tt-panel">
-            <span class="ex-open__label" data-i18n-key="settings">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="travelTracker.settings">Iestatījumi</span>
           </button>
         </header>
 
         <section id="tt-start-screen" class="ex-card" aria-labelledby="tt-start-title">
           <div class="ex-question">
-            <h2 id="tt-start-title" class="ex-prompt" data-i18n-key="startTitle">
+            <h2 id="tt-start-title" class="ex-prompt" data-i18n="travelTracker.startTitle">
               Aizved autobusu pa Latviju
             </h2>
           </div>
           <ol class="ex-steps">
             <li>
-              <strong data-i18n-key="stepRead">Izlasi teikumu</strong>
-              <span data-i18n-key="stepReadHelp">Tajā trūkst kustības darbības vārda.</span>
+              <strong data-i18n="travelTracker.stepRead">Izlasi teikumu</strong>
+              <span data-i18n="travelTracker.stepReadHelp"
+                >Tajā trūkst kustības darbības vārda.</span
+              >
             </li>
             <li>
-              <strong data-i18n-key="stepChoose">Izvēlies formu</strong>
-              <span data-i18n-key="stepChooseHelp"
+              <strong data-i18n="travelTracker.stepChoose">Izvēlies formu</strong>
+              <span data-i18n="travelTracker.stepChooseHelp"
                 >Der priedēklis, laiks un persona. Vari arī rakstīt.</span
               >
             </li>
             <li>
-              <strong data-i18n-key="stepGo">Dodies tālāk</strong>
-              <span data-i18n-key="stepGoHelp">Pēc trešās kļūdas atbilde tiek parādīta.</span>
+              <strong data-i18n="travelTracker.stepGo">Dodies tālāk</strong>
+              <span data-i18n="travelTracker.stepGoHelp"
+                >Pēc trešās kļūdas atbilde tiek parādīta.</span
+              >
             </li>
           </ol>
           <div class="ex-actions">
-            <button class="ex-next" id="tt-start" type="button" data-i18n-key="start">Sākt</button>
+            <button class="ex-next" id="tt-start" type="button" data-i18n="travelTracker.start">
+              Sākt
+            </button>
           </div>
         </section>
 
@@ -82,11 +93,13 @@
           <div class="ex-hud">
             <p class="ex-hud__round" id="tt-round">Maršruts 0/0</p>
             <span class="ex-chip" id="tt-score"
-              ><span><span data-i18n-key="score">Punkti</span>: <strong>0</strong></span></span
+              ><span
+                ><span data-i18n="travelTracker.score">Punkti</span>: <strong>0</strong></span
+              ></span
             >
             <span class="ex-chip" id="tt-streak"
               ><span
-                ><span data-i18n-key="streak">Sērija</span>: <strong>0</strong>
+                ><span data-i18n="travelTracker.streak">Sērija</span>: <strong>0</strong>
                 <span id="tt-multiplier" hidden></span></span
             ></span>
             <progress
@@ -109,7 +122,7 @@
               <p class="ex-label" id="tt-route-meta" lang="lv">—</p>
               <h2 class="ex-prompt tt-sentence" id="tt-gap" tabindex="-1" lang="lv">…</h2>
             </div>
-            <p class="visually-hidden" id="tt-question" data-i18n-key="question">
+            <p class="visually-hidden" id="tt-question" data-i18n="travelTracker.question">
               Kura forma der teikumā?
             </p>
             <div
@@ -120,7 +133,9 @@
               lang="lv"
             ></div>
             <details class="tt-typing" id="tt-typing">
-              <summary id="tt-typing-label" data-i18n-key="prompt">Vai ieraksti atbildi</summary>
+              <summary id="tt-typing-label" data-i18n="travelTracker.prompt">
+                Vai ieraksti atbildi
+              </summary>
               <div class="tt-typing__row">
                 <input
                   type="text"
@@ -132,7 +147,12 @@
                   lang="lv"
                   aria-labelledby="tt-typing-label"
                 />
-                <button class="ex-secondary" id="checkBtn" type="button" data-i18n-key="check">
+                <button
+                  class="ex-secondary"
+                  id="checkBtn"
+                  type="button"
+                  data-i18n="travelTracker.check"
+                >
                   Pārbaudīt
                 </button>
               </div>
@@ -148,7 +168,13 @@
               <p id="tt-hint"></p>
             </div>
             <div class="ex-actions">
-              <button class="ex-next" id="tt-next" type="button" disabled data-i18n-key="next">
+              <button
+                class="ex-next"
+                id="tt-next"
+                type="button"
+                disabled
+                data-i18n="travelTracker.next"
+              >
                 Nākamais maršruts
               </button>
             </div>
@@ -159,57 +185,81 @@
 
     <dialog class="ex-panel" id="tt-panel" aria-labelledby="tt-panel-title">
       <header class="ex-panel__header">
-        <h2 id="tt-panel-title" data-i18n-key="settings">Iestatījumi</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+        <h2 id="tt-panel-title" data-i18n="travelTracker.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
         <section aria-labelledby="tt-restart-heading">
-          <h3 id="tt-restart-heading" data-i18n-key="restart">Sākt no jauna</h3>
-          <p data-i18n-key="restartHelp">
+          <h3 id="tt-restart-heading" data-i18n="travelTracker.restart">Sākt no jauna</h3>
+          <p data-i18n="travelTracker.restartHelp">
             Maršrutus sajauc jaunā secībā, un punkti sākas no nulles. Rekords paliek.
           </p>
-          <button class="ex-secondary" id="tt-restart" type="button" data-i18n-key="restart">
+          <button
+            class="ex-secondary"
+            id="tt-restart"
+            type="button"
+            data-i18n="travelTracker.restart"
+          >
             Sākt no jauna
           </button>
         </section>
         <section aria-labelledby="tt-howto">
-          <h3 id="tt-howto" data-i18n-key="howTo">Kā spēlēt</h3>
+          <h3 id="tt-howto" data-i18n="travelTracker.howTo">Kā spēlēt</h3>
           <ol class="ex-steps">
             <li>
-              <strong data-i18n-key="stepRead">Izlasi teikumu</strong>
-              <span data-i18n-key="stepReadHelp">Tajā trūkst kustības darbības vārda.</span>
+              <strong data-i18n="travelTracker.stepRead">Izlasi teikumu</strong>
+              <span data-i18n="travelTracker.stepReadHelp"
+                >Tajā trūkst kustības darbības vārda.</span
+              >
             </li>
             <li>
-              <strong data-i18n-key="stepChoose">Izvēlies formu</strong>
-              <span data-i18n-key="stepChooseHelp"
+              <strong data-i18n="travelTracker.stepChoose">Izvēlies formu</strong>
+              <span data-i18n="travelTracker.stepChooseHelp"
                 >Der priedēklis, laiks un persona. Vari arī rakstīt.</span
               >
             </li>
             <li>
-              <strong data-i18n-key="stepGo">Dodies tālāk</strong>
-              <span data-i18n-key="stepGoHelp">Pēc trešās kļūdas atbilde tiek parādīta.</span>
+              <strong data-i18n="travelTracker.stepGo">Dodies tālāk</strong>
+              <span data-i18n="travelTracker.stepGoHelp"
+                >Pēc trešās kļūdas atbilde tiek parādīta.</span
+              >
             </li>
           </ol>
         </section>
         <section aria-labelledby="tt-points">
-          <h3 id="tt-points" data-i18n-key="points">Punkti</h3>
-          <p data-i18n-key="pointsHelp">
+          <h3 id="tt-points" data-i18n="travelTracker.points">Punkti</h3>
+          <p data-i18n="travelTracker.pointsHelp">
             Pareiza atbilde dod 10 punktus, no trešās pēc kārtas — 20, no sestās — 30.
           </p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close data-i18n-key="resume">Turpināt</button>
+        <button class="ex-next" type="button" data-ex-close data-i18n="travelTracker.resume">
+          Turpināt
+        </button>
       </footer>
     </dialog>
 
     <dialog class="ex-sync-dialog" id="tt-sync-dialog" aria-labelledby="tt-sync-title">
-      <h2 id="tt-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="tt-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="tt-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

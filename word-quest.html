@@ -7,6 +7,7 @@
 <html lang="en" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -38,7 +39,7 @@
     <link rel="stylesheet" href="src/games/word-quest/styles.css" />
   </head>
   <body class="ex-page wq-page game-theme theme-word-quest">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="wq-main" role="main">
@@ -50,34 +51,38 @@
       >
         <div class="wq-title-bg"></div>
         <div class="wq-title-content">
-          <div class="wq-title-badge">B Level Adventure</div>
+          <div class="wq-title-badge" data-i18n="wordQuest.eyebrow">B Level Adventure</div>
           <h1 id="wq-game-title" class="wq-title-heading">
             <span class="wq-title-word">Word</span>
             <span class="wq-title-word wq-title-word--accent">Quest</span>
           </h1>
           <p class="wq-title-sub">
-            Explore six worlds of Latvian grammar.<br />
-            Battle words. Earn XP. Master the language.
+            <span data-i18n="wordQuest.intro1">Explore six worlds of Latvian grammar.</span><br />
+            <span data-i18n="wordQuest.intro2">Battle words. Earn XP. Master the language.</span>
           </p>
           <div class="wq-title-stats" id="wq-title-stats" hidden>
             <div class="wq-stat-pill">
-              <span class="wq-stat-icon">⚡</span> Level <strong id="wq-title-level">1</strong>
+              <span class="wq-stat-icon">⚡</span> <span data-i18n="wordQuest.level">Level</span>
+              <strong id="wq-title-level">1</strong>
             </div>
             <div class="wq-stat-pill">
               <span class="wq-stat-icon">✦</span> <strong id="wq-title-xp">0</strong> XP
             </div>
             <div class="wq-stat-pill">
-              <span class="wq-stat-icon">🔥</span> <strong id="wq-title-streak">0</strong> streak
+              <span class="wq-stat-icon">🔥</span> <strong id="wq-title-streak">0</strong>
+              <span data-i18n="wordQuest.bestStreak">best streak</span>
             </div>
           </div>
           <div class="wq-auth-panel" aria-live="polite">
-            <span id="wq-auth-label">Playing locally</span>
-            <span id="wq-sync-status" class="wq-sync-status">Checking sign-in…</span>
+            <span id="wq-auth-label" data-i18n="wordQuest.playingLocally">Playing locally</span>
+            <span id="wq-sync-status" class="wq-sync-status" data-i18n="sync.authChecking"
+              >Checking sign-in…</span
+            >
           </div>
           <div class="wq-title-actions">
             <button id="wq-btn-play" class="wq-btn wq-btn--primary wq-btn--xl">
               <span class="wq-btn-icon" aria-hidden="true">▶</span>
-              <span id="wq-play-label">Enter the Map</span>
+              <span id="wq-play-label" data-i18n="wordQuest.enterMap">Enter the Map</span>
             </button>
             <button
               id="wq-btn-how"
@@ -85,6 +90,7 @@
               type="button"
               aria-haspopup="dialog"
               aria-controls="wq-how-modal"
+              data-i18n="common.howToPlay"
             >
               How to play
             </button>
@@ -104,15 +110,17 @@
       >
         <div class="wq-modal-backdrop"></div>
         <div class="wq-modal-card wq-sync-modal-card">
-          <h2 id="wq-sync-title">Choose your progress</h2>
-          <p>We found different progress on this device and in the cloud.</p>
+          <h2 id="wq-sync-title" data-i18n="wordQuest.chooseProgress">Choose your progress</h2>
+          <p data-i18n="wordQuest.differs">
+            We found different progress on this device and in the cloud.
+          </p>
           <div class="wq-sync-choices">
             <button id="wq-sync-use-local" class="wq-btn wq-btn--primary">
-              Use this device
+              <span data-i18n="wordQuest.useLocal">Use this device</span>
               <small id="wq-sync-local-summary"></small>
             </button>
             <button id="wq-sync-use-cloud" class="wq-btn wq-btn--ghost">
-              Use cloud progress
+              <span data-i18n="wordQuest.useCloud">Use cloud progress</span>
               <small id="wq-sync-cloud-summary"></small>
             </button>
           </div>
@@ -131,15 +139,19 @@
             id="wq-btn-back-title"
             class="wq-btn wq-btn--ghost wq-btn--sm"
             aria-label="Back to title"
+            data-i18n-attrs="aria-label:wordQuest.backTitle"
+            data-i18n="wordQuest.back"
           >
             ← Back
           </button>
-          <h1 id="wq-map-title" class="wq-map-heading">World Map</h1>
+          <h1 id="wq-map-title" class="wq-map-heading" data-i18n="wordQuest.worldMap">World Map</h1>
           <div class="wq-player-bar">
             <div class="wq-xp-bar-wrap">
               <div class="wq-xp-bar" id="wq-xp-bar" style="width: 0%"></div>
             </div>
-            <span class="wq-player-level" id="wq-player-level">Lv. 1</span>
+            <span class="wq-player-level" id="wq-player-level" data-i18n="wordQuest.lv1"
+              >Lv. 1</span
+            >
             <span class="wq-player-xp" id="wq-player-xp">0 XP</span>
           </div>
         </div>
@@ -156,8 +168,21 @@
         aria-labelledby="wq-world-title"
       >
         <div class="wq-world-header">
-          <button id="wq-btn-back-map" class="wq-btn wq-btn--ghost wq-btn--sm">← Map</button>
-          <h1 id="wq-world-title" tabindex="-1" class="wq-world-heading">World</h1>
+          <button
+            id="wq-btn-back-map"
+            class="wq-btn wq-btn--ghost wq-btn--sm"
+            data-i18n="wordQuest.backMap"
+          >
+            ← Map
+          </button>
+          <h1
+            id="wq-world-title"
+            tabindex="-1"
+            class="wq-world-heading"
+            data-i18n="wordQuest.world"
+          >
+            World
+          </h1>
           <div class="wq-world-progress">
             <span id="wq-world-progress-text">0 / 10</span>
             <div class="wq-world-progress-bar-wrap">
@@ -180,8 +205,8 @@
         <div class="ex-main">
           <header class="ex-header">
             <div>
-              <p class="ex-eyebrow" id="wq-battle-world">World</p>
-              <h1 id="wq-battle-title" class="ex-title">Stage 1</h1>
+              <p class="ex-eyebrow" id="wq-battle-world" data-i18n="wordQuest.world">World</p>
+              <h1 id="wq-battle-title" class="ex-title" data-i18n="wordQuest.stage1">Stage 1</h1>
             </div>
             <button
               class="ex-open ex-open--help"
@@ -189,19 +214,26 @@
               aria-haspopup="dialog"
               aria-controls="wq-how-modal"
             >
-              <span class="ex-open__label">Rules and retreat</span>
+              <span class="ex-open__label" data-i18n="wordQuest.rulesRetreat"
+                >Rules and retreat</span
+              >
             </button>
           </header>
 
           <div class="ex-hud">
-            <p class="ex-hud__round" id="wq-battle-round">Challenge 1 / 3</p>
+            <p class="ex-hud__round" id="wq-battle-round" data-i18n="wordQuest.challenge13">
+              Challenge 1 / 3
+            </p>
             <span class="ex-chip" id="wq-battle-lives-chip"
-              ><span>Lives: <strong id="wq-battle-lives">3</strong></span></span
+              ><span
+                ><span data-i18n="wordQuest.lives">Lives:</span>
+                <strong id="wq-battle-lives">3</strong></span
+              ></span
             >
             <span class="ex-chip"
               ><span
-                >Streak: <strong id="wq-battle-streak">0</strong>
-                <strong id="wq-battle-mult"></strong></span
+                ><span data-i18n="common.streak">Streak:</span>
+                <strong id="wq-battle-streak">0</strong> <strong id="wq-battle-mult"></strong></span
             ></span>
             <progress
               class="ex-progress"
@@ -209,6 +241,7 @@
               value="0"
               max="3"
               aria-label="Challenges finished"
+              data-i18n-attrs="aria-label:wordQuest.finished"
             ></progress>
           </div>
 
@@ -217,7 +250,13 @@
               <p class="ex-label" id="wq-enemy-label"></p>
               <p class="ex-prompt" id="wq-battle-prompt" tabindex="-1"></p>
             </div>
-            <div class="ex-choices" id="wq-battle-choices" role="group" aria-label="Answers"></div>
+            <div
+              class="ex-choices"
+              id="wq-battle-choices"
+              role="group"
+              aria-label="Answers"
+              data-i18n-attrs="aria-label:wordQuest.answers"
+            ></div>
             <div
               class="ex-feedback"
               id="wq-battle-feedback"
@@ -229,7 +268,13 @@
               <span id="wq-feedback-detail"></span>
             </div>
             <div class="ex-actions">
-              <button class="ex-next" id="wq-btn-next-battle" type="button" disabled>
+              <button
+                class="ex-next"
+                id="wq-btn-next-battle"
+                type="button"
+                disabled
+                data-i18n="wordQuest.nextChallenge"
+              >
                 Next challenge
               </button>
             </div>
@@ -250,8 +295,12 @@
           <p class="wq-result-sub" id="wq-result-sub"></p>
           <div class="wq-result-stats" id="wq-result-stats"></div>
           <div class="wq-result-actions">
-            <button id="wq-btn-retry" class="wq-btn wq-btn--primary">Try Again</button>
-            <button id="wq-btn-to-world" class="wq-btn wq-btn--ghost">Back to World</button>
+            <button id="wq-btn-retry" class="wq-btn wq-btn--primary" data-i18n="wordQuest.retry">
+              Try Again
+            </button>
+            <button id="wq-btn-to-world" class="wq-btn wq-btn--ghost" data-i18n="wordQuest.toWorld">
+              Back to World
+            </button>
           </div>
         </div>
       </section>
@@ -259,41 +308,66 @@
 
     <dialog class="ex-panel" id="wq-how-modal" aria-labelledby="wq-how-title">
       <header class="ex-panel__header">
-        <h2 id="wq-how-title">How to play</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Close the instructions">
+        <h2 id="wq-how-title" data-i18n="common.howToPlay">How to play</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Close the instructions"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="wq-how-title">
         <section aria-labelledby="wq-how-steps">
-          <h3 id="wq-how-steps">The quest</h3>
+          <h3 id="wq-how-steps" data-i18n="wordQuest.quest">The quest</h3>
           <ol class="ex-steps">
             <li>
-              <strong>Choose a world</strong> Verbs, prefixes, prefixed nākt verbs, reflexives,
-              personality or passive voice.
+              <strong data-i18n="wordQuest.how1">Choose a world</strong>
+              <span data-i18n="wordQuest.how1Text"
+                >Verbs, prefixes, prefixed nākt verbs, reflexives, personality or passive
+                voice.</span
+              >
             </li>
             <li>
-              <strong>Win the stage</strong> Every stage has three challenges, and a wrong answer
-              costs a life. The stage is lost when all three lives are gone.
+              <strong data-i18n="wordQuest.how2">Win the stage</strong>
+              <span data-i18n="wordQuest.how2Text"
+                >Every stage has three challenges, and a wrong answer costs a life. The stage is
+                lost when all three lives are gone.</span
+              >
             </li>
             <li>
-              <strong>Level up</strong> A correct answer is worth 10 XP. You collect the XP when you
-              win the stage.
+              <strong data-i18n="wordQuest.how3">Level up</strong>
+              <span data-i18n="wordQuest.how3Text"
+                >A correct answer is worth 10 XP. You collect the XP when you win the stage.</span
+              >
             </li>
             <li>
-              <strong>Keep your streak</strong> The third correct answer in a row is worth double
-              XP.
+              <strong data-i18n="wordQuest.how4">Keep your streak</strong>
+              <span data-i18n="wordQuest.how4Text"
+                >The third correct answer in a row is worth double XP.</span
+              >
             </li>
           </ol>
         </section>
         <section aria-labelledby="wq-how-keys">
-          <h3 id="wq-how-keys">Keyboard</h3>
-          <p>1–4 choose an answer, Enter moves on.</p>
+          <h3 id="wq-how-keys" data-i18n="wordQuest.keyboard">Keyboard</h3>
+          <p data-i18n="wordQuest.keys">1–4 choose an answer, Enter moves on.</p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Continue</button>
-        <button id="wq-btn-exit-battle" class="ex-secondary" type="button" data-ex-close hidden>
+        <button class="ex-next" type="button" data-ex-close data-i18n="wordQuest.continue">
+          Continue
+        </button>
+        <button
+          id="wq-btn-exit-battle"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="wordQuest.retreat"
+        >
           Retreat from the stage
         </button>
       </footer>

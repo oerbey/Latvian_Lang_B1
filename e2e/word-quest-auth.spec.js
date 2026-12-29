@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+
+test.use({ locale: 'en-US' });
 const owners = { A: `extid:${'a'.repeat(64)}`, B: `extid:${'b'.repeat(64)}` };
 const state = (xp) => ({
   schemaVersion: 1,
@@ -110,7 +112,7 @@ async function earnXP(page) {
   await page.locator('#wq-btn-play').click();
   await page.locator('.wq-world-card').filter({ hasText: 'Coming Verb Quest' }).click();
   await page.locator('#wq-node-path .wq-node').first().click();
-  await expect(page.locator('#wq-enemy-label')).toHaveText('Meaning challenge');
+  await expect(page.locator('#wq-enemy-label')).toHaveText('Coming verb challenge');
   await page.screenshot({ path: test.info().outputPath('battle.png'), fullPage: true });
   for (let index = 0; index < 3; index++) {
     const game = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
@@ -210,7 +212,7 @@ test('logout during an outstanding load ignores the old account response', async
   });
   await page.goto('/word-quest.html');
   await expect(page.locator('#wq-auth-label')).toHaveText('Signed in');
-  await expect(page.locator('#wq-sync-status')).toHaveText('Loading cloud progress…');
+  await expect(page.locator('#wq-sync-status')).toHaveText('Loading progress…');
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#wq-sync-status')).toHaveText(
     'Sign in to sync progress across devices.',
@@ -236,7 +238,7 @@ test('revision conflict requires an explicit choice before any retry', async ({ 
   await page.locator('#wq-btn-play').click();
   await page.locator('.wq-world-card').filter({ hasText: 'Coming Verb Quest' }).click();
   await page.locator('#wq-node-path .wq-node').first().click();
-  await expect(page.locator('#wq-enemy-label')).toHaveText('Meaning challenge');
+  await expect(page.locator('#wq-enemy-label')).toHaveText('Coming verb challenge');
   const game = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   await page.getByRole('button', { name: game.battle.challenge.correct, exact: true }).click();
   await expect(page.locator('#wq-sync-modal')).toBeVisible();
@@ -370,7 +372,7 @@ test('same-owner reconnection preserves an active battle when cloud progress agr
   await page.locator('#wq-btn-play').click();
   await page.locator('.wq-world-card').filter({ hasText: 'Coming Verb Quest' }).click();
   await page.locator('#wq-node-path .wq-node').first().click();
-  await expect(page.locator('#wq-enemy-label')).toHaveText('Meaning challenge');
+  await expect(page.locator('#wq-enemy-label')).toHaveText('Coming verb challenge');
   const before = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.locator('#wq-sync-status')).toHaveText('Cloud sync ready.');

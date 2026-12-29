@@ -8,6 +8,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -34,34 +35,41 @@
     <link rel="stylesheet" href="src/games/character-traits/styles.css" />
   </head>
   <body class="ex-page character-traits-page game-theme theme-traits">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
       <div id="traits-error" class="ct-error" role="alert" hidden></div>
       <p id="live-region" class="visually-hidden" role="status" aria-live="polite"></p>
-      <p class="ex-sync" id="ct-sync-status" role="status">Ielādē progresu…</p>
+      <p class="ex-sync" id="ct-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
 
       <section id="ctScreen" aria-labelledby="ct-title" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Vārdu krājuma treniņš</p>
-            <h1 id="ct-title" class="ex-title">Kāds es esmu?</h1>
+            <p class="ex-eyebrow" data-i18n="characterTraits.eyebrow">Vārdu krājuma treniņš</p>
+            <h1 lang="lv" id="ct-title" class="ex-title">Kāds es esmu?</h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="ct-panel">
-            <span class="ex-open__label">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
           </button>
         </header>
 
         <div class="ex-hud">
-          <p class="ex-hud__round" id="question-progress">Jautājums 0 / 10</p>
-          <span class="ex-chip" id="score">Punkti: 0 / 0</span>
+          <p class="ex-hud__round" id="question-progress" data-i18n="characterTraits.progressStart">
+            Jautājums 0 / 10
+          </p>
+          <span class="ex-chip" id="score" data-i18n="characterTraits.scoreStart"
+            >Punkti: 0 / 0</span
+          >
           <progress
             class="ex-progress"
             id="round-progress"
             value="0"
             max="10"
             aria-label="Atbildētie jautājumi"
+            data-i18n-attrs="aria-label:characterTraits.answered"
           ></progress>
         </div>
 
@@ -69,7 +77,15 @@
           <div id="question-area" class="ex-stack">
             <div class="ex-question">
               <p class="ex-label" id="question-label"></p>
-              <h2 class="ex-prompt" id="question-text" tabindex="-1">Ielādē datus…</h2>
+              <h2
+                class="ex-prompt"
+                id="question-text"
+                lang="lv"
+                tabindex="-1"
+                data-i18n="characterTraits.loading"
+              >
+                Ielādē datus…
+              </h2>
             </div>
             <div id="choices" class="ex-choices"></div>
             <div class="ex-feedback" id="feedback" role="status" aria-live="polite">
@@ -79,16 +95,32 @@
           </div>
 
           <div id="summary-area" class="ct-summary" hidden tabindex="-1" aria-live="polite">
-            <p class="ex-eyebrow">Raunds pabeigts</p>
-            <h2 class="ex-title">Labs darbs!</h2>
+            <p class="ex-eyebrow" data-i18n="common.roundComplete">Raunds pabeigts</p>
+            <h2 class="ex-title" data-i18n="characterTraits.goodWork">Labs darbs!</h2>
             <p class="ct-summary-score" id="summary-score"></p>
             <p class="ex-meta" id="summary-verdict"></p>
             <div class="ct-mistakes" id="mistakes-list"></div>
           </div>
 
           <div class="ex-actions">
-            <button class="ex-next" id="next-btn" type="button" disabled>Nākamais jautājums</button>
-            <button class="ex-next" id="restart-btn" type="button" hidden>Spēlēt vēlreiz</button>
+            <button
+              class="ex-next"
+              id="next-btn"
+              type="button"
+              disabled
+              data-i18n="characterTraits.next"
+            >
+              Nākamais jautājums
+            </button>
+            <button
+              class="ex-next"
+              id="restart-btn"
+              type="button"
+              hidden
+              data-i18n="common.playAgain"
+            >
+              Spēlēt vēlreiz
+            </button>
           </div>
         </article>
       </section>
@@ -96,43 +128,67 @@
 
     <dialog class="ex-panel" id="ct-panel" aria-labelledby="ct-panel-title">
       <header class="ex-panel__header">
-        <h2 id="ct-panel-title">Iestatījumi</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+        <h2 id="ct-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
         <section aria-labelledby="ct-mode-heading">
-          <h3 id="ct-mode-heading">Treniņa režīms</h3>
+          <h3 id="ct-mode-heading" data-i18n="characterTraits.mode">Treniņa režīms</h3>
           <div class="ex-segment" role="group" aria-labelledby="ct-mode-heading">
-            <button type="button" id="mode-groups" disabled>Optimists / pesimists</button>
-            <button type="button" id="mode-translate" disabled>Latviešu → angļu</button>
+            <button type="button" id="mode-groups" disabled data-i18n="characterTraits.modeGroups">
+              Optimists / pesimists
+            </button>
+            <button
+              type="button"
+              id="mode-translate"
+              disabled
+              data-i18n="characterTraits.modeTranslate"
+            >
+              Latviešu → angļu
+            </button>
           </div>
-          <p>Mainot režīmu, sākas jauns raunds.</p>
+          <p data-i18n="characterTraits.modeHelp">Mainot režīmu, sākas jauns raunds.</p>
         </section>
         <section aria-labelledby="ct-help-heading">
-          <h3 id="ct-help-heading">Kā spēlēt</h3>
-          <p>
+          <h3 id="ct-help-heading" data-i18n="common.howToPlay">Kā spēlēt</h3>
+          <p data-i18n="characterTraits.how">
             Vispirms atpazīsti optimistu vai pesimistu, pēc tam pārbaudi tulkojumu angļu valodā.
             Raundā ir 10 jautājumi.
           </p>
         </section>
         <section aria-labelledby="ct-stats-heading">
-          <h3 id="ct-stats-heading">Šis raunds</h3>
+          <h3 id="ct-stats-heading" data-i18n="characterTraits.thisRound">Šis raunds</h3>
           <dl class="ex-stats" id="group-stats"></dl>
           <p id="last-result"></p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
       </footer>
     </dialog>
 
     <dialog class="ct-sync-dialog" id="ct-sync-dialog" aria-labelledby="ct-sync-title">
-      <h2 id="ct-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="ct-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="ct-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

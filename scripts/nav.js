@@ -12,6 +12,7 @@
  *   renderFooter()       — Build the <footer> element with navigation links and copyright.
  */
 import { NAV_ITEMS } from './nav-config.js';
+import { LANGUAGES, changeLanguage, getLanguage, loadLanguage } from '../src/lib/i18n.js';
 import { mountSiteAccount } from '../src/lib/site-account.js';
 
 /**
@@ -56,6 +57,14 @@ function renderNav() {
         ${link('home', 'index.html', current === 'index.html' && 'page')}
         ${link('exercises', 'index.html#games', isExercise && 'true')}
         ${link('progress', 'my-progress.html', current === 'my-progress.html' && 'page', ' id="site-progress-link"')}
+        <li><div class="dp-language" role="group">
+          ${Object.entries(LANGUAGES)
+            .map(
+              ([code, name]) =>
+                `<button type="button" class="dp-language__button" lang="${code}" data-site-language="${code}" title="${name}" aria-label="${name}" aria-pressed="${code === getLanguage()}">${code.toUpperCase()}</button>`,
+            )
+            .join('')}
+        </div></li>
       </ul>
       <div class="dp-account" id="site-account"></div>
       <button type="button" class="dp-theme-toggle" id="theme-toggle">🌙</button>
@@ -70,8 +79,9 @@ function renderNav() {
     nav.setAttribute('aria-label', strings.menu);
     menuToggle.setAttribute('aria-label', strings.menu);
     nav.querySelector('#theme-toggle').setAttribute('aria-label', strings.theme);
-    for (const item of navLinks.querySelectorAll('[data-label]'))
+    for (const item of navLinks.querySelectorAll('a[data-label]'))
       item.textContent = strings[item.dataset.label];
+    navLinks.querySelector('.dp-language').setAttribute('aria-label', strings.language);
   });
 
   function setMenu(open) {
@@ -81,6 +91,8 @@ function renderNav() {
   menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
   navLinks.addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenu(false);
+    const choice = event.target.closest('[data-site-language]');
+    if (choice) changeLanguage(choice.dataset.siteLanguage);
   });
   document.addEventListener('click', (event) => {
     if (!nav.contains(event.target)) setMenu(false);
@@ -116,7 +128,10 @@ function renderFooter() {
   // The home page already lists every exercise above its footer.
   const items = getCurrentPage() === 'index.html' ? [] : NAV_ITEMS;
   const links = items
-    .map((item) => `<a class="link-secondary" href="${item.href}">${item.label}</a>`)
+    .map(
+      ({ href, label, key }) =>
+        `<a class="link-secondary" href="${href}"${key ? ` data-i18n="${key}"` : ''}>${label}</a>`,
+    )
     .join('');
 
   footer.innerHTML = `
@@ -130,3 +145,4 @@ function renderFooter() {
 // --- Execute immediately on module import ---
 renderNav();
 renderFooter();
+void loadLanguage();

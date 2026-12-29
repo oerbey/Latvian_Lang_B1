@@ -19,12 +19,16 @@ Design goals:
 - `index.html` shows recent exercises and the exercise cards.
 - `scripts/page-init.js` handles shared bootstrapping (service worker
   registration, error handling, offline banner).
-- `scripts/nav.js` builds the shared header (Home, Exercises, My Progress, account,
-  theme) and the footer. `scripts/nav-config.js` takes the footer links from the
+- `scripts/nav.js` builds the shared header (Home, Exercises, My Progress, language,
+  account, theme) and the footer. `scripts/nav-config.js` takes the footer links from the
   exercise registry.
 - `scripts/homepage.js` renders the exercise cards and filter. Names and links come from
-  `src/lib/exercise-registry.js`; `scripts/home-catalogue.js` adds the category, time,
-  description and picture, and a unit test checks that no exercise is missing.
+  `src/lib/exercise-registry.js`; `scripts/home-catalogue.js` adds the category, time
+  and picture, and a unit test checks that no exercise is missing. Descriptions are
+  `home.about.<id>` in the locale files. `FAMILIES` puts the versions of one exercise on a
+  shared card, so add a new version there.
+- `src/lib/daily-review.js` suggests one exercise to review today from the same saved
+  progress. Reviews that are due come first, then missed words, weak results and old practice.
 - `src/lib/recent-exercises.js` picks the exercises played last from this browser's
   records and, when signed in, the account summary.
 - Card pictures are 240 px WebP files in `assets/previews/thumbs/`, made from the
@@ -50,7 +54,7 @@ Current modules:
 | `endings-builder`            | `index.js` | `data.js`, `dnd.js`, `endings-resolver.js`, `game-shell.js`, `handlers.js`, `norm.js`, `progress.js`, `rounds.js`, `ui.js`, `styles.css` |
 | `english-latvian-arcade`     | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
-| `passive-lab`                | `index.js` | `data.js`, `i18n.js`, `progress.js`, `ui.js`, `styles.css`                                                                               |
+| `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
 | `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
 | `week1`                      | `index.js` | `data.js`, `logic.js`, `styles.css`                                                                                                      |
@@ -83,12 +87,34 @@ a dialog and leave Enter to the focused button.
 Every exercise uses it except `sentence-surgery-passive`, whose own screen was the model for it.
 In `word-quest` only the battles do.
 
-### 2.3 Shared Libraries (`src/lib/`)
+### 2.3 Languages
+
+The site has one language setting (`lv`, `en` or `ru`), stored as `language` in
+`llb1:app-state`. It belongs to the browser and is not synced with the account.
+
+- `language.js` runs in every `<head>`, before anything is drawn. It uses the stored choice, then
+  the browser's languages, then English, and hides the page until it is translated.
+- `src/lib/i18n.js` loads the texts. `loadLanguage()` fetches `i18n/<language>.json`, or the offline
+  bundle when that fails, and translates `data-i18n` (text) and
+  `data-i18n-attrs="aria-label:key"` (attributes). `t(key, params)` returns a text for scripts.
+- The header buttons store the choice and reload the page. An exercise that loses its round on a
+  reload calls `protectRound(isRunning)`, which asks the learner first.
+- `getTranslationLanguage(saved)` gives the language of word translations: the site's own, or on a
+  Latvian site the choice saved in the exercise. Controls for that choice sit in an element with
+  `data-translation-choice` and are hidden on English and Russian sites.
+- Counts are written as “Label: 3”, so no text needs plural forms.
+- Latvian practice words carry `lang="lv"`, so screen readers pronounce them correctly.
+
+A new page needs `<script src="language.js"></script>` right after its charset, and unit tests check
+that its keys exist in all three locale files.
+
+### 2.4 Shared Libraries (`src/lib/`)
 
 Reusable modules consumed by the exercises:
 
 - `aria.js` — ARIA live-region helpers
 - `constants.js` — shared constants
+- `daily-review.js` — picks the exercise to review today
 - `dom.js` — DOM query/manipulation helpers
 - `errors.js` — centralised error reporting
 - `exercise-screen.js`, `exercise-screen.css` — shared exercise layout and side panel
@@ -97,6 +123,7 @@ Reusable modules consumed by the exercises:
 - `auth-probe-errors.js` — safe callback error codes; the probe APIs are retired
 - `game-base.js` — base class / helpers for standalone games
 - `i18n-format.js` — i18n string formatting
+- `i18n.js` — site language, texts and page translation (see 2.3)
 - `icon.js` — icon rendering
 - `loading.js` — loading screen utilities
 - `matching-game.js` — generic matching-game engine

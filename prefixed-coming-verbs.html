@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
@@ -33,15 +34,20 @@
     <link rel="stylesheet" href="src/games/prefixed-coming-verbs/styles.css" />
   </head>
   <body class="ex-page pcv-page game-theme theme-prefixed-coming">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p id="pcvSyncStatus" class="ex-sync" role="status">Ielādē progresu…</p>
+      <p id="pcvSyncStatus" class="ex-sync" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <header class="ex-header">
         <div>
-          <p class="ex-eyebrow">Priedēkļi un loģika · <span id="pcvLevel">B1-B2</span></p>
-          <h1 id="pcvTitle" class="ex-title ex-title--long">
+          <p class="ex-eyebrow">
+            <span data-i18n="wordTasks.prefixes">Priedēkļi un loģika ·</span>
+            <span id="pcvLevel">B1-B2</span>
+          </p>
+          <h1 lang="lv" id="pcvTitle" class="ex-title ex-title--long">
             Pienākt, nonākt, nākt, sanākt, pārnākt, atnākt, pienākties
           </h1>
         </div>
@@ -51,38 +57,55 @@
           aria-haspopup="dialog"
           aria-controls="pcvPanel"
         >
-          <span class="ex-open__label">Vārdu karte</span>
+          <span class="ex-open__label" data-i18n="common.wordMap">Vārdu karte</span>
         </button>
       </header>
 
       <section id="pcvWorkspace" aria-labelledby="pcvTaskTitle" hidden>
         <div class="ex-hud">
-          <p id="pcvProgress" class="ex-hud__round">Uzdevums 1 / 16</p>
-          <span id="pcvScore" class="ex-chip">Pareizi: 0</span>
+          <p id="pcvProgress" class="ex-hud__round" data-i18n="wordTasks.progress16">
+            Uzdevums 1 / 16
+          </p>
+          <span id="pcvScore" class="ex-chip" data-i18n="wordTasks.correct0">Pareizi: 0</span>
           <progress
             id="pcvRoundProgress"
             class="ex-progress"
             value="0"
             max="16"
             aria-label="Atbildētie uzdevumi"
+            data-i18n-attrs="aria-label:common.answeredTasks"
           ></progress>
         </div>
 
         <article class="ex-card">
           <div class="ex-question">
-            <p id="pcvType" class="ex-label">Teikuma papildināšana</p>
-            <h2 id="pcvTaskTitle" class="ex-prompt" tabindex="-1">Ielādē...</h2>
+            <p id="pcvType" class="ex-label" data-i18n="wordTasks.completeSentence">
+              Teikuma papildināšana
+            </p>
+            <h2
+              id="pcvTaskTitle"
+              lang="lv"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="common.loadingDots"
+            >
+              Ielādē...
+            </h2>
           </div>
 
-          <div id="pcvChoiceArea" class="ex-choices"></div>
+          <div id="pcvChoiceArea" lang="lv" class="ex-choices"></div>
 
           <div id="pcvBuilderArea" class="ex-stack" hidden>
             <div class="ex-field" role="group" aria-labelledby="pcvSelectedLabel">
-              <span id="pcvSelectedLabel" class="ex-field__label">Tavs teikums</span>
+              <span id="pcvSelectedLabel" class="ex-field__label" data-i18n="wordTasks.yourSentence"
+                >Tavs teikums</span
+              >
               <div id="pcvSelectedChunks" class="pcv-selected" aria-live="polite"></div>
             </div>
             <div class="ex-field" role="group" aria-labelledby="pcvBankLabel">
-              <span id="pcvBankLabel" class="ex-field__label">Vārdu banka</span>
+              <span id="pcvBankLabel" class="ex-field__label" data-i18n="wordTasks.wordBank"
+                >Vārdu banka</span
+              >
               <div id="pcvChunkBank" class="pcv-chip-row"></div>
             </div>
           </div>
@@ -90,13 +113,37 @@
           <div id="pcvFeedbackPanel" class="ex-feedback" role="status" aria-live="polite">
             <strong id="pcvFeedback" class="ex-feedback__title"></strong>
             <span id="pcvExplanation"></span>
-            <div id="pcvTags" class="ex-tags" role="group" aria-label="Gramatikas birkas"></div>
+            <div
+              id="pcvTags"
+              class="ex-tags"
+              role="group"
+              aria-label="Gramatikas birkas"
+              data-i18n-attrs="aria-label:wordTasks.grammarTags"
+            ></div>
           </div>
 
           <div class="ex-actions">
-            <button id="pcvClear" class="ex-secondary" type="button" hidden>Notīrīt</button>
-            <button id="pcvCheck" class="ex-next ex-waits" type="button" hidden>Pārbaudīt</button>
-            <button id="pcvNext" class="ex-next" type="button" disabled>Nākamais</button>
+            <button
+              id="pcvClear"
+              class="ex-secondary"
+              type="button"
+              hidden
+              data-i18n="wordTasks.clear"
+            >
+              Notīrīt
+            </button>
+            <button
+              id="pcvCheck"
+              class="ex-next ex-waits"
+              type="button"
+              hidden
+              data-i18n="common.check"
+            >
+              Pārbaudīt
+            </button>
+            <button id="pcvNext" class="ex-next" type="button" disabled data-i18n="wordTasks.next">
+              Nākamais
+            </button>
           </div>
         </article>
       </section>
@@ -104,40 +151,64 @@
 
     <dialog class="ex-panel" id="pcvPanel" aria-labelledby="pcvPanelTitle">
       <header class="ex-panel__header">
-        <h2 id="pcvPanelTitle">Vārdu karte</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt vārdu karti">
+        <h2 id="pcvPanelTitle" data-i18n="common.wordMap">Vārdu karte</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt vārdu karti"
+          data-i18n-attrs="aria-label:common.closeWordMap"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="pcvPanelTitle">
         <section aria-labelledby="pcvPanelTitle">
-          <p>
+          <p data-i18n="wordTasks.comingHelp">
             Izvēlies formu pēc konteksta: vieta, mājas, secinājums, kopā sanākšana, pienākums vai
             tiesības. Katrā uzdevumā ir divi mēģinājumi.
           </p>
           <div id="pcvVerbList" class="ex-list"></div>
         </section>
         <section aria-labelledby="pcvListTitle">
-          <h3 id="pcvListTitle">Uzdevumu saraksts</h3>
+          <h3 id="pcvListTitle" data-i18n="wordTasks.taskList">Uzdevumu saraksts</h3>
           <ol id="pcvItemList" class="ex-list"></ol>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
-        <button id="pcvRestart" class="ex-secondary" type="button" data-ex-close>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="pcvRestart"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          data-i18n="common.startOver"
+        >
           Sākt no jauna
         </button>
       </footer>
     </dialog>
 
     <dialog id="pcvSyncDialog" class="pcv-sync-dialog" aria-labelledby="pcvSyncTitle">
-      <h2 id="pcvSyncTitle">Kuru progresu saglabāt?</h2>
+      <h2 id="pcvSyncTitle" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="pcvSyncComparison"></p>
       <div class="pcv-sync-actions">
-        <button class="ex-next" type="button" data-progress-choice="local">
+        <button
+          class="ex-next"
+          type="button"
+          data-progress-choice="local"
+          data-i18n="sync.keepLocal"
+        >
           Saglabāt šī pārlūka progresu
         </button>
-        <button class="ex-secondary" type="button" data-progress-choice="cloud">
+        <button
+          class="ex-secondary"
+          type="button"
+          data-progress-choice="cloud"
+          data-i18n="sync.keepCloud"
+        >
           Izmantot mākoņa progresu
         </button>
       </div>

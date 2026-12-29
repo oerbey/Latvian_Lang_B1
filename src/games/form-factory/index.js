@@ -12,6 +12,7 @@ import { FORM_FACTORY_ROUND_SIZE, formFactoryProgress } from '../../lib/progress
 import { sanitizeText } from '../../lib/sanitize.js';
 import { shuffle } from '../../lib/utils.js';
 import { readLegacyFormFactory } from './legacy-progress.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory';
@@ -153,37 +154,20 @@ function endingFromAnswer(item) {
   return ENDINGS.find((ending) => answer.endsWith(normalizeAnswer(ending))) || '';
 }
 
-function profileText(subject, mode = 'nominative') {
+/** Gender and number of a subject, which decide the ending. */
+function profileText(subject) {
   const profile = getSubjectProfile(subject);
-  if (!profile) return 'subjekta forma';
-  const singular = profile.number === 'singular';
-  if (profile.gender === 'feminine') {
-    return singular
-      ? mode === 'genitive'
-        ? 'sieviešu dzimtes vienskaitļa'
-        : 'sieviešu dzimte, vienskaitlis'
-      : mode === 'genitive'
-        ? 'sieviešu dzimtes daudzskaitļa'
-        : 'sieviešu dzimte, daudzskaitlis';
-  }
-  return singular
-    ? mode === 'genitive'
-      ? 'vīriešu dzimtes vienskaitļa'
-      : 'vīriešu dzimte, vienskaitlis'
-    : mode === 'genitive'
-      ? 'vīriešu vai jauktās dzimtes daudzskaitļa'
-      : 'vīriešu vai jaukta dzimte, daudzskaitlis';
+  if (!profile) return t('grammar.subject');
+  return `${t(`grammar.${profile.gender}`)}, ${t(`grammar.${profile.number}`)}`;
 }
 
 function buildFeedback(item, correct) {
-  const ending = getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item);
-  const verbType = item.reflexive
-    ? 'atgriezenisks darbības vārds'
-    : 'neatgriezenisks darbības vārds';
-  if (correct) {
-    return `Pareizi! ${capitalize(item.subject)} = ${profileText(item.subject)}; ${verbType} → ${ending}.`;
-  }
-  return `Gandrīz. “${capitalize(item.subject)}” prasa ${profileText(item.subject, 'genitive')} formu: ${ending}.`;
+  return t(correct ? 'formFactory.right' : 'formFactory.wrong', {
+    subject: capitalize(item.subject),
+    profile: profileText(item.subject),
+    verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
+    ending: getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item),
+  });
 }
 
 function capitalize(value) {
@@ -293,7 +277,7 @@ function initFormFactory(root) {
   bindControls(els, state);
   syncModeControls(els, state);
   updateHud(els, state);
-  showLoading('Loading Form Factory data...');
+  showLoading(t('common.loadingExercise'));
 
   loadFormFactoryData()
     .then((payload) => {
@@ -312,18 +296,14 @@ function initFormFactory(root) {
         restore: (progress) => restoreProgress(els, state, progress, itemsById),
         readLegacy: readLegacyFormFactory,
         describeConflict: (local, cloud) =>
-          `Labākais rezultāts šajā pārlūkā: ${local.bestScore}. Mākonī: ${cloud.bestScore}.`,
+          t('sync.compareBest', { local: local.bestScore, cloud: cloud.bestScore }),
       });
     })
     .catch((err) => {
       console.error(err);
       document.getElementById('ff-sync-status').hidden = true;
       root.hidden = false;
-      showError(
-        els,
-        'Neizdevās ielādēt Form Factory datus. Pārbaudi savienojumu un mēģini vēlreiz.',
-      );
-      setFeedback(els, 'Datu ielāde neizdevās.', 'wrong');
+      showError(els, t('common.loadError'));
     })
     .finally(() => hideLoading());
 
@@ -411,7 +391,7 @@ function startRound(els, state, options) {
   state.locked = false;
   state.current = null;
   if (!state.deck.length) {
-    showError(els, 'Nav derīgu Form Factory uzdevumu.');
+    showError(els, t('common.noTasks'));
     return;
   }
   renderCurrentRound(els, state, options);
@@ -429,17 +409,17 @@ function renderCurrentRound(els, state, options) {
     return;
   }
 
-  setText(els.roundHint, 'Izvēlies pareizo divdabja formu');
+  setText(els.roundHint, t('formFactory.hint'));
   setText(els.lemma, item.lemma);
   setText(els.translation, item.translation ? `${item.translation} ·` : '');
   setText(els.subject, item.subject);
   setText(els.subjectMeta, profileText(item.subject));
-  setText(els.reflexiveBadge, item.reflexive ? 'atgriezenisks' : 'neatgriezenisks');
+  setText(els.reflexiveBadge, t(item.reflexive ? 'grammar.reflexive' : 'grammar.nonReflexive'));
   setFeedback(els, '');
   if (els.next) {
     els.next.disabled = true;
     els.next.textContent =
-      state.index >= state.deck.length - 1 ? 'Pabeigt raundu' : 'Nākamais uzdevums';
+      state.index >= state.deck.length - 1 ? t('formFactory.finishRound') : t('common.nextTask');
   }
   renderAnswerArea(els, state, options);
   if (options?.focus) revealInCard(els.question);
@@ -526,7 +506,7 @@ function submitBuildAnswer(els, state) {
   if (!canPlay(els, state) || state.locked) return;
   const value = els.input?.value || '';
   if (!normalizeAnswer(value)) {
-    setFeedback(els, 'Ieraksti vai saliec atbildi.', 'wrong');
+    setFeedback(els, t('formFactory.typeAnswer'), 'wrong');
     els.input?.setAttribute('aria-invalid', 'true');
     return;
   }
@@ -596,16 +576,20 @@ function finishRound(els, state) {
   state.locked = true;
   state.current = null;
   state.submittedAnswer = null;
-  setText(els.roundHint, 'Rezultāts');
-  setText(els.lemma, 'Raunds pabeigts');
+  setText(els.roundHint, t('common.result'));
+  setText(els.lemma, t('common.roundComplete'));
   setText(els.translation, '');
   setText(els.subject, `${state.score}/${state.deck.length}`);
-  setText(els.subjectMeta, `Precizitāte: ${calculateAccuracy(state)}%`);
+  setText(els.subjectMeta, t('common.accuracyValue', { percent: calculateAccuracy(state) }));
   setText(els.reflexiveBadge, '');
-  setFeedback(els, `Raunds pabeigts: ${state.score} pareizi no ${state.deck.length}.`, 'right');
+  setFeedback(
+    els,
+    t('formFactory.finalScore', { score: state.score, total: state.deck.length }),
+    'right',
+  );
   if (els.next) {
     els.next.disabled = false;
-    els.next.textContent = 'Sākt no jauna';
+    els.next.textContent = t('common.startOver');
   }
   els.choices?.replaceChildren();
   if (els.input) {
@@ -630,7 +614,7 @@ function updateHud(els, state) {
     els.roundProgress.value = state.answered;
   }
   const { bestScore, bestStreak } = state.progress;
-  setText(els.best, `Labākais rezultāts: ${bestScore}; labākā sērija: ${bestStreak}`);
+  setText(els.best, t('formFactory.best', { score: bestScore, streak: bestStreak }));
 }
 
 function setFeedback(els, message, tone = '', example = '') {
@@ -692,6 +676,7 @@ function renderGameToText(state) {
 if (typeof document !== 'undefined') {
   const root = document.querySelector('[data-form-factory]');
   if (root) {
+    await loadLanguage();
     initFormFactory(root);
   }
 }

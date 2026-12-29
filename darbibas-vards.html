@@ -6,6 +6,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
@@ -28,27 +29,34 @@
     <link rel="stylesheet" href="src/lib/exercise-screen.css" />
   </head>
   <body class="ex-page dp-page game-theme theme-darbibas">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="dv-sync-status" role="status">Checking sign-in…</p>
+      <p class="ex-sync" id="dv-sync-status" role="status" data-i18n="sync.authChecking">
+        Checking sign-in…
+      </p>
       <div id="dv-screen" hidden inert>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Vārdu pāri</p>
-            <h1 id="match-title" class="ex-title">Darbības Vārdi</h1>
+            <p class="ex-eyebrow" data-i18n="matching.wordPairs">Vārdu pāri</p>
+            <h1 lang="lv" id="match-title" class="ex-title">Darbības Vārdi</h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="dv-panel">
-            <span class="ex-open__label">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
           </button>
         </header>
         <section aria-labelledby="match-title">
           <div class="ex-hud">
-            <p class="ex-hud__round">Savienoti <span id="score">0/0</span></p>
+            <p class="ex-hud__round">
+              <span data-i18n="matching.connected">Savienoti</span> <span id="score">0/0</span>
+            </p>
             <span class="ex-chip"
-              ><span>Kļūdas: <strong id="mistakes">0</strong></span></span
+              ><span
+                ><span data-i18n="common.mistakes">Kļūdas:</span>
+                <strong id="mistakes">0</strong></span
+              ></span
             >
             <progress
               id="match-progress"
@@ -56,17 +64,23 @@
               value="0"
               max="1"
               aria-label="Savienotie pāri"
+              data-i18n-attrs="aria-label:matching.connectedPairs"
             ></progress>
           </div>
           <article class="ex-card">
             <div class="ex-question">
-              <h2 id="match-prompt" class="ex-prompt ex-prompt--task" tabindex="-1">
+              <h2
+                id="match-prompt"
+                class="ex-prompt ex-prompt--task"
+                tabindex="-1"
+                data-i18n="matching.prompt"
+              >
                 Savieno vārdu ar tulkojumu
               </h2>
             </div>
             <div class="ex-pairs">
-              <h3 id="lv-heading" class="ex-label">Latviešu</h3>
-              <h3 id="tr-heading" class="ex-label">Tulkojums</h3>
+              <h3 id="lv-heading" class="ex-label" data-i18n="common.latvian">Latviešu</h3>
+              <h3 id="tr-heading" class="ex-label" data-i18n="common.translation">Tulkojums</h3>
               <div
                 id="list-lv"
                 class="ex-pairs__list"
@@ -89,7 +103,13 @@
               aria-atomic="true"
             ></div>
             <div class="ex-actions">
-              <button id="btn-next" class="ex-next" type="button" disabled>
+              <button
+                id="btn-next"
+                class="ex-next"
+                type="button"
+                disabled
+                data-i18n="matching.nextSet"
+              >
                 Nākamais komplekts
               </button>
             </div>
@@ -100,28 +120,36 @@
 
     <dialog class="ex-panel" id="dv-panel" aria-labelledby="dv-panel-title">
       <header class="ex-panel__header">
-        <h2 id="dv-panel-title">Iestatījumi</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+        <h2 id="dv-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
         <section aria-labelledby="dv-panel-set">
-          <h3 id="dv-panel-set">Komplekts</h3>
-          <div class="ex-field">
-            <label for="language-select">Tulkojuma valoda</label>
+          <h3 id="dv-panel-set" data-i18n="matching.set">Komplekts</h3>
+          <div class="ex-field" data-translation-choice>
+            <label for="language-select" data-i18n="common.translationLanguage"
+              >Tulkojuma valoda</label
+            >
             <select id="language-select" class="form-select">
-              <option value="en">English</option>
+              <option value="en" data-i18n="common.english">English</option>
               <option value="ru">Русский</option>
             </select>
           </div>
           <div class="ex-field">
-            <label for="count-select">Pāru skaits</label>
+            <label for="count-select" data-i18n="matching.pairCount">Pāru skaits</label>
             <select id="count-select" class="form-select">
-              <option value="6">6 pāri</option>
-              <option value="8">8 pāri</option>
-              <option value="10" selected>10 pāri</option>
-              <option value="12">12 pāri</option>
+              <option value="6" data-i18n="matching.pairs6">6 pāri</option>
+              <option value="8" data-i18n="matching.pairs8">8 pāri</option>
+              <option value="10" selected data-i18n="matching.pairs10">10 pāri</option>
+              <option value="12" data-i18n="matching.pairs12">12 pāri</option>
             </select>
           </div>
           <button
@@ -131,47 +159,60 @@
             aria-pressed="false"
             aria-labelledby="speak-label"
           >
-            <span id="speak-label">Latviešu vārdu izruna</span>
-            <span class="ex-toggle__state">Izslēgta</span>
+            <span id="speak-label" data-i18n="common.speech">Latviešu vārdu izruna</span>
+            <span class="ex-toggle__state" data-i18n="common.offF">Izslēgta</span>
           </button>
         </section>
         <section aria-labelledby="dv-panel-mode">
-          <h3 id="dv-panel-mode">Mācību režīms</h3>
+          <h3 id="dv-panel-mode" data-i18n="matching.mode">Mācību režīms</h3>
           <div class="ex-segment" role="radiogroup" aria-labelledby="dv-panel-mode">
             <input type="radio" name="study-mode" id="mode-use-all" value="all" checked />
-            <label for="mode-use-all">Viss saraksts</label>
+            <label for="mode-use-all" data-i18n="matching.wholeList">Viss saraksts</label>
             <input type="radio" name="study-mode" id="mode-locked-set" value="locked" />
-            <label for="mode-locked-set">Slēgtā kopa</label>
+            <label for="mode-locked-set" data-i18n="matching.lockedSet">Slēgtā kopa</label>
           </div>
-          <p>Slēgtā kopa atkārto vienus un tos pašus vārdus, līdz izvēlies jaunu kopu.</p>
+          <p data-i18n="matching.lockedHelp">
+            Slēgtā kopa atkārto vienus un tos pašus vārdus, līdz izvēlies jaunu kopu.
+          </p>
         </section>
         <section aria-labelledby="dv-panel-stats">
-          <h3 id="dv-panel-stats">Tavs progress</h3>
+          <h3 id="dv-panel-stats" data-i18n="common.yourProgress">Tavs progress</h3>
           <p id="dv-learning-summary"></p>
           <p id="dv-coverage"></p>
         </section>
         <section aria-labelledby="dv-panel-how">
-          <h3 id="dv-panel-how">Kā spēlēt</h3>
-          <p>
+          <h3 id="dv-panel-how" data-i18n="common.howToPlay">Kā spēlēt</h3>
+          <p data-i18n="matching.how">
             Izvēlies pa vienam vārdam no katras kolonnas. Ar bulttaustiņiem var pārvietoties pa
             kartītēm un starp kolonnām, ar Enter — izvēlēties.
           </p>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button id="btn-new" class="ex-secondary" type="button">Jauns komplekts</button>
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+        <button id="btn-new" class="ex-secondary" type="button" data-i18n="common.newSet">
+          Jauns komplekts
+        </button>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
       </footer>
     </dialog>
 
     <dialog class="ex-sync-dialog" id="dv-sync-dialog" aria-labelledby="dv-conflict-title">
-      <h2 id="dv-conflict-title">Choose your progress</h2>
-      <p>Keeping one copy replaces the other.</p>
+      <h2 id="dv-conflict-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p data-i18n="sync.replaceNote">Paturētais progress aizstās otru.</p>
       <p id="dv-conflict-local"></p>
-      <button class="dp-btn" data-progress-choice="local" type="button">Keep this device</button>
+      <button class="dp-btn" data-progress-choice="local" type="button" data-i18n="sync.keepLocal">
+        Saglabāt šī pārlūka progresu
+      </button>
       <p id="dv-conflict-cloud"></p>
-      <button class="dp-btn dp-btn--outline" data-progress-choice="cloud" type="button">
-        Use cloud progress
+      <button
+        class="dp-btn dp-btn--outline"
+        data-progress-choice="cloud"
+        type="button"
+        data-i18n="sync.keepCloud"
+      >
+        Izmantot mākoņa progresu
       </button>
     </dialog>
     <footer class="dp-footer" data-site-footer></footer>

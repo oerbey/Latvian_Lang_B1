@@ -7,6 +7,9 @@ import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js'
 import { $id, mustId } from '../../lib/dom.js';
 import { loadWords } from '../../lib/words-data.js';
 import { createMatchingAccountProgress } from './account-progress.js';
+import { getTranslationLanguage, loadLanguage } from '../../lib/i18n.js';
+
+await loadLanguage();
 
 const prompt = mustId('match-prompt');
 const panel = createExercisePanel('dv-panel');
@@ -34,6 +37,7 @@ const game = initMatchingGame({
     { id: 'ru', label: 'Русский' },
   ],
   defaultLanguage: 'en',
+  pickLanguage: getTranslationLanguage,
   storageKeys: { speak: 'dv_speak' },
   autoStart: false,
   onReady: () => progress.attach(game),

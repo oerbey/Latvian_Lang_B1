@@ -8,16 +8,8 @@
 
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { showFatalError } from '../../lib/errors.js';
-import { loadAppState, saveAppState } from '../../lib/storage.js';
 import { extractTopics, loadSentenceSurgeryDataset } from './data.js';
-import {
-  applySentenceSurgeryTranslations,
-  getFocusLabel,
-  getString,
-  getTopicLabel,
-  loadSentenceSurgeryStrings,
-  resolveSupportedLanguage,
-} from './i18n.js';
+import { getFocusLabel, getTopicLabel, t } from './i18n.js';
 import {
   createReviewQueue,
   createRoundViewModel,
@@ -48,15 +40,13 @@ import {
   showFeedback,
   syncSettingsControls,
 } from './ui.js';
+import { getLanguage, loadLanguage, t as translate } from '../../lib/i18n.js';
 
 const nodes = collectSentenceSurgeryNodes();
 const stage = document.querySelector('.sspv-stage');
 let saveProgress;
-let settingsGeneration = 0;
 
 const state = {
-  strings: {},
-  language: 'lv',
   items: [],
   topics: [],
   validIds: [],
@@ -74,10 +64,6 @@ const state = {
   lastItemId: null,
   lastFeedback: '',
 };
-
-function t(key, replacements = {}, fallback = key) {
-  return getString(state.strings, key, fallback, replacements);
-}
 
 function currentSettings() {
   return state.progress.settings || createDefaultProgress().settings;
@@ -131,12 +117,12 @@ function renderProgressUi() {
 
 function refreshSettingsUi() {
   populateTopicOptions(nodes, state.topics, currentSettings().topic, (topic) =>
-    getTopicLabel(state.strings, topic),
+    getTopicLabel(topic),
   );
   syncSettingsControls(nodes, {
     topic: currentSettings().topic,
     order: currentSettings().order,
-    language: state.language,
+    language: getLanguage(),
   });
   renderProgressUi();
 }
@@ -159,8 +145,8 @@ function translationText() {
 function renderCurrentRound({ focus = true } = {}) {
   if (!state.currentRound) return;
   renderRound(nodes, state.currentRound, {
-    topicLabel: getTopicLabel(state.strings, state.currentRound.topic),
-    focusLabel: getFocusLabel(state.strings, state.currentRound.error?.type),
+    topicLabel: getTopicLabel(state.currentRound.topic),
+    focusLabel: getFocusLabel(state.currentRound.error?.type),
     t,
   });
   nodes.choices.setAttribute(
@@ -388,19 +374,8 @@ function closeSettings() {
   if (dialogIsOpen()) nodes.settingsDialog.close();
 }
 
-async function applySettingsFromDialog({ review = false } = {}) {
-  const epoch = ++settingsGeneration;
-  const nextLanguage = resolveSupportedLanguage(nodes.language.value, state.language);
+function applySettingsFromDialog({ review = false } = {}) {
   const nextSettings = { topic: nodes.topic.value, order: nodes.mode.value };
-  if (nextLanguage !== state.language) {
-    const loaded = await loadSentenceSurgeryStrings(nextLanguage);
-    if (epoch !== settingsGeneration || !dialogIsOpen()) return;
-    state.strings = loaded.strings;
-    state.language = loaded.lang;
-    applySentenceSurgeryTranslations(state.strings, state.language, document);
-    saveAppState({ ...loadAppState(), language: state.language });
-  }
-
   state.progress = updateProgressSettings(
     state.progress,
     nextSettings,
@@ -443,7 +418,7 @@ function bindEvents() {
   });
   nodes.reviewCompleted.addEventListener('click', () => {
     if (!nodes.reviewCompleted.disabled) {
-      applySettingsFromDialog({ review: true }).catch(handleUnexpectedError);
+      applySettingsFromDialog({ review: true });
     }
   });
   nodes.resetProgress.addEventListener('click', resetProgress);
@@ -454,7 +429,7 @@ function bindEvents() {
   const settingsForm = nodes.applySettings.closest('form');
   settingsForm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    applySettingsFromDialog({ review: false }).catch(handleUnexpectedError);
+    applySettingsFromDialog({ review: false });
   });
 }
 
@@ -475,7 +450,7 @@ function renderGameToText() {
           ? 'playing'
           : 'loading',
     reviewMode: state.reviewMode,
-    language: state.language,
+    language: getLanguage(),
     topic: currentSettings().topic,
     order: currentSettings().order,
     progress: {
@@ -517,24 +492,15 @@ function handleUnexpectedError(error) {
 
 async function init() {
   document.body.setAttribute('aria-busy', 'true');
-  nodes.live.textContent = 'Ielādē Sentence Surgery…';
   installAutomationHooks();
 
   try {
-    const appState = loadAppState();
-    const requestedLanguage = resolveSupportedLanguage(appState.language || navigator.language);
-    const [translations, dataset] = await Promise.all([
-      loadSentenceSurgeryStrings(requestedLanguage),
-      loadSentenceSurgeryDataset(),
-    ]);
+    const [dataset] = await Promise.all([loadSentenceSurgeryDataset(), loadLanguage()]);
 
-    state.strings = translations.strings;
-    state.language = translations.lang;
     state.items = dataset.items;
     state.topics = extractTopics(state.items);
     state.validIds = state.items.map((item) => item.id);
 
-    applySentenceSurgeryTranslations(state.strings, state.language, document);
     bindEvents();
     saveProgress = connectExerciseProgress('sentence-surgery-passive', {
       status: document.getElementById('sspv-sync-status'),
@@ -543,13 +509,9 @@ async function init() {
       getScreen: () => stage,
       restore: restoreProgress,
       readLegacy: readLegacySentenceSurgery,
-      beforeCheck() {
-        settingsGeneration++;
-        closeSettings();
-      },
-      translate: (key, fallback) => t(`sync.${key}`, {}, fallback),
+      beforeCheck: closeSettings,
       describeConflict: (local, cloud) =>
-        t('sync.comparison', {
+        translate('sync.comparison', {
           local: local.completedItemIds.length,
           cloud: cloud.completedItemIds.length,
           localAttempts: local.totalAttempts,

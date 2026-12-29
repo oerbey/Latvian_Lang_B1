@@ -19,6 +19,8 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173',
     headless: true,
+    // The site follows the browser's language; specs for other languages set their own.
+    locale: 'lv-LV',
     reducedMotion: 'reduce',
     // A newly activated worker reloads the page by design; that makes isolated
     // UI interactions race with navigation in a browser-test context.

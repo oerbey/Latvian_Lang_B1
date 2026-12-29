@@ -4,7 +4,7 @@
   This is the main entry point of the Progressive Web App (PWA).
   It displays:
     • A short introduction with a starting point for first-time visitors.
-    • The learner's most recent exercises, when there are any.
+    • One exercise to review today and the learner's most recent ones, when there are any.
     • Every exercise as a compact card, with a filter by skill.
 
   External dependencies:
@@ -16,6 +16,7 @@
 <html lang="en" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Content Security Policy — restricts resource origins to mitigate XSS -->
     <meta
@@ -23,7 +24,7 @@
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
     />
 
-    <title>Latvian Language B Games</title>
+    <title data-i18n="home.pageTitle">Latvian Language B Games</title>
     <meta
       name="description"
       content="Practise Latvian grammar at B level in short interactive exercises covering verbs, endings, cases, passive voice and vocabulary."
@@ -46,7 +47,7 @@
   </head>
   <body>
     <!-- Accessibility: skip-to-main link for keyboard and screen-reader users -->
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <!-- Site-wide navigation bar — dynamically rendered by scripts/nav.js -->
     <nav data-site-nav></nav>
@@ -54,32 +55,46 @@
     <main id="main">
       <div class="dp-container dp-home">
         <section class="dp-hero" aria-labelledby="hero-title">
-          <h1 class="dp-hero__title" id="hero-title">
+          <h1 class="dp-hero__title" id="hero-title" data-i18n="home.title">
             Practise Latvian grammar in short exercises
           </h1>
-          <p class="dp-hero__lead">
+          <p class="dp-hero__lead" data-i18n="home.lead">
             Verbs, endings, cases, passive voice and vocabulary at B level. Most exercises take 5 to
             10 minutes.
           </p>
-          <a class="dp-btn dp-btn--primary" id="hero-start" href="darbibas-vards.html"
+          <a
+            class="dp-btn dp-btn--primary"
+            id="hero-start"
+            href="darbibas-vards.html"
+            data-i18n="home.firstStep"
             >Start with common verbs</a
           >
         </section>
 
-        <!-- Filled by scripts/homepage.js once it knows whose progress to show -->
+        <!-- Both are filled by scripts/homepage.js once it knows whose progress to show -->
+        <section class="dp-home__section" id="review" aria-labelledby="review-title" hidden>
+          <h2 class="dp-home__title" id="review-title" data-i18n="home.reviewTitle">
+            Today’s review
+          </h2>
+          <ul class="dp-games-grid" id="reviewList" role="list"></ul>
+        </section>
+
         <section class="dp-home__section" id="continue" aria-labelledby="continue-title" hidden>
-          <h2 class="dp-home__title" id="continue-title">Continue where you left off</h2>
+          <h2 class="dp-home__title" id="continue-title" data-i18n="home.continueTitle">
+            Continue where you left off
+          </h2>
           <ul class="dp-games-grid" id="continueList" role="list"></ul>
         </section>
 
         <!-- Cards and filters come from the exercise registry through scripts/homepage.js -->
         <section class="dp-home__section" id="games" aria-labelledby="games-title">
-          <h2 class="dp-home__title" id="games-title">Exercises</h2>
+          <h2 class="dp-home__title" id="games-title" data-i18n="home.exercises">Exercises</h2>
           <div
             class="dp-filter-bar"
             id="gameFilters"
             role="group"
             aria-label="Filter exercises"
+            data-i18n-attrs="aria-label:home.filter"
           ></div>
           <ul class="dp-games-grid" id="gamesGrid" role="list"></ul>
           <div class="dp-sr-live" role="status" aria-live="polite" aria-atomic="true"></div>

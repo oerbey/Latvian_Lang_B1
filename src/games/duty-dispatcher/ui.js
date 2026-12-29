@@ -8,14 +8,7 @@
  */
 
 import { assetUrl } from '../../lib/paths.js';
-
-function formatScore(strings, value) {
-  return `${strings.scoreLabel ?? 'Score'}: ${value}`;
-}
-
-function formatStreak(strings, value) {
-  return `${strings.streakLabel ?? 'Streak'}: ${value}`;
-}
+import { t } from '../../lib/i18n.js';
 
 /** @param {'right' | 'wrong' | ''} [tone] Without a tone the text is a plain note. */
 export function setFeedback(elements, message = '', tone = '') {
@@ -28,9 +21,9 @@ export function setHint(elements, message = '') {
   elements.hint.textContent = message;
 }
 
-export function updateMetrics(elements, strings, score, streak) {
-  elements.score.textContent = formatScore(strings, score);
-  elements.streak.textContent = formatStreak(strings, streak);
+export function updateMetrics(elements, score, streak) {
+  elements.score.textContent = t('dutyDispatcher.scoreValue', { count: score });
+  elements.streak.textContent = t('dutyDispatcher.streakValue', { count: streak });
 }
 
 export function updateProgress(elements, index, total) {
@@ -63,26 +56,6 @@ export function markRole(rolesGrid, roleId, status, dutyText = '') {
   node.classList.add(`is-${status}`);
   if (status === 'correct') node.querySelector('.dd-role__duty').textContent = dutyText;
   return node;
-}
-
-export function applyStrings(elements, strings) {
-  const merged = {
-    ...strings,
-    scoreLabel: strings?.score ?? 'Score',
-    streakLabel: strings?.streak ?? 'Streak',
-    hintLabel: strings?.hint ?? 'Hint',
-    correct: strings?.correct ?? 'Correct!',
-    wrong: strings?.wrong ?? 'Try again!',
-    complete: strings?.level_complete ?? 'Level complete!',
-    levelGoal: strings?.level_goal ?? 'Sasniedz 80 punktus!',
-  };
-  if (elements.title && strings?.title) elements.title.textContent = strings.title;
-  if (elements.instructions && strings?.instructions)
-    elements.instructions.textContent = strings.instructions;
-  if (strings?.question) elements.label.textContent = strings.question;
-  if (elements.start && strings?.start) elements.start.textContent = strings.start;
-  if (elements.next && strings?.next) elements.next.textContent = strings.next;
-  return merged;
 }
 
 export function renderRoles(roles, elements, handlers) {

@@ -78,10 +78,10 @@ test('Conjugation Sprint keeps a mistake on screen until Next', async ({ page })
   // Longer than the pause before a correct answer moves on.
   await page.waitForTimeout(1200);
   await expect(page.locator('#qtext')).toHaveText(question);
-  await expect(page.locator('#feedback')).toContainText(`Correct: ${prompt.answer}`);
+  await expect(page.locator('#feedback')).toContainText(`Pareizi: ${prompt.answer}`);
   await expect(page.locator('#next')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#round')).toHaveText('Round 2/20');
+  await expect(page.locator('#round')).toHaveText('Raunds 2/20');
   // The same key press must not also skip the new question.
   await expect(page.locator('#feedback')).toBeEmpty();
 });
@@ -100,11 +100,11 @@ test('Conjugation Sprint pauses its timer while the settings are open', async ({
 });
 
 test('Form Factory shows its example sentence only after an answer', async ({ page }) => {
-  const { items } = await readData('form-factory/items.json');
+  const { items, extensionItems } = await readData('form-factory/items.json');
   await page.goto('/form-factory.html');
   await expect(page.locator('#ff-choices button')).toHaveCount(4);
   const { prompt } = await readRound(page);
-  const { example } = items.find(({ id }) => id === prompt.id);
+  const { example } = [...items, ...extensionItems].find(({ id }) => id === prompt.id);
   await expect(page.locator('main')).not.toContainText(example);
   await page
     .locator('#ff-choices')
@@ -143,7 +143,7 @@ test('Maini vai mainies can be played again after the last sentence', async ({ p
     await choice.click();
   }
   await next.click();
-  await expect(next).toHaveText('Sākt no jauna');
+  await expect(next).toHaveText('Spēlēt vēlreiz');
   await next.click();
   await expect(sentence).toHaveText(text);
   await expect(page.locator('.mvm-choice').first()).toBeEnabled();
@@ -305,7 +305,7 @@ test('Word Quest keeps the last explanation until the learner moves on', async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/word-quest.html');
   await page.locator('#wq-btn-play').click();
-  await page.locator('.wq-world-card').filter({ hasText: 'Coming Verb Quest' }).click();
+  await page.locator('.wq-world-card').filter({ hasText: 'Nākšanas ceļš' }).click();
   await page.locator('#wq-node-path .wq-node').first().click();
   const next = page.locator('#wq-btn-next-battle');
   for (let lives = 2; lives >= 0; lives -= 1) {
@@ -322,7 +322,7 @@ test('Word Quest keeps the last explanation until the learner moves on', async (
   await page.waitForTimeout(1400);
   await expect(page.locator('#wq-feedback-detail')).toBeVisible();
   await next.click();
-  await expect(page.locator('#wq-result-title')).toHaveText('Defeated…');
+  await expect(page.locator('#wq-result-title')).toHaveText('Zaudējums…');
 
   await page.locator('#wq-btn-retry').click();
   await openPanel(page);

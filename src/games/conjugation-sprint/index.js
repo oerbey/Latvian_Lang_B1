@@ -29,30 +29,9 @@ import {
   calculateScoreDelta,
   normalizePaceMode,
 } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
-const syncMessages = {
-  authChecking: 'Checking sign-in…',
-  local: 'Guest progress is saved in this browser.',
-  checking: 'Loading progress…',
-  ready: 'Progress will be saved to your account.',
-  pending: 'Changes waiting to sync…',
-  syncing: 'Saving to cloud…',
-  saved: 'Progress saved to your account.',
-  offline: 'Progress is available in this browser.',
-  retrying: 'Sync is unavailable. Retrying…',
-  unavailable: 'Cloud progress is unavailable.',
-  reauth: 'Sign in again to sync progress.',
-  conflict: 'Choose which progress to keep.',
-  'storage-error': 'Progress is unavailable in this browser.',
-  'local-conflict': 'Progress changed in another tab. Reload to continue.',
-  guestFallback:
-    'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
-  guestReauth:
-    'Sign in again to sync. Until then, answers are saved only as a guest in this browser.',
-  unsaved: 'Progress is not being saved because browser storage is unavailable.',
-  recoveryRetry: 'Try again',
-  recoveryStartOver: 'Start over',
-};
+await loadLanguage();
 
 (() => {
   const { PRONOUNS, SLOT_BY_PRONOUN } = CONJUGATION_SPRINT_CONSTANTS;
@@ -88,6 +67,8 @@ const syncMessages = {
     perRight[slot] = 0;
     perSeen[slot] = 0;
   });
+
+  protectRound(() => answeredRounds > 0 && answeredRounds < MAX_ROUNDS);
 
   const stage = id('cs-stage');
   const labelEl = id('qlabel');
@@ -186,7 +167,7 @@ const syncMessages = {
   updateTimerBadge();
 
   (async () => {
-    showLoading('Loading game data...');
+    showLoading(t('common.loadingExercise'));
 
     try {
       const { items } = await loadWords();
@@ -194,7 +175,7 @@ const syncMessages = {
         ? items.filter((entry) => entry?.conj?.present && entry?.conj?.past && entry?.conj?.future)
         : [];
     } catch (err) {
-      if (qEl) qEl.textContent = 'Failed to load words data.';
+      if (qEl) qEl.textContent = t('common.loadError');
       console.error(err);
       hideLoading();
       const safeError = err instanceof Error ? err : new Error('Failed to load words data.');
@@ -203,7 +184,7 @@ const syncMessages = {
     }
 
     if (!verbs.length) {
-      if (qEl) qEl.textContent = 'No verbs with conjugations found.';
+      if (qEl) qEl.textContent = t('conjugationSprint.noVerbs');
       hideLoading();
       return;
     }
@@ -231,8 +212,12 @@ const syncMessages = {
         reset();
       },
       describeConflict: (local, cloud) =>
-        `Browser · best ${local.bestScore}, streak ${local.bestStreak}. Cloud · best ${cloud.bestScore}, streak ${cloud.bestStreak}.`,
-      translate: (key, fallback) => syncMessages[key] ?? fallback,
+        t('conjugationSprint.compare', {
+          local: local.bestScore,
+          localStreak: local.bestStreak,
+          cloud: cloud.bestScore,
+          cloudStreak: cloud.bestStreak,
+        }),
     });
   })();
 
@@ -261,10 +246,10 @@ const syncMessages = {
     promptDeck = [];
 
     if (!promptPool.length) {
-      if (qEl) qEl.textContent = 'No valid conjugation prompts found for this mode.';
-      if (mEl) mEl.textContent = 'Try a different tense mode.';
+      if (qEl) qEl.textContent = t('conjugationSprint.noVerbs');
+      if (mEl) mEl.textContent = t('conjugationSprint.otherTense');
       if (cEl) cEl.replaceChildren();
-      setFeedback('Unable to start: not enough valid verb forms in this mode.', 'wrong');
+      setFeedback(t('conjugationSprint.noVerbs'), 'wrong');
       updateHUD();
       return;
     }
@@ -287,14 +272,14 @@ const syncMessages = {
     }
 
     if (!pickPromptWithOptions()) {
-      finish('Sprint ended early: could not build enough answer options.');
+      finish(t('conjugationSprint.endedEarly'));
       return;
     }
 
     setFeedback('');
-    labelEl.textContent = 'Choose the correct form';
+    labelEl.textContent = t('conjugationSprint.choose');
     if (qEl) {
-      qEl.textContent = `${current.lv} — ${current.pronoun} (${current.tense})`;
+      qEl.textContent = `${current.lv} — ${current.pronoun} (${t(`grammar.${current.tense}`)})`;
     }
     if (mEl) {
       mEl.textContent = current.en || ' ';
@@ -346,7 +331,10 @@ const syncMessages = {
       button.className = 'ex-choice';
       button.textContent = option;
       button.dataset.key = String(index + 1);
-      button.setAttribute('aria-label', `Choice ${index + 1}: ${option}`);
+      button.setAttribute(
+        'aria-label',
+        t('conjugationSprint.choice', { number: index + 1, option }),
+      );
       button.onclick = () => checkAnswer({ selected: option, button, reason: 'answer' });
       cEl.appendChild(button);
     });
@@ -394,7 +382,9 @@ const syncMessages = {
     if (!startTimedBtn) return;
     startTimedBtn.hidden = !visible;
     startTimedBtn.disabled = !enabled;
-    startTimedBtn.textContent = enabled ? 'Start timer' : 'Timer running';
+    startTimedBtn.textContent = t(
+      enabled ? 'conjugationSprint.startTimer' : 'conjugationSprint.timerRunning',
+    );
   }
 
   function checkAnswer({ selected, button = null, reason = 'answer' }) {
@@ -433,15 +423,18 @@ const syncMessages = {
 
       if (streak > 0 && streak % 5 === 0) {
         showReward({
-          title: `Streak ${streak}`,
-          detail: 'Keep the momentum.',
+          title: t('common.bonusStreak', { count: streak }),
+          detail: t('conjugationSprint.keepGoing'),
           points: 10,
           pointsLabel: 'xp',
           tone: 'success',
         });
       }
 
-      setFeedback(`Correct: ${current.correct} (+${delta})`, 'right');
+      setFeedback(
+        t('conjugationSprint.right', { answer: current.correct, points: delta }),
+        'right',
+      );
     } else {
       streak = 0;
 
@@ -450,11 +443,20 @@ const syncMessages = {
       }
 
       if (result === 'skip') {
-        setFeedback(`Skipped. Correct: ${current.correct} (${delta})`, 'wrong');
+        setFeedback(
+          t('conjugationSprint.skipped', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       } else if (result === 'timeout') {
-        setFeedback(`Time ran out. Correct: ${current.correct} (${delta})`, 'wrong');
+        setFeedback(
+          t('conjugationSprint.timeout', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       } else {
-        setFeedback(`Not quite. Correct: ${current.correct} (${delta})`, 'wrong');
+        setFeedback(
+          t('conjugationSprint.wrong', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       }
     }
 
@@ -536,12 +538,16 @@ const syncMessages = {
   }
 
   function updateHUD() {
-    if (scoreEl) scoreEl.textContent = `Score: ${score}`;
-    if (streakEl) streakEl.textContent = `Streak: ${streak}`;
+    if (scoreEl) scoreEl.textContent = t('conjugationSprint.score', { score });
+    if (streakEl) streakEl.textContent = t('conjugationSprint.streak', { streak });
 
     // An answered question stays the current one until the next appears.
     const roundValue = Math.min(answeredRounds + (lock ? 0 : 1), MAX_ROUNDS);
-    if (roundEl) roundEl.textContent = `Round ${roundValue}/${MAX_ROUNDS}`;
+    if (roundEl)
+      roundEl.textContent = t('conjugationSprint.round', {
+        current: roundValue,
+        total: MAX_ROUNDS,
+      });
 
     updateBestBadge();
     updateTimerBadge();
@@ -580,18 +586,23 @@ const syncMessages = {
     timerEl.classList.remove('ex-chip--warn');
 
     if (awaitingTimedStart) {
-      timerEl.textContent = `Ready: ${(ROUND_DURATION_MS / 1000).toFixed(1)} s`;
+      timerEl.textContent = t('conjugationSprint.ready', {
+        seconds: (ROUND_DURATION_MS / 1000).toFixed(1),
+      });
       return;
     }
 
     const seconds = (remainingMs / 1000).toFixed(1);
-    timerEl.textContent = `Time: ${seconds} s`;
+    timerEl.textContent = t('conjugationSprint.time', { seconds });
     timerEl.classList.toggle('ex-chip--warn', remainingMs <= 3000);
   }
 
   function updateBestBadge() {
     if (!bestEl) return;
-    bestEl.textContent = `Best ${progress.bestScore} · streak ${progress.bestStreak}`;
+    bestEl.textContent = t('conjugationSprint.best', {
+      score: progress.bestScore,
+      streak: progress.bestStreak,
+    });
   }
 
   function finish(reasonMessage = '') {
@@ -606,15 +617,18 @@ const syncMessages = {
     againBtn.hidden = false;
     againBtn.focus({ preventScroll: true });
 
-    labelEl.textContent = 'Your result';
-    if (qEl) qEl.textContent = 'Sprint complete!';
+    labelEl.textContent = t('conjugationSprint.yourResult');
+    if (qEl) qEl.textContent = t('conjugationSprint.complete');
 
     const weakest = findWeakestPronoun();
     if (mEl) {
       if (weakest) {
-        mEl.textContent = `Weakest slot: ${weakest.pronoun} (${weakest.pct}%). Replay and stabilize this ending.`;
+        mEl.textContent = t('conjugationSprint.weakest', {
+          pronoun: weakest.pronoun,
+          percent: weakest.pct,
+        });
       } else {
-        mEl.textContent = 'Replay to reinforce weak pronouns. Aim for 90%+ across all six slots.';
+        mEl.textContent = t('conjugationSprint.replay');
       }
     }
 
@@ -623,12 +637,12 @@ const syncMessages = {
     if (reasonMessage) {
       setFeedback(reasonMessage, 'wrong');
     } else {
-      setFeedback(`Final score ${score}. Best ${progress.bestScore}.`, 'right');
+      setFeedback(t('conjugationSprint.final', { score, best: progress.bestScore }), 'right');
     }
 
     showReward({
-      title: 'Sprint complete',
-      detail: `Score ${score}`,
+      title: t('conjugationSprint.complete'),
+      detail: t('conjugationSprint.finalScore', { score }),
       tone: 'accent',
     });
 

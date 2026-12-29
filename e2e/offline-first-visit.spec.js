@@ -36,6 +36,18 @@ test('every exercise opens offline after visiting only Home', async ({ page, con
   expect(problems).toEqual([]);
 });
 
+test('the first visit is not reloaded when the offline worker takes over', async ({ page }) => {
+  await page.goto('/form-factory.html');
+  let loads = 0;
+  page.on('load', () => (loads += 1));
+  await expect
+    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+    .toBe(true);
+  // Long enough for a reload to have started.
+  await page.waitForTimeout(500);
+  expect(loads).toBe(0);
+});
+
 test('the offline worker installs on a host without the sign-in library', async ({
   page,
   context,
@@ -44,13 +56,10 @@ test('the offline worker installs on a host without the sign-in library', async 
   await page.goto('/index.html');
   await expect
     .poll(() =>
-      page
-        .evaluate(async () => {
-          const registration = await navigator.serviceWorker.getRegistration();
-          return registration?.active?.state ?? null;
-        })
-        // The page can reload while the worker takes over; the next poll asks again.
-        .catch(() => null),
+      page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration();
+        return registration?.active?.state ?? null;
+      }),
     )
     .toBe('activated');
 });

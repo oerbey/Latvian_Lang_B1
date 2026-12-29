@@ -8,6 +8,7 @@
 <html lang="en" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -34,15 +35,17 @@
     <link rel="stylesheet" href="src/games/english-latvian-arcade/styles.css" />
   </head>
   <body class="ex-page lv-en-arcade-page game-theme theme-lv-en-arcade">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="arcade-sync-status" role="status" lang="lv">Ielādē progresu…</p>
+      <p class="ex-sync" id="arcade-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <div id="arcade-shell" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Vocabulary arcade</p>
+            <p class="ex-eyebrow" data-i18n="arcade.eyebrow">Vocabulary arcade</p>
             <h1 id="arcade-title" class="ex-title ex-title--long">
               English -> Latvian Word Catcher
             </h1>
@@ -53,29 +56,45 @@
             aria-haspopup="dialog"
             aria-controls="arcade-panel"
           >
-            <span class="ex-open__label">How to play</span>
+            <span class="ex-open__label" data-i18n="common.howToPlay">How to play</span>
           </button>
         </header>
 
         <div class="ex-hud">
           <p class="ex-hud__round">
-            <span id="arcade-mode">Loading</span> · Round <span id="arcade-round">0</span>
+            <span id="arcade-mode" data-i18n="arcade.modeLoading">Loading</span>
+            <span data-i18n="arcade.round">· Round</span> <span id="arcade-round">0</span>
           </p>
           <span class="ex-chip" id="arcade-lives-chip"
-            ><span>Lives: <strong id="arcade-lives">3</strong></span></span
+            ><span
+              ><span data-i18n="arcade.lives">Lives:</span>
+              <strong id="arcade-lives">3</strong></span
+            ></span
           >
           <span class="ex-chip"
-            ><span>Score: <strong id="arcade-score">0</strong></span></span
+            ><span
+              ><span data-i18n="common.points">Score:</span>
+              <strong id="arcade-score">0</strong></span
+            ></span
           >
           <span class="ex-chip"
-            ><span>Streak: <strong id="arcade-streak">0</strong></span></span
+            ><span
+              ><span data-i18n="common.streak">Streak:</span>
+              <strong id="arcade-streak">0</strong></span
+            ></span
           >
         </div>
 
         <section class="ex-card arcade-card" id="arcade-card" aria-labelledby="arcade-title">
           <div class="ex-question" id="arcade-question">
             <p class="ex-label" id="arcade-label">Word Catcher</p>
-            <p class="ex-prompt" id="arcade-prompt" aria-live="polite" tabindex="-1">
+            <p
+              class="ex-prompt"
+              id="arcade-prompt"
+              aria-live="polite"
+              tabindex="-1"
+              data-i18n="arcade.catchTranslation"
+            >
               Catch the Latvian translation
             </p>
           </div>
@@ -85,6 +104,7 @@
             class="arcade-canvas"
             role="img"
             aria-label="Latvian phrases falling towards a basket"
+            data-i18n-attrs="aria-label:arcade.canvas"
           ></canvas>
 
           <div
@@ -93,9 +113,14 @@
             role="group"
             aria-label="Move the basket"
             hidden
+            data-i18n-attrs="aria-label:arcade.moveBasket"
           >
-            <button id="arcade-left" class="ex-secondary" type="button">Left</button>
-            <button id="arcade-right" class="ex-secondary" type="button">Right</button>
+            <button id="arcade-left" class="ex-secondary" type="button" data-i18n="arcade.left">
+              Left
+            </button>
+            <button id="arcade-right" class="ex-secondary" type="button" data-i18n="arcade.right">
+              Right
+            </button>
           </div>
 
           <div
@@ -105,11 +130,22 @@
             aria-live="polite"
             aria-atomic="true"
           >
-            <strong class="ex-feedback__title" id="arcade-message">Loading vocabulary...</strong>
+            <strong
+              class="ex-feedback__title"
+              id="arcade-message"
+              data-i18n="arcade.loadingWordsDots"
+              >Loading vocabulary...</strong
+            >
           </div>
 
           <div class="ex-actions" id="arcade-actions">
-            <button id="start-btn" class="ex-next ex-waits" type="button" disabled>
+            <button
+              id="start-btn"
+              class="ex-next ex-waits"
+              type="button"
+              disabled
+              data-i18n="common.loadingDots"
+            >
               Loading...
             </button>
           </div>
@@ -119,68 +155,89 @@
 
     <dialog class="ex-panel" id="arcade-panel" aria-labelledby="arcade-panel-title">
       <header class="ex-panel__header">
-        <h2 id="arcade-panel-title">How to play</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Close the instructions">
+        <h2 id="arcade-panel-title" data-i18n="common.howToPlay">How to play</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Close the instructions"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="arcade-panel-title">
         <section aria-labelledby="arcade-how-heading">
-          <h3 id="arcade-how-heading">Rules</h3>
+          <h3 id="arcade-how-heading" data-i18n="arcade.rules">Rules</h3>
           <ol class="ex-steps">
-            <li>Read the English word or phrase above the playing field.</li>
-            <li>Move the basket under its Latvian translation and catch it.</li>
-            <li>A wrong or missed phrase costs one of your three lives.</li>
+            <li data-i18n="arcade.rule1">
+              Read the English word or phrase above the playing field.
+            </li>
+            <li data-i18n="arcade.rule2">
+              Move the basket under its Latvian translation and catch it.
+            </li>
+            <li data-i18n="arcade.rule3">
+              A wrong or missed phrase costs one of your three lives.
+            </li>
           </ol>
-          <p>
+          <p data-i18n="arcade.rule4">
             A correct catch is worth 10 points, plus up to 20 more for a streak. The game waits
             while this window is open.
           </p>
         </section>
         <section aria-labelledby="arcade-keys-heading">
-          <h3 id="arcade-keys-heading">Controls</h3>
+          <h3 id="arcade-keys-heading" data-i18n="arcade.controls">Controls</h3>
           <table class="ex-table">
             <tbody>
               <tr>
-                <th scope="row">Touch</th>
-                <td>Drag on the field, or hold Left or Right</td>
+                <th scope="row" data-i18n="arcade.touch">Touch</th>
+                <td data-i18n="arcade.touchText">Drag on the field, or hold Left or Right</td>
               </tr>
               <tr>
-                <th scope="row">Move</th>
-                <td>← → or A, D</td>
+                <th scope="row" data-i18n="arcade.move">Move</th>
+                <td data-i18n="arcade.moveText">← → or A, D</td>
               </tr>
               <tr>
-                <th scope="row">Start</th>
-                <td>Space or Enter</td>
+                <th scope="row" data-i18n="arcade.startKey">Start</th>
+                <td data-i18n="arcade.startText">Space or Enter</td>
               </tr>
               <tr>
-                <th scope="row">Restart</th>
+                <th scope="row" data-i18n="arcade.restart">Restart</th>
                 <td>R</td>
               </tr>
               <tr>
-                <th scope="row">Full screen</th>
+                <th scope="row" data-i18n="arcade.fullScreen">Full screen</th>
                 <td>F</td>
               </tr>
             </tbody>
           </table>
         </section>
         <section aria-labelledby="arcade-stats-heading">
-          <h3 id="arcade-stats-heading">Your best</h3>
+          <h3 id="arcade-stats-heading" data-i18n="arcade.yourBest">Your best</h3>
           <dl class="ex-stats">
             <div>
-              <dt>Best score</dt>
+              <dt data-i18n="common.bestScore">Best score</dt>
               <dd id="arcade-best-score">0</dd>
             </div>
             <div>
-              <dt>Best streak</dt>
+              <dt data-i18n="common.bestStreak">Best streak</dt>
               <dd id="arcade-best-streak">0</dd>
             </div>
           </dl>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Continue</button>
-        <button id="restart-btn" class="ex-secondary" type="button" data-ex-close disabled>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Continue
+        </button>
+        <button
+          id="restart-btn"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          disabled
+          data-i18n="arcade.restart"
+        >
           Restart
         </button>
       </footer>
@@ -192,10 +249,17 @@
       id="arcade-sync-dialog"
       aria-labelledby="arcade-sync-title"
     >
-      <h2 id="arcade-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="arcade-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="arcade-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>
@@ -205,10 +269,17 @@
       id="arcade-sync-dialog"
       aria-labelledby="arcade-sync-title"
     >
-      <h2 id="arcade-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="arcade-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="arcade-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

@@ -21,6 +21,7 @@ import { assetUrl } from '../../lib/paths.js';
 import { clamp, shuffle } from '../../lib/utils.js';
 import { englishLatvianArcadeProgress } from '../../lib/progress/english-latvian-arcade.js';
 import { buildRound, normalizeLvEnUnits } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
 const UNIT_INDEX_PATH = 'data/lv-en/units.json';
 const ROUND_DELAY_SECONDS = 0.52;
@@ -145,27 +146,18 @@ function setMessage(text, tone = '') {
 const isRunning = () => state.mode === 'play' || state.mode === 'transition';
 const canStart = () => state.mode === 'menu' || state.mode === 'gameover';
 
-function modeLabel() {
-  switch (state.mode) {
-    case 'loading':
-      return 'Loading';
-    case 'menu':
-      return 'Ready';
-    case 'play':
-      return 'Playing';
-    case 'transition':
-      return 'Get ready';
-    case 'gameover':
-      return 'Game over';
-    case 'error':
-      return 'Error';
-    default:
-      return state.mode;
-  }
-}
+/** Translation keys of the state shown above the field. */
+const MODE_LABELS = {
+  loading: 'arcade.modeLoading',
+  menu: 'arcade.modeReady',
+  play: 'arcade.modePlaying',
+  transition: 'arcade.modeNext',
+  gameover: 'arcade.modeOver',
+  error: 'arcade.modeError',
+};
 
 function updateHud() {
-  elements.mode.textContent = modeLabel();
+  elements.mode.textContent = t(MODE_LABELS[state.mode]);
   elements.score.textContent = String(state.score);
   elements.streak.textContent = String(state.streak);
   elements.lives.textContent = String(state.lives);
@@ -176,18 +168,22 @@ function updateHud() {
   elements.bestStreak.textContent = String(progress.bestStreak);
 
   if (state.prompt) {
-    elements.label.textContent = 'Catch the Latvian for';
+    elements.label.textContent = t('arcade.catchFor');
     elements.prompt.textContent = state.prompt.en;
   } else if (state.mode === 'gameover') {
-    elements.label.textContent = 'Game over';
-    elements.prompt.textContent = `Final score: ${state.score}`;
+    elements.label.textContent = t('arcade.modeOver');
+    elements.prompt.textContent = t('arcade.finalScore', { score: state.score });
   } else {
     elements.label.textContent = 'Word Catcher';
-    elements.prompt.textContent = 'Catch the Latvian translation';
+    elements.prompt.textContent = t('arcade.catchTranslation');
   }
 
-  const labels = { loading: 'Loading...', error: 'Unavailable', gameover: 'Play again' };
-  elements.startButton.textContent = labels[state.mode] ?? 'Start round';
+  const labels = {
+    loading: 'common.loading',
+    error: 'arcade.unavailable',
+    gameover: 'common.playAgain',
+  };
+  elements.startButton.textContent = t(labels[state.mode] ?? 'arcade.startRound');
   elements.startButton.disabled = !canStart();
   elements.actions.hidden = isRunning();
   elements.touch.hidden = !isRunning();
@@ -268,7 +264,7 @@ function beginRound() {
   const prompt = nextPrompt();
   if (!prompt) {
     state.mode = 'error';
-    setMessage('Could not create a new prompt.', 'wrong');
+    setMessage(t('arcade.noPrompt'), 'wrong');
     updateHud();
     return;
   }
@@ -309,7 +305,7 @@ function resolveCatch(card) {
     state.bestStreak = Math.max(state.bestStreak, state.streak);
     state.round += 1;
     recordAnswer(true);
-    queueNextRound(`Correct: ${en} = ${lv}.`, 'right');
+    queueNextRound(t('arcade.caught', { en, lv }), 'right');
     return;
   }
 
@@ -317,7 +313,7 @@ function resolveCatch(card) {
   state.lives -= 1;
   state.round += 1;
   recordAnswer(false);
-  queueNextRound(`Wrong: “${card.lv}”. ${en} = ${lv}. −1 life.`, 'wrong');
+  queueNextRound(t('arcade.wrong', { card: card.lv, en, lv }), 'wrong');
 }
 
 function resolveMiss() {
@@ -326,7 +322,7 @@ function resolveMiss() {
   state.lives -= 1;
   state.round += 1;
   recordAnswer(false);
-  queueNextRound(`Missed: ${en} = ${lv}. −1 life.`, 'wrong');
+  queueNextRound(t('arcade.missed', { en, lv }), 'wrong');
 }
 
 function startGame() {
@@ -754,9 +750,9 @@ function restore(saved) {
     lives: INITIAL_LIVES,
   });
   const best = saved.bestScore
-    ? ` Best score ${saved.bestScore}, best streak ${saved.bestStreak}.`
+    ? ` ${t('arcade.best', { score: saved.bestScore, streak: saved.bestStreak })}`
     : '';
-  setMessage(`${state.entries.length} phrases to practise.${best}`);
+  setMessage(t('arcade.phrases', { count: state.entries.length }) + best);
   updateHud();
   // The field is measured only after the sync layer has shown it again.
   queueMicrotask(fitField);
@@ -947,7 +943,7 @@ async function init() {
 
     state.entries = await loadVocabulary();
     state.mode = 'menu';
-    setMessage(`${state.entries.length} phrases to practise.`);
+    setMessage(t('arcade.phrases', { count: state.entries.length }));
     updateHud();
 
     window.render_game_to_text = renderGameToText;
@@ -963,17 +959,19 @@ async function init() {
       beforeCheck: panel.close,
       restore,
       describeConflict: (local, cloud) =>
-        `Šajā pārlūkā labākais rezultāts ${local.bestScore} · Mākonī ${cloud.bestScore}`,
+        t('sync.compareBest', { local: local.bestScore, cloud: cloud.bestScore }),
     });
     requestAnimationFrame(loop);
   } catch (error) {
     elements.shell.hidden = false;
     mustId('arcade-sync-status').hidden = true;
     state.mode = 'error';
-    setMessage('Could not load vocabulary. Check console and reload.', 'wrong');
+    setMessage(t('common.loadError'), 'wrong');
     updateHud();
     showFatalError(error);
   }
 }
 
+await loadLanguage();
+protectRound(isRunning);
 init();

@@ -21,11 +21,18 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- One language setting for the whole site. The LV, EN and RU buttons in the header (in the menu on phones) change every page, and the choice is remembered in the browser. A first visit follows the browser's language, or English when that is none of the three. Changing it during a round asks first.
+- Every exercise and Word Quest can be read in Latvian, English and Russian. Most had one language, or a mix. Exercise names, example sentences and the explanations stored with the exercise data are unchanged.
+- The home page suggests one exercise to review today: reviews that are due, then words matched wrongly, then results under 70%, then what was not practised for a week. It uses the progress of this browser or the signed-in account, and skips exercises already practised today.
 - The home page offers up to three exercises played last, from this browser or the signed-in account. First-time visitors see a starting point instead.
 - The home page lists Rakstura īpašības — pāri (paplašināta), which was missing.
 
 ### Changed
 
+- The home page shows the versions of Darbības Vārdi, Form Factory and Rakstura īpašības — pāri together, one card for each with a line about every version.
+- Translations of practice words follow the site's language. With the site in Latvian, each exercise still offers English or Russian. This replaces the separate language settings of My Progress and Sentence Surgery.
+- Word Quest translates verbs and prefixes into Russian when the site is in Russian.
+- Exercises use the same words for the same things, such as sync messages, buttons and results.
 - Every exercise has the same screen order. Twenty share its code: Darbības Vārdi, Pārvietošanās ar priedēkļiem, both Rakstura īpašības — pāri exercises, Travel Tracker, Kāds es esmu?, Conjugation Sprint, Form Factory (all three versions), Darbības Vārdi V2, Galotņu veidotājs, Kas jādara kam?, Kas ir manā mājā?, Word Catcher, the Word Quest battles, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
 - Exercises with rounds are left with a button in the side panel. Escape now closes the panel instead of ending the round.
 - The matching boards (Darbības Vārdi, both Rakstura īpašības — pāri, Pārvietošanās ar priedēkļiem) use real buttons in two columns. They count found pairs and mistakes, mark both cards of a mistake, keep its explanation on screen, and offer the next board when every pair is found.
@@ -52,6 +59,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Screen readers read Latvian words with Latvian pronunciation when the site is in English or Russian.
+- The first visit no longer reloads the page by itself after a few seconds, which could interrupt a round.
 - The matching boards accept either card when two words have the same translation. One of them used to count as a mistake.
 - Form Factory no longer gives the answer away: its example sentence appears after answering instead of before.
 - Nākt ar priedēkļiem mixes the answers. The correct one was always first.
@@ -72,7 +81,6 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - The home page no longer loads the canvas game script, which raised an error there.
 - Remove a leftover merge marker in `styles.css` that disabled the rule after it.
 - The Sentence Surgery browser test picks its answers by exact match, so it no longer fails at random.
-- The offline worker browser test tolerates the page reloading while the worker takes over.
 
 ## 2026-12-28 — Similar word choices and full-storage recovery (`5e7f50f`)
 

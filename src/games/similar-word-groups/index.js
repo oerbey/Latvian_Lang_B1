@@ -6,6 +6,7 @@ import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js'
 import { shuffle } from '../../lib/utils.js';
 import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
 import { fillBlank, isCorrectChoice, loadSimilarWordGroups } from './logic.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'similar-word-groups';
 let saveProgress;
@@ -83,11 +84,14 @@ function clearFeedback() {
 }
 
 function updateScore() {
-  setText(selectors.score, `Pareizi: ${state.score}`);
+  setText(selectors.score, t('common.correctCount', { count: state.score }));
 }
 
 function updateProgress() {
-  setText(selectors.progress, `Uzdevums ${state.index + 1} / ${state.tasks.length}`);
+  setText(
+    selectors.progress,
+    t('common.taskOf', { current: state.index + 1, total: state.tasks.length }),
+  );
 }
 
 function updateGroupList() {
@@ -115,7 +119,7 @@ function updateGroupList() {
 function setAnswered(answered) {
   state.answered = answered;
   selectors.next.disabled = !answered;
-  selectors.next.textContent = isLastTask() ? 'Sākt no jauna' : 'Nākamais';
+  selectors.next.textContent = t(isLastTask() ? 'common.startOver' : 'wordTasks.next');
   selectors.roundProgress.max = state.tasks.length;
   selectors.roundProgress.value = state.index + Number(answered);
 }
@@ -157,7 +161,7 @@ function completeTask(task, outcome) {
 
 function showCorrect(task) {
   selectors.feedbackPanel.dataset.tone = 'right';
-  setText(selectors.feedback, 'Pareizi!');
+  setText(selectors.feedback, t('common.correct'));
   setText(
     selectors.explanation,
     `${fillBlank(task.sentenceLv, task.answer)} ${task.explanationEn}`,
@@ -167,14 +171,14 @@ function showCorrect(task) {
 
 function showWrong(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
-  setText(selectors.feedback, 'Mēģini vēlreiz.');
-  setText(selectors.explanation, `Pavediens: ${task.groupFocus}.`);
+  setText(selectors.feedback, t('common.tryAgain'));
+  setText(selectors.explanation, t('wordTasks.clue', { clue: task.groupFocus }));
   renderTags(task);
 }
 
 function revealAnswer(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
-  setText(selectors.feedback, 'Atbilde atklāta.');
+  setText(selectors.feedback, t('wordTasks.revealed'));
   setText(selectors.explanation, `${task.answer}: ${task.explanationEn}`);
   renderTags(task);
 }
@@ -281,6 +285,7 @@ function renderReference() {
     group.entries.forEach((entry) => {
       const term = document.createElement('dt');
       term.textContent = entry.word;
+      term.lang = 'lv';
       const description = document.createElement('dd');
       description.textContent = entry.meaningEn;
       list.append(term, description);
@@ -396,7 +401,7 @@ window.render_game_to_text = renderGameToText;
 window.advanceTime = renderGameToText;
 
 async function bootstrap() {
-  showLoading('Ielādē līdzīgo formu treniņu...');
+  showLoading(t('common.loadingExercise'));
   try {
     selectors.next.addEventListener('click', nextTask);
     selectors.restart.addEventListener('click', restart);
@@ -417,10 +422,15 @@ async function bootstrap() {
       beforeCheck: panel.close,
       restore: restoreProgress,
       describeConflict: (local, cloud) =>
-        `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,
+        t('sync.compareTasks', {
+          local: local.completedItemIds.length,
+          localAttempts: local.attempts,
+          cloud: cloud.completedItemIds.length,
+          cloudAttempts: cloud.attempts,
+        }),
     });
   } catch (err) {
-    const safeError = err instanceof Error ? err : new Error('Neizdevās ielādēt uzdevumu.');
+    const safeError = err instanceof Error ? err : new Error(t('common.loadError'));
     console.error(safeError);
     showFatalError(safeError);
   } finally {
@@ -428,4 +438,5 @@ async function bootstrap() {
   }
 }
 
+await loadLanguage();
 bootstrap();

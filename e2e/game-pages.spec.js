@@ -108,12 +108,12 @@ test('english-latvian arcade page loads and starts a round', async ({ page }) =>
   await expect(page.locator('#arcade-left')).toHaveCount(1);
   await expect(page.locator('#arcade-right')).toHaveCount(1);
 
-  await expect(page.locator('#arcade-mode')).toHaveText('Ready');
+  await expect(page.locator('#arcade-mode')).toHaveText('Gatavs');
   await expect(page.locator('#start-btn')).toBeEnabled();
 
   await page.locator('#start-btn').click();
 
-  await expect(page.locator('#arcade-mode')).toHaveText('Playing');
+  await expect(page.locator('#arcade-mode')).toHaveText('Spēle');
   await expect(page.locator('#restart-btn')).toBeEnabled();
   await expect(page.locator('#arcade-round')).toHaveText('0');
 });
@@ -282,7 +282,7 @@ test('word quest map flow renders worlds and nodes', async ({ page }) => {
 
   const worldCards = page.locator('#wq-map-grid .wq-world-card');
   await expect(worldCards).toHaveCount(6);
-  await expect(worldCards.filter({ hasText: 'Coming Verb Quest' })).toBeVisible();
+  await expect(worldCards.filter({ hasText: 'Nākšanas ceļš' })).toBeVisible();
 
   await worldCards.first().click();
 
@@ -294,17 +294,14 @@ test('word quest prefixed coming world matches target verb meanings', async ({ p
   await page.goto('/word-quest.html');
   await page.locator('#wq-btn-play').click();
   await expect(page.locator('#wq-map-grid .wq-world-card')).toHaveCount(6);
-  await page
-    .locator('#wq-map-grid .wq-world-card')
-    .filter({ hasText: 'Coming Verb Quest' })
-    .click();
+  await page.locator('#wq-map-grid .wq-world-card').filter({ hasText: 'Nākšanas ceļš' }).click();
 
-  await expect(page.locator('#wq-world-title')).toContainText('Coming Verb Quest');
+  await expect(page.locator('#wq-world-title')).toContainText('Nākšanas ceļš');
   await expect(page.locator('#wq-node-path .wq-node')).toHaveCount(7);
 
   await page.locator('#wq-node-path .wq-node').first().click();
   await expect(page.locator('#wq-battle-screen')).toBeVisible();
-  await expect(page.locator('#wq-enemy-label')).toHaveText('Meaning challenge');
+  await expect(page.locator('#wq-enemy-label')).toHaveText('Nākt formas');
 
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(gameState.battle.worldId).toBe('prefixed-coming');
@@ -318,7 +315,7 @@ test('word quest prefixed coming world matches target verb meanings', async ({ p
     button?.click();
   }, gameState.battle.challenge.correct);
 
-  await expect(page.locator('#wq-feedback-text')).toHaveText('Correct!');
+  await expect(page.locator('#wq-feedback-text')).toHaveText('Pareizi!');
   await expect(page.locator('#wq-feedback-detail')).toContainText(gameState.battle.challenge.word);
 });
 

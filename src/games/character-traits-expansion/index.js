@@ -7,6 +7,9 @@
 import { MATCHING_CONSTANTS } from '../../lib/matching-game.js';
 import { characterTraitsExpansionProgress } from '../../lib/progress/character-traits-expansion.js';
 import { initTraitsMatching } from '../character-traits-match/matching.js';
+import { loadLanguage } from '../../lib/i18n.js';
+
+await loadLanguage();
 
 // The earlier unscoped history belongs to the standard page's guest, so this one starts empty.
 initTraitsMatching({

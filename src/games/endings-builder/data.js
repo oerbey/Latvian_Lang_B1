@@ -9,7 +9,6 @@
  */
 
 import { assetUrl } from '../../lib/paths.js';
-import { loadString } from '../../lib/storage.js';
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -51,99 +50,4 @@ export async function loadItems() {
     return clone(fallback);
   }
   throw new Error('Failed to load endings items.');
-}
-
-export async function loadStrings() {
-  const langFallback = document.documentElement.lang || 'lv';
-  const params = new URLSearchParams(location.search);
-  const langPref = params.get('lang') || loadString('lang', '') || langFallback;
-  // Preserve user preference first, then hard-fallback to English.
-  const order = [...new Set([langPref, 'en'])];
-  const isFile = typeof window !== 'undefined' && window.location?.protocol === 'file:';
-
-  for (const lang of order) {
-    let data = null;
-    if (!isFile) {
-      try {
-        const url = assetUrl(`i18n/${lang}.json`);
-        const res = await fetch(url);
-        if (!res.ok) {
-          throw new Error(`Failed to load ${url}: ${res.status}`);
-        }
-        data = await res.json();
-      } catch (err) {
-        console.warn('Failed loading i18n', lang, err);
-      }
-    }
-
-    if (!data && window.__LL_I18N__ && window.__LL_I18N__[lang]) {
-      data = window.__LL_I18N__[lang];
-      console.warn('Using embedded i18n fallback for', lang);
-    }
-
-    if (data?.endingsBuilder) {
-      document.documentElement.lang = lang;
-      return data.endingsBuilder;
-    }
-  }
-
-  const fallback = window.__LL_I18N__?.en?.endingsBuilder;
-  if (fallback) {
-    // Final safety net keeps UI usable when all external locale loads fail.
-    console.warn('Falling back to embedded English i18n strings for endings builder.');
-    document.documentElement.lang = 'en';
-    return fallback;
-  }
-  return {
-    title: 'Endings Builder',
-    subtitle: 'Drag the correct ending to the stem.',
-    buttons: {
-      check: 'Check',
-      next: 'Next',
-      skip: 'Skip',
-      rule: 'Rule',
-      report: 'Report error',
-    },
-    round: {
-      eyebrow: 'Round {round}',
-      targetTemplate: 'Build the {gram} form.',
-      wordTemplate: 'Word: {lemma} ({meaning})',
-    },
-    labels: {
-      score: 'Score',
-      streak: 'Streak',
-      answer: 'Type the full form',
-      answerPlaceholder: 'Type the full form and press Enter',
-      keypad: 'Latvian letters',
-      options: 'Endings',
-      dropPlaceholder: 'Drop ending',
-      ruleTitle: 'Rule table',
-      case: 'Case',
-      number: 'Number',
-      columns: {
-        SG: 'Singular',
-        PL: 'Plural',
-        SG_M: 'SG masc',
-        SG_F: 'SG fem',
-        PL_M: 'PL masc',
-        PL_F: 'PL fem',
-      },
-    },
-    feedback: {
-      correct: 'Correct!',
-      incorrect: 'Try again.',
-      empty: 'Type an answer first.',
-      fallback: 'Accepted without diacritics. Enable strict mode to practise marks.',
-    },
-    explain: { prefix: '⇒' },
-    reportTemplate: 'Please describe the issue.',
-    cases: {
-      NOM: 'NOM',
-      GEN: 'GEN',
-      DAT: 'DAT',
-      ACC: 'ACC',
-      LOC: 'LOC',
-      VOC: 'VOC',
-    },
-  };
 }

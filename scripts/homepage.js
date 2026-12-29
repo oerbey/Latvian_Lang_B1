@@ -1,12 +1,14 @@
 /**
- * homepage.js — Fills the home page: recent exercises, the exercise list and its filter.
- * Names and links come from the exercise registry; home-catalogue.js adds the card details.
+ * homepage.js — Fills the home page: today's review, recent exercises, the exercise list and its
+ * filter. Names and links come from the exercise registry; home-catalogue.js adds the card details.
  */
 import { loadCloudProgressSummary } from '../src/lib/cloud-progress.js';
+import { daysBetween, suggestReview } from '../src/lib/daily-review.js';
 import { getCurrentUser, onAuthChange, reconcileAccount } from '../src/lib/email-auth.js';
-import { EXERCISES } from '../src/lib/exercise-registry.js';
+import { EXERCISES, getExercise } from '../src/lib/exercise-registry.js';
+import { getLanguage, loadLanguage, t } from '../src/lib/i18n.js';
 import { mostRecent, readCloudExercises, readLocalExercises } from '../src/lib/recent-exercises.js';
-import { CATEGORIES, HOME_CATALOGUE } from './home-catalogue.js';
+import { CATEGORIES, FAMILIES, HOME_CATALOGUE } from './home-catalogue.js';
 
 const RECENT_LIMIT = 3;
 
@@ -48,13 +50,64 @@ function buildCard(exercise, desc, meta) {
   return item;
 }
 
+/** Versions of one exercise in a single card, each with its own link. */
+function buildFamilyCard({ title, ids }) {
+  const { category } = HOME_CATALOGUE[ids[0]];
+  const item = element('li', 'dp-game-card-wrap');
+  item.dataset.category = category;
+  item.dataset.exercises = String(ids.length);
+  const card = element('div', 'dp-game-card dp-game-card--family');
+  const heading = element('h3', 'dp-game-card__title', title);
+  const versions = element('ul', 'dp-versions');
+  versions.setAttribute('role', 'list');
+  versions.setAttribute('aria-label', `${title}: ${t('home.versions')}`);
+  versions.append(
+    ...ids.map((id) => {
+      const exercise = getExercise(id);
+      const link = element('a', 'dp-version');
+      link.href = exercise.href;
+      link.append(
+        element('span', 'dp-version__name', exercise.title),
+        element('span', 'dp-version__desc', t(`home.about.${id}`)),
+      );
+      const version = document.createElement('li');
+      version.append(link);
+      return version;
+    }),
+  );
+  const thumb = buildThumb(HOME_CATALOGUE[ids[0]]);
+  thumb.setAttribute('aria-hidden', 'true');
+  const head = element('div', 'dp-game-card__head');
+  head.append(
+    heading,
+    element(
+      'span',
+      'dp-game-card__meta',
+      `${t(`home.${category}`)} · ${t('home.versions')}: ${ids.length}`,
+    ),
+  );
+  card.append(thumb, head, versions);
+  item.append(card);
+  return item;
+}
+
+function buildExerciseCard(exercise) {
+  const { category, minutes } = HOME_CATALOGUE[exercise.id];
+  return buildCard(
+    exercise,
+    t(`home.about.${exercise.id}`),
+    t('home.minutes', { category: t(`home.${category}`), minutes }),
+  );
+}
+
 function renderExercises() {
+  const grouped = new Set(FAMILIES.flatMap(({ ids }) => ids));
+  const cards = EXERCISES.filter(({ id }) => !grouped.has(id)).map(buildExerciseCard);
   document.getElementById('gamesGrid').replaceChildren(
-    ...Object.keys(CATEGORIES).flatMap((category) =>
-      EXERCISES.filter(({ id }) => HOME_CATALOGUE[id].category === category).map((exercise) => {
-        const { desc, minutes } = HOME_CATALOGUE[exercise.id];
-        return buildCard(exercise, desc, `${CATEGORIES[category]} · ${minutes} min`);
-      }),
+    // The taller cards share the first row, so no small card is stretched beside them.
+    ...FAMILIES.map(buildFamilyCard),
+    ...CATEGORIES.flatMap((category) =>
+      cards.filter(({ dataset }) => dataset.category === category),
     ),
   );
 }
@@ -62,15 +115,18 @@ function renderExercises() {
 function initFilters() {
   const live = document.querySelector('.dp-sr-live');
   const cards = [...document.querySelectorAll('#gamesGrid .dp-game-card-wrap')];
-  const buttons = Object.entries({ all: 'All', ...CATEGORIES }).map(([filter, label]) => {
+  const buttons = ['all', ...CATEGORIES].map((filter) => {
+    const label = t(`home.${filter}`);
     const button = element('button', 'dp-filter-btn', label);
     button.type = 'button';
     button.setAttribute('aria-pressed', String(filter === 'all'));
     button.addEventListener('click', () => {
       for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
       for (const card of cards) card.hidden = filter !== 'all' && card.dataset.category !== filter;
-      const count = cards.filter((card) => !card.hidden).length;
-      live.textContent = `${label}: ${count} ${count === 1 ? 'exercise' : 'exercises'}`;
+      const count = cards
+        .filter((card) => !card.hidden)
+        .reduce((total, card) => total + Number(card.dataset.exercises ?? 1), 0);
+      live.textContent = t('home.filtered', { category: label, count });
     });
     return button;
   });
@@ -78,32 +134,50 @@ function initFilters() {
 }
 
 function describeLastPlayed(time) {
-  if (time === null) return 'In progress';
-  const startOfDay = (value) => new Date(value).setHours(0, 0, 0, 0);
-  // Rounding absorbs the hour that a daylight-saving change adds or removes.
-  const days = Math.round((startOfDay(Date.now()) - startOfDay(time)) / 86_400_000);
-  if (days <= 0) return 'Last played today';
-  if (days < 7)
-    return `Last played ${new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(-days, 'day')}`;
-  return `Last played ${new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(time)}`;
+  if (time === null) return t('home.inProgress');
+  const days = Math.max(0, daysBetween(time, Date.now()));
+  const when =
+    days < 7
+      ? new Intl.RelativeTimeFormat(getLanguage(), { numeric: 'auto' }).format(-days, 'day')
+      : new Intl.DateTimeFormat(getLanguage(), { dateStyle: 'medium' }).format(time);
+  return t('home.lastPlayed', { when });
 }
 
-/** Show the learner's latest exercises; a first-time visitor sees the starting point instead. */
+const REVIEW_TEXTS = {
+  due: ({ value }) => t('home.reviewDue', { count: value }),
+  missed: ({ value }) => t('home.reviewMissed', { count: value }),
+  weak: ({ value }) => t('home.reviewWeak', { percent: value }),
+  old: ({ value }) => t('home.reviewOld', { count: value }),
+};
+
+/**
+ * Show what to review today and the learner's latest exercises; a first-time visitor sees the
+ * starting point instead.
+ */
 function initRecent() {
+  const reviewSection = document.getElementById('review');
+  const reviewList = document.getElementById('reviewList');
   const section = document.getElementById('continue');
   const list = document.getElementById('continueList');
   const start = document.getElementById('hero-start');
   let request;
 
-  function show(entries) {
-    const recent = mostRecent(entries, RECENT_LIMIT);
+  function show(entries, review = null) {
+    start.hidden = entries.length > 0;
+    reviewSection.hidden = !review;
+    reviewList.replaceChildren(
+      ...(review
+        ? [buildCard(review.exercise, REVIEW_TEXTS[review.reason](review), t('home.reviewAction'))]
+        : []),
+    );
+    // The suggested exercise is already on the page.
+    const others = entries.filter(({ exercise }) => exercise !== review?.exercise);
+    const recent = mostRecent(others, RECENT_LIMIT);
     section.hidden = recent.length === 0;
-    start.hidden = recent.length > 0;
     list.replaceChildren(
-      ...recent.map(({ exercise, lastPlayed }) => {
-        const card = buildCard(exercise, describeLastPlayed(lastPlayed), 'Continue');
-        return card;
-      }),
+      ...recent.map(({ exercise, lastPlayed }) =>
+        buildCard(exercise, describeLastPlayed(lastPlayed), t('home.continue')),
+      ),
     );
   }
 
@@ -117,11 +191,14 @@ function initRecent() {
     if (session.status === 'reauth') return show([]);
     const owner = session.user?.userId ?? null;
     const local = readLocalExercises(owner, window.localStorage);
-    show(local);
+    show(local, suggestReview(owner, window.localStorage));
     if (session.status !== 'authenticated') return;
     const result = await loadCloudProgressSummary({ userId: owner, signal });
     if (signal.aborted || result.status !== 'ok') return;
-    show([...local, ...readCloudExercises(result.exercises)]);
+    show(
+      [...local, ...readCloudExercises(result.exercises)],
+      suggestReview(owner, window.localStorage, result.exercises),
+    );
   }
 
   onAuthChange(() => {
@@ -140,6 +217,7 @@ function initRecent() {
   void refresh();
 }
 
+await loadLanguage();
 renderExercises();
 initFilters();
 initRecent();

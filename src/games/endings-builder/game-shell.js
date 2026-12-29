@@ -2,9 +2,11 @@
  * @file endings-builder/game-shell.js
  * Score line, action buttons and keyboard shortcuts of Endings Builder.
  *
- * The markup is in endings-builder.html; this module fills in the translated labels and
- * reports what the learner pressed. Callbacks are injected, so it holds no game rules.
+ * The markup is in endings-builder.html; this module shows the score and reports
+ * what the learner pressed. Callbacks are injected, so it holds no game rules.
  */
+
+import { t } from '../../lib/i18n.js';
 
 const REPORT_URL = 'https://github.com/oerbey/Latvian_Lang_B1/issues/new';
 
@@ -21,12 +23,6 @@ export function mountGameShell({ root, strings, onCheck, onNext, onToggleRule, o
   const typing = find('typing');
   const report = find('report');
   let solved = false;
-
-  find('hits-label').textContent = strings.labels.score;
-  find('streak-label').textContent = strings.labels.streak;
-  check.textContent = strings.buttons.check;
-  report.textContent = strings.buttons.report;
-  rule.textContent = strings.buttons.rule;
 
   // Only a typed answer needs Check: choosing an ending answers at once.
   function syncCheck() {
@@ -73,7 +69,9 @@ export function mountGameShell({ root, strings, onCheck, onNext, onToggleRule, o
     },
     setStrict(value) {
       strict.setAttribute('aria-pressed', String(value));
-      strict.querySelector('.ex-toggle__state').textContent = value ? 'Ieslēgts' : 'Izslēgts';
+      strict.querySelector('.ex-toggle__state').textContent = t(
+        value ? 'common.onM' : 'common.offM',
+      );
     },
     /** Skip while the word is open; the main step, with the focus on it, once it is built. */
     setSolved(value) {

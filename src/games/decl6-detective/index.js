@@ -20,8 +20,9 @@ import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { decl6DetectiveProgress } from '../../lib/progress/decl6-detective.js';
 import { readLegacyDecl6Detective } from './legacy-progress.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
-(() => {
+(async () => {
   const DATA_PATH = 'data/decl6-detective/items.json';
   const ROUND_TARGET = 8;
   const MAX_HEARTS = 3;
@@ -234,11 +235,11 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     state.timeLeftMs = Math.max(0, state.timeLeftMs - timeMs);
     state.streak = 0;
     if (!state.hearts) {
-      finish('gameover', 'Beidzās dzīvības.');
+      finish('gameover', t('decl6Detective.noLives'));
       return;
     }
     if (!state.timeLeftMs) {
-      finish('gameover', 'Beidzās laiks.');
+      finish('gameover', t('decl6Detective.noTime'));
       return;
     }
     setFeedback(message, 'wrong');
@@ -254,7 +255,7 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
 
     const item = pickNextItem();
     if (!item) {
-      finish('gameover', 'Nav pieejamu uzdevumu šai sesijai.');
+      finish('gameover', t('decl6Detective.noTasks'));
       return;
     }
 
@@ -283,14 +284,14 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     const { label } = SCENE_META[scene];
     if (scene === state.currentItem.scene) {
       state.sceneUnlocked = true;
-      setFeedback(`Pavediens atrasts: ${label}. Izvēlies pareizo formu.`);
+      setFeedback(t('decl6Detective.found', { room: label }));
       render();
       nodes.options.querySelector('button').focus({ preventScroll: true });
       revealInCard(nodes.options);
       return;
     }
     state.searchedScenes.add(scene);
-    applyPenalty(8000, `Nepareiza telpa: ${label}. −1 dzīvība, −8 s.`);
+    applyPenalty(8000, t('decl6Detective.wrongRoom', { room: label }));
   }
 
   function handleOptionPick(option) {
@@ -302,7 +303,7 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
       state.disabledOptions.add(option);
       state.streak = 0;
       recordAnswer(false);
-      applyPenalty(5000, `Nepareizi: “${option}”. Mēģini vēlreiz. −1 dzīvība, −5 s.`);
+      applyPenalty(5000, t('decl6Detective.wrongForm', { form: option }));
       return;
     }
 
@@ -318,7 +319,7 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     state.caseSolved = true;
 
     setFeedback(
-      `Pareizi: ${state.currentItem.answer}. +${points} punkti.`,
+      t('decl6Detective.right', { answer: state.currentItem.answer, points }),
       'right',
       state.currentItem.explain,
     );
@@ -396,17 +397,14 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
   }
 
   function renderOverlay() {
+    const summary = t('decl6Detective.summary', { solved: state.solved, score: state.score });
     const texts = {
-      menu: ['Atrisini 8 lietas 3 minūtēs', '', 'Sākt izmeklēšanu'],
-      victory: [
-        'Lieta slēgta!',
-        `Atrisinātās lietas: ${state.solved}. Punkti: ${state.score}.`,
-        'Spēlēt vēlreiz',
-      ],
+      menu: [t('decl6Detective.startTitle'), '', t('decl6Detective.start')],
+      victory: [t('decl6Detective.closed'), summary, t('common.playAgain')],
       gameover: [
-        'Izmeklēšana pārtraukta',
-        `${state.feedback} Atrisinātās lietas: ${state.solved}. Punkti: ${state.score}.`,
-        'Mēģināt vēlreiz',
+        t('decl6Detective.stopped'),
+        `${state.feedback} ${summary}`,
+        t('decl6Detective.retry'),
       ],
     };
     const [title, body, action] = texts[state.mode] ?? texts.menu;
@@ -428,7 +426,10 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     nodes.caseCard.hidden = !playing;
     nodes.restart.hidden = !playing;
 
-    nodes.round.textContent = `Lieta ${state.round} / ${ROUND_TARGET}`;
+    nodes.round.textContent = t('decl6Detective.round', {
+      current: state.round,
+      total: ROUND_TARGET,
+    });
     nodes.progress.value = state.solved;
     nodes.score.textContent = String(state.score);
     nodes.hearts.textContent = String(state.hearts);
@@ -445,8 +446,8 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     }
 
     nodes.step.textContent = state.sceneUnlocked
-      ? `${SCENE_META[state.currentItem.scene].label} · izvēlies pareizo formu`
-      : 'Kur tas notiek?';
+      ? t('decl6Detective.inRoom', { room: SCENE_META[state.currentItem.scene].label })
+      : t('decl6Detective.where');
     nodes.prompt.textContent = state.currentItem.prompt;
     nodes.case.textContent = state.currentItem.case;
     nodes.hint.textContent = state.currentItem.hint ?? '—';
@@ -459,14 +460,15 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     nodes.options.hidden = !state.sceneUnlocked;
     renderOptions();
     nodes.next.disabled = !state.caseSolved;
-    nodes.next.textContent = state.solved >= ROUND_TARGET ? 'Pabeigt' : 'Nākamā lieta';
+    nodes.next.textContent =
+      state.solved >= ROUND_TARGET ? t('common.finish') : t('decl6Detective.next');
   }
 
   function update(ms) {
     if (state.mode !== 'playing' || !canPlay()) return;
     state.timeLeftMs = Math.max(0, state.timeLeftMs - ms);
     renderTimer();
-    if (!state.timeLeftMs) finish('gameover', 'Beidzās laiks.');
+    if (!state.timeLeftMs) finish('gameover', t('decl6Detective.noTime'));
   }
 
   function loop(now) {
@@ -543,7 +545,7 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
   }
 
   async function init() {
-    showLoading('Ielādē 6. deklinācijas detektīvu...');
+    showLoading(t('common.loadingExercise'));
 
     try {
       const items = await loadItems(DATA_PATH);
@@ -574,7 +576,6 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
         beforeCheck: panel.close,
         restore,
         readLegacy: readLegacyDecl6Detective,
-        describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,
       });
 
       window.render_game_to_text = renderGameToText;
@@ -590,7 +591,7 @@ import { readLegacyDecl6Detective } from './legacy-progress.js';
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    init();
-  });
+  await loadLanguage();
+  protectRound(() => state.mode === 'playing');
+  init();
 })();

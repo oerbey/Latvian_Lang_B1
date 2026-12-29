@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -33,62 +34,98 @@
     <link rel="stylesheet" href="src/games/endings-builder/styles.css" />
   </head>
   <body class="ex-page dp-page game-theme eb-page">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p class="ex-sync" id="eb-sync-status" role="status">Ielādē progresu…</p>
+      <p class="ex-sync" id="eb-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <div class="eb-wrapper" id="ebRoot" data-screen="start" hidden>
         <header class="ex-header">
           <div>
-            <p class="ex-eyebrow">Morfoloģijas treniņš</p>
-            <h1 id="eb-title" class="ex-title" data-eb-heading>Galotņu veidotājs</h1>
+            <p class="ex-eyebrow" data-i18n="endingsBuilder.eyebrow">Morfoloģijas treniņš</p>
+            <h1 id="eb-title" class="ex-title" data-eb-heading data-i18n="endingsBuilder.title">
+              Galotņu veidotājs
+            </h1>
           </div>
           <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="eb-panel">
-            <span class="ex-open__label">Iestatījumi</span>
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
           </button>
         </header>
 
         <section data-eb-screen="start" aria-labelledby="eb-title">
           <div class="ex-hud">
             <p class="ex-hud__round">
-              Vingrinātas <span data-eb-practised>0</span> no <span data-eb-total>0</span> formām
+              <span data-i18n="endingsBuilder.practised">Vingrinātas</span>
+              <span data-eb-practised>0</span> <span data-i18n="endingsBuilder.of">no</span>
+              <span data-eb-total>0</span> <span data-i18n="endingsBuilder.formsWord">formām</span>
             </p>
             <span class="ex-chip"
-              ><span>Droši apgūtas: <strong data-eb-strong>0</strong></span></span
+              ><span
+                ><span data-i18n="endingsBuilder.masteredWell">Droši apgūtas:</span>
+                <strong data-eb-strong>0</strong></span
+              ></span
             >
           </div>
           <div class="ex-card">
             <div class="ex-question">
-              <h2 class="ex-prompt" data-eb-subtitle tabindex="-1">
+              <h2
+                class="ex-prompt"
+                data-eb-subtitle
+                tabindex="-1"
+                data-i18n="endingsBuilder.subtitle"
+              >
                 Nomet pareizo galotni, lai pabeigtu vārdu.
               </h2>
             </div>
             <ol class="ex-steps">
-              <li><strong>Nolasi mērķi</strong> Atrodi vajadzīgo locījumu, skaitli un dzimti.</li>
-              <li><strong>Izvēlies galotni</strong> Pieskaries tai vai ievelc to pie celma.</li>
               <li>
-                <strong>Vai ieraksti pilno vārdu</strong> Noteikumu tabula palīdz, kad tā vajadzīga.
+                <strong data-i18n="endingsBuilder.step1">Nolasi mērķi</strong>
+                <span data-i18n="endingsBuilder.step1Text"
+                  >Atrodi vajadzīgo locījumu, skaitli un dzimti.</span
+                >
+              </li>
+              <li>
+                <strong data-i18n="endingsBuilder.step2">Izvēlies galotni</strong>
+                <span data-i18n="endingsBuilder.step2Text"
+                  >Pieskaries tai vai ievelc to pie celma.</span
+                >
+              </li>
+              <li>
+                <strong data-i18n="endingsBuilder.step3">Vai ieraksti pilno vārdu</strong>
+                <span data-i18n="endingsBuilder.step3Text"
+                  >Noteikumu tabula palīdz, kad tā vajadzīga.</span
+                >
               </li>
             </ol>
             <div class="ex-actions">
-              <button class="ex-next ex-waits" type="button" data-eb-start>Sākt treniņu</button>
+              <button class="ex-next ex-waits" type="button" data-eb-start data-i18n="common.start">
+                Sākt treniņu
+              </button>
             </div>
           </div>
         </section>
 
-        <section data-eb-screen="play" aria-label="Galotņu uzdevums" hidden>
+        <section
+          data-eb-screen="play"
+          aria-label="Galotņu uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:endingsBuilder.taskLabel"
+        >
           <div class="ex-hud">
-            <p class="ex-hud__round" data-eb-round>Raunds 1</p>
+            <p class="ex-hud__round" data-eb-round data-i18n="endingsBuilder.round1">Raunds 1</p>
             <span class="ex-chip"
               ><span
-                ><span data-eb-hits-label>Rezultāts</span>: <strong data-eb-hits>0/0</strong></span
+                ><span data-eb-hits-label data-i18n="endingsBuilder.labels.score">Rezultāts</span>:
+                <strong data-eb-hits>0/0</strong></span
               ></span
             >
             <span class="ex-chip"
               ><span
-                ><span data-eb-streak-label>Sērija</span>: <strong data-eb-streak>0</strong></span
+                ><span data-eb-streak-label data-i18n="endingsBuilder.labels.streak">Sērija</span>:
+                <strong data-eb-streak>0</strong></span
               ></span
             >
           </div>
@@ -100,10 +137,18 @@
             </div>
 
             <div class="eb-board" id="ebBoard" lang="lv"></div>
-            <div class="ex-choices" id="ebOptions" role="group" aria-label="Galotnes"></div>
+            <div
+              class="ex-choices"
+              id="ebOptions"
+              role="group"
+              aria-label="Galotnes"
+              data-i18n-attrs="aria-label:endingsBuilder.labels.options"
+            ></div>
 
             <details class="eb-typing" data-eb-typing>
-              <summary id="ebAnswerLabel">Ieraksti pilno formu</summary>
+              <summary id="ebAnswerLabel" data-i18n="endingsBuilder.labels.answer">
+                Ieraksti pilno formu
+              </summary>
               <div class="ex-field">
                 <input
                   type="text"
@@ -114,7 +159,12 @@
                   spellcheck="false"
                   lang="lv"
                 />
-                <div class="eb-keypad" role="group" aria-label="Latviešu burti"></div>
+                <div
+                  class="eb-keypad"
+                  role="group"
+                  aria-label="Latviešu burti"
+                  data-i18n-attrs="aria-label:endingsBuilder.labels.keypad"
+                ></div>
               </div>
             </details>
 
@@ -135,11 +185,27 @@
                 data-eb-rule
                 aria-expanded="false"
                 aria-controls="eb-explain"
+                data-i18n="endingsBuilder.buttons.rule"
               >
                 Noteikums
               </button>
-              <button class="ex-secondary" type="button" data-eb-next>Izlaist</button>
-              <button class="ex-next" type="button" data-eb-check hidden>Pārbaudīt</button>
+              <button
+                class="ex-secondary"
+                type="button"
+                data-eb-next
+                data-i18n="endingsBuilder.buttons.skip"
+              >
+                Izlaist
+              </button>
+              <button
+                class="ex-next"
+                type="button"
+                data-eb-check
+                hidden
+                data-i18n="endingsBuilder.buttons.check"
+              >
+                Pārbaudīt
+              </button>
             </div>
           </article>
         </section>
@@ -148,14 +214,20 @@
 
     <dialog class="ex-panel" id="eb-panel" aria-labelledby="eb-panel-title">
       <header class="ex-panel__header">
-        <h2 id="eb-panel-title">Iestatījumi</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+        <h2 id="eb-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body">
         <section aria-labelledby="eb-strict-heading">
-          <h3 id="eb-strict-heading">Pārbaude</h3>
+          <h3 id="eb-strict-heading" data-i18n="endingsBuilder.checking">Pārbaude</h3>
           <button
             class="ex-toggle"
             type="button"
@@ -164,57 +236,85 @@
             aria-labelledby="eb-strict-label"
             aria-describedby="eb-strict-help"
           >
-            <span id="eb-strict-label">Stingrais režīms</span>
-            <span class="ex-toggle__state">Izslēgts</span>
+            <span id="eb-strict-label" data-i18n="endingsBuilder.strict">Stingrais režīms</span>
+            <span class="ex-toggle__state" data-i18n="common.offM">Izslēgts</span>
           </button>
-          <p id="eb-strict-help">Atbildei jābūt ar pareizām garumzīmēm un mīkstinājuma zīmēm.</p>
+          <p id="eb-strict-help" data-i18n="endingsBuilder.strictHelp">
+            Atbildei jābūt ar pareizām garumzīmēm un mīkstinājuma zīmēm.
+          </p>
         </section>
-        <section class="eb-howto" aria-labelledby="eb-howto-lv">
-          <h3 id="eb-howto-lv">Latviski</h3>
+        <section aria-labelledby="eb-howto-heading">
+          <h3 id="eb-howto-heading" data-i18n="common.howToPlay">Kā spēlēt</h3>
           <ol class="ex-steps">
-            <li>Nolasi mērķa formu uzdevuma kartītē.</li>
-            <li>Uzklikšķini galotni vai ievelc to pie celma.</li>
-            <li>Vari arī ierakstīt pilno formu un spiest Enter. N izlaiž uzdevumu.</li>
-            <li>“Noteikums” atver locīšanas tabulu.</li>
-          </ol>
-        </section>
-        <section class="eb-howto" aria-labelledby="eb-howto-en" lang="en">
-          <h3 id="eb-howto-en">English</h3>
-          <ol class="ex-steps">
-            <li>Read the target form on the exercise card.</li>
-            <li>Tap an ending or drag it next to the stem.</li>
-            <li>You can also type the full form and press Enter. N skips the task.</li>
-            <li>“Rule” opens the declension table.</li>
+            <li data-i18n="endingsBuilder.how1">Nolasi mērķa formu uzdevuma kartītē.</li>
+            <li data-i18n="endingsBuilder.how2">Uzklikšķini galotni vai ievelc to pie celma.</li>
+            <li data-i18n="endingsBuilder.how3">
+              Vari arī ierakstīt pilno formu un spiest Enter. N izlaiž uzdevumu.
+            </li>
+            <li data-i18n="endingsBuilder.how4">“Noteikums” atver locīšanas tabulu.</li>
           </ol>
         </section>
         <section aria-labelledby="eb-stats-heading">
-          <h3 id="eb-stats-heading">Šis treniņš</h3>
-          <p>Precizitāte: <strong data-eb-accuracy>0%</strong></p>
-          <button class="ex-secondary" type="button" data-eb-report>Ziņot par kļūdu</button>
+          <h3 id="eb-stats-heading" data-i18n="endingsBuilder.thisTraining">Šis treniņš</h3>
+          <p>
+            <span data-i18n="endingsBuilder.accuracyLabel">Precizitāte:</span>
+            <strong data-eb-accuracy>0%</strong>
+          </p>
+          <button
+            class="ex-secondary"
+            type="button"
+            data-eb-report
+            data-i18n="endingsBuilder.buttons.report"
+          >
+            Ziņot par kļūdu
+          </button>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
-        <button class="ex-secondary" type="button" data-eb-quit data-ex-close hidden>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          class="ex-secondary"
+          type="button"
+          data-eb-quit
+          data-ex-close
+          hidden
+          data-i18n="common.toStart"
+        >
           Uz sākumu
         </button>
       </footer>
     </dialog>
 
     <dialog class="ex-sync-dialog" id="eb-sync-dialog" aria-labelledby="eb-sync-title">
-      <h2 id="eb-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="eb-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="eb-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>
 
     <dialog class="eb-sync-dialog" id="eb-sync-dialog" aria-labelledby="eb-sync-title">
-      <h2 id="eb-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="eb-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="eb-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>
@@ -226,7 +326,6 @@
       integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
       crossorigin="anonymous"
     ></script>
-    <script src="i18n/offline.js"></script>
     <script src="data/endings-builder/offline.js"></script>
     <script type="module" src="src/games/endings-builder/index.js"></script>
     <script type="module" src="theme.js"></script>

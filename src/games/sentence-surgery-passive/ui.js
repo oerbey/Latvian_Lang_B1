@@ -17,7 +17,6 @@ const REQUIRED_IDS = [
   'sspv-settingsClose',
   'sspv-topic',
   'sspv-mode',
-  'sspv-language',
   'sspv-attemptsValue',
   'sspv-correctValue',
   'sspv-accuracyValue',
@@ -156,10 +155,9 @@ export function populateTopicOptions(nodes, topics, selectedTopic, getTopicLabel
   nodes.topic.value = selectedTopic;
 }
 
-export function syncSettingsControls(nodes, { topic, order, language }) {
+export function syncSettingsControls(nodes, { topic, order }) {
   nodes.topic.value = topic;
   nodes.mode.value = order;
-  nodes.language.value = language;
 }
 
 export function hideFeedback(nodes) {

@@ -3,33 +3,14 @@ import { createProgressSync } from '../../lib/progress-sync.js';
 import { createRecoveryControls } from '../../lib/progress-recovery.js';
 import { darbibasVardsProgress as adapter } from '../../lib/progress/darbibas-vards.js';
 import { readLegacyMatchingProgress } from './legacy-progress.js';
+import { t } from '../../lib/i18n.js';
 
-const statuses = {
-  local: 'Guest progress stays on this device. Sign in to save account progress across devices.',
-  checking: 'Loading progress…',
-  ready: 'Cloud sync is ready.',
-  pending: 'Changes waiting to sync…',
-  syncing: 'Saving to cloud…',
-  saved: 'Saved to cloud.',
-  conflict: 'Choose which progress to keep.',
-  offline: 'Offline. Progress is saved on this device.',
-  retrying: 'Cloud unavailable. Retrying…',
-  reauth: 'Sign in again to sync progress.',
-  unavailable: 'Cloud progress is unavailable. Progress is saved on this device.',
-  'storage-error': 'Progress could not be saved or loaded on this device.',
-  'local-conflict': 'Progress changed in another tab. Reload to continue.',
-  unsaved: 'Progress is not being saved because browser storage is unavailable.',
-  guestReauth:
-    'Sign in again to sync. Until then, progress is saved only as a guest on this device.',
-  guestFallback:
-    'Sign-in could not be checked. Progress is saved only as a guest on this device, not to your account.',
-};
-
-function describe(summary) {
-  const accuracy = summary.accuracy === null ? '—' : `${summary.accuracy}%`;
-  const attempts = summary.attempts === 1 ? 'attempt' : 'attempts';
-  const words = summary.wordsPractised === 1 ? 'word' : 'words';
-  return `${summary.attempts} ${attempts} · ${accuracy} accuracy · ${summary.wordsPractised} ${words} practised`;
+function describe({ attempts, accuracy, wordsPractised }) {
+  return t('matching.practised', {
+    attempts,
+    accuracy: accuracy === null ? '—' : `${accuracy}%`,
+    words: wordsPractised,
+  });
 }
 
 /**
@@ -55,7 +36,6 @@ export function createMatchingAccountProgress({ beforeHide }) {
   const recovery = createRecoveryControls(status, {
     retry: () => void sync.retry(),
     startOver: () => void sync.startOver(),
-    translate: (key) => (key === 'recoveryRetry' ? 'Try again' : 'Start over'),
   });
 
   const sync = createProgressSync('darbibas-vards', {
@@ -69,7 +49,7 @@ export function createMatchingAccountProgress({ beforeHide }) {
   function showSummary(data) {
     const metrics = adapter.summarize(data, { itemIds });
     summary.textContent = describe(metrics);
-    coverage.textContent = `Vocabulary coverage: ${metrics.coverage.practised} of ${metrics.coverage.total} words`;
+    coverage.textContent = t('matching.coverage', metrics.coverage);
   }
 
   function render() {
@@ -83,10 +63,10 @@ export function createMatchingAccountProgress({ beforeHide }) {
         ? authStatus
         : view.status;
     status.textContent = checkingAuth
-      ? 'Checking sign-in…'
+      ? t('sync.authChecking')
       : unverified && view.userId === null && view.status === 'local'
-        ? statuses[authStatus === 'reauth' ? 'guestReauth' : 'guestFallback']
-        : statuses[displayStatus];
+        ? t(authStatus === 'reauth' ? 'sync.guestReauth' : 'sync.guestFallback')
+        : t(`sync.${displayStatus}`);
     if (!checkingAuth && view.status === 'storage-error' && view.data === null) {
       // Never leave the previous owner's board or results on screen.
       shell.hidden = true;
@@ -132,7 +112,7 @@ export function createMatchingAccountProgress({ beforeHide }) {
     shell.inert = true;
     beforeHide();
     recovery.hide();
-    status.textContent = 'Checking sign-in…';
+    status.textContent = t('sync.authChecking');
     const auth = await getCurrentUser();
     if (generation !== authGeneration) return;
     authStatus = auth.status;

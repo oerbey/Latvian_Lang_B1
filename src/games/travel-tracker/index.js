@@ -26,9 +26,10 @@ import {
   getCurrentRoute,
   readSessionSeed,
 } from './state.js';
-import { fetchJSON, loadMap, loadStrings } from './loaders.js';
+import { fetchJSON, loadMap } from './loaders.js';
 import { createUI, getMultiplier, normalizeAnswer } from './ui.js';
 import { showReward } from '../../lib/reward.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'travel-tracker';
 const MAP_PATH = 'assets/img/travel-tracker/latvia.svg';
@@ -64,14 +65,10 @@ const selectors = {
 const state = createState();
 const panel = createExercisePanel('tt-panel');
 
-let strings = {};
+const { travelTracker: strings } = await loadLanguage();
 let map = null;
 let progress = travelTrackerProgress.createDefault();
 let saveSnapshot = null;
-
-function setI18nLoading(isLoading) {
-  document.body.classList.toggle('i18n-loading', isLoading);
-}
 
 const ui = createUI({
   selectors,
@@ -273,14 +270,6 @@ function bindEvents() {
   document.addEventListener('keydown', handleShortcut);
 }
 
-function applyStrings() {
-  document.querySelectorAll('[data-i18n-key]').forEach((node) => {
-    const element = /** @type {HTMLElement} */ (node);
-    const text = strings[element.dataset.i18nKey];
-    if (text) element.textContent = text;
-  });
-}
-
 /** Reveal the game without account progress when the data cannot be loaded. */
 function showScreen() {
   mustId('tt-sync-status').hidden = true;
@@ -288,19 +277,11 @@ function showScreen() {
 }
 
 async function init() {
-  showLoading('Ielādē maršrutus…');
-  setI18nLoading(true);
+  showLoading(t('common.loadingExercise'));
   // Typing needs a keyboard on screen, so a phone offers it one tap away.
   selectors.typing.open = window.matchMedia('(min-width: 768px)').matches;
   try {
-    const [{ data: loadedStrings }, routes] = await Promise.all([
-      loadStrings(document.documentElement.lang || 'lv'),
-      fetchJSON(DATA_PATH),
-    ]);
-    strings = loadedStrings;
-    applyStrings();
-    setI18nLoading(false);
-
+    const routes = await fetchJSON(DATA_PATH);
     state.originalLevels = routes?.levels ?? [];
     map = await loadMap(selectors, MAP_PATH);
     bindEvents();
@@ -318,13 +299,16 @@ async function init() {
       restore,
       readLegacy: readLegacyTravelTracker,
       describeConflict: (local, cloud) =>
-        `Šajā pārlūkā ${local.score} p. (rekords ${local.bestScore}) · ` +
-        `Mākonī ${cloud.score} p. (rekords ${cloud.bestScore})`,
+        t('sync.compareRecord', {
+          local: local.score,
+          localBest: local.bestScore,
+          cloud: cloud.score,
+          cloudBest: cloud.bestScore,
+        }),
     });
   } catch (err) {
     console.error('Failed to boot Travel Tracker', err);
-    showFatalError(new Error('Neizdevās ielādēt spēli. Pārlādē lapu un mēģini vēlreiz.'));
-    setI18nLoading(false);
+    showFatalError(new Error(t('common.loadError')));
   } finally {
     hideLoading();
   }

@@ -9,6 +9,7 @@
 
 import { shuffle } from '../../lib/utils.js';
 import { showReward } from '../../lib/reward.js';
+import { t } from '../../lib/i18n.js';
 
 /**
  * Create game event handlers for duty dispatcher game.
@@ -46,8 +47,8 @@ export function createHandlers({
       state.score += 10;
       bonus = 10;
       showReward({
-        title: `Streak ${state.streak}`,
-        detail: 'Bonus unlocked',
+        title: t('common.bonusStreak', { count: state.streak }),
+        detail: t('common.bonus'),
         points: bonus,
         pointsLabel: 'xp',
         tone: 'success',
@@ -101,7 +102,7 @@ export function createHandlers({
     disableRoles();
     state.readyForNext = true;
     const { earned, bonus } = awardScore();
-    const correctMsg = state.strings.correct ?? 'Correct!';
+    const correctMsg = t('common.correct');
     const bonusMsg = bonus ? ` (+${bonus})` : '';
     const base = `${correctMsg} +${earned}${bonusMsg}`.trim();
     const explain = ensureTrailingPeriod(buildExplain(task));
@@ -128,10 +129,8 @@ export function createHandlers({
     if (btn) {
       window.setTimeout(() => btn.classList.remove('is-wrong'), 600);
     }
-    const wrongMsg = state.strings.wrong ?? 'Try again!';
-    setFeedback(wrongMsg, 'wrong');
-    const hintLabel = state.strings.hintLabel ?? 'Hint';
-    setHint(task.hint ? `${hintLabel}: ${task.hint}` : '');
+    setFeedback(t('common.tryAgain'), 'wrong');
+    setHint(task.hint ? `${t('dutyDispatcher.hint')}: ${task.hint}` : '');
     showResult();
     dispatchAnalytics('wrong', { taskId: task.id });
   }
@@ -171,10 +170,7 @@ export function createHandlers({
     state.readyForNext = false;
     disableRoles();
     elements.dutyCard.draggable = false;
-    const message = state.strings.complete ?? 'Level complete!';
-    const goal = state.score >= 80 ? (state.strings.levelGoal ?? '') : '';
-    const combined = goal ? `${message} ${goal}`.trim() : message;
-    setFeedback(ensureTrailingPeriod(combined), 'right');
+    setFeedback(t('dutyDispatcher.complete'), 'right');
     setHint('');
     if (elements.next) {
       elements.next.disabled = true;
@@ -185,8 +181,8 @@ export function createHandlers({
     }
     dispatchAnalytics('complete', {});
     showReward({
-      title: state.strings.complete ?? 'Level complete!',
-      detail: `Score ${state.score}`,
+      title: t('dutyDispatcher.complete'),
+      detail: t('dutyDispatcher.finalScore', { score: state.score }),
       icon: '★',
       tone: 'accent',
     });

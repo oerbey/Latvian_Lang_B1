@@ -6,6 +6,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
@@ -32,15 +33,20 @@
     <link rel="stylesheet" href="src/games/similar-word-groups/styles.css" />
   </head>
   <body class="ex-page swg-page game-theme">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
     <main id="main" class="ex-main">
-      <p id="swgSyncStatus" class="ex-sync" role="status">Ielādē progresu…</p>
+      <p id="swgSyncStatus" class="ex-sync" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
       <header class="ex-header">
         <div>
-          <p class="ex-eyebrow">Nozīmes un formas · <span id="swgLevel">B1-B2</span></p>
-          <h1 id="swgTitle" class="ex-title">Līdzīgo formu treniņš</h1>
+          <p class="ex-eyebrow">
+            <span data-i18n="wordTasks.meanings">Nozīmes un formas ·</span>
+            <span id="swgLevel">B1-B2</span>
+          </p>
+          <h1 lang="lv" id="swgTitle" class="ex-title">Līdzīgo formu treniņš</h1>
         </div>
         <button
           class="ex-open ex-open--words"
@@ -48,27 +54,41 @@
           aria-haspopup="dialog"
           aria-controls="swgPanel"
         >
-          <span class="ex-open__label">Vārdu karte</span>
+          <span class="ex-open__label" data-i18n="common.wordMap">Vārdu karte</span>
         </button>
       </header>
 
       <section id="swgWorkspace" aria-labelledby="swgPrompt" hidden>
         <div class="ex-hud">
-          <p id="swgProgress" class="ex-hud__round">Uzdevums 1 / 33</p>
-          <span id="swgScore" class="ex-chip">Pareizi: 0</span>
+          <p id="swgProgress" class="ex-hud__round" data-i18n="wordTasks.progress33">
+            Uzdevums 1 / 33
+          </p>
+          <span id="swgScore" class="ex-chip" data-i18n="wordTasks.correct0">Pareizi: 0</span>
           <progress
             id="swgRoundProgress"
             class="ex-progress"
             value="0"
             max="33"
             aria-label="Atbildētie uzdevumi"
+            data-i18n-attrs="aria-label:common.answeredTasks"
           ></progress>
         </div>
 
         <article class="ex-card">
           <div class="ex-question">
-            <p class="ex-label">Kurš vārds nozīmē <span lang="en" id="swgPrompt"></span>?</p>
-            <h2 id="swgSentence" class="ex-prompt" tabindex="-1" lang="lv">Ielādē...</h2>
+            <p class="ex-label">
+              <span data-i18n="wordTasks.whichWord">Kurš vārds nozīmē</span>
+              <span lang="en" id="swgPrompt"></span>?
+            </p>
+            <h2
+              id="swgSentence"
+              class="ex-prompt"
+              tabindex="-1"
+              lang="lv"
+              data-i18n="common.loadingDots"
+            >
+              Ielādē...
+            </h2>
           </div>
 
           <div id="swgChoiceArea" class="ex-choices" lang="lv"></div>
@@ -76,11 +96,19 @@
           <div id="swgFeedbackPanel" class="ex-feedback" role="status" aria-live="polite">
             <strong id="swgFeedback" class="ex-feedback__title"></strong>
             <span id="swgExplanation"></span>
-            <div id="swgTags" class="ex-tags" role="group" aria-label="Formas birkas"></div>
+            <div
+              id="swgTags"
+              class="ex-tags"
+              role="group"
+              aria-label="Formas birkas"
+              data-i18n-attrs="aria-label:wordTasks.formTags"
+            ></div>
           </div>
 
           <div class="ex-actions">
-            <button id="swgNext" class="ex-next" type="button" disabled>Nākamais</button>
+            <button id="swgNext" class="ex-next" type="button" disabled data-i18n="wordTasks.next">
+              Nākamais
+            </button>
           </div>
         </article>
       </section>
@@ -88,40 +116,64 @@
 
     <dialog class="ex-panel" id="swgPanel" aria-labelledby="swgPanelTitle">
       <header class="ex-panel__header">
-        <h2 id="swgPanelTitle">Vārdu karte</h2>
-        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt vārdu karti">
+        <h2 id="swgPanelTitle" data-i18n="common.wordMap">Vārdu karte</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt vārdu karti"
+          data-i18n-attrs="aria-label:common.closeWordMap"
+        >
           <span aria-hidden="true">×</span>
         </button>
       </header>
       <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="swgPanelTitle">
         <section aria-labelledby="swgPanelTitle">
-          <p>
+          <p data-i18n="wordTasks.similarHelp">
             Trenē nozīmes nianses starp līdzīgiem priedēkļu, divdabju un īpašības vārdu pāriem.
             Katrā uzdevumā ir divi mēģinājumi.
           </p>
           <div id="swgReference" class="ex-list"></div>
         </section>
         <section aria-labelledby="swgGroupsHeading">
-          <h3 id="swgGroupsHeading">Pabeigtie uzdevumi pa grupām</h3>
-          <ol id="swgGroupList" class="ex-list swg-group-list"></ol>
+          <h3 id="swgGroupsHeading" data-i18n="wordTasks.byGroup">Pabeigtie uzdevumi pa grupām</h3>
+          <ol id="swgGroupList" lang="lv" class="ex-list swg-group-list"></ol>
         </section>
       </div>
       <footer class="ex-panel__footer">
-        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
-        <button id="swgRestart" class="ex-secondary" type="button" data-ex-close>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="swgRestart"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          data-i18n="common.startOver"
+        >
           Sākt no jauna
         </button>
       </footer>
     </dialog>
 
     <dialog id="swgSyncDialog" class="swg-sync-dialog" aria-labelledby="swgSyncTitle">
-      <h2 id="swgSyncTitle">Kuru progresu saglabāt?</h2>
+      <h2 id="swgSyncTitle" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="swgSyncComparison"></p>
       <div class="swg-sync-actions">
-        <button class="ex-next" type="button" data-progress-choice="local">
+        <button
+          class="ex-next"
+          type="button"
+          data-progress-choice="local"
+          data-i18n="sync.keepLocal"
+        >
           Saglabāt šī pārlūka progresu
         </button>
-        <button class="ex-secondary" type="button" data-progress-choice="cloud">
+        <button
+          class="ex-secondary"
+          type="button"
+          data-progress-choice="cloud"
+          data-i18n="sync.keepCloud"
+        >
           Izmantot mākoņa progresu
         </button>
       </div>

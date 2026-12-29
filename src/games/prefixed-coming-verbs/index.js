@@ -14,6 +14,7 @@ import {
   PREFIXED_VERB_SPEC_PATH,
   shuffleChunks,
 } from './logic.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'prefixed-coming-verbs';
 let saveProgress;
@@ -23,11 +24,12 @@ const COMPLETABLE_TYPES = new Set([
   'case_clue',
 ]);
 
+/** Translation keys of the task types. */
 const typeLabels = {
-  multiple_choice_sentence_completion: 'Teikuma papildināšana',
-  meaning_match: 'Nozīmes savienošana',
-  case_clue: 'Gramatikas pavediens',
-  sentence_builder: 'Teikuma veidošana',
+  multiple_choice_sentence_completion: 'wordTasks.completeSentence',
+  meaning_match: 'wordTasks.matchMeaning',
+  case_clue: 'wordTasks.caseClue',
+  sentence_builder: 'wordTasks.buildSentence',
 };
 
 const selectors = {
@@ -118,31 +120,37 @@ function clearFeedback() {
 
 function showCorrect(item) {
   selectors.feedbackPanel.dataset.tone = 'right';
-  setText(selectors.feedback, 'Pareizi!');
+  setText(selectors.feedback, t('common.correct'));
   setText(selectors.explanation, explanationFor(item));
   renderTags(item);
 }
 
 function showWrong(item) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
-  setText(selectors.feedback, 'Mēģini vēlreiz.');
-  setText(selectors.explanation, `Padoms: ${explanationFor(item)}`);
+  setText(selectors.feedback, t('common.tryAgain'));
+  setText(selectors.explanation, t('wordTasks.tip', { tip: explanationFor(item) }));
   renderTags(item);
 }
 
 function showReveal(item) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
-  setText(selectors.feedback, 'Mēģini vēlreiz.');
-  setText(selectors.explanation, `Pareizā atbilde: ${item.answer}. ${explanationFor(item)}`);
+  setText(selectors.feedback, t('common.tryAgain'));
+  setText(
+    selectors.explanation,
+    `${t('common.rightAnswer', { answer: item.answer })} ${explanationFor(item)}`,
+  );
   renderTags(item);
 }
 
 function updateScore() {
-  setText(selectors.score, `Pareizi: ${state.score}`);
+  setText(selectors.score, t('common.correctCount', { count: state.score }));
 }
 
 function updateProgress() {
-  setText(selectors.progress, `Uzdevums ${state.index + 1} / ${state.items.length}`);
+  setText(
+    selectors.progress,
+    t('common.taskOf', { current: state.index + 1, total: state.items.length }),
+  );
 }
 
 function updateItemList() {
@@ -156,7 +164,7 @@ function updateItemList() {
 function setAnswered(answered) {
   state.answered = answered;
   selectors.next.disabled = !answered;
-  selectors.next.textContent = isLastItem() ? 'Sākt no jauna' : 'Nākamais';
+  selectors.next.textContent = t(isLastItem() ? 'common.startOver' : 'wordTasks.next');
   selectors.roundProgress.max = state.items.length;
   selectors.roundProgress.value = state.index + Number(answered);
 }
@@ -289,7 +297,7 @@ function renderSelectedChunks() {
   if (!state.selectedChunks.length) {
     const empty = document.createElement('span');
     empty.className = 'pcv-selected__placeholder';
-    empty.textContent = 'Klikšķini vārdus secībā.';
+    empty.textContent = t('wordTasks.inOrder');
     selectors.selectedChunks.appendChild(empty);
     selectors.check.disabled = true;
     return;
@@ -377,7 +385,7 @@ function renderCurrentItem() {
   setAnswered(false);
   updateProgress();
   updateItemList();
-  setText(selectors.type, typeLabels[item.type] ?? item.type);
+  setText(selectors.type, t(typeLabels[item.type] ?? item.type));
   setText(selectors.prompt, item.prompt_lv);
 
   if (COMPLETABLE_TYPES.has(item.type)) {
@@ -411,7 +419,7 @@ function renderItemList() {
   clearElement(selectors.itemList);
   state.items.forEach((item, idx) => {
     const row = document.createElement('li');
-    row.textContent = `${idx + 1}. ${typeLabels[item.type] ?? item.type}`;
+    row.textContent = `${idx + 1}. ${t(typeLabels[item.type] ?? item.type)}`;
     row.dataset.itemId = item.id;
     selectors.itemList.appendChild(row);
   });
@@ -502,7 +510,7 @@ window.render_game_to_text = renderGameToText;
 window.advanceTime = renderGameToText;
 
 async function bootstrap() {
-  showLoading('Ielādē uzdevumus...');
+  showLoading(t('common.loadingExercise'));
   try {
     selectors.next.addEventListener('click', nextItem);
     selectors.restart.addEventListener('click', restart);
@@ -525,10 +533,15 @@ async function bootstrap() {
       beforeCheck: panel.close,
       restore: restoreProgress,
       describeConflict: (local, cloud) =>
-        `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,
+        t('sync.compareTasks', {
+          local: local.completedItemIds.length,
+          localAttempts: local.attempts,
+          cloud: cloud.completedItemIds.length,
+          cloudAttempts: cloud.attempts,
+        }),
     });
   } catch (err) {
-    const safeError = err instanceof Error ? err : new Error('Neizdevās ielādēt uzdevumus.');
+    const safeError = err instanceof Error ? err : new Error(t('common.loadError'));
     console.error(safeError);
     showFatalError(safeError);
   } finally {
@@ -536,4 +549,5 @@ async function bootstrap() {
   }
 }
 
+await loadLanguage();
 bootstrap();

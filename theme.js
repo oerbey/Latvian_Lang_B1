@@ -54,7 +54,8 @@ import { loadAppState, loadString, saveAppState, saveString } from './src/lib/st
     document.body.setAttribute('data-bs-theme', t);
     if (persist) {
       saveString('dp-theme', t);
-      appState = saveAppState({ ...appState, theme: t });
+      // Read again: the language may have changed since this page was opened.
+      appState = saveAppState({ ...loadAppState(), theme: t });
     }
     updateIcons(t === 'dark');
     syncThemeMeta();

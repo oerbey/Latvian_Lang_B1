@@ -1,6 +1,6 @@
 id,s,card,tense,validRecipients,hint,explain
-d1,Kaķis ir izsalcis.,jābaro kaķis,present,mammai|tetim|bernam,kam + jā + 3.p. (baro) + kas?,Sievietei bija jābaro kaķis.
-d2,Rīt eksāmens.,jāmācīties,present,studentam|studentei|man|mums,kam + jā + 3.p. (mācās),Mums jāmācās latviešu valoda.
+d1,Kaķis ir izsalcis.,jābaro kaķis,present,mammai|tetim|bernam,kam + jā + 3.p. (baro) + kas?,Sievietei jābaro kaķis.
+d2,Rīt eksāmens.,jāmācās,present,studentam|studentei|man|mums,kam + jā + 3.p. (mācās),Mums jāmācās latviešu valoda.
 d3,Šodien jāmaksā rēķini.,jāmaksā rēķini,present,man|vinai|vinam|jums,kam + jā + 3.p. (maksā) + kas?,Man jāmaksā rēķini.
 d4,Bibliotēka drīz slēdzas.,jāatdod grāmatas,present,studentam|studentei|vinai|vinam,kam + jā + 3.p. (atdod) + kas?,Studentam jāatdod grāmatas.
 d5,Pacienti gaida.,jāpieņem pacienti,present,arstam|arstei,kam + jā + 3.p. (pieņem) + kas?,Ārstam jāpieņem pacienti.

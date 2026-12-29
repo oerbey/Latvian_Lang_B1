@@ -25,12 +25,12 @@
     "id": "d6-03",
     "scene": "virtuve",
     "lemma": "plīts",
-    "prompt": "Panna tiek nolikta uz ____ (virzienā).",
-    "case": "AccSg (direction with 'uz')",
+    "prompt": "Panna tiek nolikta uz ____ (Uz kā?).",
+    "case": "GenSg (surface with 'uz')",
     "options": ["plīts", "plīti", "plītī", "plītis"],
-    "answer": "plīti",
-    "hint": "Virziens ar ‘uz’ → Akuz.",
-    "explain": "Direction: uz plīti."
+    "answer": "plīts",
+    "hint": "Nolikt uz virsmas: uz + Ģen.",
+    "explain": "nolikt uz plīts."
   },
   {
     "id": "d6-04",
@@ -103,11 +103,11 @@
     "scene": "kūts",
     "lemma": "govs",
     "prompt": "Rīt vedīs barību uz _____. (Uz kurieni?)",
-    "case": "AccPl",
+    "case": "DatPl",
     "options": ["govis", "goves", "govīm", "govi"],
-    "answer": "govis",
-    "hint": "Akuz.pl = Nom.pl.",
-    "explain": "govis."
+    "answer": "govīm",
+    "hint": "Daudzskaitlī uz + Dat.: -īm.",
+    "explain": "uz govīm."
   },
   {
     "id": "d6-11",
@@ -148,7 +148,7 @@
     "lemma": "plīts",
     "prompt": "Dzīvoklī ir dažādas ____: gāzes, elektriskā, indukcijas.",
     "case": "NomPl",
-    "options": ["plītis", "plītis (noteiktā)", "plīts", "plītīm"],
+    "options": ["plītis", "plīšu", "plīts", "plītīm"],
     "answer": "plītis",
     "hint": "Nom.pl -is.",
     "explain": "plītis."
@@ -225,7 +225,7 @@
     "lemma": "brokastis (pl., only)",
     "prompt": "Viesnīcā bija garšīgas _____.",
     "case": "NomPl",
-    "options": ["brokastis", "brokastīm", "brokastis (sg)", "brokastu"],
+    "options": ["brokastis", "brokastīm", "brokastīs", "brokastu"],
     "answer": "brokastis",
     "hint": "Plural‑only.",
     "explain": "brokastis."
@@ -235,21 +235,21 @@
     "scene": "koridors",
     "lemma": "durvis (pl., only)",
     "prompt": "Aiz ____ stāv skapis.",
-    "case": "GenPl",
+    "case": "DatPl",
     "options": ["durvju", "durvīm", "durvis", "durvīs"],
-    "answer": "durvju",
-    "hint": "Ģen.pl: durvju.",
-    "explain": "aiz durvju."
+    "answer": "durvīm",
+    "hint": "Daudzskaitlī aiz + Dat.: -īm.",
+    "explain": "aiz durvīm."
   },
   {
     "id": "d6-23",
     "scene": "karte",
-    "lemma": "pils (Cēsis)",
+    "lemma": "Cēsis (pl., only)",
     "prompt": "Mēs braucam uz ____ (pilsēta).",
-    "case": "AccPl (place name with plural forms)",
+    "case": "DatPl (plural place name)",
     "options": ["Cēsīm", "Cēsis", "Cēsu", "Cēsīs"],
     "answer": "Cēsīm",
-    "hint": "Uz + Akuz.; plural place name → -īm.",
+    "hint": "Daudzskaitlī uz + Dat.: -īm.",
     "explain": "uz Cēsīm."
   },
   {

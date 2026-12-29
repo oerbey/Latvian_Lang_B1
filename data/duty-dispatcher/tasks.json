@@ -6,12 +6,12 @@
     "tense": "present",
     "validRecipients": ["mammai", "tetim", "bernam"],
     "hint": "kam + jā + 3.p. (baro) + kas?",
-    "explain": "Sievietei bija jābaro kaķis."
+    "explain": "Sievietei jābaro kaķis."
   },
   {
     "id": "d2",
     "s": "Rīt eksāmens.",
-    "card": "jāmācīties",
+    "card": "jāmācās",
     "tense": "present",
     "validRecipients": ["studentam", "studentei", "man", "mums"],
     "hint": "kam + jā + 3.p. (mācās)",

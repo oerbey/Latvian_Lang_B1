@@ -28,7 +28,7 @@
     {
       "translations": {
         "lv": "atlidot",
-        "ru": "прилететь обратно"
+        "ru": "прилететь"
       },
       "tags": ["prefix:at"],
       "games": ["match"]

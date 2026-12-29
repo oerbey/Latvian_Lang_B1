@@ -35,14 +35,6 @@
     },
     {
       "translations": {
-        "lv": "aiznākt",
-        "ru": "прийти издалека"
-      },
-      "tags": ["prefix:aiz"],
-      "games": ["match"]
-    },
-    {
-      "translations": {
         "lv": "pienākt",
         "ru": "подойти; наступить"
       },

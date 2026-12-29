@@ -36,7 +36,7 @@
     "display": "zaļ-",
     "translation": { "en": "green", "lv": "zaļš" },
     "pos": "adjectives",
-    "schema": "hard",
+    "schema": "soft",
     "grams": [
       { "case": "NOM", "number": "SG", "gender": "M" },
       { "case": "NOM", "number": "SG", "gender": "F" },

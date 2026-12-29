@@ -35,16 +35,8 @@
     },
     {
       "translations": {
-        "lv": "aiznākt",
-        "en": "to come from afar"
-      },
-      "tags": ["prefix:aiz"],
-      "games": ["match"]
-    },
-    {
-      "translations": {
         "lv": "pienākt",
-        "en": "to approach; be due"
+        "en": "to approach; to arrive"
       },
       "tags": ["prefix:pie"],
       "games": ["match"]

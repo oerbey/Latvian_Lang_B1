@@ -226,14 +226,6 @@
     },
     {
       "base": "nākt",
-      "correct": "aiz",
-      "translations": {
-        "ru": "прийти издалека"
-      },
-      "games": ["forge"]
-    },
-    {
-      "base": "nākt",
       "correct": "pie",
       "translations": {
         "ru": "подойти; наступить"
@@ -324,7 +316,7 @@
       "base": "lidot",
       "correct": "at",
       "translations": {
-        "ru": "прилететь обратно"
+        "ru": "прилететь"
       },
       "games": ["forge"]
     },
@@ -404,7 +396,7 @@
       "base": "nest",
       "correct": "uz",
       "translations": {
-        "ru": "поднести наверх"
+        "ru": "отнести наверх"
       },
       "games": ["forge"]
     },

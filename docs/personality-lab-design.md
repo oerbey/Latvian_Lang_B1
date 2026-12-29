@@ -126,7 +126,7 @@ When 10 questions are answered:
   - short Latvian evaluation depending on score, e.g.
     - 9–10: “Lieliski!”
     - 6–8: “Labi, tu labi pārzini rakstura īpašības.”
-    - 0–5: “Vajag vēl patrennēties.”
+    - 0–5: “Vajag vēl patrenēties.”
 
 - Show table / list of mistakes with:
   - Latvian word / phrase,

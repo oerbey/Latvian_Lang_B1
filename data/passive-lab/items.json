@@ -99,7 +99,7 @@
   },
   {
     "id": "p06",
-    "active": "Zeme pārdota sludinājumā.",
+    "active": "Saimnieks pārdod zemi.",
     "patient": {
       "form": "Zeme",
       "gender": "f",
@@ -155,17 +155,17 @@
     "id": "p09",
     "active": "Dārznieks pārstāda rozes.",
     "patient": {
-      "form": "Roses",
+      "form": "Rozes",
       "gender": "f",
       "number": "pl"
     },
     "verb": "pārstādīt",
     "expected": {
-      "present": "Roses tiek pārstādītas.",
-      "past": "Roses tika pārstādītas.",
-      "future": "Roses tiks pārstādītas."
+      "present": "Rozes tiek pārstādītas.",
+      "past": "Rozes tika pārstādītas.",
+      "future": "Rozes tiks pārstādītas."
     },
-    "alsoAccept": ["Roses ir pārstādītas.", "Roses bija pārstādītas.", "Roses būs pārstādītas."],
+    "alsoAccept": ["Rozes ir pārstādītas.", "Rozes bija pārstādītas.", "Rozes būs pārstādītas."],
     "hint": "f.pl → -tas.",
     "explain": "Plural feminine patient."
   },
@@ -211,7 +211,7 @@
   },
   {
     "id": "p12",
-    "active": "Māja tika uzcelta 1930. gadā.",
+    "active": "Celtnieki uzcēla māju 1930. gadā.",
     "patient": {
       "form": "Māja",
       "gender": "f",
@@ -224,8 +224,8 @@
       "future": "Māja tiks uzcelta."
     },
     "alsoAccept": ["Māja ir uzcelta.", "Māja bija uzcelta.", "Māja būs uzcelta."],
-    "hint": "Recognize past passive: tika + -ta.",
-    "explain": "Recognition + tense swap."
+    "hint": "f.sg → -ta; past → tika.",
+    "explain": "Feminine singular patient → -ta."
   },
   {
     "id": "p13",
@@ -247,7 +247,7 @@
   },
   {
     "id": "p14",
-    "active": "Viesi tiks aicināti uz pasākumu.",
+    "active": "Mēs aicināsim viesus uz pasākumu.",
     "patient": {
       "form": "Viesi",
       "gender": "m",
@@ -261,7 +261,7 @@
     },
     "alsoAccept": ["Viesi ir aicināti.", "Viesi bija aicināti.", "Viesi būs aicināti."],
     "hint": "m.pl → -ti.",
-    "explain": "Recognition; keep agent implicit."
+    "explain": "Plural masculine patient → -ti."
   },
   {
     "id": "p15",

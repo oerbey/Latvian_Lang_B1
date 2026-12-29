@@ -7,7 +7,7 @@
 import { normalizeVerbs } from '../darbibas-vardi-v2/logic.js';
 import { DECK_IDS, MAX_BOX, ROUND_SIZE } from '../../lib/progress/flash-cards.js';
 import { clamp, shuffle } from '../../lib/utils.js';
-import { SKIPPED_PREFIX_VERBS, SKIPPED_VERBS } from './skipped-words.js';
+import { SKIPPED_VERBS } from './skipped-words.js';
 
 export { DECK_IDS, MAX_BOX, ROUND_SIZE };
 
@@ -59,17 +59,15 @@ export function buildPrefixCards(enUnits, ruUnits = []) {
   const russian = new Map(
     ruUnits.flatMap(({ entries }) => entries.map(({ translations: { lv, ru } }) => [lv, ru])),
   );
-  return enUnits
-    .flatMap(({ entries }) => {
-      const base = entries.find(({ tags }) => tags.includes('base'))?.translations.lv;
-      if (!MOVEMENT_VERBS.includes(base)) return [];
-      return entries.map(({ translations: { lv, en }, tags }) => {
-        const prefix = tags.map((tag) => PREFIX_TAG.exec(tag)?.[1]).find(Boolean);
-        const card = { id: lv, lv, en, ru: russian.get(lv) ?? '' };
-        return prefix ? { ...card, parts: { prefix, base } } : card;
-      });
-    })
-    .filter(({ id }) => !SKIPPED_PREFIX_VERBS.has(id));
+  return enUnits.flatMap(({ entries }) => {
+    const base = entries.find(({ tags }) => tags.includes('base'))?.translations.lv;
+    if (!MOVEMENT_VERBS.includes(base)) return [];
+    return entries.map(({ translations: { lv, en }, tags }) => {
+      const prefix = tags.map((tag) => PREFIX_TAG.exec(tag)?.[1]).find(Boolean);
+      const card = { id: lv, lv, en, ru: russian.get(lv) ?? '' };
+      return prefix ? { ...card, parts: { prefix, base } } : card;
+    });
+  });
 }
 
 /** @returns {Card[]} */

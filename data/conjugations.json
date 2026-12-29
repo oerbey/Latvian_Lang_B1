@@ -21,12 +21,33 @@
   },
   {
     "lv": "mājot",
-    "en": "to wave",
-    "ru": "махать рукой",
+    "en": "to live, to dwell",
+    "ru": "жить, обитать",
     "conj": {
-      "present": { "1s": "mājoju", "2s": "mājo", "3s": "mājo" },
-      "past": { "1s": "mājoju" },
-      "future": { "1s": "mājošu" }
+      "present": {
+        "1s": "mājoju",
+        "2s": "mājo",
+        "3s": "mājo",
+        "1p": "mājojam",
+        "2p": "mājojat",
+        "3p": "mājo"
+      },
+      "past": {
+        "1s": "mājoju",
+        "2s": "mājoji",
+        "3s": "mājoja",
+        "1p": "mājojām",
+        "2p": "mājojāt",
+        "3p": "mājoja"
+      },
+      "future": {
+        "1s": "mājošu",
+        "2s": "mājosi",
+        "3s": "mājos",
+        "1p": "mājosim",
+        "2p": "mājosiet",
+        "3p": "mājos"
+      }
     }
   },
   {

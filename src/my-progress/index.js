@@ -26,6 +26,7 @@ import { flashCardsProgress } from '../lib/progress/flash-cards.js';
 import { loadDecks } from '../games/flash-cards/data.js';
 import { listCardIds } from '../games/flash-cards/logic.js';
 
+import { marketDayProgress } from '../lib/progress/market-day.js';
 import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
 import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
 
@@ -95,6 +96,10 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  'market-day': {
+    adapter: marketDayProgress,
+    summaryContext: () => ({}),
+  },
   'flash-cards': {
     adapter: flashCardsProgress,
     async summaryContext() {

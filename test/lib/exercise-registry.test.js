@@ -64,6 +64,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'passive-lab',
       'sentence-surgery-passive',
       'decl6-detective',
+      'market-day',
       'travel-tracker',
       'maini-vai-mainies',
       'duty-dispatcher',
@@ -84,6 +85,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('sentence-surgery-passive'));
   assert.ok(getProgressAdapter('similar-word-groups'));
   assert.ok(getProgressAdapter('flash-cards'));
+  assert.ok(getProgressAdapter('market-day'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
   assert.ok(getProgressAdapter('conjugation-sprint'));
   assert.ok(getProgressAdapter('form-factory'));

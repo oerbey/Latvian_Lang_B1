@@ -46,6 +46,11 @@ const DATASETS = [
     schemaPath: 'schemas/duty-dispatcher-tasks.schema.json',
   },
   {
+    name: 'market-day products',
+    dataPath: 'data/market-day/products.json',
+    schemaPath: 'schemas/market-day-products.schema.json',
+  },
+  {
     name: 'travel-tracker routes',
     dataPath: 'data/travel-tracker/routes.json',
     schemaPath: 'schemas/travel-tracker-routes.schema.json',

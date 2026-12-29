@@ -1,0 +1,287 @@
+<!--
+  market-day.html — Tirgus diena: shopping with amounts, cases and prices in words.
+  Entry script: src/games/market-day/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Tirgus diena — iepērcies tirgū: daudzumi, ģenitīvs un akuzatīvs, cenas vārdiem. Latviešu valoda B līmenim."
+    />
+    <title>Tirgus diena — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/market-day/styles.css" />
+  </head>
+  <body class="ex-page md-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="md-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="md-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="marketDay.eyebrow">Daudzumi, locījumi un cenas</p>
+            <h1 lang="lv" id="md-title" class="ex-title">Tirgus diena</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="md-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="md-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="md-start-title">
+          <div class="ex-question">
+            <h2
+              id="md-start-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="marketDay.startTitle"
+            >
+              Iepirkumi gaida
+            </h2>
+            <p class="ex-meta" data-i18n="marketDay.intro">
+              Tev ir saraksts ar piecām precēm un nedaudz naudas. Cenas pārdevēji saka vārdiem.
+            </p>
+          </div>
+          <ol class="ex-steps">
+            <li>
+              <strong data-i18n="marketDay.stepStall">Atrodi lētāko</strong>
+              <span data-i18n="marketDay.stepStallText"
+                >Izlasi divas cenas un izvēlies pārdevēju.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="marketDay.stepOrder">Pasūti</strong>
+              <span data-i18n="marketDay.stepOrderText"
+                >Izvēlies pareizo daudzumu un galotnes.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="marketDay.stepPay">Samaksā</strong>
+              <span data-i18n="marketDay.stepPayText">Atrodi summu, ko nosauc pārdevējs.</span>
+            </li>
+          </ol>
+          <div class="ex-actions">
+            <button
+              id="md-start"
+              class="ex-next ex-waits"
+              type="button"
+              disabled
+              data-i18n="common.start"
+            >
+              Sākt treniņu
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="md-purchase" class="ex-hud__round"></p>
+            <span id="md-points" class="ex-chip ex-chip--plain"></span>
+            <span id="md-purse" class="ex-chip"></span>
+            <progress
+              id="md-progress"
+              class="ex-progress"
+              value="0"
+              max="15"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+          <ul
+            id="md-list"
+            class="md-list"
+            aria-label="Iepirkumu saraksts"
+            data-i18n-attrs="aria-label:marketDay.list"
+          ></ul>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p id="md-ask" class="ex-label"></p>
+              <h2 id="md-product" class="ex-prompt" tabindex="-1" lang="lv"></h2>
+              <p id="md-translation" class="ex-meta"></p>
+            </div>
+            <p id="md-speech" class="md-speech" lang="lv" hidden></p>
+            <div
+              id="md-choices"
+              class="ex-choices md-choices"
+              role="group"
+              lang="lv"
+              aria-label="Atbilžu varianti"
+              data-i18n-attrs="aria-label:common.answers"
+            ></div>
+            <div id="md-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <strong id="md-feedback-title" class="ex-feedback__title"></strong>
+              <span id="md-feedback-text"></span>
+            </div>
+            <div class="ex-actions">
+              <button id="md-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="md-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="md-summary-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="md-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.result">Rezultāts</dt>
+              <dd id="md-summary-points">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="md-summary-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="marketDay.left">Atlikusi nauda</dt>
+              <dd id="md-summary-money"></dd>
+            </div>
+          </dl>
+          <section class="ex-stack" aria-labelledby="md-basket-heading">
+            <h3 id="md-basket-heading" class="ex-label" data-i18n="marketDay.basket">Tavs grozs</h3>
+            <ul id="md-basket" class="ex-list md-basket"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="md-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="md-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="md-panel" aria-labelledby="md-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="md-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="md-panel-title">
+        <section aria-labelledby="md-language-label" data-translation-choice>
+          <h3 id="md-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="md-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="md-how-heading">
+          <h3 id="md-how-heading" data-i18n="marketDay.how">Kā spēlēt</h3>
+          <p data-i18n="marketDay.howText">
+            Naudas pietiek, ja pērc pie lētākā pārdevēja. Viena dārga izvēle vēl nav nelaime, bet
+            vairākas gan.
+          </p>
+          <p id="md-bonus"></p>
+          <p data-i18n="marketDay.keys">Taustiņi 1–4 izvēlas atbildi, Enter turpina.</p>
+        </section>
+        <section aria-labelledby="md-stats-heading">
+          <h3 id="md-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="md-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="md-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="md-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="md-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="md-sync-dialog" aria-labelledby="md-sync-title">
+      <h2 id="md-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="md-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/market-day/index.js"></script>
+  </body>
+</html>

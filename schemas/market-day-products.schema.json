@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Tirgus diena products",
+  "description": "Goods sold by a measure need `unit` and `genitive`; goods sold by the piece need `one`, `gender` and `accusative`.",
+  "type": "array",
+  "minItems": 10,
+  "items": {
+    "type": "object",
+    "required": ["id", "emoji", "name", "genitive", "otherForms", "en", "ru", "price"],
+    "additionalProperties": false,
+    "properties": {
+      "id": { "type": "string", "pattern": "^[a-z]+$" },
+      "emoji": { "type": "string", "minLength": 1 },
+      "unit": {
+        "enum": ["kilograms", "litrs", "burka", "kukulis", "paciņa", "pudele", "maisiņš", "saišķis"]
+      },
+      "one": { "type": "string", "minLength": 1 },
+      "gender": { "enum": ["m", "f"] },
+      "name": { "type": "string", "minLength": 1 },
+      "genitive": { "type": "string", "minLength": 1 },
+      "accusative": { "type": "string", "minLength": 1 },
+      "otherForms": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "amounts": { "type": "array", "minItems": 1, "items": { "enum": [2, 3, 5, 6] } },
+      "en": { "type": "string", "minLength": 1 },
+      "ru": { "type": "string", "minLength": 1 },
+      "price": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "integer", "minimum": 20, "multipleOf": 10 }
+      }
+    },
+    "oneOf": [
+      {
+        "required": ["unit"],
+        "not": {
+          "anyOf": [
+            { "required": ["one"] },
+            { "required": ["gender"] },
+            { "required": ["accusative"] },
+            { "required": ["amounts"] }
+          ]
+        }
+      },
+      { "required": ["one", "gender", "accusative", "amounts"], "not": { "required": ["unit"] } }
+    ]
+  }
+}

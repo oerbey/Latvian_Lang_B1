@@ -24,6 +24,7 @@ const LAYOUT_PAGES = {
   'form-factory-v2': '[data-deck="core"]',
   'form-factory-v3': '[data-deck="core"]',
   'maini-vai-mainies': null,
+  'market-day': '#md-start',
   'passive-lab': null,
   'prefixed-coming-verbs': null,
   'rakstura-ipasibas-expansion': null,

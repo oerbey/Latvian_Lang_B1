@@ -675,3 +675,32 @@ test('flash cards save their schedule and report cards that are still in a deck'
     400,
   );
 });
+
+test('Tirgus diena saves answers per product and reports the best shopping trip', async () => {
+  const gameId = 'market-day';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    stats: { medus: { correct: 3, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 180,
+    lastPlayedAt: '2026-12-29T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    attempts: 4,
+    correct: 3,
+    accuracy: 75,
+    lastPlayedAt: data.lastPlayedAt,
+    wordsPractised: 1,
+    bestScore: 180,
+  });
+  const invalid = { ...data, bestScore: -1 };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
+    400,
+  );
+});

@@ -12,6 +12,7 @@ import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
 import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
+import { marketDayProgress } from '../src/lib/progress/market-day.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
 import {
@@ -927,6 +928,39 @@ test('Sentence Surgery restores an unfinished repair and advances a solved repai
   await page.waitForURL('**/sentence-surgery-passive.html');
   await page.waitForFunction(() => typeof window.render_game_to_text === 'function');
   await expect.poll(async () => (await readGame(page)).progress?.attempts).toBe(4);
+});
+
+test('Tirgus diena shows the best trip of an account in a second browser', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('market-day', marketDayProgress, []);
+  await connectDevice(context);
+  await page.goto('/market-day.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#md-sync-status')).toContainText('to your account');
+  await page.locator('#md-start').click();
+  while (await page.locator('#md-choices').isVisible()) {
+    await page.locator('#md-choices [data-correct="true"]').click();
+    await page.locator('#md-next').click();
+  }
+  await expect.poll(() => saves.at(-1)?.data.bestScore).toBe(180);
+  expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(5);
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Tirgus diena' });
+    await expect(card.getByText('180', { exact: true })).toBeVisible();
+    await expect(card.getByText('100%', { exact: true })).toBeVisible();
+  } finally {
+    await device.close();
+  }
 });
 
 test('Vārdu kartītes continue the round in a second browser and keep guest cards separate', async ({

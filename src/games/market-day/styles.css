@@ -1,0 +1,129 @@
+/* Tirgus diena — the shopping list, the two stalls and speech. Layout: src/lib/exercise-screen.css. */
+
+.md-list {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.35rem;
+  margin: 0 0 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-list > li {
+  position: relative;
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--ex-card);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.md-list > [aria-current='step'] {
+  border: 2px solid var(--ex-primary);
+}
+
+.md-list > :is([data-state='bought'], [data-state='missed'])::after {
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  color: var(--ex-success);
+  content: '✓';
+  content: '✓' / '';
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.md-list > [data-state='missed'] {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
+.md-list > [data-state='missed']::after {
+  color: var(--ex-error);
+  content: '×';
+  content: '×' / '';
+}
+
+/* What somebody says at the stall. */
+.md-speech {
+  position: relative;
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 16px;
+  background: var(--ex-primary-soft);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+/* Two columns even on the narrowest phones, so that all four answers are on screen. */
+.md-choices {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+.md-stalls {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.md-stall {
+  flex-direction: column;
+  gap: 0.35rem;
+  justify-content: flex-start;
+  padding: 0 0.6rem 0.8rem;
+  overflow: hidden;
+  font-size: 1rem;
+}
+
+/* A striped awning with a scalloped edge. */
+.md-stall__roof {
+  width: calc(100% + 1.2rem);
+  height: 1.9rem;
+  flex: 0 0 auto;
+  margin: 0 -0.6rem;
+  background: repeating-linear-gradient(90deg, #c8434b 0 22px, #fff4ec 22px 44px);
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 11px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 10.5px, transparent 11px) 0 100% / 22px 11px repeat-x;
+}
+
+.md-stall:nth-child(2) .md-stall__roof {
+  background: repeating-linear-gradient(90deg, #2f7d5b 0 22px, #fff4ec 22px 44px);
+}
+
+.md-stall__seller {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.md-stall::before {
+  position: absolute;
+}
+
+/* The key or result mark sits on the awning, away from the price. */
+.ex-choice.md-stall {
+  position: relative;
+}
+
+.ex-choice.md-stall::before {
+  top: 2rem;
+  left: 0.45rem;
+}
+
+.md-basket > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.1rem 0.6rem;
+  align-items: center;
+}
+
+.md-basket small {
+  color: var(--ex-success);
+  font-weight: 800;
+}
+
+.md-basket [data-state='missed'] small {
+  color: var(--ex-error);
+}

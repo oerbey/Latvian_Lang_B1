@@ -30,7 +30,7 @@ html[data-bs-theme='dark'] .ex-page {
   --ex-success-soft: #173b30;
   --ex-error: #ffaaa0;
   --ex-error-soft: #49211f;
-  --ex-on-tone: #17110d;
+  --ex-on-tone: #0c1021;
   background:
     radial-gradient(circle at 12% 6%, rgba(103, 139, 235, 0.18), transparent 34rem), var(--bg);
 }

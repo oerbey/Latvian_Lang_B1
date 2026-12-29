@@ -710,7 +710,7 @@ test('sentence surgery fits mobile and desktop themes with reduced motion', asyn
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
     await expect(page.locator('body')).toHaveAttribute('data-bs-theme', theme);
-    const expectedSentenceColor = theme === 'dark' ? 'rgb(245, 238, 228)' : 'rgb(29, 26, 22)';
+    const expectedSentenceColor = theme === 'dark' ? 'rgb(241, 245, 249)' : 'rgb(15, 23, 42)';
     await expect
       .poll(() =>
         page.locator('#sspv-sentence').evaluate((element) => getComputedStyle(element).color),

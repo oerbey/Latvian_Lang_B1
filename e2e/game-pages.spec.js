@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { EXERCISES } from '../src/lib/exercise-registry.js';
 import fs from 'node:fs/promises';
 import { openPanel } from './exercise-screen.js';
 
@@ -116,23 +117,6 @@ test('english-latvian arcade page loads and starts a round', async ({ page }) =>
   await expect(page.locator('#arcade-mode')).toHaveText('Spēle');
   await expect(page.locator('#restart-btn')).toBeEnabled();
   await expect(page.locator('#arcade-round')).toHaveText('0');
-});
-
-test('week1 page applies its dark theme variables', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('dp-theme', 'dark');
-  });
-
-  await page.goto('/week1.html');
-
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
-  await expect(page.locator('#match-screen .ex-card')).toBeVisible();
-
-  const gameAccent = await page.locator('body.theme-week1').evaluate((element) => {
-    return getComputedStyle(element).getPropertyValue('--game-accent').trim();
-  });
-
-  expect(gameAccent).toBe('#8fb5e0');
 });
 
 test('prefixed coming verbs exercise loads every item and gives feedback', async ({ page }) => {
@@ -266,26 +250,31 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
 });
 
-test('similar word groups follows the shared dark theme palette', async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('dp-theme', 'dark');
+for (const theme of ['light', 'dark'])
+  test(`every exercise has the ${theme} colours of the home page`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await page.addInitScript((value) => localStorage.setItem('dp-theme', value), theme);
+    const readColors = () =>
+      page.evaluate(() => {
+        const style = getComputedStyle(document.body);
+        const tokens = ['--surface', '--text', '--muted', '--border', '--accent'];
+        return [style.backgroundColor, ...tokens.map((name) => style.getPropertyValue(name))];
+      });
+    await page.goto('/index.html');
+    await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+    const home = await readColors();
+    for (const { href } of EXERCISES) {
+      await page.goto(`/${href}`, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', theme);
+      await expect.poll(readColors, href).toEqual(home);
+      const card = page.locator('.ex-card').first();
+      if (await card.count())
+        expect(
+          await card.evaluate((element) => getComputedStyle(element).backgroundColor),
+          href,
+        ).toBe(theme === 'dark' ? 'rgb(21, 27, 46)' : 'rgb(255, 255, 255)');
+    }
   });
-
-  await page.goto('/similar-word-groups.html');
-  await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
-
-  const palette = await page.locator('.ex-card').evaluate((card) => ({
-    bodyBg: getComputedStyle(document.body).backgroundColor,
-    cardBg: getComputedStyle(card).backgroundColor,
-    accent: getComputedStyle(card).getPropertyValue('--ex-primary').trim(),
-  }));
-
-  expect(palette).toEqual({
-    bodyBg: 'rgb(22, 17, 13)',
-    cardBg: 'rgb(33, 25, 19)',
-    accent: '#9eb8ff',
-  });
-});
 
 test('word quest map flow renders worlds and nodes', async ({ page }) => {
   await page.goto('/word-quest.html');

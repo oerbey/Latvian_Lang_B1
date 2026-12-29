@@ -2,18 +2,17 @@
  * nav.js — Renders the shared navigation bar and footer on every page.
  * ====================================================================
  *
- * The navigation and footer HTML are generated dynamically from the
- * NAV_ITEMS configuration (nav-config.js) so that adding a new game
- * only requires updating one file.
+ * The header holds a short, fixed menu. The footer lists every page from
+ * nav-config.js, which follows the exercise registry.
  *
  * Functions:
  *   getCurrentPage()     — Derive the current filename from window.location.
- *   normalizeHref(href)  — Extract the filename portion of a URL for comparison.
- *   renderNav()          — Build the <nav> element with links, hamburger menu, and theme toggle.
+ *   renderNav()          — Build the <nav> element with links, account, theme toggle and phone menu.
  *   syncThemeToggleIcon()— Keep the theme-toggle emoji in sync with the active theme.
  *   renderFooter()       — Build the <footer> element with navigation links and copyright.
  */
 import { NAV_ITEMS } from './nav-config.js';
+import { LANGUAGES, changeLanguage, getLanguage, loadLanguage } from '../src/lib/i18n.js';
 import { mountSiteAccount } from '../src/lib/site-account.js';
 
 /**
@@ -30,81 +29,79 @@ function getCurrentPage() {
 }
 
 /**
- * Extract just the filename from any href (absolute or relative)
- * to enable page-name comparison independent of deployment path.
- * @param {string} href — Anchor href value.
- * @returns {string} Filename portion.
- */
-function normalizeHref(href) {
-  try {
-    const url = new URL(href, document.baseURI);
-    // Compare by page filename only to stay stable across subdirectory deployments.
-    const parts = url.pathname.split('/').filter(Boolean);
-    return parts.pop() || 'index.html';
-  } catch {
-    return href;
-  }
-}
-
-/**
- * Build and inject the navigation bar into the [data-site-nav] element.
- * Highlights the current page link with aria-current="page" and the
- * dp-nav__link--active class. Also sets up the hamburger menu toggle
- * for mobile viewports and synchronises the theme-toggle icon.
+ * Build the header: three links, the account button, the theme toggle and, on phones, a menu
+ * button. Exercise pages mark "Exercises" as the current section.
  */
 function renderNav() {
   const nav = document.querySelector('[data-site-nav]');
   if (!nav) return;
 
   const current = getCurrentPage();
+  const isExercise = NAV_ITEMS.slice(1).some(({ href }) => href === current);
+  const link = (key, href, currentValue, id = '') =>
+    `<li><a class="dp-nav__link${currentValue ? ' dp-nav__link--active' : ''}" data-label="${key}" href="${href}"${id}${currentValue ? ` aria-current="${currentValue}"` : ''}></a></li>`;
+
   nav.className = 'dp-nav';
-  nav.setAttribute('role', 'banner');
-
-  const navItems = NAV_ITEMS.map((item) => {
-    const href = normalizeHref(item.href);
-    const isActive = href === current;
-    return `<li><a class="dp-nav__link${isActive ? ' dp-nav__link--active' : ''}" href="${item.href}"${isActive ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
-  }).join('');
-
   nav.innerHTML = `
     <div class="dp-container dp-nav__inner">
-      <a href="index.html" class="dp-nav__brand">
+      <a href="index.html" class="dp-nav__brand" aria-label="Latvian B">
         <img
           class="dp-nav__brand-icon"
           src="assets/icons/logo.svg"
           alt=""
           aria-hidden="true"
         />
-        Latvian B
+        <span>Latvian B</span>
       </a>
-      <button class="dp-nav__hamburger" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <ul class="dp-nav__links" id="nav-links">
-        ${navItems}
+        ${link('home', 'index.html', current === 'index.html' && 'page')}
+        ${link('exercises', 'index.html#games', isExercise && 'true')}
+        ${link('progress', 'my-progress.html', current === 'my-progress.html' && 'page', ' id="site-progress-link"')}
+        <li><div class="dp-language" role="group">
+          ${Object.entries(LANGUAGES)
+            .map(
+              ([code, name]) =>
+                `<button type="button" class="dp-language__button" lang="${code}" data-site-language="${code}" title="${name}" aria-label="${name}" aria-pressed="${code === getLanguage()}">${code.toUpperCase()}</button>`,
+            )
+            .join('')}
+        </div></li>
       </ul>
-      <div class="dp-nav__actions">
-        <button class="dp-theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
-      </div>
+      <div class="dp-account" id="site-account"></div>
+      <button type="button" class="dp-theme-toggle" id="theme-toggle">🌙</button>
+      <button type="button" class="dp-nav__hamburger" id="menu-toggle" aria-controls="nav-links" aria-expanded="false">☰</button>
     </div>
-    <div class="dp-container dp-account" id="site-account" aria-label="Account"></div>
   `;
-
-  mountSiteAccount(nav.querySelector('#site-account'));
 
   const navLinks = nav.querySelector('#nav-links');
   const menuToggle = nav.querySelector('#menu-toggle');
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
 
-    navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+  mountSiteAccount(nav.querySelector('#site-account'), (strings) => {
+    nav.setAttribute('aria-label', strings.menu);
+    menuToggle.setAttribute('aria-label', strings.menu);
+    nav.querySelector('#theme-toggle').setAttribute('aria-label', strings.theme);
+    for (const item of navLinks.querySelectorAll('a[data-label]'))
+      item.textContent = strings[item.dataset.label];
+    navLinks.querySelector('.dp-language').setAttribute('aria-label', strings.language);
+  });
+
+  function setMenu(open) {
+    navLinks.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
   }
+  menuToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setMenu(false);
+    const choice = event.target.closest('[data-site-language]');
+    if (choice) changeLanguage(choice.dataset.siteLanguage);
+  });
+  document.addEventListener('click', (event) => {
+    if (!nav.contains(event.target)) setMenu(false);
+  });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !navLinks.classList.contains('open')) return;
+    setMenu(false);
+    menuToggle.focus();
+  });
 
   syncThemeToggleIcon();
   window.addEventListener('llb1-theme-change', syncThemeToggleIcon);
@@ -128,18 +125,19 @@ function renderFooter() {
   const footer = document.querySelector('[data-site-footer]');
   if (!footer) return;
 
-  const links = NAV_ITEMS.map((item, index) => {
-    const spacing = index < NAV_ITEMS.length - 1 ? 'me-3' : '';
-    const classes = ['link-secondary', spacing].filter(Boolean).join(' ');
-    return `<a class="${classes}" href="${item.href}">${item.label}</a>`;
-  }).join('');
+  // The home page already lists every exercise above its footer.
+  const items = getCurrentPage() === 'index.html' ? [] : NAV_ITEMS;
+  const links = items
+    .map(
+      ({ href, label, key }) =>
+        `<a class="link-secondary" href="${href}"${key ? ` data-i18n="${key}"` : ''}>${label}</a>`,
+    )
+    .join('');
 
   footer.innerHTML = `
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
       <span class="text-secondary">© <span id="year"></span> Latvian B Games</span>
-      <nav class="small">
-        ${links}
-      </nav>
+      ${links && `<nav class="small" aria-label="Latvian B">${links}</nav>`}
     </div>
   `;
 }
@@ -147,3 +145,4 @@ function renderFooter() {
 // --- Execute immediately on module import ---
 renderNav();
 renderFooter();
+void loadLanguage();

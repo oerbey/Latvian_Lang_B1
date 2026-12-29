@@ -16,7 +16,6 @@ test('sentence surgery page includes the focused repair controls', () => {
   const ids = [
     'sspv-mode',
     'sspv-topic',
-    'sspv-language',
     'sspv-focusBadge',
     'sspv-sentence',
     'sspv-choices',

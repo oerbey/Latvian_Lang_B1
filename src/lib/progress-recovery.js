@@ -1,8 +1,10 @@
+import { t } from './i18n.js';
+
 /**
  * Controls shown when a saved record cannot be read. The record is never overwritten
  * without the learner choosing to start over.
  */
-export function createRecoveryControls(anchor, { retry, startOver, translate }) {
+export function createRecoveryControls(anchor, { retry, startOver }) {
   let box = null;
 
   function button(label, className, onClick) {
@@ -20,13 +22,9 @@ export function createRecoveryControls(anchor, { retry, startOver, translate }) 
       box = document.createElement('p');
       box.dataset.progressRecovery = '';
       box.append(
-        button(translate('recoveryRetry', 'Mēģināt vēlreiz'), 'dp-btn', retry),
+        button(t('sync.recoveryRetry'), 'dp-btn', retry),
         ' ',
-        button(
-          translate('recoveryStartOver', 'Sākt no jauna'),
-          'dp-btn dp-btn--outline',
-          startOver,
-        ),
+        button(t('sync.recoveryStartOver'), 'dp-btn dp-btn--outline', startOver),
       );
       anchor.after(box);
     },

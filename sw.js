@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker for the Latvian Language B PWA.
  * =======================================================
- * Implements an offline-first caching strategy so all 17 games work
+ * Implements an offline-first caching strategy so all exercises work
  * without a network connection once visited.
  *
  * Caching strategies per resource type:
@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v62';
+const CACHE_VERSION = 'v65';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -28,15 +28,14 @@ const CORE_ASSETS = [
   './src/my-progress/styles.css',
   './i18n/offline.js',
   './styles.css',
+  './language.js',
   './theme.js',
   './scripts/page-init.js',
-  './app.js',
   './manifest.json',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/logo.svg',
-  './assets/img/passive-lab/lab.svg',
   './assets/img/travel-tracker/bus.svg',
   './assets/icons/duotone-light/book.svg',
   './assets/icons/duotone-light/bulb.svg',
@@ -66,7 +65,6 @@ const CORE_ASSETS = [
   './assets/icons/duotone-light/trophy.svg',
   './assets/icons/duotone-light/undo.svg',
   './assets/icons/duotone-light/user.svg',
-  './assets/img/duty-dispatcher/office.svg',
   './assets/img/duty-dispatcher/role-child.svg',
   './assets/img/duty-dispatcher/role-customer.svg',
   './assets/img/duty-dispatcher/role-doctor.svg',
@@ -84,10 +82,12 @@ const CORE_ASSETS = [
   './src/lib/dom.js',
   './src/lib/errors.js',
   './src/lib/loading.js',
+  './src/lib/daily-review.js',
+  './src/lib/unsaved-guard.js',
+  './src/lib/i18n.js',
   './src/lib/paths.js',
   './src/lib/safeHtml.js',
   './src/lib/sanitize.js',
-  './src/lib/state.js',
   './src/lib/storage.js',
   './src/lib/cloud-progress.js',
   './src/lib/email-auth.js',
@@ -117,6 +117,7 @@ const CORE_ASSETS = [
   './data/endings-builder/offline.js',
   './data/week1.offline.js',
   './scripts/homepage.js',
+  './scripts/home-catalogue.js',
   './scripts/nav-config.js',
   './scripts/nav.js',
   './src/games/decl6-detective/data.js',
@@ -136,7 +137,6 @@ const CORE_ASSETS = [
   './src/games/endings-builder/ui.js',
   './src/games/maini-vai-mainies/styles.css',
   './src/games/passive-lab/data.js',
-  './src/games/passive-lab/i18n.js',
   './src/games/passive-lab/styles.css',
   './src/games/passive-lab/ui.js',
   './src/games/travel-tracker/styles.css',
@@ -144,14 +144,18 @@ const CORE_ASSETS = [
   './src/lib/icon.js',
   './src/lib/progress-recovery.js',
   './src/lib/progress/english-latvian-arcade.js',
-  './src/lib/status.js',
-  './src/lib/clickables.js',
-  './src/games/week1/sync.css',
+  './src/games/week1/index.js',
+  './src/games/week1/logic.js',
+  './src/games/week1/data.js',
+  './src/games/week1/styles.css',
   './src/lib/progress/decl6-detective.js',
   './src/lib/progress/queue-progress.js',
   './src/lib/legacy-xp.js',
   './src/lib/exercise-progress-sync.js',
+  './src/lib/exercise-screen.css',
+  './src/lib/exercise-screen.js',
   './src/lib/progress-store.js',
+  './src/lib/recent-exercises.js',
   './src/lib/progress-sync.js',
   './src/lib/progress/common.js',
   './src/lib/progress/word-quest.js',
@@ -165,15 +169,11 @@ const CORE_ASSETS = [
   './src/games/word-quest/styles.css',
   './src/lib/utils.js',
   './src/lib/words-data.js',
-  './src/lib/render.js',
   './src/lib/reward.js',
-  './src/lib/match.js',
-  './src/lib/forge.js',
   './character-traits.html',
   './conjugation-sprint.html',
   './darbibas-vards.html',
-  './assets/app.js',
-  './assets/styles.css',
+  './src/games/darbibas-vards/index.js',
   './src/games/darbibas-vards/account-progress.js',
   './src/games/darbibas-vards/legacy-progress.js',
   './src/lib/matching-game.js',
@@ -207,8 +207,6 @@ const CORE_ASSETS = [
   './src/games/character-traits-expansion/index.js',
   './src/games/character-traits-match/index.js',
   './src/games/character-traits-match/matching.js',
-  './src/games/character-traits-match/sync.css',
-  './src/games/character-traits-match/styles.css',
   './src/lib/personality-data.js',
   './src/games/character-traits-match/legacy-progress.js',
   './src/games/darbibas-vardi-v2/index.js',
@@ -229,7 +227,6 @@ const CORE_ASSETS = [
   './src/games/form-factory-v2/index.js',
   './src/games/form-factory-v2/logic.js',
   './src/games/form-factory-v2/legacy-progress.js',
-  './src/games/form-factory-v2/styles.css',
   './src/games/form-factory-v3/index.js',
   './src/games/form-factory-v3/logic.js',
   './src/games/form-factory-v3/legacy-progress.js',
@@ -257,7 +254,6 @@ const CORE_ASSETS = [
   './src/games/travel-tracker/state.js',
   './src/games/travel-tracker/utils.js',
   './src/games/travel-tracker/loaders.js',
-  './src/games/travel-tracker/events.js',
   './src/games/travel-tracker/ui.js',
   './src/lib/i18n-format.js',
   './src/games/travel-tracker/legacy-progress.js',

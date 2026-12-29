@@ -25,8 +25,6 @@ Master Latvian passive with **tikt** (+ participle) across tenses and agreement:
 /data/passive-lab/items.json
 /i18n/passive-lab.lv.json
 /i18n/passive-lab.en.json
-/assets/img/passive-lab/lab.svg
-/assets/img/passive-lab/glyph-*.svg
 ```
 
 LocalStorage key: `llb1:passive-lab:progress`

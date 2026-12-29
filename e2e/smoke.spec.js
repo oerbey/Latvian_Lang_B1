@@ -1,71 +1,117 @@
 import { test, expect } from '@playwright/test';
+import { closePanel, inPanel, openPanel, pressStart } from './exercise-screen.js';
 import { readFile } from 'node:fs/promises';
+import { FAMILIES } from '../scripts/home-catalogue.js';
+import { EXERCISES } from '../src/lib/exercise-registry.js';
+import { darbibasVardsProgress } from '../src/lib/progress/darbibas-vards.js';
 
-const homepagePreviewCards = [
-  { title: 'Darbības Vārdi', preview: 'verbs_preview.png', href: 'darbibas-vards.html' },
-  {
-    title: 'Darbības Vārdi V2',
-    preview: 'verbs_preview.png',
-    href: 'darbibas-vardi-v2.html',
-  },
-  {
-    title: 'Nākt ar priedēkļiem',
-    preview: 'verbs_preview.png',
-    href: 'prefixed-coming-verbs.html',
-  },
-  {
-    title: 'Līdzīgo formu treniņš',
-    preview: 'verbs_preview.png',
-    href: 'similar-word-groups.html',
-  },
-  { title: 'Conjugation Sprint', preview: 'sprint_preview.png', href: 'conjugation-sprint.html' },
-  { title: 'Endings Builder', preview: 'endings_preview.png', href: 'endings-builder.html' },
-  { title: 'Form Factory', preview: 'endings_preview.png', href: 'form-factory.html' },
-  { title: 'Form Factory v2', preview: 'endings_preview.png', href: 'form-factory-v2.html' },
-  { title: 'Form Factory v3', preview: 'endings_preview.png', href: 'form-factory-v3.html' },
-  { title: 'Passive Voice Builder', preview: 'passive_preview.png', href: 'passive-lab.html' },
-  {
-    title: 'Sentence Surgery — Ciešamā kārta',
-    preview: null,
-    href: 'sentence-surgery-passive.html',
-  },
-  { title: '⚔️ Word Quest — RPG Adventure', preview: null, href: 'word-quest.html' },
-  { title: 'English -> Latvian Word Catcher', preview: null, href: 'english-latvian-arcade.html' },
-  { title: 'Kas ir manā mājā?', preview: 'room_preview.png', href: 'decl6-detective.html' },
-  { title: 'Travel Tracker', preview: 'travel_preview.png', href: 'travel-tracker.html' },
-];
-
-test('homepage loads and lists games', async ({ page }) => {
+test('homepage lists every exercise and filters them by skill', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#hero-title')).toBeVisible();
-  const cards = page.locator('#gamesGrid .dp-game-card');
-  await expect(cards.first()).toBeVisible();
+  const links = page.locator('#gamesGrid a');
+  await expect(links).toHaveCount(EXERCISES.length);
+  for (const { title, href } of EXERCISES)
+    await expect(links.and(page.locator(`[href="${href}"]`))).toContainText(title);
 
-  expect(await cards.count()).toBeGreaterThanOrEqual(homepagePreviewCards.length);
-  for (const expected of homepagePreviewCards) {
-    const card = cards.filter({ hasText: expected.title }).first();
-    await expect(card).toBeVisible();
-    const art = card.locator('.dp-game-card__art');
-    const icon = card.locator('.dp-game-card__art-icon');
-    const href = await card.getAttribute('href');
-
-    await expect(art).toBeVisible();
-    await expect(icon).toBeVisible();
-    expect(href).toContain(expected.href);
-
-    const backgroundImage = await art.evaluate((el) => getComputedStyle(el).backgroundImage);
-    if (expected.preview) {
-      expect(backgroundImage).toContain(expected.preview);
-    } else {
-      expect(backgroundImage.length).toBeGreaterThan(0);
-    }
+  // Lazy pictures load when reached; a wrong path would leave one without a size.
+  for (const thumb of await page.locator('#gamesGrid img').all()) {
+    await thumb.scrollIntoViewIfNeeded();
+    await expect.poll(() => thumb.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   }
+
+  await page.getByRole('button', { name: 'Ciešamā kārta' }).click();
+  await expect(links.filter({ visible: true })).toHaveCount(2);
+  await expect(page.locator('.dp-sr-live')).toHaveText('Ciešamā kārta, vingrinājumi: 2');
+  await page.getByRole('button', { name: 'Visi', exact: true }).click();
+  await expect(links.filter({ visible: true })).toHaveCount(EXERCISES.length);
+});
+
+test('versions of one exercise share a card on the homepage', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('#gamesGrid .dp-game-card');
+  const grouped = FAMILIES.reduce((sum, { ids }) => sum + ids.length - 1, 0);
+  await expect(cards).toHaveCount(EXERCISES.length - grouped);
+  for (const { title, ids } of FAMILIES) {
+    const card = cards.filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(card.getByRole('link')).toHaveCount(ids.length);
+  }
+  await page.getByRole('link', { name: 'Form Factory v2' }).click();
+  await expect(page).toHaveURL(/form-factory-v2\.html$/);
+});
+
+test('homepage suggests hard words from an earlier day and leaves today alone', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('#gamesGrid a').first()).toBeVisible();
+  await expect(page.locator('#review')).toBeHidden();
+  const save = (days) => {
+    const data = darbibasVardsProgress.createDefault();
+    data.stats['būt|to be'] = {
+      correct: 1,
+      incorrect: 2,
+      lastSeen: Date.now() - days * 86400000,
+    };
+    return page.evaluate(
+      (record) => localStorage.setItem('llb1:progress:v1:darbibas-vards:guest', record),
+      JSON.stringify({ data, revision: null, pending: false }),
+    );
+  };
+
+  await save(2);
+  await page.reload();
+  const review = page.locator('#reviewList a');
+  await expect(review).toHaveAttribute('href', 'darbibas-vards.html');
+  await expect(review).toContainText('Grūtie vārdi, ko trenēt vēlreiz: 1');
+  // The same exercise is not offered twice.
+  await expect(page.locator('#continue')).toBeHidden();
+
+  await save(0);
+  await page.reload();
+  await expect(page.locator('#continueList a')).toHaveAttribute('href', 'darbibas-vards.html');
+  await expect(page.locator('#review')).toBeHidden();
+});
+
+test('homepage offers a first exercise, then the ones played last', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#hero-start')).toBeVisible();
+  await expect(page.locator('#continue')).toBeHidden();
+
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#choices button').first().click();
+  await page.goto('/');
+  const recent = page.locator('#continueList .dp-game-card');
+  await expect(recent).toHaveCount(1);
+  await expect(recent).toHaveAttribute('href', 'conjugation-sprint.html');
+  await expect(recent).toContainText('Pēdējoreiz spēlēts: šodien');
+  await expect(page.locator('#hero-start')).toBeHidden();
+});
+
+test('the phone header stays on one row and its menu opens and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/form-factory.html');
+  const menu = page.locator('#menu-toggle');
+  const exercises = page.locator('#nav-links a', { hasText: 'Vingrinājumi' });
+  await expect(menu).toHaveAccessibleName('Izvēlne');
+  expect((await page.locator('[data-site-nav]').boundingBox()).height).toBeLessThanOrEqual(64);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(exercises).toBeHidden();
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(exercises).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Escape');
+  await expect(exercises).toBeHidden();
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await exercises.click();
+  await expect(page).toHaveURL(/index\.html#games$/);
+  await expect(page.locator('#games-title')).toBeInViewport();
 });
 
 test('conjugation sprint supports timed and untimed play modes', async ({ page }) => {
   await page.goto('/conjugation-sprint.html');
   const question = page.locator('#qtext');
-  await expect(question).not.toHaveText('Loading…');
+  await expect(question).not.toHaveText('Ielādē…');
 
   const choices = page.locator('#choices button');
   await expect(choices).toHaveCount(4);
@@ -75,18 +121,17 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
 
   const timer = page.locator('#timer');
   const startTimed = page.locator('#startTimed');
-  await expect(timer).toBeVisible();
-  await expect(timer).toContainText('timer off');
+  await expect(timer).toBeHidden();
   await expect(startTimed).toBeHidden();
 
-  await page.selectOption('#paceMode', 'timed');
-  await expect(timer).toContainText('timer ready');
+  await inPanel(page, () => page.selectOption('#paceMode', 'timed'));
+  await expect(timer).toContainText('Gatavs');
   await expect(startTimed).toBeVisible();
   await expect(startTimed).toBeEnabled();
 
   const timedQuestion = await question.innerText();
   expect(timedQuestion).toBeTruthy();
-  await expect(timer).toContainText('timer ready');
+  await expect(timer).toContainText('Gatavs');
 
   await startTimed.click();
   const timerBefore = await timer.innerText();
@@ -94,13 +139,13 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   const timerAfter = await timer.innerText();
   expect(timerBefore).not.toEqual(timerAfter);
 
-  await expect
-    .poll(async () => (await question.innerText()) !== timedQuestion, { timeout: 10000 })
-    .toBe(true);
-  await expect(page.locator('#feedback')).toBeVisible();
+  await expect(page.locator('#feedback')).toContainText('Laiks beidzās', { timeout: 10000 });
+  await expect(question).toHaveText(timedQuestion);
+  await page.locator('#next').click();
+  await expect(question).not.toHaveText(timedQuestion);
 
-  await page.selectOption('#paceMode', 'untimed');
-  await expect(timer).toContainText('timer off');
+  await inPanel(page, () => page.selectOption('#paceMode', 'untimed'));
+  await expect(timer).toBeHidden();
   await expect(startTimed).toBeHidden();
   await expect(choices).toHaveCount(4);
 
@@ -108,7 +153,8 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   await page.waitForTimeout(8200);
   await expect(question).toHaveText(untimedQuestion);
 
-  await choices.first().click();
+  const answer = await page.evaluate(() => JSON.parse(window.render_game_to_text()).prompt.answer);
+  await choices.getByText(answer, { exact: true }).click();
   await expect(page.locator('#feedback')).toBeVisible();
   await expect
     .poll(async () => (await question.innerText()) !== untimedQuestion, { timeout: 3000 })
@@ -122,28 +168,24 @@ test('endings builder opens its focused trainer and accepts an ending', async ({
   await expect(page.locator('[data-eb-total]')).not.toHaveText('0');
   await expect(page.locator('[data-eb-start]')).toBeEnabled();
 
-  const howTo = page.locator('.eb-howto');
-  await expect(howTo).toBeVisible();
-  await howTo.locator('summary').click();
-  await expect(howTo).toHaveAttribute('open', '');
-  await expect(howTo).toContainText('Latviski');
-  await expect(howTo).toContainText('English');
+  await openPanel(page);
+  await expect(page.locator('#eb-panel')).toContainText('Kā spēlēt');
+  await closePanel(page);
 
   await page.locator('[data-eb-start]').click();
   await expect(page.locator('[data-eb-screen="play"]')).toBeVisible();
-  await expect(page.locator('[data-eb-round-brief]')).toContainText(/Raunds|Round/);
+  await expect(page.locator('[data-eb-round]')).toContainText('Raunds');
   await expect(page.locator('#ebBoard .eb-slot')).toBeVisible();
   await expect(page.locator('#ebOptions .eb-ending').first()).toBeVisible();
-  await expect(page.locator('.eb-shell')).toBeVisible();
-  await expect(page.getByRole('button', { name: /Izlaist|Skip/ })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Izlaist' })).toBeVisible();
 
-  const actionBarBox = await page.locator('.eb-shell__controls').boundingBox();
+  const actionBarBox = await page.locator('.eb-actions').boundingBox();
   const viewport = page.viewportSize();
   expect(actionBarBox).not.toBeNull();
   expect(actionBarBox.y).toBeGreaterThanOrEqual(0);
   expect(actionBarBox.y + actionBarBox.height).toBeLessThanOrEqual(viewport.height + 1);
 
-  const hits = page.locator('.eb-shell__stat[data-value="hits"] .eb-shell__value');
+  const hits = page.locator('[data-eb-hits]');
   const slot = page.locator('#ebBoard .eb-slot');
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   const wrongEnding = gameState.endings.find((ending) => ending !== gameState.answer);
@@ -180,7 +222,7 @@ test('form factory loads data and checks choice and build modes', async ({ page 
   await expect(page.locator('#ff-score')).toHaveText('1');
 
   await page.locator('#ff-next').evaluate((button) => button.click());
-  await page.locator('label[for="ff-mode-build"]').click();
+  await inPanel(page, () => page.locator('label[for="ff-mode-build"]').click());
   const buildState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   const ending = buildState.prompt.answer.match(/dam(?:ies|ās|as|a|i|s)$/)?.[0] || '';
   await page
@@ -248,7 +290,13 @@ test('form factory v3 keeps the adaptive dark desktop card readable', async ({ p
   await page.getByRole('button', { name: /Pamata/ }).click();
 
   const layout = await page.evaluate(() => {
-    const rgb = (value) => (value.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    // Drawing a colour turns every CSS notation, color-mix() included, into RGB numbers.
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const rgb = (value) => {
+      canvas.fillStyle = value;
+      canvas.fillRect(0, 0, 1, 1);
+      return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
     const luminance = (value) => {
       const channels = rgb(value).map((channel) => {
         const normalized = channel / 255;
@@ -271,7 +319,7 @@ test('form factory v3 keeps the adaptive dark desktop card readable', async ({ p
     return {
       promptContrast: pairContrast('.ffv3-prompt', '.ffv3-card'),
       mutedContrast: pairContrast('.ffv3-prompt-label', '.ffv3-card'),
-      optionContrast: pairContrast('.ffv3-option__text', '.ffv3-option'),
+      optionContrast: pairContrast('#ffv3-options .ex-choice', '#ffv3-options .ex-choice'),
       hasHorizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
@@ -392,35 +440,27 @@ test('form factory v3 adaptive flow fits a phone viewport', async ({ page }) => 
 
 test('decl6 detective starts and solves a clue', async ({ page }) => {
   await page.goto('/decl6-detective.html');
-  await expect(page.locator('#decl6-canvas')).toBeVisible();
+  await expect(page.locator('#decl6-case-card')).toBeHidden();
   await expect(page.locator('#decl6-start')).toHaveAttribute('data-ready', 'true');
 
-  await page.locator('#decl6-start').click({ force: true });
+  await page.locator('#decl6-start').click();
   await expect(page.locator('#decl6-round')).toContainText(/1\s*\/\s*8/);
-  await expect(page.locator('#decl6-overlay')).toHaveClass(/is-hidden/);
+  await expect(page.locator('#decl6-overlay')).toBeHidden();
+  await expect(page.locator('#decl6-options')).toBeHidden();
 
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(gameState.mode).toBe('playing');
   expect(gameState.clue).toBeTruthy();
 
-  const target = gameState.rooms.find((room) => room.scene === gameState.clue.scene);
-  expect(target).toBeTruthy();
-
-  expect(target).toBeTruthy();
-  await page.evaluate((scene) => {
-    if (!window.__decl6SelectScene?.(scene)) throw new Error(`Unable to select scene: ${scene}`);
-    document.getElementById('decl6-inspect')?.click();
-  }, target.scene);
+  await page.locator(`.decl6-room[data-scene="${gameState.clue.scene}"]`).click();
 
   await expect(page.locator('#decl6-feedback')).toContainText(/Pavediens atrasts/);
 
-  // Exact labels distinguish valid forms from distractors such as “brokastis (sg)”.
-  const expectedAnswer = gameState.clue.expectedAnswer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const answerOption = page.locator('#decl6-options').getByRole('button', {
-    name: new RegExp(`^\\d+\\.\\s*${expectedAnswer}$`),
-  });
-  await expect(answerOption).toBeEnabled();
-  await answerOption.evaluate((button) => button.click());
+  // The exact name distinguishes valid forms from distractors such as “brokastis (sg)”.
+  await page
+    .locator('#decl6-options')
+    .getByRole('button', { name: gameState.clue.expectedAnswer, exact: true })
+    .click();
 
   await expect(page.locator('#decl6-next')).toBeEnabled();
   await expect(page.locator('#decl6-solved')).toHaveText('1/8');
@@ -464,9 +504,8 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   const wrongToken = initial.round.choices[wrongIndex].token;
   const correctToken = initial.round.choices[correctIndex].token;
   await choices.evaluateAll((buttons, token) => {
-    const button = buttons.find(
-      (candidate) => candidate.dataset.choice === token || candidate.textContent.includes(token),
-    );
+    // Match exactly: some choices contain another, such as mācīta in mācītas.
+    const button = buttons.find((candidate) => candidate.dataset.choice === token);
     if (!button) throw new Error(`Missing wrong choice: ${token}`);
     button.click();
   }, wrongToken);
@@ -489,9 +528,8 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   await expect(page.locator('#sspv-next')).toBeHidden();
 
   await choices.evaluateAll((buttons, token) => {
-    const button = buttons.find(
-      (candidate) => candidate.dataset.choice === token || candidate.textContent.includes(token),
-    );
+    // Match exactly: some choices contain another, such as mācīta in mācītas.
+    const button = buttons.find((candidate) => candidate.dataset.choice === token);
     if (!button) throw new Error(`Missing correct choice: ${token}`);
     button.click();
   }, correctToken);
@@ -521,7 +559,7 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   await expect(page.locator('#sspv-promptTitle')).toBeFocused();
 });
 
-test('sentence surgery settings persist language and support review and reset', async ({
+test('sentence surgery settings keep the site language and support review and reset', async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -548,17 +586,12 @@ test('sentence surgery settings persist language and support review and reset', 
 
   await page.locator('#sspv-settingsOpen').click();
   await expect(page.locator('#sspv-settingsDialog')).toBeVisible();
-  await page.locator('#sspv-language').selectOption('ru');
   await page.locator('#sspv-mode').selectOption('sequential');
   await page.locator('#sspv-applySettings').click();
   await expect
     .poll(async () => JSON.parse(await page.evaluate(() => window.render_game_to_text())))
-    .toMatchObject({ language: 'ru', order: 'sequential', reviewMode: false });
-  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  const storedLanguage = await page.evaluate(
-    () => JSON.parse(localStorage.getItem('llb1:app-state')).language,
-  );
-  expect(storedLanguage).toBe('ru');
+    .toMatchObject({ language: 'en', order: 'sequential', reviewMode: false });
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
   await page.locator('#sspv-settingsOpen').click();
   await expect(page.locator('#sspv-reviewCompleted')).toBeEnabled();
@@ -633,11 +666,9 @@ test('sentence surgery fits mobile and desktop themes with reduced motion', asyn
       const correctIndex = mobileRound.round.choices.findIndex(
         (choice) => choice.token === mobileRound.round.targetToken,
       );
-      const correctToken = mobileRound.round.choices[correctIndex].token;
       await page
         .locator('#sspv-choices button')
-        .filter({ hasText: correctToken })
-        .first()
+        .nth(correctIndex)
         .evaluate((button) => button.click());
       await expect(page.locator('#sspv-next')).toBeVisible();
       await page
@@ -778,7 +809,7 @@ test('passive voice builder waits for every choice before scoring', async ({ pag
 
   await page.locator('#pl-builder-check').click();
   await expect(page.locator('#pl-score-value')).toHaveText('0');
-  await expect(page.locator('#pl-result-sentence')).toHaveText('—');
+  await expect(page.locator('#pl-result-sentence')).toBeEmpty();
   await expect(page.locator('#pl-item-hint-row')).toBeHidden();
 
   const active = await page.locator('#pl-active-sentence').textContent();
@@ -833,4 +864,52 @@ test('travel tracker keeps the bus and route on their cities', async ({ page }) 
       });
     await expect.poll(gap).toBeLessThan(2);
   }
+});
+
+test('the page itself scrolls, so mobile browser bars and sticky parts work', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/index.html', '/similar-word-groups.html', '/conjugation-sprint.html']) {
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          window.scrollTo({ top: 200, behavior: 'instant' });
+          return [window.scrollY, document.body.scrollTop];
+        }),
+      )
+      .toEqual([200, 0]);
+  }
+});
+
+test('form factory opens at its title on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/form-factory.html');
+  await expect(page.locator('.ff-choice').first()).toBeVisible();
+  // Two frames cover the focus that new answers used to take on load.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+
+test('duty dispatcher keeps Start and Next in view on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/duty-dispatcher.html');
+  await expect(page.locator('#ddStart')).toBeEnabled();
+  await expect(page.locator('#ddStart')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#ddDutyCard')).toBeHidden();
+  await pressStart(page, '#ddStart');
+  await expect(page.locator('#ddDutyCard')).toBeVisible();
+  await expect(page.locator('#ddDutyCard')).not.toHaveText('—');
+  await expect(page.locator('#ddNext')).toBeInViewport({ ratio: 1 });
+});
+
+test('home page loads without script errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/index.html');
+  await expect(page.locator('.dp-game-card').first()).toBeVisible();
+  expect(errors).toEqual([]);
 });

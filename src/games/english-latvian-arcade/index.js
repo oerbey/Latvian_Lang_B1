@@ -1,7 +1,7 @@
 /**
  * english-latvian-arcade/index.js — "English → Latvian Word Catcher" arcade game.
  * =================================================================================
- * A canvas-based arcade where Latvian phrase cards fall from the top of the screen.
+ * Latvian phrase cards fall down a canvas; the English prompt, score and feedback are page text.
  * An English prompt is displayed and the player must steer a paddle to catch
  * the matching Latvian translation card while avoiding wrong answers.
  *
@@ -16,31 +16,37 @@
 import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { assetUrl } from '../../lib/paths.js';
 import { clamp, shuffle } from '../../lib/utils.js';
 import { englishLatvianArcadeProgress } from '../../lib/progress/english-latvian-arcade.js';
 import { buildRound, normalizeLvEnUnits } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
 const UNIT_INDEX_PATH = 'data/lv-en/units.json';
-const CANVAS_WIDTH = 960;
-const CANVAS_HEIGHT = 540;
-const PLAYER_WIDTH = 150;
-const PLAYER_HEIGHT = 22;
-const PLAYER_Y = CANVAS_HEIGHT - 62;
-const PLAYER_SPEED = 430;
-const CARD_WIDTH = 260;
-const CARD_HEIGHT = 84;
-const CARD_BASE_SPEED = 104;
 const ROUND_DELAY_SECONDS = 0.52;
 const INITIAL_LIVES = 3;
 const OPTION_COUNT = 3;
 const STEP_MS = 1000 / 60;
-const HUD_Y = 20;
-const HUD_HEIGHT = 70;
-const PLAYFIELD_TOP = HUD_Y + HUD_HEIGHT + 18;
-const FLOOR_HEIGHT = 112;
-const CARD_MIN_X = 12;
-const CARD_MAX_SCALE = 1.04;
+const LANE_GAP = 10;
+/** Twice the field size keeps the phrases sharp on high-density screens. */
+const CANVAS_SCALE = 2;
+
+/**
+ * Field sizes in world units. A phone gets its own small field: scaling the wide one down made the
+ * phrases too small to read.
+ */
+const WIDE_FIELD = { width: 720, height: 400, cardHeight: 72, playerWidth: 120, fontSize: 19 };
+const NARROW_FIELD = { width: 360, height: 330, cardHeight: 74, playerWidth: 72, fontSize: 16 };
+const PLAYER_HEIGHT = 18;
+const FLOOR_HEIGHT = 56;
+
+let field = WIDE_FIELD;
+
+/** A card crosses the field in the same time on every screen. */
+const cardBaseSpeed = () => field.height * 0.21;
+const playerSpeed = () => field.width * 0.45;
+const playerY = () => field.height - 40;
 
 const elements = {
   canvas: /** @type {HTMLCanvasElement} */ (mustId('lv-en-arcade-canvas')),
@@ -54,16 +60,26 @@ const elements = {
   restartButton: /** @type {HTMLButtonElement} */ (mustId('restart-btn')),
   leftTouchButton: /** @type {HTMLButtonElement} */ (mustId('arcade-left')),
   rightTouchButton: /** @type {HTMLButtonElement} */ (mustId('arcade-right')),
-  liveRegion: mustId('arcade-live'),
-  canvasWrap: mustId('arcade-canvas-wrap'),
+  livesChip: mustId('arcade-lives-chip'),
+  bestScore: mustId('arcade-best-score'),
+  bestStreak: mustId('arcade-best-streak'),
+  card: mustId('arcade-card'),
+  question: mustId('arcade-question'),
+  label: mustId('arcade-label'),
+  prompt: mustId('arcade-prompt'),
+  feedback: mustId('arcade-feedback'),
+  touch: mustId('arcade-touch'),
+  actions: mustId('arcade-actions'),
   shell: mustId('arcade-shell'),
 };
+
+const panel = createExercisePanel('arcade-panel');
 
 let progress = englishLatvianArcadeProgress.createDefault();
 let saveSnapshot = null;
 
-/** The game is held while account progress is being checked or chosen. */
-const isHeld = () => elements.shell.hidden || elements.shell.inert;
+/** The game is held behind the instructions and while account progress is checked or chosen. */
+const isHeld = () => elements.shell.hidden || elements.shell.inert || panel.isOpen();
 
 function recordAnswer(isCorrect) {
   progress.attempts += 1;
@@ -89,7 +105,7 @@ const state = {
     null
   ),
   cards:
-    /** @type {Array<{id: string, entryId: string, lv: string, isCorrect: boolean, x: number, y: number, width: number, height: number, speedY: number, driftX: number}>} */ ([]),
+    /** @type {Array<{id: string, entryId: string, lv: string, isCorrect: boolean, x: number, y: number, width: number, height: number, speedY: number, minX: number, maxX: number, driftX: number}>} */ ([]),
   input: {
     left: false,
     right: false,
@@ -100,9 +116,9 @@ const state = {
     targetX: null,
   },
   player: {
-    x: (CANVAS_WIDTH - PLAYER_WIDTH) / 2,
-    y: PLAYER_Y,
-    width: PLAYER_WIDTH,
+    x: 0,
+    y: 0,
+    width: 0,
     height: PLAYER_HEIGHT,
     velocityX: 0,
   },
@@ -113,75 +129,65 @@ const state = {
   lives: INITIAL_LIVES,
   transitionSeconds: 0,
   message: 'Loading vocabulary...',
-  messageTone: 'info',
   isFullscreen: false,
   useExternalClock: false,
   lastTimestamp: 0,
   cardIdCounter: 0,
 };
 
-function announce(text) {
-  elements.liveRegion.textContent = '';
-  requestAnimationFrame(() => {
-    elements.liveRegion.textContent = text;
-  });
-}
-
-function setMessage(text, tone = 'info') {
+/** @param {'right' | 'wrong' | ''} [tone] Without a tone the text is a plain note. */
+function setMessage(text, tone = '') {
   state.message = text;
-  state.messageTone = tone;
   elements.message.textContent = text;
-  elements.message.dataset.tone = tone;
-  announce(text);
+  if (tone) elements.feedback.dataset.tone = tone;
+  else delete elements.feedback.dataset.tone;
 }
 
-function modeLabel() {
-  switch (state.mode) {
-    case 'loading':
-      return 'Loading';
-    case 'menu':
-      return 'Ready';
-    case 'play':
-      return 'Playing';
-    case 'transition':
-      return 'Next round';
-    case 'gameover':
-      return 'Game over';
-    case 'error':
-      return 'Error';
-    default:
-      return state.mode;
-  }
-}
+const isRunning = () => state.mode === 'play' || state.mode === 'transition';
+const canStart = () => state.mode === 'menu' || state.mode === 'gameover';
+
+/** Translation keys of the state shown above the field. */
+const MODE_LABELS = {
+  loading: 'arcade.modeLoading',
+  menu: 'arcade.modeReady',
+  play: 'arcade.modePlaying',
+  transition: 'arcade.modeNext',
+  gameover: 'arcade.modeOver',
+  error: 'arcade.modeError',
+};
 
 function updateHud() {
-  elements.mode.textContent = modeLabel();
+  elements.mode.textContent = t(MODE_LABELS[state.mode]);
   elements.score.textContent = String(state.score);
   elements.streak.textContent = String(state.streak);
   elements.lives.textContent = String(state.lives);
   elements.round.textContent = String(state.round);
 
-  if (state.mode === 'loading') {
-    elements.startButton.disabled = true;
-    elements.restartButton.disabled = true;
-    elements.startButton.textContent = 'Loading...';
-  } else if (state.mode === 'menu') {
-    elements.startButton.disabled = false;
-    elements.restartButton.disabled = true;
-    elements.startButton.textContent = 'Start round';
+  elements.livesChip.classList.toggle('ex-chip--warn', state.lives === 1);
+  elements.bestScore.textContent = String(progress.bestScore);
+  elements.bestStreak.textContent = String(progress.bestStreak);
+
+  if (state.prompt) {
+    elements.label.textContent = t('arcade.catchFor');
+    elements.prompt.textContent = state.prompt.en;
   } else if (state.mode === 'gameover') {
-    elements.startButton.disabled = false;
-    elements.restartButton.disabled = false;
-    elements.startButton.textContent = 'Play again';
-  } else if (state.mode === 'error') {
-    elements.startButton.disabled = true;
-    elements.restartButton.disabled = true;
-    elements.startButton.textContent = 'Unavailable';
+    elements.label.textContent = t('arcade.modeOver');
+    elements.prompt.textContent = t('arcade.finalScore', { score: state.score });
   } else {
-    elements.startButton.disabled = true;
-    elements.restartButton.disabled = false;
-    elements.startButton.textContent = 'Playing...';
+    elements.label.textContent = 'Word Catcher';
+    elements.prompt.textContent = t('arcade.catchTranslation');
   }
+
+  const labels = {
+    loading: 'common.loading',
+    error: 'arcade.unavailable',
+    gameover: 'common.playAgain',
+  };
+  elements.startButton.textContent = t(labels[state.mode] ?? 'arcade.startRound');
+  elements.startButton.disabled = !canStart();
+  elements.actions.hidden = isRunning();
+  elements.touch.hidden = !isRunning();
+  elements.restartButton.disabled = !isRunning();
 }
 
 async function fetchJson(pathname) {
@@ -225,36 +231,31 @@ function nextPrompt() {
   return prompt;
 }
 
+/** One card per lane: two phrases never cover each other, so each can be caught on its own. */
 function makeCards(options) {
-  const laneCount = Math.max(options.length, 1);
-  const laneSpacing = CANVAS_WIDTH / (laneCount + 1);
-  const laneCenters = shuffle(
-    Array.from({ length: laneCount }, (_, idx) => laneSpacing * (idx + 1)),
-  );
-  const spawnTop = PLAYFIELD_TOP - CARD_HEIGHT - 16;
+  const laneWidth = field.width / Math.max(options.length, 1);
+  const width = laneWidth - LANE_GAP * 2;
+  const lanes = shuffle(options.map((_, index) => index));
 
   return options.map((option, idx) => {
-    const laneCenter = laneCenters[idx] ?? laneSpacing * (idx + 1);
-    const jitter = Math.random() * 96 - 48;
-    const staggerY = Math.random() * 96 + idx * 24;
-    const speedVariance = Math.random() * 26 - 8;
-    const driftX = Math.random() * 48 - 24;
+    const minX = laneWidth * lanes[idx] + LANE_GAP / 2;
+    const maxX = minX + LANE_GAP;
+    const staggerY = field.height * (Math.random() * 0.2 + idx * 0.05);
+    const speedFactor = 1 + state.round * 0.023 + Math.random() * 0.25 - 0.08;
 
     return {
       id: `card-${state.cardIdCounter++}`,
       entryId: option.entryId,
       lv: option.lv,
       isCorrect: Boolean(option.isCorrect),
-      x: clamp(
-        laneCenter - CARD_WIDTH / 2 + jitter,
-        CARD_MIN_X,
-        CANVAS_WIDTH - CARD_WIDTH - CARD_MIN_X,
-      ),
-      y: spawnTop - staggerY,
-      width: CARD_WIDTH,
-      height: CARD_HEIGHT,
-      speedY: Math.max(84, CARD_BASE_SPEED + state.round * 2.4 + speedVariance),
-      driftX,
+      x: minX + Math.random() * LANE_GAP,
+      y: -field.cardHeight - staggerY,
+      width,
+      height: field.cardHeight,
+      speedY: cardBaseSpeed() * Math.max(0.8, speedFactor),
+      minX,
+      maxX,
+      driftX: Math.random() * 16 - 8,
     };
   });
 }
@@ -263,7 +264,7 @@ function beginRound() {
   const prompt = nextPrompt();
   if (!prompt) {
     state.mode = 'error';
-    setMessage('Could not create a new prompt.', 'error');
+    setMessage(t('arcade.noPrompt'), 'wrong');
     updateHud();
     return;
   }
@@ -281,8 +282,10 @@ function queueNextRound(message, tone) {
     state.prompt = null;
     state.cards = [];
     state.player.velocityX = 0;
-    setMessage(`${message} Final score: ${state.score}. Press Play again.`, tone);
+    setMessage(message, tone);
     updateHud();
+    elements.prompt.focus({ preventScroll: true });
+    revealInCard(elements.question);
     return;
   }
 
@@ -294,6 +297,7 @@ function queueNextRound(message, tone) {
 }
 
 function resolveCatch(card) {
+  const { en, lv } = state.prompt;
   if (card.isCorrect) {
     const bonus = Math.min(20, state.streak * 2);
     state.score += 10 + bonus;
@@ -301,7 +305,7 @@ function resolveCatch(card) {
     state.bestStreak = Math.max(state.bestStreak, state.streak);
     state.round += 1;
     recordAnswer(true);
-    queueNextRound('Correct! New prompt incoming.', 'success');
+    queueNextRound(t('arcade.caught', { en, lv }), 'right');
     return;
   }
 
@@ -309,15 +313,16 @@ function resolveCatch(card) {
   state.lives -= 1;
   state.round += 1;
   recordAnswer(false);
-  queueNextRound('Wrong Latvian word. You lost a life.', 'error');
+  queueNextRound(t('arcade.wrong', { card: card.lv, en, lv }), 'wrong');
 }
 
 function resolveMiss() {
+  const { en, lv } = state.prompt;
   state.streak = 0;
   state.lives -= 1;
   state.round += 1;
   recordAnswer(false);
-  queueNextRound('Missed the correct word. You lost a life.', 'warning');
+  queueNextRound(t('arcade.missed', { en, lv }), 'wrong');
 }
 
 function startGame() {
@@ -331,15 +336,19 @@ function startGame() {
   state.cards = [];
   state.prompt = null;
   state.transitionSeconds = 0.2;
-  state.player.x = (CANVAS_WIDTH - PLAYER_WIDTH) / 2;
+  fitField();
+  state.player.x = (field.width - state.player.width) / 2;
   state.player.velocityX = 0;
   state.touchControl.active = false;
   state.touchControl.pointerId = null;
   state.touchControl.targetX = null;
   state.deck = shuffle(state.entries);
   state.deckCursor = 0;
-  setMessage('Catch the matching Latvian translation.', 'info');
+  setMessage('');
   updateHud();
+  // The Start button is gone now; keep the keyboard focus on the exercise.
+  elements.prompt.focus({ preventScroll: true });
+  revealInCard(elements.question);
 }
 
 function intersects(a, b) {
@@ -353,21 +362,21 @@ function intersects(a, b) {
 
 function updatePlay(deltaSeconds) {
   if (state.touchControl.active && typeof state.touchControl.targetX === 'number') {
-    const desired = clamp(state.touchControl.targetX, 0, CANVAS_WIDTH - state.player.width);
+    const desired = clamp(state.touchControl.targetX, 0, field.width - state.player.width);
     const delta = desired - state.player.x;
-    state.player.velocityX = clamp(delta * 10, -PLAYER_SPEED * 1.25, PLAYER_SPEED * 1.25);
+    state.player.velocityX = clamp(delta * 10, -playerSpeed() * 1.25, playerSpeed() * 1.25);
     state.player.x = clamp(
       state.player.x + state.player.velocityX * deltaSeconds,
       0,
-      CANVAS_WIDTH - state.player.width,
+      field.width - state.player.width,
     );
   } else {
     const direction = (state.input.right ? 1 : 0) - (state.input.left ? 1 : 0);
-    state.player.velocityX = direction * PLAYER_SPEED;
+    state.player.velocityX = direction * playerSpeed();
     state.player.x = clamp(
       state.player.x + state.player.velocityX * deltaSeconds,
       0,
-      CANVAS_WIDTH - state.player.width,
+      field.width - state.player.width,
     );
   }
 
@@ -380,9 +389,8 @@ function updatePlay(deltaSeconds) {
 
   for (const card of state.cards) {
     card.y += card.speedY * deltaSeconds;
-    const rightEdge = CANVAS_WIDTH - card.width - CARD_MIN_X;
-    card.x = clamp(card.x + card.driftX * deltaSeconds, CARD_MIN_X, rightEdge);
-    if (card.x <= CARD_MIN_X + 0.5 || card.x >= rightEdge - 0.5) {
+    card.x = clamp(card.x + card.driftX * deltaSeconds, card.minX, card.maxX);
+    if (card.x === card.minX || card.x === card.maxX) {
       card.driftX *= -1;
     }
   }
@@ -395,14 +403,14 @@ function updatePlay(deltaSeconds) {
   }
 
   const missedCorrect = state.cards.some(
-    (card) => card.isCorrect && card.y > CANVAS_HEIGHT + card.height,
+    (card) => card.isCorrect && card.y > field.height + card.height,
   );
   if (missedCorrect) {
     resolveMiss();
     return;
   }
 
-  state.cards = state.cards.filter((card) => card.y <= CANVAS_HEIGHT + card.height + 16);
+  state.cards = state.cards.filter((card) => card.y <= field.height + card.height + 16);
 }
 
 function update(deltaSeconds) {
@@ -437,94 +445,52 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
   ctx.closePath();
 }
 
-function drawTextCenter(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
-  const words = String(text || '')
-    .split(/\s+/)
-    .filter(Boolean);
+function wrapText(ctx, text, maxWidth) {
   const lines = [];
-  let current = '';
-
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (ctx.measureText(next).width <= maxWidth || !current) {
-      current = next;
-      continue;
-    }
-
-    lines.push(current);
-    current = word;
-    if (lines.length === maxLines - 1) break;
+  for (const word of text.split(/\s+/).filter(Boolean)) {
+    const next = lines.length ? `${lines.at(-1)} ${word}` : word;
+    if (lines.length && ctx.measureText(next).width <= maxWidth) lines[lines.length - 1] = next;
+    else lines.push(word);
   }
+  return lines;
+}
 
-  if (current) {
-    let clipped = current;
-    if (lines.length === maxLines - 1) {
-      while (ctx.measureText(`${clipped}...`).width > maxWidth && clipped.length > 1) {
-        clipped = clipped.slice(0, -1);
-      }
-      lines.push(`${clipped}...`);
-    } else {
-      lines.push(clipped);
-    }
+/** Shrink a long phrase until all of it fits: a cut-off ending would hide the answer. */
+function drawPhrase(ctx, card) {
+  const maxWidth = card.width - 12;
+  let size = field.fontSize;
+  let lines = [];
+  for (; size >= 9; size -= 1) {
+    ctx.font = `700 ${size}px "Source Sans 3", sans-serif`;
+    lines = wrapText(ctx, card.lv, maxWidth);
+    const widest = Math.max(...lines.map((line) => ctx.measureText(line).width));
+    if (widest <= maxWidth && lines.length * (size + 2) <= card.height - 8) break;
   }
-
-  const visibleLines = lines.slice(0, maxLines);
-  const startY = y - ((visibleLines.length - 1) * lineHeight) / 2;
-  visibleLines.forEach((line, idx) => {
-    ctx.fillText(line, x, startY + idx * lineHeight);
+  const top = card.y + card.height / 2 - ((lines.length - 1) * (size + 2)) / 2;
+  lines.forEach((line, index) => {
+    ctx.fillText(line, card.x + card.width / 2, top + index * (size + 2));
   });
 }
 
 function drawBackground() {
-  const gradient = context.createLinearGradient(0, 0, 0, CANVAS_HEIGHT);
+  const gradient = context.createLinearGradient(0, 0, 0, field.height);
   gradient.addColorStop(0, '#0d2032');
   gradient.addColorStop(1, '#132d45');
   context.fillStyle = gradient;
-  context.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-
-  context.fillStyle = 'rgba(180, 222, 255, 0.2)';
-  for (let i = 0; i < 7; i += 1) {
-    const x = 80 + i * 130;
-    const y = PLAYFIELD_TOP - 34 + (i % 2) * 24;
-    context.beginPath();
-    context.arc(x, y, 20 + (i % 3) * 6, 0, Math.PI * 2);
-    context.fill();
-  }
+  context.fillRect(0, 0, field.width, field.height);
 
   context.fillStyle = '#205071';
-  context.fillRect(0, CANVAS_HEIGHT - FLOOR_HEIGHT, CANVAS_WIDTH, FLOOR_HEIGHT);
+  context.fillRect(0, field.height - FLOOR_HEIGHT, field.width, FLOOR_HEIGHT);
 
   context.strokeStyle = 'rgba(137, 191, 229, 0.22)';
   context.lineWidth = 2;
-  for (let i = 1; i <= 3; i += 1) {
-    const x = (CANVAS_WIDTH / 4) * i;
+  for (let lane = 1; lane < OPTION_COUNT; lane += 1) {
+    const x = (field.width / OPTION_COUNT) * lane;
     context.beginPath();
-    context.moveTo(x, PLAYFIELD_TOP - 8);
-    context.lineTo(x, CANVAS_HEIGHT - FLOOR_HEIGHT);
+    context.moveTo(x, 0);
+    context.lineTo(x, field.height - FLOOR_HEIGHT);
     context.stroke();
   }
-}
-
-function drawHudOverlay() {
-  drawRoundedRect(context, 24, HUD_Y, CANVAS_WIDTH - 48, HUD_HEIGHT, 20);
-  context.fillStyle = 'rgba(6, 18, 30, 0.68)';
-  context.fill();
-  context.strokeStyle = 'rgba(142, 206, 255, 0.45)';
-  context.lineWidth = 2;
-  context.stroke();
-
-  context.fillStyle = '#dff2ff';
-  context.font = '600 16px "Source Sans 3", sans-serif';
-  const prompt = state.prompt?.en || 'Press Start to begin.';
-  context.fillText(`EN prompt: ${prompt}`, 42, 48);
-
-  context.fillStyle = '#9ed7ff';
-  context.font = '600 14px "Source Sans 3", sans-serif';
-  context.fillText(
-    `Score ${state.score}  •  Lives ${state.lives}  •  Streak ${state.streak}`,
-    42,
-    72,
-  );
 }
 
 function drawCards() {
@@ -532,7 +498,6 @@ function drawCards() {
   context.textBaseline = 'middle';
 
   for (const card of state.cards) {
-    const fontSize = card.lv.length > 22 ? 18 : 20;
     drawRoundedRect(context, card.x, card.y, card.width, card.height, 16);
     context.fillStyle = 'rgba(240, 250, 255, 0.95)';
     context.fill();
@@ -541,16 +506,7 @@ function drawCards() {
     context.stroke();
 
     context.fillStyle = '#11314a';
-    context.font = `700 ${fontSize}px "Source Sans 3", sans-serif`;
-    drawTextCenter(
-      context,
-      card.lv,
-      card.x + card.width / 2,
-      card.y + card.height / 2,
-      card.width - 20,
-      fontSize + 2,
-      3,
-    );
+    drawPhrase(context, card);
   }
 
   context.textAlign = 'left';
@@ -575,9 +531,9 @@ function drawPlayer() {
   drawRoundedRect(
     context,
     state.player.x + 18,
-    state.player.y - 16,
+    state.player.y - 12,
     state.player.width - 36,
-    16,
+    12,
     8,
   );
   context.fillStyle = '#f8c547';
@@ -586,113 +542,43 @@ function drawPlayer() {
   context.stroke();
 }
 
-function drawCenterMessage(title, subtitle) {
-  drawRoundedRect(context, 170, 168, CANVAS_WIDTH - 340, 214, 24);
-  context.fillStyle = 'rgba(5, 16, 30, 0.86)';
-  context.fill();
-  context.strokeStyle = 'rgba(145, 210, 255, 0.6)';
-  context.lineWidth = 2;
-  context.stroke();
-
-  context.fillStyle = '#f0f8ff';
-  context.textAlign = 'center';
-  context.font = '700 40px "Source Serif 4", serif';
-  context.fillText(title, CANVAS_WIDTH / 2, 228);
-
-  context.fillStyle = '#b6e0ff';
-  context.font = '600 22px "Source Sans 3", sans-serif';
-  drawTextCenter(context, subtitle, CANVAS_WIDTH / 2, 286, CANVAS_WIDTH - 430, 30, 3);
-
-  context.fillStyle = '#8bc8ef';
-  context.font = '600 16px "Source Sans 3", sans-serif';
-  context.fillText(
-    'Controls: Left/Right or A/D, drag on touch, F fullscreen, Space to start/restart.',
-    CANVAS_WIDTH / 2,
-    344,
-  );
-
-  context.textAlign = 'left';
-}
-
 function render() {
-  context.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+  context.setTransform(CANVAS_SCALE, 0, 0, CANVAS_SCALE, 0, 0);
   drawBackground();
-
-  if (state.mode === 'play' || state.mode === 'transition') {
-    context.save();
-    context.beginPath();
-    context.rect(0, PLAYFIELD_TOP, CANVAS_WIDTH, CANVAS_HEIGHT - PLAYFIELD_TOP);
-    context.clip();
-
-    drawCards();
-    drawPlayer();
-
-    if (state.mode === 'transition') {
-      context.fillStyle = 'rgba(5, 16, 30, 0.4)';
-      context.fillRect(0, PLAYFIELD_TOP, CANVAS_WIDTH, CANVAS_HEIGHT - PLAYFIELD_TOP);
-
-      context.fillStyle = '#ffffff';
-      context.textAlign = 'center';
-      context.font = '700 34px "Source Serif 4", serif';
-      context.fillText('Next prompt...', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
-      context.textAlign = 'left';
-    }
-
-    context.restore();
-  }
-
-  drawHudOverlay();
-
-  if (state.mode === 'menu' || state.mode === 'loading') {
-    drawCenterMessage(
-      'Word Catcher',
-      `Catch the Latvian phrase that matches the English prompt. ${state.entries.length} prompts loaded.`,
-    );
-    return;
-  }
-
-  if (state.mode === 'gameover') {
-    drawCenterMessage(
-      'Round Complete',
-      `Final score ${state.score}. Best streak ${state.bestStreak}. Press Play again.`,
-    );
-    return;
-  }
-
-  if (state.mode === 'error') {
-    drawCenterMessage(
-      'Data Error',
-      'Could not load vocabulary data. Reload the page to try again.',
-    );
-  }
+  drawCards();
+  drawPlayer();
 }
 
-function resizeCanvasDisplay() {
-  const wrapStyles = getComputedStyle(elements.canvasWrap);
-  const paddingX =
-    Number.parseFloat(wrapStyles.paddingLeft || '0') +
-    Number.parseFloat(wrapStyles.paddingRight || '0');
-
-  const wrapWidth = Math.max(
-    320,
-    Math.floor(
-      (state.isFullscreen ? window.innerWidth : elements.canvasWrap.clientWidth) - paddingX,
-    ),
-  );
-
-  const viewportHeightCap = state.isFullscreen
-    ? window.innerHeight - 24
-    : Math.max(240, Math.floor(window.innerHeight * 0.58));
-  const naturalHeight = Math.floor((wrapWidth * CANVAS_HEIGHT) / CANVAS_WIDTH);
-  const wrapHeight = Math.min(naturalHeight, viewportHeightCap);
-  const safeHeight = Math.max(220, wrapHeight);
-  const scale = Math.min(wrapWidth / CANVAS_WIDTH, safeHeight / CANVAS_HEIGHT, CARD_MAX_SCALE);
-
-  const displayWidth = Math.floor(CANVAS_WIDTH * scale);
-  const displayHeight = Math.floor(CANVAS_HEIGHT * scale);
-
-  elements.canvas.style.width = `${displayWidth}px`;
-  elements.canvas.style.height = `${displayHeight}px`;
+/** Pick the field for the space at hand; a round in progress moves over in proportion. */
+function fitField() {
+  const { clientWidth } = elements.card;
+  if (!clientWidth) return;
+  const next = clientWidth < 520 ? NARROW_FIELD : WIDE_FIELD;
+  if (next !== field || !state.player.width) {
+    const scaleX = next.width / field.width;
+    const scaleY = next.height / field.height;
+    const laneWidth = next.width / OPTION_COUNT;
+    state.cards.forEach((card) => {
+      const lane = Math.floor(card.minX / (field.width / OPTION_COUNT));
+      card.minX = laneWidth * lane + LANE_GAP / 2;
+      card.maxX = card.minX + LANE_GAP;
+      card.x = card.minX + LANE_GAP / 2;
+      card.y *= scaleY;
+      card.speedY *= scaleY;
+      card.width = laneWidth - LANE_GAP * 2;
+      card.height = next.cardHeight;
+    });
+    field = next;
+    // Before the first fit the basket has no place yet, so it starts in the middle.
+    state.player.x = state.player.width
+      ? clamp(state.player.x * scaleX, 0, field.width - field.playerWidth)
+      : (field.width - field.playerWidth) / 2;
+    state.player.width = field.playerWidth;
+    state.player.y = playerY();
+    elements.canvas.width = field.width * CANVAS_SCALE;
+    elements.canvas.height = field.height * CANVAS_SCALE;
+  }
+  render();
 }
 
 async function toggleFullscreen() {
@@ -700,7 +586,7 @@ async function toggleFullscreen() {
     if (document.fullscreenElement) {
       await document.exitFullscreen();
     } else {
-      await elements.canvasWrap.requestFullscreen();
+      await elements.card.requestFullscreen();
     }
   } catch (error) {
     console.warn('Fullscreen toggle failed', error);
@@ -709,9 +595,9 @@ async function toggleFullscreen() {
 
 function clientXToWorldX(clientX) {
   const rect = elements.canvas.getBoundingClientRect();
-  if (!rect.width) return CANVAS_WIDTH / 2;
+  if (!rect.width) return field.width / 2;
   const ratioX = (clientX - rect.left) / rect.width;
-  return clamp(ratioX * CANVAS_WIDTH, 0, CANVAS_WIDTH);
+  return clamp(ratioX * field.width, 0, field.width);
 }
 
 function updateTouchTarget(clientX) {
@@ -719,7 +605,7 @@ function updateTouchTarget(clientX) {
   state.touchControl.targetX = clamp(
     worldX - state.player.width / 2,
     0,
-    CANVAS_WIDTH - state.player.width,
+    field.width - state.player.width,
   );
   state.player.x = state.touchControl.targetX;
   state.player.velocityX = 0;
@@ -757,8 +643,8 @@ function renderGameToText() {
     mode: state.mode,
     coordinateSystem: 'origin=(0,0) top-left; +x right; +y down; units=pixels',
     canvas: {
-      width: CANVAS_WIDTH,
-      height: CANVAS_HEIGHT,
+      width: field.width,
+      height: field.height,
     },
     prompt: state.prompt
       ? {
@@ -808,7 +694,8 @@ function renderGameToText() {
 }
 
 function handleKeyDown(event) {
-  if (isHeld()) return;
+  if (isHeld() || event.metaKey || event.ctrlKey || event.altKey) return;
+  if (event.target?.closest?.('dialog, input, textarea')) return;
   const key = event.key.toLowerCase();
 
   if (key === 'arrowleft' || key === 'a') {
@@ -822,10 +709,10 @@ function handleKeyDown(event) {
   }
 
   if (key === ' ' || key === 'spacebar' || key === 'enter') {
-    if (state.mode === 'menu' || state.mode === 'gameover') {
-      startGame();
-    }
-    event.preventDefault();
+    // Buttons and links keep their own Space and Enter.
+    if (event.target?.closest?.('a, button')) return;
+    if (canStart()) startGame();
+    if (canStart() || isRunning()) event.preventDefault();
   }
 
   if (key === 'f') {
@@ -833,10 +720,7 @@ function handleKeyDown(event) {
     event.preventDefault();
   }
 
-  if (
-    key === 'r' &&
-    (state.mode === 'play' || state.mode === 'transition' || state.mode === 'gameover')
-  ) {
+  if (key === 'r' && (isRunning() || state.mode === 'gameover')) {
     startGame();
     event.preventDefault();
   }
@@ -866,15 +750,12 @@ function restore(saved) {
     lives: INITIAL_LIVES,
   });
   const best = saved.bestScore
-    ? ` Best score ${saved.bestScore}, best streak ${saved.bestStreak}.`
+    ? ` ${t('arcade.best', { score: saved.bestScore, streak: saved.bestStreak })}`
     : '';
-  setMessage(
-    `Loaded ${state.entries.length} English->Latvian pairs.${best} Press Start.`,
-    'success',
-  );
+  setMessage(t('arcade.phrases', { count: state.entries.length }) + best);
   updateHud();
-  // The canvas is measured only after the sync layer has shown it again.
-  queueMicrotask(resizeCanvasDisplay);
+  // The field is measured only after the sync layer has shown it again.
+  queueMicrotask(fitField);
 }
 
 function loop(timestamp) {
@@ -897,26 +778,22 @@ function bindEvents() {
   window.addEventListener('keyup', handleKeyUp);
 
   elements.startButton.addEventListener('click', () => {
-    if (state.mode === 'menu' || state.mode === 'gameover') {
-      startGame();
-    }
+    if (canStart()) startGame();
   });
 
   elements.restartButton.addEventListener('click', () => {
-    if (state.mode === 'play' || state.mode === 'transition' || state.mode === 'gameover') {
-      startGame();
-    }
+    if (isRunning()) startGame();
   });
 
   elements.canvas.addEventListener('click', () => {
-    if (state.mode === 'menu' || state.mode === 'gameover') {
+    if (canStart()) {
       startGame();
     }
   });
 
   elements.canvas.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse') return;
-    if (state.mode === 'menu' || state.mode === 'gameover') {
+    if (canStart()) {
       startGame();
     }
     beginTouchControl(event.pointerId, event.clientX);
@@ -991,7 +868,7 @@ function bindEvents() {
       (event) => {
         const touch = firstTouch(event);
         if (!touch) return;
-        if (state.mode === 'menu' || state.mode === 'gameover') {
+        if (canStart()) {
           startGame();
         }
         beginTouchControl(1, touch.clientX);
@@ -1050,23 +927,23 @@ function bindEvents() {
     bindFallbackTouchButton(elements.rightTouchButton, 'right');
   }
 
-  window.addEventListener('resize', resizeCanvasDisplay);
+  window.addEventListener('resize', fitField);
 
   document.addEventListener('fullscreenchange', () => {
     state.isFullscreen = Boolean(document.fullscreenElement);
-    resizeCanvasDisplay();
+    fitField();
   });
 }
 
 async function init() {
   try {
     updateHud();
-    resizeCanvasDisplay();
+    fitField();
     bindEvents();
 
     state.entries = await loadVocabulary();
     state.mode = 'menu';
-    setMessage(`Loaded ${state.entries.length} English->Latvian pairs. Press Start.`, 'success');
+    setMessage(t('arcade.phrases', { count: state.entries.length }));
     updateHud();
 
     window.render_game_to_text = renderGameToText;
@@ -1079,19 +956,22 @@ async function init() {
       dialog: mustId('arcade-sync-dialog'),
       compare: mustId('arcade-sync-compare'),
       getScreen: () => elements.shell,
+      beforeCheck: panel.close,
       restore,
       describeConflict: (local, cloud) =>
-        `Šajā pārlūkā labākais rezultāts ${local.bestScore} · Mākonī ${cloud.bestScore}`,
+        t('sync.compareBest', { local: local.bestScore, cloud: cloud.bestScore }),
     });
     requestAnimationFrame(loop);
   } catch (error) {
     elements.shell.hidden = false;
     mustId('arcade-sync-status').hidden = true;
     state.mode = 'error';
-    setMessage('Could not load vocabulary. Check console and reload.', 'error');
+    setMessage(t('common.loadError'), 'wrong');
     updateHud();
     showFatalError(error);
   }
 }
 
+await loadLanguage();
+protectRound(isRunning);
 init();

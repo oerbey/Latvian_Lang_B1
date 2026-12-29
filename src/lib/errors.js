@@ -12,6 +12,8 @@
  * In development (localhost), stack traces are shown inside the overlay.
  * In production, only the user-friendly message is displayed.
  */
+import { hasText, t } from './i18n.js';
+
 let hasShown = false;
 let handlersInstalled = false;
 
@@ -164,6 +166,11 @@ function trapFocus(overlay) {
   focusFirst();
 }
 
+/** An error can come before the texts are loaded, so English stands in. */
+function translated(key, fallback) {
+  return hasText(key) ? t(key) : fallback;
+}
+
 /**
  * Build error overlay UI with title, message, reload button, and optional stack details.
  * Stack details shown only in dev environment (localhost).
@@ -184,14 +191,14 @@ function buildOverlay(doc, info) {
   panel.tabIndex = -1;
 
   const title = doc.createElement('h1');
-  title.textContent = 'Something went wrong.';
+  title.textContent = translated('common.fatalTitle', 'Something went wrong.');
 
   const message = doc.createElement('p');
-  message.textContent = 'Please try reloading the page.';
+  message.textContent = translated('common.fatalText', 'Please try reloading the page.');
 
   const button = doc.createElement('button');
   button.type = 'button';
-  button.textContent = 'Reload';
+  button.textContent = translated('common.reload', 'Reload');
   button.addEventListener('click', () => {
     if (typeof window !== 'undefined' && window.location) {
       window.location.reload();

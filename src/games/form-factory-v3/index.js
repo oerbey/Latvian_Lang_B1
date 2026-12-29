@@ -5,6 +5,7 @@
  * stages: ending rule, contextual cloze, or typed form production.
  */
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { announceLive } from '../../lib/aria.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
@@ -32,6 +33,7 @@ import {
   stageForBox,
   xpForAnswer,
 } from './logic.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory-v3';
@@ -63,7 +65,8 @@ function saveCheckpoint(state) {
 }
 
 function getElements(root) {
-  const q = (selector) => root.querySelector(selector);
+  // The settings panel is outside the root, so look in the whole page.
+  const q = (selector) => document.querySelector(selector);
   return {
     root,
     screens: {
@@ -94,14 +97,11 @@ function getElements(root) {
     stageLabel: q('#ffv3-stage-label'),
     progressText: q('#ffv3-progress-text'),
     progress: q('#ffv3-progress'),
-    progressBar: q('#ffv3-progress-bar'),
     score: q('#ffv3-score'),
     streak: q('#ffv3-streak'),
-    deckLabel: q('#ffv3-deck-label'),
     promptLabel: q('#ffv3-prompt-label'),
     prompt: q('#ffv3-prompt'),
     subject: q('#ffv3-subject'),
-    verb: q('#ffv3-verb'),
     type: q('#ffv3-type'),
     cloze: q('#ffv3-cloze'),
     clozeBefore: q('#ffv3-cloze-before'),
@@ -112,12 +112,10 @@ function getElements(root) {
     buildStem: q('#ffv3-build-stem'),
     buildInput: q('#ffv3-build-input'),
     check: q('#ffv3-check'),
-    keysHint: q('#ffv3-keys-hint'),
     feedback: q('#ffv3-feedback'),
     feedbackTitle: q('#ffv3-feedback-title'),
     feedbackText: q('#ffv3-feedback-text'),
     next: q('#ffv3-next'),
-    ring: q('.ffv3-ring'),
     summaryTitle: q('#ffv3-summary-title'),
     summaryMessage: q('#ffv3-summary-message'),
     summaryAccuracy: q('#ffv3-summary-accuracy'),
@@ -133,6 +131,7 @@ function getElements(root) {
 
 function initFormFactoryV3(root) {
   const els = getElements(root);
+  const panel = createExercisePanel('ffv3-panel');
   const state = {
     ...formFactoryV3Progress.createDefault(),
     items: [],
@@ -140,14 +139,15 @@ function initFormFactoryV3(root) {
     ...emptyRound(),
   };
 
-  bindControls(els, state);
+  bindControls(els, state, panel);
   renderStart(els, state);
   showScreen(els, state, 'start');
   state.saveProgress = connectExerciseProgress(GAME_ID, {
-    status: root.querySelector('#ffv3-sync-status'),
-    dialog: root.querySelector('#ffv3-sync-dialog'),
-    compare: root.querySelector('#ffv3-sync-comparison'),
-    getScreen: () => els.screens[state.screen],
+    status: document.getElementById('ffv3-sync-status'),
+    dialog: document.getElementById('ffv3-sync-dialog'),
+    compare: document.getElementById('ffv3-sync-comparison'),
+    getScreen: () => root,
+    beforeCheck: panel.close,
     readLegacy: readLegacyFormFactoryV3,
     restore(data) {
       Object.assign(state, data ?? formFactoryV3Progress.createDefault(), emptyRound());
@@ -155,7 +155,7 @@ function initFormFactoryV3(root) {
       showScreen(els, state, 'start');
     },
   });
-  showLoading('Ielādē Form Factory v3 datus...');
+  showLoading(t('common.loadingExercise'));
 
   fetch(assetUrl(DATA_PATH), { cache: 'no-store' })
     .then((response) => {
@@ -169,18 +169,16 @@ function initFormFactoryV3(root) {
     })
     .catch((err) => {
       console.error(err);
-      showError(els, 'Neizdevās ielādēt datus. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
     })
     .finally(() => hideLoading());
 
   window.render_game_to_text = () =>
-    els.screens[state.screen].hidden
-      ? JSON.stringify({ screen: 'checking' })
-      : renderGameToText(state);
+    root.hidden ? JSON.stringify({ screen: 'checking' }) : renderGameToText(state);
   window.advanceTime = window.render_game_to_text;
 }
 
-function bindControls(els, state) {
+function bindControls(els, state, panel) {
   els.deckButtons.forEach((button) => {
     button.addEventListener('click', () => {
       if (!state.items.length) return;
@@ -194,12 +192,13 @@ function bindControls(els, state) {
   els.changeDeck?.addEventListener('click', () => {
     renderStart(els, state);
     showScreen(els, state, 'start');
+    focusTitle(els, state);
   });
   els.check?.addEventListener('click', () => submitTypedAnswer(els, state));
   els.buildInput?.addEventListener('input', () => {
     els.check.disabled = !els.buildInput.value.trim();
   });
-  els.reset?.addEventListener('click', () => resetProgress(els, state));
+  els.reset?.addEventListener('click', () => resetProgress(els, state, panel));
   document.addEventListener('keydown', (event) => handleKeydown(els, state, event));
 }
 
@@ -211,7 +210,7 @@ function startRound(els, state, deckId) {
     size: ROUND_SIZE,
   });
   if (!round.length) {
-    showError(els, 'Šai kopai nav derīgu uzdevumu.');
+    showError(els, t('common.noTasks'));
     return;
   }
   Object.assign(state, emptyRound(), {
@@ -275,7 +274,10 @@ function renderStart(els, state) {
   els.resume.hidden = !state.checkpoint;
   els.resume.disabled = !state.items.length;
   for (const button of els.deckButtons) button.disabled = !state.items.length;
-  if (state.checkpoint) els.resume.textContent = `Turpināt · ${getDeckInfo(state.deckId).label}`;
+  if (state.checkpoint)
+    els.resume.textContent = t('formFactory.resumeDeck', {
+      deck: t(getDeckInfo(state.deckId).label),
+    });
   const summary = describeDeck(state.items, state.records, { deckId: 'all' });
   setText(els.xp, String(state.xp));
   setText(els.rounds, String(state.roundsPlayed));
@@ -286,26 +288,29 @@ function renderStart(els, state) {
   setText(els.freshCount, String(summary.fresh));
 
   const mastery = summary.total ? Math.round((summary.mastered / summary.total) * 100) : 0;
-  if (els.masteryBar) els.masteryBar.style.width = `${mastery}%`;
-  if (!summary.total) setText(els.deckNote, 'Ielādē divdabju krājumu…');
-  else if (summary.due)
-    setText(els.deckNote, `${summary.total} formas kavā · ${summary.due} jāatkārto tagad.`);
-  else setText(els.deckNote, `${summary.total} formas kavā · apgūti ${mastery}%.`);
+  els.masteryBar.value = mastery;
+  if (!summary.total) setText(els.deckNote, t('formFactory.loadingDeck'));
+  else if (summary.due) setText(els.deckNote, t('formFactory.formCount', { count: summary.total }));
+  else
+    setText(
+      els.deckNote,
+      t('formFactory.formCountMastered', { count: summary.total, percent: mastery }),
+    );
 
   DECKS.forEach((deck) => {
     const target = els.deckCounts[deck.id];
-    if (target) setText(target, `${countDeckItems(state.items, deck.id)} formas`);
+    if (target)
+      setText(target, t('formFactory.formCount', { count: countDeckItems(state.items, deck.id) }));
   });
 }
 
 function renderTask(els, state) {
   const { task, current } = state;
-  setText(els.stageLabel, STAGE_LABELS[task.stage]);
-  setText(els.deckLabel, getDeckInfo(state.deckId).label);
+  els.next.disabled = true;
+  setText(els.stageLabel, t(STAGE_LABELS[task.stage]));
   setText(els.promptLabel, task.promptLabel);
   setText(els.prompt, task.translation ? `${task.prompt} · ${task.translation}` : task.prompt);
   setText(els.subject, task.subject);
-  setText(els.verb, current.lemma);
   setText(els.type, task.typeLabel);
   renderCloze(els, current, task);
   updateHud(els, state);
@@ -313,12 +318,7 @@ function renderTask(els, state) {
   if (task.stage === STAGES.BUILD) renderBuilder(els, state);
   else renderOptions(els, state);
 
-  setText(
-    els.keysHint,
-    task.stage === STAGES.BUILD
-      ? 'Ieraksti formu un spied Enter'
-      : 'Taustiņi 1–4 izvēlas atbildi · Enter turpina',
-  );
+  revealInCard(els.prompt.parentElement);
   announceLive(els.live, `${task.promptLabel}. ${task.prompt}. ${task.subject}.`);
 }
 
@@ -335,24 +335,16 @@ function renderCloze(els, item, task) {
 
 function renderOptions(els, state) {
   els.builder.hidden = true;
+  els.check.hidden = true;
   els.options.hidden = false;
   els.options.replaceChildren();
   state.task.options.forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'ffv3-option';
+    button.className = 'ex-choice';
     button.dataset.answer = option;
-    button.setAttribute('aria-label', option);
-
-    const key = document.createElement('span');
-    key.className = 'ffv3-option__key';
-    key.textContent = OPTION_KEYS[index] || String(index + 1);
-    key.setAttribute('aria-hidden', 'true');
-
-    const text = document.createElement('span');
-    text.className = 'ffv3-option__text';
-    text.textContent = option;
-    button.append(key, text);
+    button.dataset.key = OPTION_KEYS[index] || String(index + 1);
+    button.textContent = option;
     button.addEventListener('click', () => submitChoice(els, state, option, button));
     els.options.append(button);
   });
@@ -368,6 +360,7 @@ function renderBuilder(els, state) {
   els.buildInput.disabled = false;
   els.buildInput.setAttribute('aria-invalid', 'false');
   els.check.disabled = true;
+  els.check.hidden = false;
   els.buildInput.focus({ preventScroll: true });
 }
 
@@ -394,7 +387,7 @@ function submitTypedAnswer(els, state) {
   els.buildInput.setAttribute('aria-invalid', String(!correct));
   els.buildInput.classList.toggle('is-correct', correct);
   els.buildInput.classList.toggle('is-wrong', !correct);
-  els.check.disabled = true;
+  els.check.hidden = true;
   if (!correct) els.buildInput.value = state.task.answer;
   resolveAnswer(els, state, correct);
 }
@@ -441,28 +434,29 @@ function showFeedback(els, state, correct) {
     els.clozeGap?.classList.add(correct ? 'is-correct' : 'is-wrong');
   }
   els.feedback.hidden = false;
-  els.feedback.dataset.result = correct ? 'correct' : 'wrong';
-  setText(els.feedbackTitle, correct ? 'Pareizi!' : 'Vēl ne gluži');
+  els.feedback.dataset.tone = correct ? 'right' : 'wrong';
+  setText(els.feedbackTitle, correct ? t('common.correct') : t('common.notQuite'));
   setText(els.feedbackText, buildExplanation(state.current, correct));
-  setText(els.next, state.queue.length ? 'Tālāk' : 'Pabeigt');
+  setText(els.next, state.queue.length ? t('common.next') : t('common.finish'));
+  els.next.disabled = false;
   els.next.focus({ preventScroll: true });
+  revealInCard(els.feedback);
   announceLive(els.live, `${els.feedbackTitle.textContent} ${els.feedbackText.textContent}`);
 }
 
 function hideFeedback(els) {
   if (!els.feedback) return;
   els.feedback.hidden = true;
-  delete els.feedback.dataset.result;
+  delete els.feedback.dataset.tone;
   els.buildInput?.classList.remove('is-correct', 'is-wrong');
 }
 
 function updateHud(els, state) {
-  const percent = state.total ? Math.round((state.answered / state.total) * 100) : 0;
   setText(els.progressText, `${state.answered}/${state.total}`);
   setText(els.score, String(state.roundXp));
   setText(els.streak, String(state.streak));
-  if (els.progressBar) els.progressBar.style.width = `${percent}%`;
-  els.progress?.setAttribute('aria-valuenow', String(percent));
+  els.progress.max = state.total || 1;
+  els.progress.value = state.answered;
 }
 
 function finishRound(els, state) {
@@ -479,10 +473,11 @@ function finishRound(els, state) {
   renderSummary(els, state);
   renderStart(els, state);
   showScreen(els, state, 'summary');
+  focusTitle(els, state);
 
   showReward({
-    title: state.lastAccuracy >= 80 ? 'Lielisks raunds!' : 'Raunds pabeigts',
-    detail: `Precizitāte ${state.lastAccuracy}%`,
+    title: state.lastAccuracy >= 80 ? t('common.greatRound') : t('common.roundComplete'),
+    detail: t('common.accuracyValue', { percent: state.lastAccuracy }),
     tone: state.lastAccuracy >= 80 ? 'success' : 'accent',
     points: state.roundXp,
     pointsLabel: 'XP',
@@ -491,8 +486,10 @@ function finishRound(els, state) {
 
 function renderSummary(els, state) {
   const summary = describeDeck(state.items, state.records, { deckId: state.deckId });
-  if (els.ring) els.ring.style.setProperty('--ffv3-accuracy', String(state.lastAccuracy));
-  setText(els.summaryTitle, state.lastAccuracy === 100 ? 'Perfekts raunds' : 'Raunds pabeigts');
+  setText(
+    els.summaryTitle,
+    state.lastAccuracy === 100 ? t('common.perfectRound') : t('common.roundComplete'),
+  );
   setText(els.summaryMessage, summaryMessage(state.lastAccuracy, summary.due));
   setText(els.summaryAccuracy, `${state.lastAccuracy}%`);
   setText(els.summaryScore, `${state.correct}/${state.answered}`);
@@ -504,24 +501,21 @@ function renderSummary(els, state) {
   state.reviewed.forEach((entry) => {
     const item = document.createElement('li');
     const label = document.createElement('span');
-    label.className = 'ffv3-review__word';
     label.textContent = entry.label;
     const badge = document.createElement('span');
-    badge.className = 'ffv3-review__box';
     badge.dataset.direction = entry.toBox > entry.fromBox ? 'up' : 'down';
-    badge.textContent = `${entry.toBox}/${MAX_BOX} līmenis ${
-      entry.toBox > entry.fromBox ? '↑' : '↓'
-    }`;
+    const level = t('common.level', { level: entry.toBox, max: MAX_BOX });
+    badge.textContent = `${level} ${entry.toBox > entry.fromBox ? '↑' : '↓'}`;
     item.append(label, badge);
     els.review.append(item);
   });
 }
 
 function summaryMessage(accuracy, due) {
-  if (accuracy === 100) return 'Visas formas izveidotas precīzi.';
-  if (due) return `${due} formas jau gaida nākamo atkārtojumu.`;
-  if (accuracy >= 80) return 'Stabili — nākamajā reizē parādīsies grūtāki posmi.';
-  return 'Kļūdas ir ieliktas atkārtojumu rindā.';
+  if (accuracy === 100) return t('formFactory.allPerfect');
+  if (due) return t('formFactory.dueLeft', { count: due });
+  if (accuracy >= 80) return t('formFactory.steady');
+  return t('formFactory.queued');
 }
 
 function emptyRound() {
@@ -547,34 +541,43 @@ function quitRound(els, state) {
   persist(state);
   renderStart(els, state);
   showScreen(els, state, 'start');
+  focusTitle(els, state);
 }
 
-function resetProgress(els, state) {
-  if (!window.confirm('Notīrīt visu Form Factory v3 progresu?')) return;
+function focusTitle(els, state) {
+  const screen = els.screens[state.screen];
+  const title = screen.querySelector('.ex-prompt');
+  title.focus({ preventScroll: true });
+  // A summary can be taller than a phone, so aim for its title rather than the whole screen.
+  revealInCard(title.parentElement);
+}
+
+function resetProgress(els, state, panel) {
+  if (!window.confirm(t('common.confirmClear'))) return;
   Object.assign(state, formFactoryV3Progress.createDefault(), emptyRound());
   persist(state);
   renderStart(els, state);
-  announceLive(els.live, 'Progress notīrīts.');
+  // The panel is also open during a round, and that round has just been cleared.
+  showScreen(els, state, 'start');
+  panel.close();
+  announceLive(els.live, t('common.progressCleared'));
 }
 
 function handleKeydown(els, state, event) {
   if (
     state.screen !== 'play' ||
-    els.screens.play.hidden ||
-    els.screens.play.inert ||
+    els.root.hidden ||
+    els.root.inert ||
     !state.task ||
+    event.target?.closest?.('dialog') ||
     event.metaKey ||
     event.ctrlKey ||
     event.altKey
   )
     return;
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    quitRound(els, state);
-    return;
-  }
   if (state.locked) {
-    if (event.key === 'Enter') {
+    // Next has the focus after an answer; a focused link or button keeps its own Enter.
+    if (event.key === 'Enter' && !event.target?.closest?.('a, button')) {
       event.preventDefault();
       nextTask(els, state);
     }
@@ -595,8 +598,7 @@ function handleKeydown(els, state, event) {
 
 function showScreen(els, state, name) {
   state.screen = name;
-  els.root.dataset.activeScreen = name;
-  document.body.dataset.ffv3Screen = name;
+  els.quit.hidden = name !== 'play';
   Object.entries(els.screens).forEach(([key, section]) => {
     if (section) section.hidden = key !== name;
   });
@@ -645,5 +647,8 @@ function renderGameToText(state) {
 
 if (typeof document !== 'undefined') {
   const root = document.querySelector('[data-form-factory-v3]');
-  if (root) initFormFactoryV3(root);
+  if (root) {
+    await loadLanguage();
+    initFormFactoryV3(root);
+  }
 }

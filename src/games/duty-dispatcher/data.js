@@ -2,7 +2,7 @@
  * @file duty-dispatcher/data.js
  * Data loaders for the Duty Dispatcher game.
  *
- * Fetches roles, tasks, and i18n strings JSON via the shared assetUrl helper.
+ * Fetches roles and tasks JSON via the shared assetUrl helper.
  * Uses no-store cache so content stays fresh between deploys.
  */
 
@@ -32,24 +32,4 @@ export function loadRoles(path) {
  */
 export function loadTasks(path) {
   return fetchJSON(path);
-}
-
-/**
- * Load game UI strings (dutyDispatcher translation object).
- * Tries document language first, then falls back through [lang, 'lv', 'en'].
- * @returns {Promise<object>}
- */
-export async function loadStrings() {
-  const lang = document.documentElement?.lang?.split('-')?.[0]?.toLowerCase() || 'lv';
-  const fallback = lang === 'lv' ? ['lv', 'en'] : [lang, 'lv', 'en'];
-  for (const code of fallback) {
-    try {
-      const payload = await fetchJSON(`i18n/${code}.json`);
-      if (payload?.dutyDispatcher) return payload.dutyDispatcher;
-      throw new Error(`Missing dutyDispatcher strings for ${code}`);
-    } catch {
-      // continue
-    }
-  }
-  return {};
 }

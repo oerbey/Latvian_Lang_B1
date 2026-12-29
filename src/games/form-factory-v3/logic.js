@@ -9,13 +9,15 @@ import { MAX_BOX, ROUND_SIZE } from '../../lib/progress/adaptive-learning.js';
 import { FORM_FACTORY_DECKS } from '../../lib/progress/form-factory-v3.js';
 import { sanitizeText } from '../../lib/sanitize.js';
 import { clamp, shuffle } from '../../lib/utils.js';
+import { t } from '../../lib/i18n.js';
 
 export const STAGES = { RULE: 'rule', CLOZE: 'cloze', BUILD: 'build' };
 
+/** Translation keys of the stage names. */
 export const STAGE_LABELS = {
-  [STAGES.RULE]: 'Likums',
-  [STAGES.CLOZE]: 'Teikums',
-  [STAGES.BUILD]: 'Būve',
+  [STAGES.RULE]: 'formFactory.stageRule',
+  [STAGES.CLOZE]: 'formFactory.stageCloze',
+  [STAGES.BUILD]: 'formFactory.stageBuild',
 };
 
 export const ENDINGS = ['-damies', '-damās', '-dams', '-dama', '-damas', '-dami'];
@@ -23,21 +25,9 @@ export { MAX_BOX, ROUND_SIZE };
 export const MAX_NEW_PER_ROUND = 4;
 
 export const DECKS = [
-  {
-    id: FORM_FACTORY_DECKS.core,
-    label: 'Pamata',
-    description: '1.–3. līmenis ar ikdienas teikumiem.',
-  },
-  {
-    id: FORM_FACTORY_DECKS.reflexive,
-    label: 'Atgriezeniskie',
-    description: 'Trenē -damies un -damās.',
-  },
-  {
-    id: FORM_FACTORY_DECKS.all,
-    label: 'Visas formas',
-    description: 'Vienskaitlis un daudzskaitlis.',
-  },
+  { id: FORM_FACTORY_DECKS.core, label: 'formFactory.deckCore' },
+  { id: FORM_FACTORY_DECKS.reflexive, label: 'formFactory.deckReflexive' },
+  { id: FORM_FACTORY_DECKS.all, label: 'formFactory.deckAll' },
 ];
 
 const HYPHEN_EDGE_RE = /^[\u2010-\u2015-]+|[\u2010-\u2015-]+$/gu;
@@ -252,7 +242,7 @@ export function buildRuleOptions(item, rng = Math.random) {
 export function buildTask(item, stage, rng = Math.random) {
   if (!isUsableItem(item)) return null;
   const profile = getSubjectProfile(item.subject);
-  const typeLabel = item.reflexive ? 'atgriezenisks' : 'neatgriezenisks';
+  const typeLabel = t(item.reflexive ? 'grammar.reflexive' : 'grammar.nonReflexive');
   const common = {
     stage,
     itemId: item.id,
@@ -271,7 +261,7 @@ export function buildTask(item, stage, rng = Math.random) {
     if (!answer || options.length < 4) return null;
     return {
       ...common,
-      promptLabel: 'Izvēlies pareizo galotni',
+      promptLabel: t('formFactory.askRule'),
       prompt: item.lemma,
       answer,
       options,
@@ -284,7 +274,7 @@ export function buildTask(item, stage, rng = Math.random) {
     if (options.length < 4) return null;
     return {
       ...common,
-      promptLabel: 'Pabeidz teikumu',
+      promptLabel: t('formFactory.askCloze'),
       prompt: item.lemma,
       answer: item.answer,
       options,
@@ -295,7 +285,7 @@ export function buildTask(item, stage, rng = Math.random) {
   return {
     ...common,
     stage: STAGES.BUILD,
-    promptLabel: 'Ieraksti pilno formu',
+    promptLabel: t('formFactory.askBuild'),
     prompt: item.lemma,
     answer: item.answer,
     stem: sanitizeText(item.stemHint).replace(HYPHEN_EDGE_RE, ''),
@@ -314,15 +304,14 @@ export function xpForAnswer(stage, streak = 0) {
 }
 
 export function buildExplanation(item, correct) {
-  const ending =
-    getRequiredEnding(item.subject, item.reflexive) || getAnswerEnding(item.answer) || '';
   const profile = getSubjectProfile(item.subject);
-  const subjectText = capitalize(item.subject);
-  const numberText = profile?.number === 'plural' ? 'daudzskaitlis' : 'vienskaitlis';
-  const genderText = profile?.gender === 'feminine' ? 'sieviešu dzimte' : 'vīriešu dzimte';
-  const verbText = item.reflexive ? 'atgriezenisks' : 'neatgriezenisks';
-  const head = correct ? '' : `Pareizā forma: ${item.answer}. `;
-  return `${head}${subjectText}: ${genderText}, ${numberText}; ${verbText} darbības vārds → ${ending}.`;
+  const reason = t('formFactory.explain', {
+    subject: capitalize(item.subject),
+    profile: `${t(`grammar.${profile?.gender ?? 'masculine'}`)}, ${t(`grammar.${profile?.number ?? 'singular'}`)}`,
+    verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
+    ending: getRequiredEnding(item.subject, item.reflexive) || getAnswerEnding(item.answer) || '',
+  });
+  return correct ? reason : `${t('common.rightAnswer', { answer: item.answer })} ${reason}`;
 }
 
 export function buildStemGap(item) {

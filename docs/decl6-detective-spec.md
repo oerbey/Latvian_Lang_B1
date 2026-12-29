@@ -51,7 +51,12 @@ Each item is one clue. `lemma` gives dictionary form; `answer` is the required s
 
 ## Scoring & UX
 
-+5 correct first try (−1 per retry, min 1). Streak +10 every 5 in a row. ARIA live feedback, keyboard focus order, mobile‑first layout.
+A round is eight cases in three minutes with three lives. Each case has two steps on the shared
+exercise screen: tap the room where the sentence happens, then pick the form. A correct form is
+worth 12 points plus bonuses for time left and streak. A wrong room costs a life and 8 seconds, a
+wrong form a life and 5 seconds. The clock stops while the instructions are open.
+
+Arrow keys or WASD move between rooms, Enter searches one, 1–4 pick a form.
 
 ## Authoring rules
 

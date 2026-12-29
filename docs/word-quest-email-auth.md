@@ -2,8 +2,8 @@
 
 ## Deployment boundary
 
-Current release status, 2026-12-27: production runs
-`38fcc9ec4f4bba4b59dc196aa29ce39598251895`, which syncs all 21 exercises, and the
+Current release status, 2026-12-28: production runs
+`5e7f50f60f64571eed74a47b1872dbde1f136456`, which syncs all 21 exercises, and the
 owner has accepted it. The rest of this section records the first email/password
 release, `7726f787768b3975c04be3a0692222218f64751e`, deployed on October 16 and
 accepted on October 18.

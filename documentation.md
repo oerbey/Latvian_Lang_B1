@@ -16,29 +16,31 @@ Design goals:
 
 ### 2.1 Main Shell
 
-- `index.html` loads the homepage game-card grid and canvas-based core
-  modes.
+- `index.html` shows recent exercises and the exercise cards.
 - `scripts/page-init.js` handles shared bootstrapping (service worker
-  registration, error handling, nav offset, offline banner).
-- `scripts/nav.js` + `scripts/nav-config.js` provide shared navigation.
-- `scripts/homepage.js` renders the game-card grid with filter/reveal
-  logic.
+  registration, error handling, offline banner).
+- `scripts/nav.js` builds the shared header (Home, Exercises, My Progress, language,
+  account, theme) and the footer. `scripts/nav-config.js` takes the footer links from the
+  exercise registry.
+- `scripts/homepage.js` renders the exercise cards and filter. Names and links come from
+  `src/lib/exercise-registry.js`; `scripts/home-catalogue.js` adds the category, time
+  and picture, and a unit test checks that no exercise is missing. Descriptions are
+  `home.about.<id>` in the locale files. `FAMILIES` puts the versions of one exercise on a
+  shared card, so add a new version there.
+- `src/lib/daily-review.js` suggests one exercise to review today from the same saved
+  progress. Reviews that are due come first, then missed words, weak results and old practice.
+- `src/lib/recent-exercises.js` picks the exercises played last from this browser's
+  records and, when signed in, the account summary.
+- Card pictures are 240 px WebP files in `assets/previews/thumbs/`, made from the
+  originals one level up.
 - `theme.js` manages Bootstrap 5.3 light/dark theme toggle with
   localStorage persistence.
 
-### 2.2 Core Canvas Modes
-
-- `app.js` initialises the canvas app and mode switching (Match / Forge).
-- `src/lib/match.js` and `src/lib/forge.js` implement primary gameplay
-  loops.
-- `src/lib/render.js` owns canvas rendering primitives.
-- `src/lib/state.js` stores app-level state and click-target metadata.
-
-### 2.3 Standalone Games
+### 2.2 Exercises
 
 Each game has a dedicated HTML entry and module under `src/games/<game>/`.
 
-Current standalone modules:
+Current modules:
 
 | Module folder                | Entry      | Extra modules                                                                                                                            |
 | ---------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,52 +48,99 @@ Current standalone modules:
 | `character-traits-expansion` | `index.js` | —                                                                                                                                        |
 | `character-traits-match`     | `index.js` | `matching.js`                                                                                                                            |
 | `conjugation-sprint`         | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
-| `decl6-detective`            | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
+| `darbibas-vards`             | `index.js` | `account-progress.js`, `legacy-progress.js`                                                                                              |
+| `decl6-detective`            | `index.js` | `data.js`, `styles.css`                                                                                                                  |
 | `duty-dispatcher`            | `index.js` | `data.js`, `handlers.js`, `progress.js`, `ui.js`, `styles.css`                                                                           |
 | `endings-builder`            | `index.js` | `data.js`, `dnd.js`, `endings-resolver.js`, `game-shell.js`, `handlers.js`, `norm.js`, `progress.js`, `rounds.js`, `ui.js`, `styles.css` |
 | `english-latvian-arcade`     | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
-| `passive-lab`                | `index.js` | `data.js`, `i18n.js`, `progress.js`, `ui.js`, `styles.css`                                                                               |
+| `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
-| `travel-tracker`             | `index.js` | `events.js`, `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                 |
+| `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
+| `week1`                      | `index.js` | `data.js`, `logic.js`, `styles.css`                                                                                                      |
 | `word-quest`                 | `main.js`  | `styles.css`                                                                                                                             |
+
+#### Shared exercise screen
+
+Exercises share one screen layout, so the question and answers fit on a phone without
+scrolling and Next is always in the same place. `src/lib/exercise-screen.css` holds the
+`ex-` classes and `src/lib/exercise-screen.js` the behaviour. To use it, link the stylesheet,
+add `ex-page` to `<body>` and follow the order in `form-factory.html`:
+
+1. `.ex-sync` saving status, then `.ex-header` with the title and the `.ex-open` button.
+2. `.ex-hud` with the round, score chips and progress bar.
+3. One `.ex-card`: `.ex-question`, `.ex-choices`, `.ex-feedback` and `.ex-actions`.
+4. After `<main>`, a `<dialog class="ex-panel">` with settings, instructions and statistics.
+
+`.ex-feedback` stays unstyled until `data-tone` is `right` or `wrong`. A disabled `.ex-next` is
+hidden unless it also has `.ex-waits`. Game stylesheets add only what is unique to the game.
+
+More shared parts, for exercises that need them: `.ex-decks` (choose a deck on a start screen),
+`.ex-steps` (numbered instructions), `.ex-toggle` (on/off setting), `.ex-gap` (gap in a sentence),
+`.ex-review` (word list in a summary), `.ex-table`, `.ex-error`, `.ex-sync-dialog` and `.ex-pairs`
+(two columns of cards to match; `src/lib/matching-game/render.js` draws and marks them).
+
+An exercise with rounds puts its “leave the round” button in the panel footer and shows it only
+during a round. Timers stop while the panel is open. Keyboard handlers ignore keys pressed inside
+a dialog and leave Enter to the focused button.
+
+Every exercise uses it except `sentence-surgery-passive`, whose own screen was the model for it.
+In `word-quest` only the battles do.
+
+### 2.3 Languages
+
+The site has one language setting (`lv`, `en` or `ru`), stored as `language` in
+`llb1:app-state`. It belongs to the browser and is not synced with the account.
+
+- `language.js` runs in every `<head>`, before anything is drawn. It uses the stored choice, then
+  the browser's languages, then English, and hides the page until it is translated.
+- `src/lib/i18n.js` loads the texts. `loadLanguage()` fetches `i18n/<language>.json`, or the offline
+  bundle when that fails, and translates `data-i18n` (text) and
+  `data-i18n-attrs="aria-label:key"` (attributes). `t(key, params)` returns a text for scripts.
+- The header buttons store the choice and reload the page. An exercise that loses its round on a
+  reload calls `protectRound(isRunning)`, which asks the learner first.
+- `getTranslationLanguage(saved)` gives the language of word translations: the site's own, or on a
+  Latvian site the choice saved in the exercise. Controls for that choice sit in an element with
+  `data-translation-choice` and are hidden on English and Russian sites.
+- Counts are written as “Label: 3”, so no text needs plural forms.
+- Latvian practice words carry `lang="lv"`, so screen readers pronounce them correctly.
+
+A new page needs `<script src="language.js"></script>` right after its charset, and unit tests check
+that its keys exist in all three locale files.
 
 ### 2.4 Shared Libraries (`src/lib/`)
 
-Reusable modules consumed by games and the core canvas:
+Reusable modules consumed by the exercises:
 
 - `aria.js` — ARIA live-region helpers
-- `clickables.js` — canvas click-target registration
 - `constants.js` — shared constants
+- `daily-review.js` — picks the exercise to review today
 - `dom.js` — DOM query/manipulation helpers
 - `errors.js` — centralised error reporting
+- `exercise-screen.js`, `exercise-screen.css` — shared exercise layout and side panel
 - `email-auth.js` — shared MSAL sign-in, verified owner session, token renewal and logout
 - `cloud-progress.js` — owner-bound authenticated progress requests
 - `auth-probe-errors.js` — safe callback error codes; the probe APIs are retired
-- `forge.js` — Forge mode logic
 - `game-base.js` — base class / helpers for standalone games
 - `i18n-format.js` — i18n string formatting
+- `i18n.js` — site language, texts and page translation (see 2.3)
 - `icon.js` — icon rendering
 - `loading.js` — loading screen utilities
-- `match.js` — Match mode logic
 - `matching-game.js` — generic matching-game engine
 - `matching-game/` — sub-modules (`constants.js`, `render.js`, `storage.js`)
 - `paths.js` — URL / path utilities
 - `personality-data.js` — personality vocabulary data loader
-- `render.js` — canvas rendering primitives
 - `reward.js` — reward / celebration effects
 - `safeHtml.js` — safe HTML construction
 - `sanitize.js` — input sanitisation
-- `state.js` — app-level reactive state
-- `status.js` — status bar helpers
 - `storage.js` — localStorage abstraction
 - `utils.js` — general-purpose utility functions
 - `words-data.js` — word data loader (chunked JSON)
 
 ### 2.5 Word Quest Authentication and Progress
 
-Production runs `38fcc9ec4f4bba4b59dc196aa29ce39598251895`, released and
-accepted on 2026-12-27, with shared login and progress sync for all 21 exercises. See
+Production runs `5e7f50f60f64571eed74a47b1872dbde1f136456`, released and
+accepted on 2026-12-28, with shared login and progress sync for all 21 exercises. See
 [the cutover record](docs/email-password-production-cutover.md) for release evidence,
 environment separation and recovery, and the
 [platform progress checkpoints](docs/platform-progress-plan.md) for the design.
@@ -122,6 +171,10 @@ environment separation and recovery, and the
   guest/legacy import or account linking. Writes retain pending local state
   until acknowledged; revision conflicts require an explicit choice and
   authentication failures require renewed sign-in.
+- Answers that browser storage refuses stay in memory and are stored on the next
+  answer, retry or reconnect. If another tab has stored different progress
+  meanwhile, the learner chooses. After 6 seconds without a cloud answer the
+  learner can play on; a request fails after 30 seconds (`progress-sync.js`).
 
 | Endpoint                                 | Purpose                                                                               |
 | ---------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -284,19 +337,18 @@ Workflow features:
 Unit tests mirror the source tree under `test/`:
 
 - `test/lib/` — shared helpers, authentication sessions and cloud transport
-- `test/games/` — tests for 5 game modules (conjugation-sprint,
-  endings-builder, english-latvian-arcade, sentence-surgery-passive,
-  travel-tracker)
+- `test/games/` — rules and progress of the exercises
 - `test/scripts/` — build script tests
-- `test/helpers/dom-stubs.js` — JSDOM stubs for Node environment
 - `api/test/` — signed-token validation, partition ownership, revisions and response serialization
 
 E2E tests in `e2e/`:
 
 - `smoke.spec.js` — per-game smoke tests
 - `game-pages.spec.js` — page-load validation
+- `exercise-layout.spec.js` — the shared exercise screen on a phone, and each exercise's flow
 - `email-auth-discovery.spec.js` — real SDK discovery and synthetic callback/logout flows
-- `word-quest-auth.spec.js` — cloud save/restore, account changes, conflicts and offline guest play
+- `word-quest-auth.spec.js` — cloud save/restore, account changes, conflicts, slow accounts, full storage
+  and offline guest play
 
 ## 6. PWA and Offline
 

@@ -8,6 +8,7 @@ import { announceLive } from '../../lib/aria.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { darbibasVardiV2Progress } from '../../lib/progress/darbibas-vardi-v2.js';
 import { loadWords } from '../../lib/words-data.js';
 import { readLegacyV2Progress } from './legacy-progress.js';
@@ -29,13 +30,15 @@ import {
   stageForVerb,
   xpForAnswer,
 } from './logic.js';
+import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'darbibas-vardi-v2';
 const SWIPE_THRESHOLD = 60;
 const OPTION_KEYS = ['1', '2', '3', '4'];
 
 function getElements(root) {
-  const q = (selector) => root.querySelector(selector);
+  // The settings panel is outside the root, so look in the whole page.
+  const q = (selector) => document.querySelector(selector);
   return {
     root,
     screens: {
@@ -54,7 +57,7 @@ function getElements(root) {
     freshCount: q('#dv2-fresh-count'),
     masteryBar: q('#dv2-mastery-bar'),
     deckNote: q('#dv2-deck-note'),
-    languageButtons: Array.from(root.querySelectorAll('[data-language]')),
+    languageButtons: Array.from(document.querySelectorAll('#dv2-panel [data-language]')),
     speechToggle: q('#dv2-speech-toggle'),
     hapticsToggle: q('#dv2-haptics-toggle'),
     start: q('#dv2-start'),
@@ -63,7 +66,6 @@ function getElements(root) {
     stageLabel: q('#dv2-stage-label'),
     progressText: q('#dv2-progress-text'),
     progress: q('#dv2-progress'),
-    progressBar: q('#dv2-progress-bar'),
     roundXp: q('#dv2-round-xp'),
     streak: q('#dv2-streak'),
     card: q('#dv2-card'),
@@ -80,12 +82,10 @@ function getElements(root) {
     stemOptions: q('#dv2-stem-options'),
     endingOptions: q('#dv2-ending-options'),
     check: q('#dv2-check'),
-    keysHint: q('.dv2-hint__keys'),
     feedback: q('#dv2-feedback'),
     feedbackTitle: q('#dv2-feedback-title'),
     feedbackText: q('#dv2-feedback-text'),
     next: q('#dv2-next'),
-    ring: q('.dv2-ring'),
     summaryMessage: q('#dv2-summary-message'),
     summaryAccuracy: q('#dv2-summary-accuracy'),
     summaryScore: q('#dv2-summary-score'),
@@ -143,15 +143,17 @@ function initGame(root) {
     build: { stem: null, ending: null },
   };
 
-  bindControls(els, state);
+  const panel = createExercisePanel('dv2-panel');
+  bindControls(els, state, panel);
   renderSettings(els, state);
   renderStart(els, state);
   showScreen(els, state, 'start');
   state.saveProgress = connectExerciseProgress(GAME_ID, {
-    status: root.querySelector('#dv2-sync-status'),
-    dialog: root.querySelector('#dv2-sync-dialog'),
-    compare: root.querySelector('#dv2-sync-comparison'),
-    getScreen: () => els.screens[state.screen],
+    status: document.getElementById('dv2-sync-status'),
+    dialog: document.getElementById('dv2-sync-dialog'),
+    compare: document.getElementById('dv2-sync-comparison'),
+    getScreen: () => root,
+    beforeCheck: panel.close,
     readLegacy: readLegacyV2Progress,
     restore(data) {
       Object.assign(state, data ?? darbibasVardiV2Progress.createDefault(), {
@@ -159,13 +161,14 @@ function initGame(root) {
         task: null,
         locked: true,
       });
+      state.language = getTranslationLanguage(state.language);
       renderSettings(els, state);
       renderStart(els, state);
       showScreen(els, state, 'start');
     },
   });
   window.render_game_to_text = () => {
-    if (els.screens[state.screen].hidden) return JSON.stringify({ screen: 'checking' });
+    if (root.hidden) return JSON.stringify({ screen: 'checking' });
     return JSON.stringify({
       screen: state.screen,
       prompt: state.screen === 'play' ? state.task?.prompt : null,
@@ -177,7 +180,7 @@ function initGame(root) {
     });
   };
 
-  showLoading('Ielādē darbības vārdus...');
+  showLoading(t('common.loadingExercise'));
   loadWords({ cache: 'force-cache' })
     .then(({ items }) => {
       state.verbs = normalizeVerbs(items);
@@ -187,7 +190,7 @@ function initGame(root) {
     })
     .catch((err) => {
       console.error(err);
-      showError(els, 'Neizdevās ielādēt vārdu krājumu. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
       els.start.disabled = true;
     })
     .finally(() => hideLoading());
@@ -201,6 +204,7 @@ function showError(els, message) {
 
 function showScreen(els, state, screen) {
   state.screen = screen;
+  els.quit.hidden = screen !== 'play';
   Object.entries(els.screens).forEach(([name, node]) => {
     if (node) node.hidden = name !== screen;
   });
@@ -220,13 +224,13 @@ function renderSettings(els, state) {
 function setSwitch(button, on) {
   if (!button) return;
   button.setAttribute('aria-pressed', String(on));
-  const text = button.querySelector('.dv2-switch__text');
-  if (text) text.textContent = on ? 'Ieslēgta' : 'Izslēgta';
+  const text = button.querySelector('.ex-toggle__state');
+  if (text) text.textContent = t(on ? 'common.onF' : 'common.offF');
 }
 
 function renderStart(els, state) {
   const summary = describeDeck(state.verbs, state.records);
-  els.start.textContent = state.checkpoint ? 'Turpināt treniņu' : 'Sākt treniņu';
+  els.start.textContent = t(state.checkpoint ? 'common.continue' : 'common.start');
   els.xp.textContent = String(state.xp);
   els.dailyStreak.textContent = String(state.dailyStreak);
   els.bestStreak.textContent = String(state.bestStreak);
@@ -236,14 +240,17 @@ function renderStart(els, state) {
   els.freshCount.textContent = String(summary.fresh);
 
   const mastery = summary.total ? Math.round((summary.mastered / summary.total) * 100) : 0;
-  els.masteryBar.style.width = `${mastery}%`;
+  els.masteryBar.value = mastery;
 
   if (!summary.total) {
-    els.deckNote.textContent = 'Ielādē vārdu krājumu…';
+    els.deckNote.textContent = t('verbsV2.loadingDeck');
   } else if (summary.due) {
-    els.deckNote.textContent = `${summary.total} vārdi kavā · ${summary.due} gaida atkārtošanu.`;
+    els.deckNote.textContent = t('verbsV2.wordCount', { count: summary.total });
   } else {
-    els.deckNote.textContent = `${summary.total} vārdi kavā · apgūti ${mastery}%.`;
+    els.deckNote.textContent = t('verbsV2.wordCountMastered', {
+      count: summary.total,
+      percent: mastery,
+    });
   }
 }
 
@@ -252,7 +259,7 @@ function renderStart(els, state) {
 function startRound(els, state) {
   const round = buildRound(state.verbs, state.records, { size: ROUND_SIZE });
   if (!round.length) {
-    showError(els, 'Kavā nav neviena darbības vārda.');
+    showError(els, t('verbsV2.empty'));
     return;
   }
   state.queue = round.slice();
@@ -315,7 +322,8 @@ function nextTask(els, state) {
 
 function renderTask(els, state) {
   const task = state.task;
-  els.stageLabel.textContent = STAGE_LABELS[task.stage];
+  els.next.disabled = true;
+  els.stageLabel.textContent = t(STAGE_LABELS[task.stage]);
   els.promptLabel.textContent = task.promptLabel;
   els.prompt.textContent = task.prompt;
   els.speak.hidden = !state.speech;
@@ -328,10 +336,7 @@ function renderTask(els, state) {
   renderProgress(els, state);
   if (task.stage === STAGES.BUILD) renderBuilder(els, state, task);
   else renderOptions(els, state, task);
-  els.keysHint.textContent =
-    task.stage === STAGES.BUILD
-      ? 'Tab un atstarpe izvēlas daļas · Enter turpina'
-      : 'Taustiņi 1–4 izvēlas atbildi · Enter turpina';
+  revealInCard(els.promptLabel.parentElement);
 
   announceLive(els.live, `${task.promptLabel} ${task.prompt}`);
   if (state.speech) speak(state, task.speakText);
@@ -340,33 +345,24 @@ function renderTask(els, state) {
 function renderProgress(els, state) {
   const done = state.answered;
   els.progressText.textContent = `${done}/${state.total}`;
-  const percent = state.total ? Math.round((done / state.total) * 100) : 0;
-  els.progressBar.style.width = `${percent}%`;
-  els.progress.setAttribute('aria-valuenow', String(percent));
+  els.progress.max = state.total || 1;
+  els.progress.value = done;
   els.roundXp.textContent = String(state.roundXp);
   els.streak.textContent = String(state.streak);
 }
 
 function renderOptions(els, state, task) {
   els.builder.hidden = true;
+  els.check.hidden = true;
   els.options.hidden = false;
   els.options.replaceChildren();
   task.options.forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'dv2-option';
+    button.className = 'ex-choice dv2-option';
     button.dataset.value = option;
-
-    const key = document.createElement('span');
-    key.className = 'dv2-option__key';
-    key.setAttribute('aria-hidden', 'true');
-    key.textContent = OPTION_KEYS[index] || String(index + 1);
-
-    const text = document.createElement('span');
-    text.className = 'dv2-option__text';
-    text.textContent = option;
-
-    button.append(key, text);
+    button.dataset.key = OPTION_KEYS[index] || String(index + 1);
+    button.textContent = option;
     button.addEventListener('click', () => submitChoice(els, state, option));
     els.options.append(button);
   });
@@ -379,6 +375,7 @@ function renderBuilder(els, state, task) {
   els.options.replaceChildren();
   els.builder.hidden = false;
   els.check.disabled = true;
+  els.check.hidden = false;
   setSlot(els.buildStem, null, 'sakne');
   setSlot(els.buildEnding, null, 'galotne');
 
@@ -398,7 +395,7 @@ function renderParts(container, values, onSelect) {
   values.forEach((value) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'dv2-part';
+    button.className = 'ex-choice dv2-part';
     button.dataset.value = value;
     button.setAttribute('aria-pressed', 'false');
     button.textContent = value;
@@ -422,6 +419,7 @@ function selectPart(els, state, slot, value) {
 function setSlot(node, value, placeholder) {
   node.textContent = value || placeholder;
   node.dataset.empty = value ? 'false' : 'true';
+  node.classList.remove('is-correct', 'is-wrong');
 }
 
 function submitChoice(els, state, value) {
@@ -430,8 +428,8 @@ function submitChoice(els, state, value) {
   els.options.querySelectorAll('.dv2-option').forEach((button) => {
     button.disabled = true;
     const isAnswer = isCorrectChoice(button.dataset.value, state.task);
-    if (isAnswer) button.classList.add('dv2-option--correct');
-    else if (button.dataset.value === value) button.classList.add('dv2-option--wrong');
+    if (isAnswer) button.classList.add('is-correct');
+    else if (button.dataset.value === value) button.classList.add('is-wrong');
   });
   resolveAnswer(els, state, correct);
 }
@@ -444,11 +442,13 @@ function submitAssembly(els, state) {
   els.builder.querySelectorAll('.dv2-part').forEach((button) => {
     button.disabled = true;
   });
-  els.check.disabled = true;
+  els.check.hidden = true;
   if (!correct) {
     setSlot(els.buildStem, state.task.stem, 'sakne');
     setSlot(els.buildEnding, state.task.ending, 'galotne');
   }
+  els.buildStem.classList.add(stem === state.task.stem ? 'is-correct' : 'is-wrong');
+  els.buildEnding.classList.add(ending === state.task.ending ? 'is-correct' : 'is-wrong');
   resolveAnswer(els, state, correct);
 }
 
@@ -497,19 +497,21 @@ function resolveAnswer(els, state, correct) {
 
 function showFeedback(els, state, correct) {
   const message = buildExplanation(state.task, correct);
-  const title = correct ? 'Pareizi!' : 'Vēl ne gluži';
-  els.feedback.dataset.result = correct ? 'correct' : 'wrong';
+  const title = t(correct ? 'common.correct' : 'common.notQuite');
+  els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   els.feedbackTitle.textContent = title;
   els.feedbackText.textContent = message;
   els.feedback.hidden = false;
-  els.next.textContent = state.queue.length ? 'Tālāk' : 'Pabeigt';
+  els.next.textContent = t(state.queue.length ? 'common.next' : 'common.finish');
+  els.next.disabled = false;
   els.next.focus({ preventScroll: true });
+  revealInCard(els.feedback);
   announceLive(els.live, `${title} ${message}`);
 }
 
 function hideFeedback(els) {
   els.feedback.hidden = true;
-  delete els.feedback.dataset.result;
+  delete els.feedback.dataset.tone;
 }
 
 function finishRound(els, state) {
@@ -521,11 +523,12 @@ function finishRound(els, state) {
   renderSummary(els, state);
   renderStart(els, state);
   showScreen(els, state, 'summary');
+  focusTitle(els, state);
 
   const accuracy = calculateAccuracy(state.correct, state.answered);
   showReward({
-    title: accuracy >= 80 ? 'Lielisks raunds!' : 'Raunds pabeigts',
-    detail: `Precizitāte ${accuracy}%`,
+    title: t(accuracy >= 80 ? 'common.greatRound' : 'common.roundComplete'),
+    detail: t('common.accuracyValue', { percent: accuracy }),
     tone: accuracy >= 80 ? 'success' : 'accent',
     points: state.roundXp,
     pointsLabel: 'XP',
@@ -535,32 +538,25 @@ function finishRound(els, state) {
 function renderSummary(els, state) {
   const accuracy = calculateAccuracy(state.correct, state.answered);
   const summary = describeDeck(state.verbs, state.records);
-  els.ring.style.setProperty('--dv2-accuracy', String(accuracy));
   els.summaryAccuracy.textContent = `${accuracy}%`;
   els.summaryScore.textContent = `${state.correct}/${state.answered}`;
   els.summaryXp.textContent = `${state.roundXp} XP`;
   els.summaryStreak.textContent = String(state.roundBestStreak);
   els.summaryMastered.textContent = `${summary.mastered}/${summary.total}`;
   els.summaryMessage.textContent =
-    summary.due > 0
-      ? `${summary.due} vārdi jau gaida nākamo atkārtojumu.`
-      : 'Viss atkārtots. Nāc atpakaļ rīt, lai noturētu sēriju.';
+    summary.due > 0 ? t('verbsV2.dueLeft', { count: summary.due }) : t('verbsV2.allReviewed');
 
   els.review.replaceChildren();
   state.reviewed.forEach((entry) => {
     const item = document.createElement('li');
 
     const word = document.createElement('span');
-    word.className = 'dv2-review__word';
     word.textContent = entry.lv;
 
     const badge = document.createElement('span');
-    badge.className = 'dv2-review__box';
     badge.dataset.direction = entry.toBox > entry.fromBox ? 'up' : 'down';
-    badge.textContent =
-      entry.toBox > entry.fromBox
-        ? `${entry.toBox}/${MAX_BOX} līmenis ↑`
-        : `${entry.toBox}/${MAX_BOX} līmenis ↓`;
+    const level = t('common.level', { level: entry.toBox, max: MAX_BOX });
+    badge.textContent = `${level} ${entry.toBox > entry.fromBox ? '↑' : '↓'}`;
 
     item.append(word, badge);
     els.review.append(item);
@@ -597,11 +593,14 @@ function vibrate(state, pattern) {
 
 /* ---------- Input wiring ---------- */
 
-function bindControls(els, state) {
+function bindControls(els, state, panel) {
   els.start.disabled = true;
   els.start.addEventListener('click', () => resumeRound(els, state));
   els.replay.addEventListener('click', () => startRound(els, state));
-  els.home.addEventListener('click', () => showScreen(els, state, 'start'));
+  els.home.addEventListener('click', () => {
+    showScreen(els, state, 'start');
+    focusTitle(els, state);
+  });
   els.quit.addEventListener('click', () => quitRound(els, state));
   els.next.addEventListener('click', () => nextTask(els, state));
   els.check.addEventListener('click', () => submitAssembly(els, state));
@@ -612,11 +611,13 @@ function bindControls(els, state) {
       state.language = button.dataset.language === 'ru' ? 'ru' : 'en';
       renderSettings(els, state);
       persist(state);
+      translateTask(els, state);
     });
   });
 
   els.speechToggle.addEventListener('click', () => {
     state.speech = !state.speech;
+    els.speak.hidden = !state.speech;
     renderSettings(els, state);
     persist(state);
   });
@@ -627,7 +628,7 @@ function bindControls(els, state) {
     persist(state);
   });
 
-  els.reset.addEventListener('click', () => resetProgress(els, state));
+  els.reset.addEventListener('click', () => resetProgress(els, state, panel));
 
   bindSwipe(els, state);
   document.addEventListener('keydown', (event) => handleKeydown(els, state, event));
@@ -640,15 +641,38 @@ function quitRound(els, state) {
   persist(state);
   renderStart(els, state);
   showScreen(els, state, 'start');
+  focusTitle(els, state);
 }
 
-function resetProgress(els, state) {
-  if (!window.confirm('Notīrīt visu saglabāto progresu?')) return;
-  Object.assign(state, darbibasVardiV2Progress.createDefault());
+function focusTitle(els, state) {
+  const screen = els.screens[state.screen];
+  const title = screen.querySelector('.ex-prompt');
+  title.focus({ preventScroll: true });
+  // A summary can be taller than a phone, so aim for its title rather than the whole screen.
+  revealInCard(title.parentElement);
+}
+
+/** Show an unanswered question in the language just chosen; an answered one stays as it was. */
+function translateTask(els, state) {
+  if (state.screen !== 'play' || state.locked || !state.task) return;
+  const verb = state.verbs.find(({ id }) => id === state.task.verbId);
+  const task = buildTask(verb, state.verbs, { stage: state.task.stage, language: state.language });
+  if (!task) return;
+  state.task = task;
+  state.build = { stem: null, ending: null };
+  renderTask(els, state);
+}
+
+function resetProgress(els, state, panel) {
+  if (!window.confirm(t('common.confirmClear'))) return;
+  Object.assign(state, darbibasVardiV2Progress.createDefault(), { queue: [], task: null });
   persist(state);
   renderSettings(els, state);
   renderStart(els, state);
-  announceLive(els.live, 'Progress notīrīts.');
+  // The panel is also open during a round, and that round has just been cleared.
+  showScreen(els, state, 'start');
+  panel.close();
+  announceLive(els.live, t('common.progressCleared'));
 }
 
 function bindSwipe(els, state) {
@@ -681,22 +705,18 @@ function bindSwipe(els, state) {
 function handleKeydown(els, state, event) {
   if (
     state.screen !== 'play' ||
-    els.screens.play.hidden ||
-    els.screens.play.inert ||
+    els.root.hidden ||
+    els.root.inert ||
+    event.target?.closest?.('dialog') ||
     event.metaKey ||
     event.ctrlKey ||
     event.altKey
   )
     return;
 
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    quitRound(els, state);
-    return;
-  }
-
   if (state.locked) {
-    if (event.key === 'Enter') {
+    // Next has the focus after an answer; a focused link or button keeps its own Enter.
+    if (event.key === 'Enter' && !event.target?.closest?.('a, button')) {
       event.preventDefault();
       nextTask(els, state);
     }
@@ -713,4 +733,7 @@ function handleKeydown(els, state, event) {
 }
 
 const root = document.querySelector('[data-darbibas-vardi-v2]');
-if (root) initGame(root);
+if (root) {
+  await loadLanguage();
+  initGame(root);
+}

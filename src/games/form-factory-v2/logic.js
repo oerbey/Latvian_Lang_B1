@@ -8,6 +8,7 @@
  */
 import { sanitizeText } from '../../lib/sanitize.js';
 import { shuffle } from '../../lib/utils.js';
+import { t } from '../../lib/i18n.js';
 
 export const ENDINGS = ['-dams', '-dama', '-damies', '-damās', '-dami', '-damas'];
 
@@ -123,18 +124,18 @@ export function calculateAccuracy(correct, answered) {
   return Math.round((correct / answered) * 100);
 }
 
-/** Latvian feedback line explaining why the required ending applies. */
+/** Feedback line explaining why the required ending applies. */
 export function buildExplanation(item, correct) {
-  const ending = getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item);
-  const verbType = item.reflexive ? 'atgriezenisks' : 'neatgriezenisks';
   const profile = getSubjectProfile(item.subject);
-  const genderText = profile
-    ? `${profile.gender === 'feminine' ? 'sieviešu' : 'vīriešu'} dzimte, ${
-        profile.number === 'plural' ? 'daudzskaitlis' : 'vienskaitlis'
-      }`
-    : 'subjekta forma';
-  const head = correct ? 'Pareizi!' : `Pareizā atbilde: ${item.answer}.`;
-  return `${head} ${capitalize(item.subject)} — ${genderText}; ${verbType} darbības vārds → ${ending}.`;
+  const reason = t('formFactory.explain', {
+    subject: capitalize(item.subject),
+    profile: profile
+      ? `${t(`grammar.${profile.gender}`)}, ${t(`grammar.${profile.number}`)}`
+      : t('grammar.subject'),
+    verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
+    ending: getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item),
+  });
+  return `${correct ? t('common.correct') : t('common.rightAnswer', { answer: item.answer })} ${reason}`;
 }
 
 function endingFromAnswer(item) {

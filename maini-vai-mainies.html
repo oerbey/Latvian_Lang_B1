@@ -8,6 +8,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -27,84 +28,138 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/maini-vai-mainies/styles.css" />
   </head>
-  <body class="mvm-page game-theme theme-maini">
-    <a class="skip-link" href="#main">Skip to main content</a>
+  <body class="ex-page mvm-page game-theme theme-maini">
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <p class="mvm-sync-status" id="mvm-sync-status" role="status">Ielādē progresu…</p>
-      <div class="mvm-app" hidden>
-        <section class="mvm-screen" aria-labelledby="mvmTitle">
-          <header class="mvm-hero">
-            <span class="mvm-eyebrow">Darbības vārdu treniņš</span>
-            <h1 class="mvm-title" id="mvmTitle">Maini vai mainies?</h1>
-            <p class="mvm-lead" id="mvmInstructions">
-              Izvēlies pareizo darbības vārda formu: refleksīvu vai nereflek­sīvu.
-            </p>
-          </header>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="mvm-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <section class="mvm-app" aria-labelledby="mvmTitle" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="mainiVaiMainies.eyebrow">Darbības vārdu treniņš</p>
+            <h1 lang="lv" class="ex-title" id="mvmTitle">Maini vai mainies?</h1>
+          </div>
+          <button
+            class="ex-open ex-open--help"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="mvm-panel"
+          >
+            <span class="ex-open__label" data-i18n="common.help">Pamācība</span>
+          </button>
+        </header>
 
-          <div class="mvm-stat-row" aria-label="Treniņa pārskats">
-            <div class="mvm-stat"><strong>-t / -ties</strong><span>gramatikas fokuss</span></div>
-            <div class="mvm-stat"><strong>2</strong><span>atbilžu varianti</span></div>
-            <div class="mvm-stat"><strong>B</strong><span>līmenis</span></div>
+        <div class="ex-hud">
+          <p class="ex-hud__round" id="mvmRound"></p>
+          <span class="ex-chip" id="mvmScore"></span>
+          <span class="ex-chip" id="mvmStreak"></span>
+          <progress
+            class="ex-progress"
+            id="mvmProgress"
+            value="0"
+            max="1"
+            aria-label="Pabeigtie teikumi"
+            data-i18n-attrs="aria-label:mainiVaiMainies.finished"
+          ></progress>
+        </div>
+
+        <article class="ex-card" id="mvmGame">
+          <div class="ex-question mvm-question">
+            <img
+              id="mvmAvatar"
+              class="mvm-avatar"
+              src="assets/img/maini-vai-mainies/avatars/avatar-neutral.svg"
+              alt=""
+              width="64"
+              height="64"
+            />
+            <div>
+              <p class="ex-label" data-i18n="mainiVaiMainies.choose">Izvēlies pareizo formu</p>
+              <h2 class="ex-prompt" id="mvmSentence" lang="lv">–</h2>
+            </div>
+          </div>
+          <div class="ex-choices">
+            <button type="button" class="ex-choice mvm-choice" lang="lv" data-choice="0"></button>
+            <button type="button" class="ex-choice mvm-choice" lang="lv" data-choice="1"></button>
           </div>
 
-          <article class="mvm-card" id="mvmGame" aria-live="off">
-            <header class="mvm-card__head">
-              <div>
-                <p class="mvm-prompt-label">Izvēlies pareizo formu</p>
-                <p class="mvm-sentence" id="mvmSentence">–</p>
-              </div>
-              <div class="mvm-metrics">
-                <span class="mvm-chip" id="mvmScore">score 0</span>
-                <span class="mvm-chip" id="mvmStreak">streak 0</span>
-              </div>
-            </header>
+          <div class="ex-feedback" id="mvmFeedbackBox" role="status" aria-live="polite">
+            <strong class="ex-feedback__title" id="mvmFeedback"></strong>
+            <span id="mvmHint"></span>
+          </div>
 
-            <div class="mvm-question-layout">
-              <div class="mvm-avatar">
-                <img
-                  id="mvmAvatar"
-                  src="assets/img/maini-vai-mainies/avatars/avatar-neutral.svg"
-                  alt="Avatar"
-                  loading="lazy"
-                />
-              </div>
-              <div class="mvm-buttons">
-                <button type="button" class="mvm-choice" id="mvmChoiceA" data-choice="0">
-                  Option A
-                </button>
-                <button type="button" class="mvm-choice" id="mvmChoiceB" data-choice="1">
-                  Option B
-                </button>
-              </div>
-            </div>
-
-            <div class="mvm-feedback" id="mvmFeedback" role="status" aria-live="polite"></div>
-            <p class="mvm-hint" id="mvmHint"></p>
-            <div
-              class="mvm-live visually-hidden"
-              id="mvmLive"
-              role="status"
-              aria-live="polite"
-            ></div>
-
-            <footer class="mvm-card__footer">
-              <button class="mvm-ghost" id="mvmStart" hidden>Start</button>
-              <button class="mvm-primary" id="mvmNext" disabled>Next</button>
-            </footer>
-          </article>
-        </section>
-      </div>
+          <div class="ex-actions">
+            <button
+              class="ex-next"
+              id="mvmNext"
+              type="button"
+              disabled
+              data-i18n="mainiVaiMainies.next"
+            >
+              Nākamā frāze
+            </button>
+          </div>
+        </article>
+      </section>
     </main>
 
+    <dialog class="ex-panel" id="mvm-panel" aria-labelledby="mvm-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="mvm-panel-title" data-i18n="common.help">Pamācība</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt pamācību"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="mvm-panel-title">
+        <section aria-labelledby="mvm-help-heading">
+          <h3 id="mvm-help-heading" data-i18n="common.howToPlay">Kā spēlēt</h3>
+          <p id="mvmInstructions" data-i18n="mainiVaiMainies.instructions">
+            Izvēlies pareizo darbības vārda formu: refleksīvu vai nerefleksīvu.
+          </p>
+          <ul class="ex-list">
+            <li><strong>mainīt</strong> – Anna maina darbu.</li>
+            <li><strong>mainīties</strong> – Laiks mainās.</li>
+          </ul>
+        </section>
+        <section aria-labelledby="mvm-points-heading">
+          <h3 id="mvm-points-heading" data-i18n="mainiVaiMainies.points">Punkti</h3>
+          <p data-i18n="mainiVaiMainies.pointsHelp">
+            Par pareizu atbildi saņem 5 punktus. Katra kļūda tajā pašā teikumā atņem 2 punktus. Pēc
+            katrām 5 pareizām atbildēm pēc kārtas saņem vēl 10 punktus.
+          </p>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+      </footer>
+    </dialog>
+
     <dialog class="mvm-sync-dialog" id="mvm-sync-dialog" aria-labelledby="mvm-sync-title">
-      <h2 id="mvm-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="mvm-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="mvm-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

@@ -27,11 +27,14 @@ import {
   stageForVerb,
   xpForAnswer,
 } from '../../../src/games/darbibas-vardi-v2/logic.js';
+import { HOME_CATALOGUE } from '../../../scripts/home-catalogue.js';
+import { NAV_ITEMS } from '../../../scripts/nav-config.js';
+import { setStrings } from '../../../src/lib/i18n.js';
+
+setStrings(JSON.parse(readFileSync(new URL('../../../i18n/lv.json', import.meta.url), 'utf8')));
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const html = readFileSync(resolve(__dirname, '../../../darbibas-vardi-v2.html'), 'utf8');
-const homepageScript = readFileSync(resolve(__dirname, '../../../scripts/homepage.js'), 'utf8');
-const navConfig = readFileSync(resolve(__dirname, '../../../scripts/nav-config.js'), 'utf8');
 const serviceWorker = readFileSync(resolve(__dirname, '../../../sw.js'), 'utf8');
 
 function seededRng(seed = 1) {
@@ -129,7 +132,7 @@ test('darbibas vardi v2 page exposes the elements the game wires up', () => {
     'dv2-quit',
     'dv2-stage-label',
     'dv2-progress',
-    'dv2-progress-bar',
+    'dv2-panel',
     'dv2-progress-text',
     'dv2-round-xp',
     'dv2-streak',
@@ -170,9 +173,12 @@ test('darbibas vardi v2 page exposes the elements the game wires up', () => {
 });
 
 test('darbibas vardi v2 is registered in navigation, homepage, and offline cache', () => {
-  assert.ok(navConfig.includes("{ href: 'darbibas-vardi-v2.html', label: 'Darbības Vārdi V2' }"));
-  assert.ok(homepageScript.includes("title: 'Darbības Vārdi V2'"));
-  assert.ok(homepageScript.includes("href: 'darbibas-vardi-v2.html'"));
+  assert.ok(
+    NAV_ITEMS.some(
+      ({ href, label }) => href === 'darbibas-vardi-v2.html' && label === 'Darbības Vārdi V2',
+    ),
+  );
+  assert.ok(HOME_CATALOGUE['darbibas-vardi-v2']);
   [
     './darbibas-vardi-v2.html',
     './src/games/darbibas-vardi-v2/index.js',

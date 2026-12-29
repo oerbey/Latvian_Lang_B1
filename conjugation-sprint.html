@@ -6,6 +6,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <!-- CSP allows inline styles for existing inline snippets -->
     <meta
       http-equiv="Content-Security-Policy"
@@ -29,146 +30,188 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/conjugation-sprint/styles.css" />
   </head>
-  <body class="dp-page game-theme theme-conjugation cs-page">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+  <body class="ex-page dp-page game-theme theme-conjugation cs-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
-    <main id="main" class="cs-main">
-      <div class="dp-container cs-shell">
-        <p id="cs-sync-status" class="cs-sync-status" role="status">Loading progress…</p>
-        <section id="cs-stage" class="cs-stage" aria-labelledby="cs-page-title" hidden>
-          <div class="cs-stage__glow cs-stage__glow--one" aria-hidden="true"></div>
-          <div class="cs-stage__glow cs-stage__glow--two" aria-hidden="true"></div>
+    <main id="main" class="ex-main">
+      <p id="cs-sync-status" class="ex-sync" role="status" data-i18n="sync.checking">
+        Loading progress…
+      </p>
+      <section id="cs-stage" aria-labelledby="cs-page-title" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="conjugationSprint.eyebrow">Verb endings</p>
+            <h1 id="cs-page-title" class="ex-title">Conjugation Sprint</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="cs-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Settings</span>
+          </button>
+        </header>
 
-          <header class="cs-hero">
-            <div class="cs-hero__copy">
-              <p class="cs-eyebrow">Verb sprint protocol</p>
-              <h1 id="cs-page-title" class="cs-title">Conjugation Sprint</h1>
-              <p class="cs-lead">
-                Train present, past, and future endings under pressure. Switch to no-timer mode any
-                time when you want focused accuracy practice.
-              </p>
-              <div class="cs-chips" aria-hidden="true">
-                <span class="cs-chip">B Level Core Verbs</span>
-                <span class="cs-chip">Adaptive Pace</span>
-                <span class="cs-chip">Pronoun Matrix</span>
-              </div>
-            </div>
+        <div class="ex-hud">
+          <p class="ex-hud__round" id="round" data-i18n="conjugationSprint.roundStart">
+            Round 0/20
+          </p>
+          <span class="ex-chip ex-chip--plain" id="timer" hidden></span>
+          <span class="ex-chip" id="score" data-i18n="conjugationSprint.scoreStart">Score: 0</span>
+          <span class="ex-chip" id="streak" data-i18n="conjugationSprint.streakStart"
+            >Streak: 0</span
+          >
+          <progress
+            class="ex-progress"
+            id="roundProgress"
+            value="0"
+            max="20"
+            aria-label="Round progress"
+            data-i18n-attrs="aria-label:common.roundProgress"
+          ></progress>
+        </div>
 
-            <div class="cs-hero__controls" aria-label="Sprint settings">
-              <div class="cs-control-card">
-                <label class="cs-control-card__label" for="tenseFilter">Tense mode</label>
-                <select id="tenseFilter" aria-label="Select tense for questions">
-                  <option value="random" selected>Random mix</option>
-                  <option value="present">Present only</option>
-                  <option value="past">Past only</option>
-                  <option value="future">Future only</option>
-                </select>
-              </div>
-
-              <div class="cs-control-card">
-                <label class="cs-control-card__label" for="paceMode">Pace mode</label>
-                <select id="paceMode" aria-label="Select pace mode">
-                  <option value="timed">Timed sprint</option>
-                  <option value="untimed" selected>No timer</option>
-                </select>
-              </div>
-
-              <p class="cs-shortcuts">
-                Shortcuts: <kbd>1-4</kbd> answer, <kbd>Enter</kbd> skip, <kbd>R</kbd> replay
-              </p>
-            </div>
-          </header>
-
-          <section class="cs-arena" id="game" aria-labelledby="cs-status-heading">
-            <aside class="cs-hud">
-              <h2 id="cs-status-heading" class="cs-hud__title">Mission HUD</h2>
-
-              <div class="cs-stats" aria-live="polite">
-                <span class="cs-badge" id="score">score 0</span>
-                <span class="cs-badge" id="streak">streak 0</span>
-                <span class="cs-badge" id="round">round 0/20</span>
-                <span class="cs-badge cs-badge--timer" id="timer">timer 8.0s</span>
-                <span class="cs-badge cs-badge--best" id="best">best 0 · streak 0</span>
-              </div>
-
-              <div class="cs-progress-wrap">
-                <p class="cs-progress-label">Round progress</p>
-                <div
-                  class="cs-progress"
-                  id="roundProgress"
-                  role="progressbar"
-                  aria-label="Round progress"
-                  aria-valuemin="0"
-                  aria-valuemax="20"
-                  aria-valuenow="0"
-                >
-                  <div class="cs-progress__fill" id="roundProgressFill" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div class="cs-actions">
-                <button class="dp-btn dp-btn--outline dp-btn--sm" id="skip">Skip</button>
-                <button
-                  class="dp-btn dp-btn--outline dp-btn--sm cs-start-btn"
-                  id="startTimed"
-                  hidden
-                >
-                  Start timer
-                </button>
-                <button class="dp-btn dp-btn--primary dp-btn--sm" id="again">Play again</button>
-              </div>
-
-              <p class="cs-feedback is-info" id="feedback" aria-live="polite">
-                Select the correct form to start the run.
-              </p>
-            </aside>
-
-            <article class="cs-question-panel">
-              <p class="cs-meta-label">Current prompt</p>
-              <h2 class="cs-question" id="qtext">Loading…</h2>
-              <p class="cs-meta" id="meta"></p>
-              <div class="d-grid gap-2 cs-choices" id="choices"></div>
-            </article>
-          </section>
-
-          <section class="cs-accuracy" aria-labelledby="cs-pronouns-heading">
-            <div class="cs-accuracy__head">
-              <h2 id="cs-pronouns-heading" class="cs-accuracy__title">Pronoun Accuracy Matrix</h2>
-              <p class="cs-accuracy__lead">
-                Track which pronoun slots need reinforcement and target your next replay.
-              </p>
-            </div>
-
-            <div class="row row-cols-6 g-2 text-center cs-perstats" id="perstats">
-              <div class="col"><div>0%</div></div>
-              <div class="col"><div>0%</div></div>
-              <div class="col"><div>0%</div></div>
-              <div class="col"><div>0%</div></div>
-              <div class="col"><div>0%</div></div>
-              <div class="col"><div>0%</div></div>
-            </div>
-
-            <p class="cs-tip">
-              Tip: In timed mode, answer early for bonus points. In no-timer mode, aim for clean
-              100% slots before switching back.
+        <article class="ex-card" id="game">
+          <div class="ex-question">
+            <p class="ex-label" id="qlabel" data-i18n="conjugationSprint.choose">
+              Choose the correct form
             </p>
-          </section>
-        </section>
-      </div>
+            <h2 class="ex-prompt" id="qtext" tabindex="-1" lang="lv" data-i18n="common.loading">
+              Loading…
+            </h2>
+            <p class="ex-meta" id="meta"></p>
+          </div>
+          <div class="ex-choices" id="choices" lang="lv"></div>
+          <div class="ex-feedback" role="status" aria-live="polite">
+            <strong class="ex-feedback__title" id="feedback"></strong>
+          </div>
+          <div class="ex-actions">
+            <button class="ex-secondary" id="skip" type="button" data-i18n="conjugationSprint.skip">
+              Skip
+            </button>
+            <button
+              class="ex-next"
+              id="startTimed"
+              type="button"
+              hidden
+              data-i18n="conjugationSprint.startTimer"
+            >
+              Start timer
+            </button>
+            <button class="ex-next" id="next" type="button" hidden data-i18n="common.next">
+              Next
+            </button>
+            <button class="ex-next" id="again" type="button" hidden data-i18n="common.playAgain">
+              Play again
+            </button>
+          </div>
+        </article>
+      </section>
     </main>
 
+    <dialog class="ex-panel" id="cs-panel" aria-labelledby="cs-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="cs-panel-title" data-i18n="common.settings">Settings</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Close settings"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section
+          aria-label="Sprint settings"
+          data-i18n-attrs="aria-label:conjugationSprint.sprintSettings"
+        >
+          <div class="ex-field">
+            <label for="tenseFilter" data-i18n="conjugationSprint.tense">Tense</label>
+            <select id="tenseFilter" class="form-select">
+              <option value="random" selected data-i18n="conjugationSprint.mixed">
+                Random mix
+              </option>
+              <option value="present" data-i18n="conjugationSprint.presentOnly">
+                Present only
+              </option>
+              <option value="past" data-i18n="conjugationSprint.pastOnly">Past only</option>
+              <option value="future" data-i18n="conjugationSprint.futureOnly">Future only</option>
+            </select>
+          </div>
+          <div class="ex-field">
+            <label for="paceMode" data-i18n="conjugationSprint.pace">Pace</label>
+            <select id="paceMode" class="form-select">
+              <option value="timed" data-i18n="conjugationSprint.timed">
+                Timed sprint, 8 seconds a question
+              </option>
+              <option value="untimed" selected data-i18n="conjugationSprint.noTimer">
+                No timer
+              </option>
+            </select>
+          </div>
+          <p data-i18n="conjugationSprint.settingHelp">Changing a setting starts a new round.</p>
+        </section>
+        <section aria-labelledby="cs-help-heading">
+          <h3 id="cs-help-heading" data-i18n="common.howToPlay">How to play</h3>
+          <p data-i18n="conjugationSprint.how">
+            Pick the form that matches the pronoun and tense. A round has 20 questions. A correct
+            answer moves on by itself; after a mistake, read the correct form and press Next.
+          </p>
+          <p class="cs-shortcuts">
+            <span data-i18n="conjugationSprint.keyboard">Keyboard:</span> <kbd>1</kbd>–<kbd>4</kbd>
+            <span data-i18n="conjugationSprint.keyAnswer">answer,</span> <kbd>Enter</kbd>
+            <span data-i18n="conjugationSprint.keyNext">skip or next,</span> <kbd>R</kbd>
+            <span data-i18n="conjugationSprint.keyRestart">restart.</span>
+          </p>
+        </section>
+        <section aria-labelledby="cs-pronouns-heading">
+          <h3 id="cs-pronouns-heading" data-i18n="conjugationSprint.byPronoun">
+            Accuracy by pronoun, this round
+          </h3>
+          <dl class="ex-stats" id="perstats"></dl>
+        </section>
+        <section aria-labelledby="cs-best-heading">
+          <h3 id="cs-best-heading" data-i18n="conjugationSprint.yourBest">Your best</h3>
+          <p id="best" data-i18n="conjugationSprint.bestStart">Best 0 · streak 0</p>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Continue
+        </button>
+        <button
+          class="ex-secondary"
+          id="restart"
+          type="button"
+          data-ex-close
+          data-i18n="conjugationSprint.newRound"
+        >
+          Start a new round
+        </button>
+      </footer>
+    </dialog>
+
     <dialog id="cs-sync-dialog" class="cs-sync-dialog" aria-labelledby="cs-sync-title">
-      <h2 id="cs-sync-title">Which progress should we keep?</h2>
+      <h2 id="cs-sync-title" data-i18n="sync.conflictTitle">Which progress should we keep?</h2>
       <p id="cs-sync-comparison"></p>
-      <div class="cs-actions">
-        <button class="dp-btn dp-btn--primary" type="button" data-progress-choice="local">
+      <div class="cs-sync-actions">
+        <button
+          class="dp-btn dp-btn--primary"
+          type="button"
+          data-progress-choice="local"
+          data-i18n="sync.keepLocal"
+        >
           Keep browser progress
         </button>
-        <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        <button
+          class="dp-btn dp-btn--outline"
+          type="button"
+          data-progress-choice="cloud"
+          data-i18n="sync.keepCloud"
+        >
           Use cloud progress
         </button>
       </div>

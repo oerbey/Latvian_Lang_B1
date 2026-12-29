@@ -1,190 +1,89 @@
 /**
  * @file endings-builder/game-shell.js
- * Reusable game shell UI for Endings Builder.
+ * Score line, action buttons and keyboard shortcuts of Endings Builder.
  *
- * Dynamically builds the game frame: prompt area, answer input,
- * stat cards (round / correct / streak), navigation buttons
- * (Check, Next, Toggle Rule), and a strict-mode checkbox.
- * All callbacks are injected so the shell remains logic-agnostic.
+ * The markup is in endings-builder.html; this module shows the score and reports
+ * what the learner pressed. Callbacks are injected, so it holds no game rules.
  */
 
-function button(label, opts = {}) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = opts.className || 'eb-primary';
-  btn.textContent = label;
-  if (opts.title) btn.title = opts.title;
-  if (opts.ariaLabel) btn.setAttribute('aria-label', opts.ariaLabel);
-  return btn;
-}
+import { t } from '../../lib/i18n.js';
 
-function statCard(label, key) {
-  const wrap = document.createElement('span');
-  wrap.className = 'eb-shell__stat';
-  wrap.dataset.value = key;
-
-  const labelEl = document.createElement('span');
-  labelEl.className = 'eb-shell__label';
-  labelEl.textContent = label;
-
-  const valueEl = document.createElement('strong');
-  valueEl.className = 'eb-shell__value';
-  valueEl.textContent = '0';
-
-  wrap.append(labelEl, valueEl);
-  return { wrap, valueEl };
-}
-
-function isTypingTarget(target) {
-  return (
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target.isContentEditable
-  );
-}
+const REPORT_URL = 'https://github.com/oerbey/Latvian_Lang_B1/issues/new';
 
 export function mountGameShell({ root, strings, onCheck, onNext, onToggleRule, onStrictChange }) {
-  const shellHost = root.querySelector('[data-game-shell]') || root;
-  shellHost.replaceChildren();
+  // The settings panel sits outside the game root, so look in the whole page.
+  const find = (name) => document.querySelector(`[data-eb-${name}]`);
+  const hits = find('hits');
+  const streak = find('streak');
+  const accuracy = find('accuracy');
+  const check = find('check');
+  const next = find('next');
+  const rule = find('rule');
+  const strict = find('strict');
+  const typing = find('typing');
+  const report = find('report');
+  let solved = false;
 
-  const shell = document.createElement('section');
-  shell.className = 'eb-shell';
+  // Only a typed answer needs Check: choosing an ending answers at once.
+  function syncCheck() {
+    check.hidden = solved || !typing.open;
+  }
 
-  const hud = document.createElement('header');
-  hud.className = 'eb-hud';
-
-  const quitBtn = button('‹', {
-    className: 'eb-icon-button',
-    ariaLabel: 'Atgriezties uz sākumu',
+  check.addEventListener('click', () => onCheck?.());
+  next.addEventListener('click', () => onNext?.());
+  rule.addEventListener('click', () => onToggleRule?.());
+  strict.addEventListener('click', () => {
+    onStrictChange?.(strict.getAttribute('aria-pressed') !== 'true');
   });
-
-  const roundBlock = document.createElement('div');
-  roundBlock.className = 'eb-hud__main';
-  const roundLine = document.createElement('div');
-  roundLine.className = 'eb-hud__line';
-  const stageChip = document.createElement('span');
-  stageChip.className = 'eb-stage-chip';
-  stageChip.textContent = strings.sections?.endingZone || 'Endings';
-  const roundValue = document.createElement('strong');
-  roundValue.className = 'eb-round-value';
-  roundValue.textContent = strings.round?.eyebrow?.replace('{round}', '1') || 'Round 1';
-  roundLine.append(stageChip, roundValue);
-  const progressTrack = document.createElement('div');
-  progressTrack.className = 'eb-progress';
-  progressTrack.setAttribute('aria-hidden', 'true');
-  progressTrack.append(document.createElement('span'));
-  roundBlock.append(roundLine, progressTrack);
-
-  const score = document.createElement('div');
-  score.className = 'eb-shell__score';
-  const hitsStat = statCard(strings.labels.score, 'hits');
-  const streakStat = statCard(strings.labels.streak, 'streak');
-  const accuracyStat = statCard(strings.labels.accuracy || 'Accuracy', 'accuracy');
-  score.append(hitsStat.wrap, streakStat.wrap, accuracyStat.wrap);
-  hud.append(quitBtn, roundBlock, score);
-
-  const controls = document.createElement('div');
-  controls.className = 'eb-shell__controls';
-
-  const checkBtn = button(strings.buttons.check, {
-    className: 'eb-primary eb-check-button',
-  });
-  const nextBtn = button(strings.buttons.next, {
-    className: 'eb-secondary',
-  });
-  const ruleBtn = button(strings.buttons.rule, {
-    className: 'eb-ghost',
-  });
-
-  const strictWrap = document.createElement('label');
-  strictWrap.className = 'eb-shell__toggle form-check form-switch mb-0';
-  const strictInput = document.createElement('input');
-  strictInput.type = 'checkbox';
-  strictInput.className = 'form-check-input';
-  strictInput.role = 'switch';
-  const strictLabel = document.createElement('span');
-  strictLabel.className = 'form-check-label';
-  strictLabel.textContent = strings.labels.strict;
-  strictWrap.append(strictInput, strictLabel);
-
-  const reportBtn = button(strings.buttons.report, {
-    className: 'eb-text-button',
-  });
-
-  controls.append(checkBtn, nextBtn, ruleBtn, strictWrap, reportBtn);
-  shell.append(hud, controls);
-  shellHost.append(shell);
-
-  const live = document.createElement('div');
-  live.className = 'visually-hidden';
-  live.setAttribute('aria-live', 'polite');
-  root.append(live);
-
-  const updateScore = ({ attempts = 0, correct = 0, streak = 0 }) => {
-    const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
-    hitsStat.valueEl.textContent = `${correct}/${attempts}`;
-    streakStat.valueEl.textContent = `${streak}`;
-    accuracyStat.valueEl.textContent = `${accuracy}%`;
-  };
-
-  checkBtn.addEventListener('click', () => onCheck?.());
-  nextBtn.addEventListener('click', () => onNext?.());
-  ruleBtn.addEventListener('click', () => onToggleRule?.());
-  strictInput.addEventListener('change', () => {
-    onStrictChange?.(strictInput.checked);
-  });
-
-  reportBtn.addEventListener('click', () => {
-    const url = new URL('https://github.com/oerbey/Latvian_Lang_B1/issues/new');
+  typing.addEventListener('toggle', syncCheck);
+  report.addEventListener('click', () => {
+    const url = new URL(REPORT_URL);
     url.searchParams.set('title', 'Endings Builder feedback');
     url.searchParams.set('body', strings.reportTemplate);
     window.open(url.toString(), '_blank', 'noopener');
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (root.dataset.screen !== 'play' || isTypingTarget(e.target)) return;
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      onCheck?.();
-    }
-    if (e.key.toLowerCase() === 'n') {
-      e.preventDefault();
+  document.addEventListener('keydown', (event) => {
+    const target = /** @type {Element} */ (event.target);
+    if (root.dataset.screen !== 'play' || event.defaultPrevented) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (target.closest('input, textarea, dialog')) return;
+    if (event.key.toLowerCase() === 'n') {
+      event.preventDefault();
       onNext?.();
+    }
+    // Buttons and links keep their own Enter.
+    if (event.key === 'Enter' && !target.closest('a, button, summary, [role="button"]')) {
+      event.preventDefault();
+      if (solved) onNext?.();
+      else if (typing.open) onCheck?.();
     }
   });
 
   return {
-    setScore: updateScore,
+    typing,
+    setScore({ attempts = 0, correct = 0, streak: current = 0 }) {
+      hits.textContent = `${correct}/${attempts}`;
+      streak.textContent = `${current}`;
+      accuracy.textContent = `${attempts > 0 ? Math.round((correct / attempts) * 100) : 0}%`;
+    },
     setStrict(value) {
-      strictInput.checked = value;
+      strict.setAttribute('aria-pressed', String(value));
+      strict.querySelector('.ex-toggle__state').textContent = t(
+        value ? 'common.onM' : 'common.offM',
+      );
     },
-    setRound(roundNumber) {
-      roundValue.textContent =
-        strings.round?.eyebrow?.replace('{round}', `${roundNumber}`) || `Round ${roundNumber}`;
-      const progress = progressTrack.firstElementChild;
-      if (progress) progress.style.width = `${((Math.max(1, roundNumber) - 1) % 10) * 10 + 10}%`;
+    /** Skip while the word is open; the main step, with the focus on it, once it is built. */
+    setSolved(value) {
+      solved = value;
+      next.textContent = value ? strings.buttons.next : strings.buttons.skip;
+      next.classList.toggle('ex-next', value);
+      next.classList.toggle('ex-secondary', !value);
+      syncCheck();
+      if (value) next.focus({ preventScroll: true });
     },
-    onQuit(callback) {
-      quitBtn.addEventListener('click', callback);
+    setRuleOpen(open) {
+      rule.setAttribute('aria-expanded', String(open));
     },
-    announce(msg) {
-      live.textContent = msg;
-    },
-    setRuleActive(active) {
-      ruleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    },
-    setRuleLabel(label) {
-      ruleBtn.textContent = label;
-    },
-    setNextLabel(label) {
-      nextBtn.textContent = label;
-    },
-    disableCheck(disabled) {
-      checkBtn.disabled = disabled;
-    },
-    disableNext(disabled) {
-      nextBtn.disabled = disabled;
-    },
-    getStrict: () => strictInput.checked,
   };
 }

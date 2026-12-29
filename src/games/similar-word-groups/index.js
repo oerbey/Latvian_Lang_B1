@@ -2,9 +2,11 @@ import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { shuffle } from '../../lib/utils.js';
 import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
-import { fillBlank, isCorrectChoice, loadSimilarWordGroups } from './logic.js';
+import { fillBlank, isCorrectChoice, loadSimilarWordGroups, orderTasks } from './logic.js';
+import { loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'similar-word-groups';
 let saveProgress;
@@ -15,22 +17,28 @@ const selectors = {
   level: mustId('swgLevel'),
   reference: mustId('swgReference'),
   progress: mustId('swgProgress'),
-  group: mustId('swgGroup'),
+  roundProgress: mustId('swgRoundProgress'),
   score: mustId('swgScore'),
   prompt: mustId('swgPrompt'),
   sentence: mustId('swgSentence'),
   choiceArea: mustId('swgChoiceArea'),
   next: mustId('swgNext'),
   restart: mustId('swgRestart'),
+  feedbackPanel: mustId('swgFeedbackPanel'),
   feedback: mustId('swgFeedback'),
   explanation: mustId('swgExplanation'),
   tags: mustId('swgTags'),
   groupList: mustId('swgGroupList'),
 };
 
+const panel = createExercisePanel('swgPanel');
+
 const state = {
   groups: [],
+  /** Questions in the order of the data, and mixed for the current round. */
+  allTasks: [],
   tasks: [],
+  seed: newSeed(),
   index: 0,
   score: 0,
   progress: similarWordGroupsProgress.createDefault(),
@@ -40,6 +48,15 @@ const state = {
   answered: false,
   completedIds: new Set(),
 };
+
+function newSeed() {
+  return Math.floor(Math.random() * 2 ** 32);
+}
+
+function startRound(seed) {
+  state.seed = seed;
+  state.tasks = orderTasks(state.allTasks, seed);
+}
 
 function currentTask() {
   return state.tasks[state.index] ?? null;
@@ -65,24 +82,28 @@ function renderTags(task) {
   clearElement(selectors.tags);
   task.tags.forEach((tag) => {
     const pill = document.createElement('span');
-    pill.className = 'swg-tag';
+    pill.className = 'ex-tag swg-tag';
     pill.textContent = tag;
     selectors.tags.appendChild(pill);
   });
 }
 
 function clearFeedback() {
+  selectors.feedbackPanel.dataset.tone = '';
   setText(selectors.feedback);
   setText(selectors.explanation);
   clearElement(selectors.tags);
 }
 
 function updateScore() {
-  setText(selectors.score, `Pareizi: ${state.score}`);
+  setText(selectors.score, t('common.correctCount', { count: state.score }));
 }
 
 function updateProgress() {
-  setText(selectors.progress, `Uzdevums ${state.index + 1} / ${state.tasks.length}`);
+  setText(
+    selectors.progress,
+    t('common.taskOf', { current: state.index + 1, total: state.tasks.length }),
+  );
 }
 
 function updateGroupList() {
@@ -108,10 +129,15 @@ function updateGroupList() {
 }
 
 function setAnswered(answered) {
-  const isLast = state.index >= state.tasks.length - 1;
   state.answered = answered;
-  selectors.next.disabled = !answered || isLast;
-  selectors.next.textContent = answered && isLast ? 'Pabeigts' : 'Nākamais';
+  selectors.next.disabled = !answered;
+  selectors.next.textContent = t(isLastTask() ? 'common.startOver' : 'wordTasks.next');
+  selectors.roundProgress.max = state.tasks.length;
+  selectors.roundProgress.value = state.index + Number(answered);
+}
+
+function isLastTask() {
+  return state.index >= state.tasks.length - 1;
 }
 
 function disableChoices() {
@@ -129,6 +155,7 @@ function persist() {
       taskId: currentTask().id,
       wrongChoices: state.wrongChoices,
       outcome: state.outcome,
+      ...(state.seed === undefined ? {} : { seed: state.seed }),
     },
   };
   saveProgress(state.progress);
@@ -146,7 +173,8 @@ function completeTask(task, outcome) {
 }
 
 function showCorrect(task) {
-  setText(selectors.feedback, 'Pareizi!');
+  selectors.feedbackPanel.dataset.tone = 'right';
+  setText(selectors.feedback, t('common.correct'));
   setText(
     selectors.explanation,
     `${fillBlank(task.sentenceLv, task.answer)} ${task.explanationEn}`,
@@ -155,13 +183,15 @@ function showCorrect(task) {
 }
 
 function showWrong(task) {
-  setText(selectors.feedback, 'Mēģini vēlreiz.');
-  setText(selectors.explanation, `Pavediens: ${task.groupFocus}.`);
+  selectors.feedbackPanel.dataset.tone = 'wrong';
+  setText(selectors.feedback, t('common.tryAgain'));
+  setText(selectors.explanation, t('wordTasks.clue', { clue: task.groupFocus }));
   renderTags(task);
 }
 
 function revealAnswer(task) {
-  setText(selectors.feedback, 'Atbilde atklāta.');
+  selectors.feedbackPanel.dataset.tone = 'wrong';
+  setText(selectors.feedback, t('wordTasks.revealed'));
   setText(selectors.explanation, `${task.answer}: ${task.explanationEn}`);
   renderTags(task);
 }
@@ -198,6 +228,7 @@ function handleChoice(button, task) {
     revealCorrectChoice(task);
     disableChoices();
     persist();
+    showNext();
     return;
   }
 
@@ -211,11 +242,20 @@ function handleChoice(button, task) {
     revealCorrectChoice(task);
     disableChoices();
     persist();
+    showNext();
     return;
   }
 
   showWrong(task);
   persist();
+  selectors.choiceArea.querySelector('button:enabled')?.focus({ preventScroll: true });
+  revealInCard(selectors.feedbackPanel);
+}
+
+/** The answer button that had focus is disabled now, so focus moves on to Next. */
+function showNext() {
+  selectors.next.focus({ preventScroll: true });
+  revealInCard(selectors.feedbackPanel);
 }
 
 function renderChoices(task) {
@@ -223,7 +263,7 @@ function renderChoices(task) {
   // The data lists a group's words in question order, which would give the answers away.
   state.choices = shuffle(task.choices);
   state.choices.forEach((choice) => {
-    const button = createButton(choice, 'swg-choice');
+    const button = createButton(choice, 'ex-choice swg-choice');
     button.dataset.answer = choice;
     button.addEventListener('click', () => handleChoice(button, task));
     selectors.choiceArea.appendChild(button);
@@ -240,7 +280,6 @@ function renderCurrentTask() {
   setAnswered(false);
   updateProgress();
   updateGroupList();
-  setText(selectors.group, task.groupTitle);
   setText(selectors.prompt, task.meaningEn);
   setText(selectors.sentence, task.sentenceLv);
   renderChoices(task);
@@ -259,6 +298,7 @@ function renderReference() {
     group.entries.forEach((entry) => {
       const term = document.createElement('dt');
       term.textContent = entry.word;
+      term.lang = 'lv';
       const description = document.createElement('dd');
       description.textContent = entry.meaningEn;
       list.append(term, description);
@@ -293,6 +333,7 @@ function restoreProgress(snapshot) {
   state.completedIds = new Set(state.progress.completedItemIds);
   state.score = state.progress.roundScore;
   const checkpoint = state.progress.checkpoint;
+  startRound(checkpoint ? checkpoint.seed : (state.seed ?? newSeed()));
   const savedIndex = state.tasks.findIndex(({ id }) => id === checkpoint?.taskId);
   const unfinishedIndex = state.tasks.findIndex(({ id }) => !state.completedIds.has(id));
   state.index = savedIndex >= 0 ? savedIndex : Math.max(0, unfinishedIndex);
@@ -326,6 +367,7 @@ function restoreProgress(snapshot) {
 }
 
 function restart() {
+  startRound(newSeed());
   state.index = 0;
   state.score = 0;
   updateScore();
@@ -334,10 +376,16 @@ function restart() {
 }
 
 function nextTask() {
-  if (!state.answered || state.index >= state.tasks.length - 1) return;
-  state.index += 1;
-  renderCurrentTask();
-  persist();
+  if (!state.answered || selectors.workspace.hidden || selectors.workspace.inert) return;
+  if (isLastTask()) {
+    restart();
+  } else {
+    state.index += 1;
+    renderCurrentTask();
+    persist();
+  }
+  selectors.sentence.focus({ preventScroll: true });
+  revealInCard(selectors.sentence.parentElement);
 }
 
 function renderGameToText() {
@@ -355,6 +403,7 @@ function renderGameToText() {
       ? {
           id: task.id,
           groupId: task.groupId,
+          sentence: task.sentenceLv,
           answer: task.answer,
           choices: state.choices,
           meaningEn: task.meaningEn,
@@ -368,14 +417,15 @@ window.render_game_to_text = renderGameToText;
 window.advanceTime = renderGameToText;
 
 async function bootstrap() {
-  showLoading('Ielādē līdzīgo formu treniņu...');
+  showLoading(t('common.loadingExercise'));
   try {
     selectors.next.addEventListener('click', nextTask);
     selectors.restart.addEventListener('click', restart);
 
     const { payload, groups, tasks } = await loadSimilarWordGroups();
     state.groups = groups;
-    state.tasks = tasks;
+    state.allTasks = tasks;
+    startRound(state.seed);
 
     setText(selectors.title, payload.title);
     setText(selectors.level, payload.level);
@@ -386,12 +436,18 @@ async function bootstrap() {
       dialog: mustId('swgSyncDialog'),
       compare: mustId('swgSyncComparison'),
       getScreen: () => selectors.workspace,
+      beforeCheck: panel.close,
       restore: restoreProgress,
       describeConflict: (local, cloud) =>
-        `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,
+        t('sync.compareTasks', {
+          local: local.completedItemIds.length,
+          localAttempts: local.attempts,
+          cloud: cloud.completedItemIds.length,
+          cloudAttempts: cloud.attempts,
+        }),
     });
   } catch (err) {
-    const safeError = err instanceof Error ? err : new Error('Neizdevās ielādēt uzdevumu.');
+    const safeError = err instanceof Error ? err : new Error(t('common.loadError'));
     console.error(safeError);
     showFatalError(safeError);
   } finally {
@@ -399,4 +455,5 @@ async function bootstrap() {
   }
 }
 
+await loadLanguage();
 bootstrap();

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { EXERCISES, getExercise } from '../../src/lib/exercise-registry.js';
 import { getProgressAdapter } from '../../src/lib/progress/index.js';
+import { CATEGORIES, FAMILIES, HOME_CATALOGUE } from '../../scripts/home-catalogue.js';
 import { NAV_ITEMS } from '../../scripts/nav-config.js';
 
 test('registry covers every published exercise with a unique stable ID and existing page', async () => {
@@ -17,13 +18,33 @@ test('registry covers every published exercise with a unique stable ID and exist
     assert.equal(new Set(entry.metrics).size, entry.metrics.length);
     await access(new URL(`../../${entry.href}`, import.meta.url));
   }
-  const homepage = await readFile(new URL('../../scripts/homepage.js', import.meta.url), 'utf8');
-  for (const [, href] of homepage.matchAll(/href: '([^']+\.html)'/g)) {
-    assert.ok(
-      EXERCISES.some((entry) => entry.href === href),
-      href,
-    );
+});
+
+test('the home page has a complete card for every exercise', async () => {
+  assert.deepEqual(Object.keys(HOME_CATALOGUE).sort(), EXERCISES.map(({ id }) => id).sort());
+  const { home } = JSON.parse(
+    await readFile(new URL('../../i18n/lv.json', import.meta.url), 'utf8'),
+  );
+  assert.ok(CATEGORIES.every((category) => home[category]));
+  assert.deepEqual(Object.keys(home.about).sort(), Object.keys(HOME_CATALOGUE).sort());
+  for (const [id, { category, minutes, image }] of Object.entries(HOME_CATALOGUE)) {
+    assert.ok(CATEGORIES.includes(category), id);
+    assert.match(minutes, /^\d+–\d+$/);
+    if (image) await access(new URL(`../../assets/previews/thumbs/${image}.webp`, import.meta.url));
   }
+});
+
+test('versions of an exercise share one card in one category', () => {
+  const ids = FAMILIES.flatMap((family) => family.ids);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const { ids: versions } of FAMILIES) {
+    assert.ok(versions.length > 1);
+    assert.ok(versions.every((id) => getExercise(id)));
+    assert.equal(new Set(versions.map((id) => HOME_CATALOGUE[id].category)).size, 1);
+  }
+  // A new version must join its family, not appear as a separate card.
+  const versioned = EXERCISES.filter(({ id }) => /-v\d+$/.test(id));
+  assert.ok(versioned.every(({ id }) => ids.includes(id)));
 });
 
 test('contract availability does not enable a planned exercise or alias another version', () => {

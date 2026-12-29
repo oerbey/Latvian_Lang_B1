@@ -8,12 +8,12 @@
  *   3. Set the copyright year in the footer.
  *   4. Ensure browser-tab favicon matches landing-page icon defaults.
  *   5. Show / hide an "Offline mode" banner based on navigator.onLine.
- *   6. Adjust body padding-top to account for the fixed nav bar height.
- *   7. Apply an anti-scroll-trap workaround for mobile Safari.
- *   8. Register the service worker (sw.js) and prompt for updates.
+ *   6. Apply an anti-scroll-trap workaround for mobile Safari.
+ *   7. Register the service worker (sw.js) and prompt for updates.
  */
 import { installGlobalErrorHandlers } from '../src/lib/errors.js';
 import { upgradeIcons } from '../src/lib/icon.js';
+import { loadLanguage, t } from '../src/lib/i18n.js';
 
 // --- Step 1–2: Global error handling & icon upgrade ---
 installGlobalErrorHandlers();
@@ -55,7 +55,7 @@ function ensureOfflineBanner() {
   banner.className = 'llb1-offline';
   banner.setAttribute('role', 'status');
   banner.setAttribute('aria-live', 'polite');
-  banner.textContent = 'Offline mode';
+  void loadLanguage().then(() => (banner.textContent = t('common.offline')));
   (document.body || document.documentElement).appendChild(banner);
   return banner;
 }
@@ -77,47 +77,6 @@ if (document.readyState === 'loading') {
 window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
 
-// --- Step 6: Nav offset — adjust body padding for the fixed nav bar ---
-const nav = document.querySelector('[data-site-nav]');
-const main = document.querySelector('main');
-const baseBodyPaddingTop = (() => {
-  const padding = Number.parseFloat(getComputedStyle(document.body).paddingTop);
-  return Number.isFinite(padding) ? padding : 0;
-})();
-
-/**
- * Recalculate body padding-top so page content doesn't sit behind
- * the fixed navigation bar. Called on load, resize, and font-ready events.
- */
-function updateNavOffset() {
-  if (!nav) return;
-  const navStyle = getComputedStyle(nav);
-  const navIsFixed = navStyle.position === 'fixed';
-  if (!navIsFixed) {
-    document.body.style.paddingTop = `${baseBodyPaddingTop}px`;
-    return;
-  }
-  const navHeight = nav.getBoundingClientRect().height;
-  let mainMarginTop = 0;
-  if (main) {
-    const mt = Number.parseFloat(getComputedStyle(main).marginTop);
-    mainMarginTop = Number.isFinite(mt) ? mt : 0;
-  }
-  const extraOffset = Math.max(0, navHeight - (baseBodyPaddingTop + mainMarginTop));
-  const totalPadding = baseBodyPaddingTop + extraOffset;
-  document.body.style.paddingTop = `${totalPadding}px`;
-}
-
-updateNavOffset();
-if (document.fonts?.ready) {
-  document.fonts.ready.then(updateNavOffset).catch(() => {});
-}
-window.addEventListener('resize', updateNavOffset);
-if ('ResizeObserver' in window && nav) {
-  const observer = new ResizeObserver(updateNavOffset);
-  observer.observe(nav);
-}
-
 /**
  * Anti-scroll-trap for mobile:
  * - Never cancel vertical swipes.
@@ -125,10 +84,6 @@ if ('ResizeObserver' in window && nav) {
  * - Runs on every element that can vertically scroll OR that might capture touches.
  */
 (function () {
-  // Make sure the page itself is allowed to scroll
-  document.documentElement.style.overflowY = 'auto';
-  document.body.style.overflowY = 'auto';
-
   // If any ancestor wrongly sets touch-action:none, neutralize it up the chain of likely containers.
   const neutralizeTouchAction = (el) => {
     for (let n = el; n; n = n.parentElement) {
@@ -204,10 +159,12 @@ if ('ResizeObserver' in window && nav) {
   }
 })();
 
-// --- Step 8: Service Worker registration ---
+// --- Step 7: Service Worker registration ---
 // Register the service worker after the window has fully loaded
-function showUpdatePrompt(registration) {
-  if (!registration?.waiting) return;
+let updateAccepted = false;
+
+async function showUpdatePrompt(registration) {
+  await loadLanguage();
   if (document.getElementById('llb1-sw-update')) return;
 
   const banner = document.createElement('div');
@@ -215,13 +172,16 @@ function showUpdatePrompt(registration) {
   banner.className = 'llb1-sw-update';
 
   const text = document.createElement('span');
-  text.textContent = 'Update available — Reload';
+  text.textContent = t('common.updateReady');
 
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = 'Reload';
+  button.textContent = t('common.reload');
   button.addEventListener('click', () => {
-    registration.waiting?.postMessage({ type: 'SKIP_WAITING' });
+    updateAccepted = true;
+    // Another tab may have started the new version already; then only this page is old.
+    if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    else window.location.reload();
   });
 
   banner.append(text, button);
@@ -231,11 +191,16 @@ function showUpdatePrompt(registration) {
 window.addEventListener('load', () => {
   if (!('serviceWorker' in navigator)) return;
 
-  let refreshing = false;
+  let firstWorker = !navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
+    // On a first visit the page is already current, and a reload could interrupt a round.
+    if (firstWorker) {
+      firstWorker = false;
+      return;
+    }
+    if (updateAccepted) window.location.reload();
+    // Accepted in another tab: this one may be in the middle of a round, so it decides itself.
+    else void navigator.serviceWorker.ready.then(showUpdatePrompt);
   });
 
   navigator.serviceWorker

@@ -8,6 +8,7 @@
 <html lang="en" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -30,102 +31,235 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/english-latvian-arcade/styles.css" />
   </head>
-  <body class="lv-en-arcade-page game-theme theme-lv-en-arcade">
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <nav
-      class="navbar navbar-expand-lg bg-body-tertiary fixed-top border-bottom"
-      role="banner"
-      data-site-nav
-    ></nav>
+  <body class="ex-page lv-en-arcade-page game-theme theme-lv-en-arcade">
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+    <nav data-site-nav></nav>
 
-    <main id="main" class="container py-4 mt-5 lv-en-arcade-main" role="main">
-      <header class="lv-en-arcade-hero">
-        <div>
-          <p class="lv-en-arcade-hero__eyebrow">Vocabulary arcade</p>
-          <h1 class="lv-en-arcade-hero__title">English -> Latvian Word Catcher</h1>
-          <p class="lv-en-arcade-hero__lead">
-            Catch the Latvian phrase that matches the English prompt before it drops below the
-            basket.
-          </p>
-        </div>
-        <div class="lv-en-arcade-tags" aria-label="game metadata">
-          <span class="lv-en-arcade-tag">Focus: translation</span>
-          <span class="lv-en-arcade-tag">Data: lv-en units</span>
-          <span class="lv-en-arcade-tag">Session: 4-6 min</span>
-        </div>
-      </header>
-
-      <p class="lv-en-arcade-sync-status" id="arcade-sync-status" role="status">Ielādē progresu…</p>
-
-      <section class="lv-en-arcade-shell" id="arcade-shell" aria-labelledby="arcade-mode" hidden>
-        <div class="lv-en-arcade-toolbar" aria-live="polite">
-          <div class="lv-en-arcade-stat">
-            <span>Mode</span><strong id="arcade-mode">Loading</strong>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="arcade-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <div id="arcade-shell" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="arcade.eyebrow">Vocabulary arcade</p>
+            <h1 id="arcade-title" class="ex-title ex-title--long">
+              English -> Latvian Word Catcher
+            </h1>
           </div>
-          <div class="lv-en-arcade-stat">
-            <span>Score</span><strong id="arcade-score">0</strong>
-          </div>
-          <div class="lv-en-arcade-stat">
-            <span>Streak</span><strong id="arcade-streak">0</strong>
-          </div>
-          <div class="lv-en-arcade-stat">
-            <span>Lives</span><strong id="arcade-lives">3</strong>
-          </div>
-          <div class="lv-en-arcade-stat">
-            <span>Round</span><strong id="arcade-round">0</strong>
-          </div>
-        </div>
-
-        <div class="lv-en-arcade-actions" role="toolbar" aria-label="Game actions">
-          <button id="start-btn" class="btn btn-primary lv-en-arcade-start" type="button">
-            Start round
+          <button
+            class="ex-open ex-open--help"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="arcade-panel"
+          >
+            <span class="ex-open__label" data-i18n="common.howToPlay">How to play</span>
           </button>
-          <button id="restart-btn" class="btn btn-outline-secondary" type="button">Restart</button>
+        </header>
+
+        <div class="ex-hud">
+          <p class="ex-hud__round">
+            <span id="arcade-mode" data-i18n="arcade.modeLoading">Loading</span>
+            <span data-i18n="arcade.round">· Round</span> <span id="arcade-round">0</span>
+          </p>
+          <span class="ex-chip" id="arcade-lives-chip"
+            ><span
+              ><span data-i18n="arcade.lives">Lives:</span>
+              <strong id="arcade-lives">3</strong></span
+            ></span
+          >
+          <span class="ex-chip"
+            ><span
+              ><span data-i18n="common.points">Score:</span>
+              <strong id="arcade-score">0</strong></span
+            ></span
+          >
+          <span class="ex-chip"
+            ><span
+              ><span data-i18n="common.streak">Streak:</span>
+              <strong id="arcade-streak">0</strong></span
+            ></span
+          >
         </div>
 
-        <div id="arcade-canvas-wrap" class="lv-en-arcade-canvas-wrap">
+        <section class="ex-card arcade-card" id="arcade-card" aria-labelledby="arcade-title">
+          <div class="ex-question" id="arcade-question">
+            <p class="ex-label" id="arcade-label">Word Catcher</p>
+            <p
+              class="ex-prompt"
+              id="arcade-prompt"
+              aria-live="polite"
+              tabindex="-1"
+              data-i18n="arcade.catchTranslation"
+            >
+              Catch the Latvian translation
+            </p>
+          </div>
+
           <canvas
             id="lv-en-arcade-canvas"
-            width="960"
-            height="540"
-            aria-label="Word catcher game canvas"
+            class="arcade-canvas"
+            role="img"
+            aria-label="Latvian phrases falling towards a basket"
+            data-i18n-attrs="aria-label:arcade.canvas"
           ></canvas>
-        </div>
 
-        <div class="lv-en-arcade-touch-controls" role="group" aria-label="Touch controls">
-          <button id="arcade-left" class="btn btn-outline-secondary" type="button">
-            Move left
-          </button>
-          <button id="arcade-right" class="btn btn-outline-secondary" type="button">
-            Move right
-          </button>
-        </div>
+          <div
+            class="arcade-touch"
+            id="arcade-touch"
+            role="group"
+            aria-label="Move the basket"
+            hidden
+            data-i18n-attrs="aria-label:arcade.moveBasket"
+          >
+            <button id="arcade-left" class="ex-secondary" type="button" data-i18n="arcade.left">
+              Left
+            </button>
+            <button id="arcade-right" class="ex-secondary" type="button" data-i18n="arcade.right">
+              Right
+            </button>
+          </div>
 
-        <p id="arcade-message" class="lv-en-arcade-message" role="status" aria-live="polite">
-          Loading vocabulary...
-        </p>
-      </section>
+          <div
+            class="ex-feedback"
+            id="arcade-feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <strong
+              class="ex-feedback__title"
+              id="arcade-message"
+              data-i18n="arcade.loadingWordsDots"
+              >Loading vocabulary...</strong
+            >
+          </div>
 
-      <p class="lv-en-arcade-hint">
-        Controls: <kbd>Left</kbd>/<kbd>Right</kbd> or <kbd>A</kbd>/<kbd>D</kbd>, <kbd>Space</kbd> to
-        start/restart, <kbd>F</kbd> fullscreen. On mobile: drag across the canvas or use touch
-        buttons.
-      </p>
-
-      <div id="arcade-live" class="visually-hidden" aria-live="polite"></div>
+          <div class="ex-actions" id="arcade-actions">
+            <button
+              id="start-btn"
+              class="ex-next ex-waits"
+              type="button"
+              disabled
+              data-i18n="common.loadingDots"
+            >
+              Loading...
+            </button>
+          </div>
+        </section>
+      </div>
     </main>
 
+    <dialog class="ex-panel" id="arcade-panel" aria-labelledby="arcade-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="arcade-panel-title" data-i18n="common.howToPlay">How to play</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Close the instructions"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="arcade-panel-title">
+        <section aria-labelledby="arcade-how-heading">
+          <h3 id="arcade-how-heading" data-i18n="arcade.rules">Rules</h3>
+          <ol class="ex-steps">
+            <li data-i18n="arcade.rule1">
+              Read the English word or phrase above the playing field.
+            </li>
+            <li data-i18n="arcade.rule2">
+              Move the basket under its Latvian translation and catch it.
+            </li>
+            <li data-i18n="arcade.rule3">
+              A wrong or missed phrase costs one of your three lives.
+            </li>
+          </ol>
+          <p data-i18n="arcade.rule4">
+            A correct catch is worth 10 points, plus up to 20 more for a streak. The game waits
+            while this window is open.
+          </p>
+        </section>
+        <section aria-labelledby="arcade-keys-heading">
+          <h3 id="arcade-keys-heading" data-i18n="arcade.controls">Controls</h3>
+          <table class="ex-table">
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="arcade.touch">Touch</th>
+                <td data-i18n="arcade.touchText">Drag on the field, or hold Left or Right</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="arcade.move">Move</th>
+                <td data-i18n="arcade.moveText">← → or A, D</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="arcade.startKey">Start</th>
+                <td data-i18n="arcade.startText">Space or Enter</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="arcade.restart">Restart</th>
+                <td>R</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="arcade.fullScreen">Full screen</th>
+                <td>F</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section aria-labelledby="arcade-stats-heading">
+          <h3 id="arcade-stats-heading" data-i18n="arcade.yourBest">Your best</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Best score</dt>
+              <dd id="arcade-best-score">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestStreak">Best streak</dt>
+              <dd id="arcade-best-streak">0</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Continue
+        </button>
+        <button
+          id="restart-btn"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          disabled
+          data-i18n="arcade.restart"
+        >
+          Restart
+        </button>
+      </footer>
+    </dialog>
+
     <dialog
-      class="lv-en-arcade-sync-dialog"
+      lang="lv"
+      class="ex-sync-dialog"
       id="arcade-sync-dialog"
       aria-labelledby="arcade-sync-title"
     >
-      <h2 id="arcade-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="arcade-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="arcade-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

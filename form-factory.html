@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -29,188 +30,234 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/form-factory/styles.css" />
   </head>
-  <body class="dp-page game-theme theme-endings ff-page">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+  <body class="ex-page dp-page game-theme theme-endings ff-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <p class="dp-container ff-sync-status" id="ff-sync-status" role="status">Ielādē progresu…</p>
-      <div class="dp-container ff-shell" data-form-factory hidden>
-        <header class="dp-ex-hero ff-hero">
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="ff-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <div data-form-factory hidden>
+        <header class="ex-header">
           <div>
-            <p class="dp-ex-eyebrow">Divdabju darbnīca</p>
-            <h1 class="dp-ex-title">Form Factory</h1>
-            <p class="dp-ex-lead">
-              Izvēlies vai uzbūvē pareizo formu ar -dams, -dama, -damies vai -damās.
-            </p>
-            <div class="dp-ex-badges">
-              <span class="dp-badge dp-badge--focus">Focus: divdabji</span>
-              <span class="dp-badge">B1 grammar</span>
-              <span class="dp-badge">Choice + build</span>
-            </div>
+            <p class="ex-eyebrow" data-i18n="formFactory.workshop">Divdabju darbnīca</p>
+            <h1 class="ex-title">Form Factory</h1>
           </div>
-
-          <div class="dp-ex-hero__side">
-            <div class="ff-rule-card" aria-label="Form Factory rule summary">
-              <span>-dams</span>
-              <span>-dama</span>
-              <span>-damies</span>
-              <span>-damās</span>
-            </div>
-            <div class="dp-ex-hero__visual" aria-hidden="true">
-              <div
-                class="dp-orb"
-                style="width: clamp(120px, 14vw, 160px); height: clamp(120px, 14vw, 160px)"
-              >
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__core"></div>
-              </div>
-            </div>
-          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="ff-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
         </header>
 
-        <section class="dp-ex-panel ff-control-panel" aria-labelledby="ff-controls-title">
-          <div class="dp-ex-panel__body">
-            <div class="dp-ex-panel__header">
+        <div class="ex-hud">
+          <p class="ex-hud__round">
+            <span data-i18n="common.task">Uzdevums</span> <span id="ff-progress">0/0</span>
+          </p>
+          <span class="ex-chip"
+            ><span
+              ><span data-i18n="common.points">Punkti:</span> <strong id="ff-score">0</strong></span
+            ></span
+          >
+          <span class="ex-chip"
+            ><span
+              ><span data-i18n="common.streak">Sērija:</span>
+              <strong id="ff-streak">0</strong></span
+            ></span
+          >
+          <progress
+            class="ex-progress"
+            id="ff-round-progress"
+            value="0"
+            max="1"
+            aria-label="Atbildētie uzdevumi"
+            data-i18n-attrs="aria-label:common.answeredTasks"
+          ></progress>
+        </div>
+
+        <div id="ff-error" class="ex-error" role="alert" hidden></div>
+
+        <article class="ex-card">
+          <div class="ex-question">
+            <p id="ff-round-hint" class="ex-label" data-i18n="formFactory.hint">
+              Izvēlies pareizo divdabja formu
+            </p>
+            <div class="ff-prompt">
               <div>
-                <h2 id="ff-controls-title" class="dp-ex-panel__title">Round controls</h2>
-                <p class="dp-ex-panel__lead">
-                  Multiple choice gives fast recognition practice; build mode checks the full form
-                  with Latvian diacritics.
+                <h2 id="ff-lemma" lang="lv" class="ex-prompt">—</h2>
+                <p class="ex-meta">
+                  <span id="ff-translation"></span> <span id="ff-reflexive-badge"></span>
                 </p>
               </div>
-              <button id="ff-restart" class="dp-btn dp-btn--primary dp-btn--sm" type="button">
-                Sākt no jauna
-              </button>
-            </div>
-
-            <div class="ff-controls-row">
-              <div class="dp-mode-group" role="group" aria-label="Game mode">
-                <input type="radio" name="ff-mode" id="ff-mode-choice" value="choice" checked />
-                <label for="ff-mode-choice">Multiple choice</label>
-                <input type="radio" name="ff-mode" id="ff-mode-build" value="build" />
-                <label for="ff-mode-build">Build mode</label>
-              </div>
-
-              <div class="ff-scoreboard" aria-label="Round score">
-                <div class="ff-stat">
-                  <span class="ff-stat__label">Punkti</span>
-                  <strong id="ff-score">0</strong>
-                </div>
-                <div class="ff-stat">
-                  <span class="ff-stat__label">Sērija</span>
-                  <strong id="ff-streak">0</strong>
-                </div>
-                <div class="ff-stat">
-                  <span class="ff-stat__label">Precizitāte</span>
-                  <strong id="ff-accuracy">0%</strong>
-                </div>
-                <div class="ff-stat">
-                  <span class="ff-stat__label">Progress</span>
-                  <strong id="ff-progress">0/0</strong>
-                </div>
+              <div>
+                <p id="ff-subject" lang="lv" class="ex-prompt">—</p>
+                <p id="ff-subject-meta" class="ex-meta"></p>
               </div>
             </div>
-
-            <p id="ff-best" class="ff-best">Labākais rezultāts: 0</p>
-            <div id="ff-error" class="ff-error" role="alert" hidden></div>
-          </div>
-        </section>
-
-        <section class="dp-ex-board ff-board" aria-labelledby="ff-board-title">
-          <div class="dp-ex-board__header">
-            <div>
-              <h2 id="ff-board-title" class="dp-ex-board__title">Uzdevums</h2>
-              <p id="ff-round-hint" class="dp-ex-board__hint">
-                Dati tiek ielādēti no Form Factory uzdevumu kopas.
-              </p>
-            </div>
-            <span id="ff-reflexive-badge" class="dp-badge">—</span>
           </div>
 
-          <article class="ff-prompt-card" aria-live="polite">
-            <div class="ff-prompt-card__item">
-              <span class="ff-prompt-card__label">Darbības vārds</span>
-              <strong id="ff-lemma">—</strong>
-              <span id="ff-translation" class="ff-muted">—</span>
-            </div>
-            <div class="ff-prompt-card__item">
-              <span class="ff-prompt-card__label">Subjekts</span>
-              <strong id="ff-subject">—</strong>
-              <span id="ff-subject-meta" class="ff-muted">—</span>
-            </div>
-          </article>
-
-          <div class="ff-mode-panel" data-ff-mode-panel="choice">
-            <div id="ff-choices" class="ff-choice-grid" aria-label="Answer choices"></div>
+          <div data-ff-mode-panel="choice">
+            <div
+              id="ff-choices"
+              lang="lv"
+              class="ex-choices"
+              role="group"
+              aria-label="Atbilžu varianti"
+              data-i18n-attrs="aria-label:formFactory.modeChoice"
+            ></div>
           </div>
 
-          <div class="ff-mode-panel" data-ff-mode-panel="build" hidden>
-            <div class="ff-build-grid">
-              <section class="ff-build-zone" aria-labelledby="ff-stem-title">
-                <h3 id="ff-stem-title" class="ff-zone-title">Build the form</h3>
-                <div id="ff-build-target" class="ff-build-target">
-                  <span id="ff-stem" class="ff-stem">—</span>
-                  <span id="ff-selected-ending" class="ff-selected-ending">?</span>
-                </div>
-                <label class="ff-answer-label" for="ff-answer-input">
-                  Full answer
-                  <input
-                    id="ff-answer-input"
-                    class="ff-answer-input"
-                    type="text"
-                    autocomplete="off"
-                    spellcheck="false"
-                    placeholder="Ieraksti vai saliec formu"
-                  />
-                </label>
-              </section>
-
-              <section class="ff-build-zone" aria-labelledby="ff-endings-title">
-                <h3 id="ff-endings-title" class="ff-zone-title">Ending bank</h3>
-                <div id="ff-endings" class="ff-ending-bank" aria-label="Endings"></div>
-                <p class="ff-muted mb-0">Klikšķini galotni vai pārvelc to uz veidošanas lauku.</p>
-              </section>
+          <div class="ex-stack" data-ff-mode-panel="build" hidden>
+            <div id="ff-build-target" class="ff-build-target">
+              <span id="ff-stem">—</span>
+              <span id="ff-selected-ending" class="ff-selected-ending">?</span>
             </div>
-            <button id="ff-check-build" class="dp-btn dp-btn--primary" type="button">
+            <div
+              id="ff-endings"
+              class="ex-choices ff-endings"
+              role="group"
+              aria-label="Galotnes"
+              data-i18n-attrs="aria-label:formFactory.endings"
+            ></div>
+            <div class="ex-field">
+              <label for="ff-answer-input" data-i18n="formFactory.fullForm">Pilna forma</label>
+              <input
+                id="ff-answer-input"
+                class="form-control"
+                type="text"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="Ieraksti vai saliec formu"
+                data-i18n-attrs="placeholder:formFactory.inputHint"
+              />
+            </div>
+          </div>
+
+          <div class="ex-feedback" role="status" aria-live="polite" aria-atomic="true">
+            <strong id="ff-feedback" class="ex-feedback__title"></strong>
+            <span id="ff-example" lang="lv"></span>
+          </div>
+
+          <div class="ex-actions">
+            <button
+              id="ff-check-build"
+              class="ex-next"
+              type="button"
+              hidden
+              data-i18n="common.check"
+            >
               Pārbaudīt
             </button>
-          </div>
-
-          <div
-            id="ff-feedback"
-            class="ff-feedback"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Izvēlies atbildi, lai sāktu.
-          </div>
-
-          <div class="ff-example">
-            <p class="ff-example__label">Piemērs</p>
-            <p id="ff-example">—</p>
-          </div>
-
-          <div class="ff-actions">
-            <button id="ff-next" class="dp-btn dp-btn--outline" type="button" disabled>
+            <button id="ff-next" class="ex-next" type="button" disabled data-i18n="common.nextTask">
               Nākamais uzdevums
             </button>
           </div>
-        </section>
+        </article>
       </div>
     </main>
 
+    <dialog class="ex-panel" id="ff-panel" aria-labelledby="ff-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="ff-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section aria-labelledby="ff-mode-heading">
+          <h3 id="ff-mode-heading" data-i18n="formFactory.mode">Treniņa režīms</h3>
+          <div class="ex-segment" role="group" aria-labelledby="ff-mode-heading">
+            <input type="radio" name="ff-mode" id="ff-mode-choice" value="choice" checked />
+            <label for="ff-mode-choice" data-i18n="formFactory.modeChoice">Atbilžu varianti</label>
+            <input type="radio" name="ff-mode" id="ff-mode-build" value="build" />
+            <label for="ff-mode-build" data-i18n="formFactory.modeBuild">Veido formu</label>
+          </div>
+          <p data-i18n="formFactory.modeHelp">
+            Režīmā “Veido formu” izvēlies galotni vai ieraksti visu formu ar garumzīmēm un
+            mīkstinājuma zīmēm.
+          </p>
+        </section>
+        <section aria-labelledby="ff-rule-heading">
+          <h3 id="ff-rule-heading" data-i18n="formFactory.endings">Galotnes</h3>
+          <table class="ex-table">
+            <thead>
+              <tr>
+                <td></td>
+                <th lang="lv" scope="col">lasīt</th>
+                <th lang="lv" scope="col">mācīties</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th lang="lv" scope="row">viņš</th>
+                <td lang="lv">-dams</td>
+                <td lang="lv">-damies</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">viņa</th>
+                <td lang="lv">-dama</td>
+                <td lang="lv">-damās</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">viņi</th>
+                <td lang="lv">-dami</td>
+                <td lang="lv">-damies</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">viņas</th>
+                <td lang="lv">-damas</td>
+                <td lang="lv">-damās</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section aria-labelledby="ff-stats-heading">
+          <h3 id="ff-stats-heading" data-i18n="common.results">Rezultāti</h3>
+          <p>
+            <span data-i18n="formFactory.roundAccuracy">Precizitāte šajā raundā:</span>
+            <strong id="ff-accuracy">0%</strong>
+          </p>
+          <p id="ff-best" data-i18n="formFactory.bestStart">Labākais rezultāts: 0</p>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="formFactory.resume">
+          Turpināt
+        </button>
+        <button
+          id="ff-restart"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          data-i18n="common.startOver"
+        >
+          Sākt no jauna
+        </button>
+      </footer>
+    </dialog>
+
     <dialog class="ff-sync-dialog" id="ff-sync-dialog" aria-labelledby="ff-sync-title">
-      <h2 id="ff-sync-title">Kuru progresu saglabāt?</h2>
+      <h2 id="ff-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="ff-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

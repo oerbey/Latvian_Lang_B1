@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -26,158 +27,285 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/decl6-detective/styles.css" />
   </head>
-  <body class="decl6-page game-theme theme-decl6">
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <nav
-      class="navbar navbar-expand-lg bg-body-tertiary fixed-top border-bottom"
-      role="banner"
-      data-site-nav
-    ></nav>
+  <body class="ex-page decl6-page game-theme theme-decl6">
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+    <nav data-site-nav></nav>
 
-    <main id="main" class="container decl6-main py-5 mt-5">
-      <header class="decl6-hero mb-4">
-        <p class="decl6-eyebrow mb-2">B Level Detective Exercise</p>
-        <h1 class="h3 mb-2">Kas ir manā mājā? — 6th Declension Detective</h1>
-        <p class="mb-0 text-muted">
-          Izvēlies telpu uz kartes, atbloķē pavedienu un atrisini pareizo 6. deklinācijas formu.
-        </p>
-      </header>
-
-      <div
-        id="decl6-live-region"
-        class="visually-hidden"
-        aria-live="polite"
-        aria-atomic="true"
-      ></div>
-
-      <p class="decl6-sync-status" id="decl6-sync-status" role="status">Ielādē progresu…</p>
-      <section
-        id="decl6-stage"
-        class="decl6-stage"
-        aria-label="6th declension detective board"
-        hidden
-      >
-        <div id="decl6-board-panel" class="decl6-board-panel">
-          <canvas
-            id="decl6-canvas"
-            width="960"
-            height="540"
-            aria-label="Mājas un apkārtnes karte izmeklēšanai"
-          ></canvas>
-
-          <div id="decl6-overlay" class="decl6-overlay">
-            <h2 id="decl6-overlay-title" class="h4 mb-2">6. deklinācijas detektīvs</h2>
-            <p id="decl6-overlay-body" class="mb-3">
-              Atrodi pareizo telpu ar bultiņām, nospied Enter un tad izvēlies pareizo formu.
-            </p>
-            <button id="decl6-start" type="button" class="btn btn-primary">Sākt izmeklēšanu</button>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="decl6-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <div id="decl6-stage" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="decl6Detective.eyebrow">6. deklinācijas detektīvs</p>
+            <h1 lang="lv" id="decl6-title" class="ex-title">Kas ir manā mājā?</h1>
           </div>
+          <button
+            class="ex-open ex-open--help"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="decl6-panel"
+          >
+            <span class="ex-open__label" data-i18n="common.howToPlay">Kā spēlēt</span>
+          </button>
+        </header>
+
+        <div class="ex-hud">
+          <p id="decl6-round" class="ex-hud__round" data-i18n="decl6Detective.round0">
+            Lieta 0 / 8
+          </p>
+          <span id="decl6-hearts-chip" class="ex-chip"
+            ><span
+              ><span data-i18n="decl6Detective.lives">Dzīvības:</span>
+              <strong id="decl6-hearts">3</strong></span
+            ></span
+          >
+          <span id="decl6-timer-chip" class="ex-chip"
+            ><span
+              ><span data-i18n="decl6Detective.time">Laiks:</span>
+              <strong id="decl6-timer">03:00</strong></span
+            ></span
+          >
+          <span class="ex-chip"
+            ><span
+              ><span data-i18n="common.points">Punkti:</span>
+              <strong id="decl6-score">0</strong></span
+            ></span
+          >
+          <progress
+            id="decl6-progress"
+            class="ex-progress"
+            value="0"
+            max="8"
+            aria-label="Atrisinātās lietas"
+            data-i18n-attrs="aria-label:decl6Detective.solved"
+          ></progress>
         </div>
 
-        <aside class="decl6-dossier" aria-label="Case dossier">
-          <div class="decl6-metrics" aria-label="Game stats">
-            <div class="decl6-metric">
-              <span>Punkti</span>
-              <strong id="decl6-score">0</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Sērija</span>
-              <strong id="decl6-streak">0</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Labākā</span>
-              <strong id="decl6-best">0</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Dzīvības</span>
-              <strong id="decl6-hearts">3</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Laiks</span>
-              <strong id="decl6-timer">03:00</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Lietas</span>
-              <strong id="decl6-solved">0/8</strong>
-            </div>
-            <div class="decl6-metric">
-              <span>Kopējais XP</span>
-              <strong id="decl6-total-xp">0</strong>
-            </div>
+        <section id="decl6-overlay" class="ex-card" aria-labelledby="decl6-overlay-title">
+          <div class="ex-question">
+            <h2
+              id="decl6-overlay-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="decl6Detective.startTitle"
+            >
+              Atrisini 8 lietas 3 minūtēs
+            </h2>
+            <p id="decl6-overlay-body" class="ex-meta" hidden></p>
           </div>
-
-          <article class="decl6-clue-card" aria-live="polite">
-            <p id="decl6-round" class="decl6-round">Lieta 0 / 8</p>
-            <h2 id="decl6-prompt" class="decl6-prompt">Gaida pavedienu…</h2>
-            <p id="decl6-case" class="decl6-case">Mērķa forma: —</p>
-            <p id="decl6-hint" class="decl6-hint">Padoms: —</p>
-          </article>
-
-          <details class="decl6-howto">
-            <summary>Kā spēlēt / How to play</summary>
-            <ol class="decl6-howto-list">
-              <li>
-                Nospied <strong>Sākt izmeklēšanu</strong> vai taustiņu <strong>Enter</strong>.
-              </li>
-              <li>
-                Pārvieto izvēli pa karti ar <strong>bultiņām</strong> vai <strong>WASD</strong>.
-              </li>
-              <li>
-                Kad esi izvēlējies telpu, nospied <strong>Enter</strong>, lai pārmeklētu telpu.
-              </li>
-              <li>
-                Ja telpa ir pareiza, izvēlies vārda formu ar pogām <strong>1-4</strong> vai peles
-                klikšķi.
-              </li>
-              <li>
-                Nepareiza telpa vai forma samazina <strong>dzīvības</strong> un atņem
-                <strong>laiku</strong>.
-              </li>
-              <li>
-                Atrisini <strong>8 lietas</strong>, pirms beidzas laiks vai dzīvības, lai uzvarētu.
-              </li>
-            </ol>
-          </details>
-
-          <div class="decl6-controls">
-            <button id="decl6-inspect" class="btn btn-outline-light" type="button" disabled>
-              Pārmeklēt telpu (Enter)
+          <ol id="decl6-steps" class="ex-steps">
+            <li>
+              <strong data-i18n="decl6Detective.step1">Atrodi telpu</strong>
+              <span data-i18n="decl6Detective.step1Text"
+                >Izlasi pavedienu un izvēlies, kur tas notiek.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="decl6Detective.step2">Izvēlies formu</strong>
+              <span data-i18n="decl6Detective.step2Text"
+                >Ieliec tukšajā vietā pareizo locījumu.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="decl6Detective.step3">Sargā dzīvības</strong>
+              <span data-i18n="decl6Detective.step3Text"
+                >Kļūda atņem vienu dzīvību un dažas sekundes.</span
+              >
+            </li>
+          </ol>
+          <div class="ex-actions">
+            <button
+              id="decl6-start"
+              class="ex-next ex-waits"
+              type="button"
+              disabled
+              data-i18n="decl6Detective.start"
+            >
+              Sākt izmeklēšanu
             </button>
-            <button id="decl6-next" class="btn btn-warning" type="button" disabled>
-              Nākamā lieta
-            </button>
+          </div>
+        </section>
+
+        <section
+          id="decl6-case-card"
+          class="ex-card"
+          aria-label="Lieta"
+          hidden
+          data-i18n-attrs="aria-label:decl6Detective.case"
+        >
+          <div class="ex-question">
+            <p id="decl6-step" class="ex-label" data-i18n="decl6Detective.where">Kur tas notiek?</p>
+            <h2 id="decl6-prompt" class="ex-prompt" lang="lv" tabindex="-1"></h2>
+            <p class="ex-meta">
+              <span data-i18n="decl6Detective.targetForm">Mērķa forma:</span>
+              <span id="decl6-case"></span> <span data-i18n="decl6Detective.tip">· Padoms:</span>
+              <span id="decl6-hint"></span>
+            </p>
           </div>
 
           <div
+            id="decl6-rooms"
+            lang="lv"
+            class="ex-choices decl6-rooms"
+            role="group"
+            aria-label="Telpas"
+            data-i18n-attrs="aria-label:decl6Detective.rooms"
+          ></div>
+          <div
             id="decl6-options"
-            class="decl6-options"
+            lang="lv"
+            class="ex-choices"
             role="group"
             aria-label="Atbilžu varianti"
+            hidden
+            data-i18n-attrs="aria-label:common.answers"
           ></div>
 
-          <p id="decl6-feedback" class="decl6-feedback">
-            Sāc izmeklēšanu, lai saņemtu pirmo pavedienu.
-          </p>
+          <div
+            id="decl6-feedback"
+            class="ex-feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <strong id="decl6-feedback-text" class="ex-feedback__title"></strong>
+            <span id="decl6-explain"></span>
+          </div>
 
-          <p class="decl6-help mb-2">
-            Kontroles: bultiņas/WASD pārvieto izvēli, Enter pārmeklē telpu, 1-4 izvēlas formu, F
-            ieslēdz pilnekrānu.
-          </p>
-
-          <button id="decl6-restart" class="btn btn-outline-info" type="button">
-            Sākt no jauna
-          </button>
-        </aside>
-      </section>
+          <div class="ex-actions">
+            <button
+              id="decl6-next"
+              class="ex-next"
+              type="button"
+              disabled
+              data-i18n="decl6Detective.next"
+            >
+              Nākamā lieta
+            </button>
+          </div>
+        </section>
+      </div>
     </main>
 
-    <dialog class="decl6-sync-dialog" id="decl6-sync-dialog" aria-labelledby="decl6-sync-title">
-      <h2 id="decl6-sync-title">Kuru progresu saglabāt?</h2>
+    <dialog class="ex-panel" id="decl6-panel" aria-labelledby="decl6-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="decl6-panel-title" data-i18n="common.howToPlay">Kā spēlēt</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt pamācību"
+          data-i18n-attrs="aria-label:common.closeHelp"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="decl6-panel-title">
+        <section aria-labelledby="decl6-how-heading">
+          <h3 id="decl6-how-heading" data-i18n="decl6Detective.investigation">Izmeklēšana</h3>
+          <p data-i18n="decl6Detective.how">
+            Atrisini 8 lietas, pirms beidzas laiks vai dzīvības. Nepareiza telpa atņem 8 sekundes,
+            nepareiza forma — 5 sekundes. Kamēr šis logs ir atvērts, laiks stāv.
+          </p>
+          <p data-i18n="decl6Detective.keys">
+            Ar tastatūru: bultiņas pārvieto izvēli pa telpām, Enter to pārbauda, 1–4 izvēlas formu.
+          </p>
+        </section>
+        <section aria-labelledby="decl6-rule-heading">
+          <h3 id="decl6-rule-heading" data-i18n="decl6Detective.table">6. deklinācija: pirts</h3>
+          <table class="ex-table">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col" data-i18n="decl6Detective.singular">Viensk.</th>
+                <th scope="col" data-i18n="decl6Detective.plural">Daudzsk.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th lang="lv" scope="row">Kas?</th>
+                <td lang="lv">pirts</td>
+                <td lang="lv">pirtis</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">Kā?</th>
+                <td lang="lv">pirts</td>
+                <td lang="lv">piršu</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">Kam?</th>
+                <td lang="lv">pirtij</td>
+                <td lang="lv">pirtīm</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">Ko?</th>
+                <td lang="lv">pirti</td>
+                <td lang="lv">pirtis</td>
+              </tr>
+              <tr>
+                <th lang="lv" scope="row">Kur?</th>
+                <td lang="lv">pirtī</td>
+                <td lang="lv">pirtīs</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <section aria-labelledby="decl6-stats-heading">
+          <h3 id="decl6-stats-heading" data-i18n="common.results">Rezultāti</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="decl6Detective.cases">Lietas</dt>
+              <dd id="decl6-solved">0/8</dd>
+            </div>
+            <div>
+              <dt data-i18n="decl6Detective.streak">Sērija</dt>
+              <dd id="decl6-streak">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestStreak">Labākā sērija</dt>
+              <dd id="decl6-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="decl6Detective.totalXp">Kopējais XP</dt>
+              <dd id="decl6-total-xp">0</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="decl6-restart"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.startOver"
+        >
+          Sākt no jauna
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="decl6-sync-dialog" aria-labelledby="decl6-sync-title">
+      <h2 id="decl6-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="decl6-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

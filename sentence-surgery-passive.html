@@ -2,6 +2,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
@@ -26,20 +27,23 @@
     <link rel="stylesheet" href="src/games/sentence-surgery-passive/styles.css" />
   </head>
   <body class="sspv-page game-theme theme-passive">
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <nav
-      class="navbar navbar-expand-lg bg-body-tertiary fixed-top border-bottom"
-      role="banner"
-      data-site-nav
-    ></nav>
+    <a class="skip-link" href="#main" data-i18n="common.skip">Skip to main content</a>
+    <nav data-site-nav></nav>
 
     <main id="main" class="sspv-main">
-      <p class="container sspv-sync-status" id="sspv-sync-status" role="status">Ielādē progresu…</p>
+      <p
+        class="container sspv-sync-status"
+        id="sspv-sync-status"
+        role="status"
+        data-i18n="sync.checking"
+      >
+        Ielādē progresu…
+      </p>
       <div class="container sspv-stage" hidden>
         <header class="sspv-game-header">
           <div class="sspv-game-header__title">
-            <p class="sspv-eyebrow" data-i18n-key="eyebrow">Ciešamās kārtas treniņš</p>
-            <h1 id="sspv-title" data-i18n-key="title">Sentence Surgery</h1>
+            <p class="sspv-eyebrow" data-i18n="sentenceSurgery.eyebrow">Ciešamās kārtas treniņš</p>
+            <h1 id="sspv-title" data-i18n="sentenceSurgery.title">Sentence Surgery</h1>
           </div>
           <button
             id="sspv-settingsOpen"
@@ -48,29 +52,27 @@
             aria-haspopup="dialog"
             aria-controls="sspv-settingsDialog"
             aria-label="Atvērt iestatījumus"
-            data-i18n-key="aria.openSettings"
-            data-i18n-attr="aria-label"
+            data-i18n-attrs="aria-label:sentenceSurgery.aria.openSettings"
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
               <path
                 d="M12 15.4a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8Zm7.2-3.4c0-.5-.1-1-.2-1.5l2-1.5-2-3.4-2.4 1a8 8 0 0 0-2.6-1.5L13.7 2h-4l-.4 3.1c-.9.4-1.7.9-2.5 1.5l-2.4-1-2 3.4 2 1.5a7.9 7.9 0 0 0 0 3L2.4 15l2 3.4 2.4-1c.8.6 1.6 1.1 2.5 1.5l.4 3.1h4l.4-3.1a8 8 0 0 0 2.5-1.5l2.4 1 2-3.4-2-1.5c.1-.5.2-1 .2-1.5Z"
               />
             </svg>
-            <span data-i18n-key="settings.open">Iestatījumi</span>
+            <span data-i18n="sentenceSurgery.settings.open">Iestatījumi</span>
           </button>
         </header>
 
         <section
           class="sspv-hud"
           aria-label="Spēles progress"
-          data-i18n-key="aria.progressRegion"
-          data-i18n-attr="aria-label"
+          data-i18n-attrs="aria-label:sentenceSurgery.aria.progressRegion"
         >
           <div class="sspv-progress-copy">
             <span id="sspv-progressText">0 / 52 pabeigti</span>
             <span class="sspv-streak" aria-label="Sērija: 0">
               <span class="sspv-streak__spark" aria-hidden="true">✦</span>
-              <span data-i18n-key="header.streak">Sērija</span>
+              <span data-i18n="sentenceSurgery.header.streak">Sērija</span>
               <strong id="sspv-streakValue">0</strong>
             </span>
           </div>
@@ -80,35 +82,37 @@
             value="0"
             max="52"
             aria-label="Pabeigtie uzdevumi"
-            data-i18n-key="aria.progressBar"
-            data-i18n-attr="aria-label"
+            data-i18n-attrs="aria-label:sentenceSurgery.aria.progressBar"
           ></progress>
         </section>
 
         <section id="sspv-round" class="sspv-round" aria-labelledby="sspv-promptTitle">
           <div class="sspv-round__topline">
             <p class="sspv-round-count">
-              <span data-i18n-key="round.repairSlot">Uzdevums</span>
+              <span data-i18n="sentenceSurgery.round.repairSlot">Uzdevums</span>
               <strong id="sspv-roundText">1 / 52</strong>
             </p>
             <div
               class="sspv-badges"
               aria-label="Uzdevuma informācija"
-              data-i18n-key="aria.roundDetails"
-              data-i18n-attr="aria-label"
+              data-i18n-attrs="aria-label:sentenceSurgery.aria.roundDetails"
             >
-              <span id="sspv-topicBadge" class="sspv-badge">Visi temati</span>
+              <span id="sspv-topicBadge" class="sspv-badge" data-i18n="sentenceSurgery.topics.all"
+                >Visi temati</span
+              >
               <span id="sspv-focusBadge" class="sspv-badge sspv-badge--focus">Forma</span>
             </div>
           </div>
 
           <div class="sspv-prompt">
-            <h2 id="sspv-promptTitle" data-i18n-key="round.instruction">Salabo izcelto vārdu</h2>
+            <h2 id="sspv-promptTitle" data-i18n="sentenceSurgery.round.instruction">
+              Salabo izcelto vārdu
+            </h2>
             <p id="sspv-sentence" class="sspv-sentence" lang="lv">Teikums tiek ielādēts…</p>
           </div>
 
           <fieldset class="sspv-choice-fieldset">
-            <legend id="sspv-choicePrompt" data-i18n-key="choices.legend">
+            <legend id="sspv-choicePrompt" data-i18n="sentenceSurgery.choices.legend">
               Izvēlies aizvietotāju
             </legend>
             <div id="sspv-choices" class="sspv-choices"></div>
@@ -116,7 +120,7 @@
 
           <button id="sspv-hint" class="sspv-hint-button" type="button">
             <span aria-hidden="true">＋</span>
-            <span data-i18n-key="actions.hint">Parādīt gramatikas padomu</span>
+            <span data-i18n="sentenceSurgery.actions.hint">Parādīt gramatikas padomu</span>
           </button>
 
           <section
@@ -135,7 +139,7 @@
           </section>
 
           <button id="sspv-next" class="sspv-next-button" type="button" hidden>
-            <span data-i18n-key="actions.next">Nākamais uzdevums</span>
+            <span data-i18n="sentenceSurgery.actions.next">Nākamais uzdevums</span>
             <span aria-hidden="true">→</span>
           </button>
         </section>
@@ -147,9 +151,11 @@
           hidden
         >
           <span class="sspv-complete__mark" aria-hidden="true">✓</span>
-          <p class="sspv-eyebrow" data-i18n-key="completion.eyebrow">Labs darbs!</p>
-          <h2 id="sspv-completeTitle" data-i18n-key="completion.title">Šī atlase ir pabeigta</h2>
-          <p id="sspv-completeBody" data-i18n-key="completion.body">
+          <p class="sspv-eyebrow" data-i18n="sentenceSurgery.completion.eyebrow">Labs darbs!</p>
+          <h2 id="sspv-completeTitle" data-i18n="sentenceSurgery.completion.title">
+            Šī atlase ir pabeigta
+          </h2>
+          <p id="sspv-completeBody" data-i18n="sentenceSurgery.completion.body">
             Vari atkārtot šo atlasi vai izvēlēties citu tematu.
           </p>
           <div class="sspv-complete__actions">
@@ -157,7 +163,7 @@
               id="sspv-practiceAgain"
               class="sspv-next-button"
               type="button"
-              data-i18n-key="actions.practiceAgain"
+              data-i18n="sentenceSurgery.actions.practiceAgain"
             >
               Trenēties vēlreiz
             </button>
@@ -165,7 +171,7 @@
               id="sspv-changeTopic"
               class="sspv-secondary-button"
               type="button"
-              data-i18n-key="actions.chooseTopic"
+              data-i18n="sentenceSurgery.actions.chooseTopic"
             >
               Mainīt tematu
             </button>
@@ -176,14 +182,14 @@
 
     <dialog id="sspv-sync-dialog" class="sspv-settings-dialog" aria-labelledby="sspv-sync-title">
       <div class="sspv-settings">
-        <h2 id="sspv-sync-title" data-i18n-key="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+        <h2 id="sspv-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
         <p id="sspv-sync-comparison"></p>
         <div class="sspv-sync-actions">
           <button
             type="button"
             class="sspv-next-button"
             data-progress-choice="local"
-            data-i18n-key="sync.keepLocal"
+            data-i18n="sync.keepLocal"
           >
             Saglabāt šī pārlūka progresu
           </button>
@@ -191,7 +197,7 @@
             type="button"
             class="sspv-secondary-button"
             data-progress-choice="cloud"
-            data-i18n-key="sync.keepCloud"
+            data-i18n="sync.keepCloud"
           >
             Izmantot mākoņa progresu
           </button>
@@ -208,15 +214,14 @@
       <form class="sspv-settings" method="dialog">
         <header class="sspv-settings__header">
           <div>
-            <h2 id="sspv-settingsTitle" data-i18n-key="settings.title">Iestatījumi</h2>
+            <h2 id="sspv-settingsTitle" data-i18n="sentenceSurgery.settings.title">Iestatījumi</h2>
           </div>
           <button
             id="sspv-settingsClose"
             class="sspv-close-button"
             type="button"
             aria-label="Aizvērt iestatījumus"
-            data-i18n-key="settings.close"
-            data-i18n-attr="aria-label"
+            data-i18n-attrs="aria-label:sentenceSurgery.settings.close"
           >
             <span aria-hidden="true">×</span>
           </button>
@@ -226,52 +231,49 @@
           <p
             id="sspv-settingsDescription"
             class="sspv-settings__intro"
-            data-i18n-key="settings.description"
+            data-i18n="sentenceSurgery.settings.description"
           >
             Izvēlies, ko un kā vēlies trenēt.
           </p>
 
           <div class="sspv-field">
-            <label for="sspv-topic" data-i18n-key="settings.topic">Temats</label>
+            <label for="sspv-topic" data-i18n="sentenceSurgery.settings.topic">Temats</label>
             <select id="sspv-topic" class="form-select">
-              <option value="all" data-i18n-key="topics.all">Visi temati</option>
+              <option value="all" data-i18n="sentenceSurgery.topics.all">Visi temati</option>
             </select>
           </div>
 
           <div class="sspv-field">
-            <label for="sspv-mode" data-i18n-key="settings.order">Uzdevumu secība</label>
+            <label for="sspv-mode" data-i18n="sentenceSurgery.settings.order"
+              >Uzdevumu secība</label
+            >
             <select id="sspv-mode" class="form-select">
-              <option value="shuffle" data-i18n-key="order.shuffle">Jaukta</option>
-              <option value="sequential" data-i18n-key="order.sequential">Secīga</option>
-            </select>
-          </div>
-
-          <div class="sspv-field">
-            <label for="sspv-language" data-i18n-key="settings.language">Saskarnes valoda</label>
-            <select id="sspv-language" class="form-select">
-              <option value="lv" data-i18n-key="languages.lv">Latviešu</option>
-              <option value="en" data-i18n-key="languages.en">English</option>
-              <option value="ru" data-i18n-key="languages.ru">Русский</option>
+              <option value="shuffle" data-i18n="sentenceSurgery.order.shuffle">Jaukta</option>
+              <option value="sequential" data-i18n="sentenceSurgery.order.sequential">
+                Secīga
+              </option>
             </select>
           </div>
 
           <section class="sspv-settings-section" aria-labelledby="sspv-statsTitle">
-            <h3 id="sspv-statsTitle" data-i18n-key="settings.statistics">Kopējā statistika</h3>
+            <h3 id="sspv-statsTitle" data-i18n="sentenceSurgery.settings.statistics">
+              Kopējā statistika
+            </h3>
             <dl class="sspv-stats">
               <div>
-                <dt data-i18n-key="stats.attempts">Mēģinājumi</dt>
+                <dt data-i18n="sentenceSurgery.stats.attempts">Mēģinājumi</dt>
                 <dd id="sspv-attemptsValue">0</dd>
               </div>
               <div>
-                <dt data-i18n-key="stats.correct">Pareizi</dt>
+                <dt data-i18n="sentenceSurgery.stats.correct">Pareizi</dt>
                 <dd id="sspv-correctValue">0</dd>
               </div>
               <div>
-                <dt data-i18n-key="stats.accuracy">Precizitāte</dt>
+                <dt data-i18n="sentenceSurgery.stats.accuracy">Precizitāte</dt>
                 <dd id="sspv-accuracyValue">0%</dd>
               </div>
               <div>
-                <dt data-i18n-key="stats.completed">Pabeigti</dt>
+                <dt data-i18n="sentenceSurgery.stats.completed">Pabeigti</dt>
                 <dd id="sspv-completedValue">0</dd>
               </div>
             </dl>
@@ -280,8 +282,10 @@
           <div class="sspv-settings-section sspv-settings-section--actions">
             <button id="sspv-reviewCompleted" class="sspv-settings-action" type="button">
               <span>
-                <strong data-i18n-key="settings.reviewCompleted">Atkārtot pabeigtos</strong>
-                <small data-i18n-key="settings.reviewCompletedHelp"
+                <strong data-i18n="sentenceSurgery.settings.reviewCompleted"
+                  >Atkārtot pabeigtos</strong
+                >
+                <small data-i18n="sentenceSurgery.settings.reviewCompletedHelp"
                   >Pagaidu treniņš, neizdzēšot progresu</small
                 >
               </span>
@@ -293,8 +297,8 @@
               type="button"
             >
               <span>
-                <strong data-i18n-key="settings.resetProgress">Notīrīt progresu</strong>
-                <small data-i18n-key="settings.resetProgressHelp"
+                <strong data-i18n="sentenceSurgery.settings.resetProgress">Notīrīt progresu</strong>
+                <small data-i18n="sentenceSurgery.settings.resetProgressHelp"
                   >Dzēst pabeigtos uzdevumus un statistiku</small
                 >
               </span>
@@ -308,7 +312,7 @@
             class="sspv-next-button"
             type="submit"
             value="apply"
-            data-i18n-key="settings.apply"
+            data-i18n="sentenceSurgery.settings.apply"
           >
             Saglabāt un turpināt
           </button>

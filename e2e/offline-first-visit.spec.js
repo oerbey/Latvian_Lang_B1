@@ -36,6 +36,18 @@ test('every exercise opens offline after visiting only Home', async ({ page, con
   expect(problems).toEqual([]);
 });
 
+test('the first visit is not reloaded when the offline worker takes over', async ({ page }) => {
+  await page.goto('/form-factory.html');
+  let loads = 0;
+  page.on('load', () => (loads += 1));
+  await expect
+    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+    .toBe(true);
+  // Long enough for a reload to have started.
+  await page.waitForTimeout(500);
+  expect(loads).toBe(0);
+});
+
 test('the offline worker installs on a host without the sign-in library', async ({
   page,
   context,
@@ -50,4 +62,37 @@ test('the offline worker installs on a host without the sign-in library', async 
       }),
     )
     .toBe('activated');
+});
+
+test('accepting an update reloads that tab only, and other tabs keep their round', async ({
+  context,
+}) => {
+  const open = async () => {
+    const tab = await context.newPage();
+    await tab.goto('/similar-word-groups.html');
+    await expect(tab.locator('#swgChoiceArea button').first()).toBeVisible();
+    await tab.evaluate(() => (window.sameDocument = true));
+    return tab;
+  };
+  const first = await open();
+  await expect
+    .poll(() => first.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+    .toBe(true);
+  const second = await open();
+  // Another address for the same worker installs like a new release.
+  await first.evaluate(() => navigator.serviceWorker.register('sw.js?release=next'));
+  await expect(second.locator('#llb1-sw-update')).toBeVisible();
+  const reloaded = first.waitForEvent('load');
+  await first.locator('#llb1-sw-update button').click();
+  await reloaded;
+  await expect
+    .poll(() => second.evaluate(() => navigator.serviceWorker.controller.scriptURL))
+    .toContain('release=next');
+  // Long enough for a reload to have started.
+  await second.waitForTimeout(500);
+  expect(await second.evaluate(() => window.sameDocument)).toBe(true);
+
+  const secondReloaded = second.waitForEvent('load');
+  await second.locator('#llb1-sw-update button').click();
+  await secondReloaded;
 });

@@ -15,6 +15,7 @@ import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadWords } from '../../lib/words-data.js';
 import { showReward } from '../../lib/reward.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import {
   conjugationSprintProgress,
@@ -28,30 +29,9 @@ import {
   calculateScoreDelta,
   normalizePaceMode,
 } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
-const syncMessages = {
-  authChecking: 'Checking sign-in…',
-  local: 'Guest progress is saved in this browser.',
-  checking: 'Loading progress…',
-  ready: 'Progress will be saved to your account.',
-  pending: 'Changes waiting to sync…',
-  syncing: 'Saving to cloud…',
-  saved: 'Progress saved to your account.',
-  offline: 'Progress is available in this browser.',
-  retrying: 'Sync is unavailable. Retrying…',
-  unavailable: 'Cloud progress is unavailable.',
-  reauth: 'Sign in again to sync progress.',
-  conflict: 'Choose which progress to keep.',
-  'storage-error': 'Progress is unavailable in this browser.',
-  'local-conflict': 'Progress changed in another tab. Reload to continue.',
-  guestFallback:
-    'Sign-in could not be checked. Answers are saved only as a guest in this browser, not to your account.',
-  guestReauth:
-    'Sign in again to sync. Until then, answers are saved only as a guest in this browser.',
-  unsaved: 'Progress is not being saved because browser storage is unavailable.',
-  recoveryRetry: 'Try again',
-  recoveryStartOver: 'Start over',
-};
+await loadLanguage();
 
 (() => {
   const { PRONOUNS, SLOT_BY_PRONOUN } = CONJUGATION_SPRINT_CONSTANTS;
@@ -88,7 +68,10 @@ const syncMessages = {
     perSeen[slot] = 0;
   });
 
+  protectRound(() => answeredRounds > 0 && answeredRounds < MAX_ROUNDS);
+
   const stage = id('cs-stage');
+  const labelEl = id('qlabel');
   const qEl = id('qtext');
   const mEl = id('meta');
   const cEl = id('choices');
@@ -99,17 +82,24 @@ const syncMessages = {
   const bestEl = id('best');
   const perStatsEl = id('perstats');
   const roundProgressEl = id('roundProgress');
-  const roundProgressFillEl = id('roundProgressFill');
   const feedbackEl = id('feedback');
   const againBtn = id('again');
   const skipBtn = id('skip');
+  const nextBtn = id('next');
   const startTimedBtn = id('startTimed');
   const tenseFilterEl = id('tenseFilter');
   const paceModeEl = id('paceMode');
+  const panel = createExercisePanel('cs-panel');
 
+  id('restart').onclick = () => {
+    if (canPlay()) reset();
+  };
+  nextBtn.onclick = advance;
   if (againBtn) {
     againBtn.onclick = () => {
-      if (canPlay()) reset();
+      if (!canPlay()) return;
+      reset();
+      focusRound();
     };
   }
   if (skipBtn) {
@@ -154,8 +144,11 @@ const syncMessages = {
     }
 
     if (event.key === 'Enter') {
+      // A focused button already has its own Enter: pressing it must not skip as well.
+      if (event.target?.closest?.('button, a, summary')) return;
       event.preventDefault();
-      checkAnswer({ selected: null, reason: 'skip' });
+      if (lock) advance();
+      else checkAnswer({ selected: null, reason: 'skip' });
       return;
     }
 
@@ -174,7 +167,7 @@ const syncMessages = {
   updateTimerBadge();
 
   (async () => {
-    showLoading('Loading game data...');
+    showLoading(t('common.loadingExercise'));
 
     try {
       const { items } = await loadWords();
@@ -182,7 +175,7 @@ const syncMessages = {
         ? items.filter((entry) => entry?.conj?.present && entry?.conj?.past && entry?.conj?.future)
         : [];
     } catch (err) {
-      if (qEl) qEl.textContent = 'Failed to load words data.';
+      if (qEl) qEl.textContent = t('common.loadError');
       console.error(err);
       hideLoading();
       const safeError = err instanceof Error ? err : new Error('Failed to load words data.');
@@ -191,7 +184,7 @@ const syncMessages = {
     }
 
     if (!verbs.length) {
-      if (qEl) qEl.textContent = 'No verbs with conjugations found.';
+      if (qEl) qEl.textContent = t('conjugationSprint.noVerbs');
       hideLoading();
       return;
     }
@@ -208,6 +201,7 @@ const syncMessages = {
       dialog: id('cs-sync-dialog'),
       compare: id('cs-sync-comparison'),
       getScreen: () => stage,
+      beforeCheck: panel.close,
       readLegacy: readLegacyConjugationSprint,
       restore(data) {
         progress = data ?? conjugationSprintProgress.createDefault();
@@ -218,8 +212,12 @@ const syncMessages = {
         reset();
       },
       describeConflict: (local, cloud) =>
-        `Browser · best ${local.bestScore}, streak ${local.bestStreak}. Cloud · best ${cloud.bestScore}, streak ${cloud.bestStreak}.`,
-      translate: (key, fallback) => syncMessages[key] ?? fallback,
+        t('conjugationSprint.compare', {
+          local: local.bestScore,
+          localStreak: local.bestStreak,
+          cloud: cloud.bestScore,
+          cloudStreak: cloud.bestStreak,
+        }),
     });
   })();
 
@@ -248,21 +246,16 @@ const syncMessages = {
     promptDeck = [];
 
     if (!promptPool.length) {
-      if (qEl) qEl.textContent = 'No valid conjugation prompts found for this mode.';
-      if (mEl) mEl.textContent = 'Try a different tense mode.';
+      if (qEl) qEl.textContent = t('conjugationSprint.noVerbs');
+      if (mEl) mEl.textContent = t('conjugationSprint.otherTense');
       if (cEl) cEl.replaceChildren();
-      setFeedback('Unable to start: not enough valid verb forms in this mode.', 'info');
+      setFeedback(t('conjugationSprint.noVerbs'), 'wrong');
       updateHUD();
       return;
     }
 
-    setFeedback(
-      paceMode === 'timed'
-        ? 'Timed sprint selected. Press Start timer to begin each round.'
-        : 'No timer mode active. Focus on accuracy.',
-      'info',
-    );
-
+    againBtn.hidden = true;
+    skipBtn.hidden = false;
     setStartTimedButton(false, false);
     updateHUD();
     nextRound();
@@ -271,6 +264,7 @@ const syncMessages = {
   function nextRound() {
     stopRoundTimer();
     lock = false;
+    nextBtn.hidden = true;
 
     if (answeredRounds >= MAX_ROUNDS) {
       finish();
@@ -278,15 +272,14 @@ const syncMessages = {
     }
 
     if (!pickPromptWithOptions()) {
-      finish('Sprint ended early: could not build enough answer options.');
+      finish(t('conjugationSprint.endedEarly'));
       return;
     }
 
-    if (roundEl) {
-      roundEl.textContent = `round ${answeredRounds + 1}/${MAX_ROUNDS}`;
-    }
+    setFeedback('');
+    labelEl.textContent = t('conjugationSprint.choose');
     if (qEl) {
-      qEl.textContent = `${current.lv} — ${current.pronoun} (${current.tense})`;
+      qEl.textContent = `${current.lv} — ${current.pronoun} (${t(`grammar.${current.tense}`)})`;
     }
     if (mEl) {
       mEl.textContent = current.en || ' ';
@@ -295,6 +288,7 @@ const syncMessages = {
     renderChoices(current.options);
     prepareRoundPace();
     updateHUD();
+    revealInCard(qEl.parentElement);
   }
 
   function pickPromptWithOptions() {
@@ -333,10 +327,14 @@ const syncMessages = {
     cEl.replaceChildren();
     options.forEach((option, index) => {
       const button = document.createElement('button');
-      button.className = 'btn btn-outline-secondary';
+      button.type = 'button';
+      button.className = 'ex-choice';
       button.textContent = option;
-      button.dataset.choiceIndex = String(index + 1);
-      button.setAttribute('aria-label', `Choice ${index + 1}: ${option}`);
+      button.dataset.key = String(index + 1);
+      button.setAttribute(
+        'aria-label',
+        t('conjugationSprint.choice', { number: index + 1, option }),
+      );
       button.onclick = () => checkAnswer({ selected: option, button, reason: 'answer' });
       cEl.appendChild(button);
     });
@@ -384,7 +382,9 @@ const syncMessages = {
     if (!startTimedBtn) return;
     startTimedBtn.hidden = !visible;
     startTimedBtn.disabled = !enabled;
-    startTimedBtn.textContent = enabled ? 'Start timer' : 'Timer running';
+    startTimedBtn.textContent = t(
+      enabled ? 'conjugationSprint.startTimer' : 'conjugationSprint.timerRunning',
+    );
   }
 
   function checkAnswer({ selected, button = null, reason = 'answer' }) {
@@ -418,42 +418,51 @@ const syncMessages = {
       perRight[current.slot] += 1;
 
       if (button) {
-        button.classList.remove('btn-outline-secondary');
-        button.classList.add('btn-success');
+        button.classList.add('is-correct');
       }
 
       if (streak > 0 && streak % 5 === 0) {
         showReward({
-          title: `Streak ${streak}`,
-          detail: 'Keep the momentum.',
+          title: t('common.bonusStreak', { count: streak }),
+          detail: t('conjugationSprint.keepGoing'),
           points: 10,
           pointsLabel: 'xp',
           tone: 'success',
         });
       }
 
-      setFeedback(`Correct: ${current.correct} (+${delta})`, 'success');
+      setFeedback(
+        t('conjugationSprint.right', { answer: current.correct, points: delta }),
+        'right',
+      );
     } else {
       streak = 0;
 
       if (button && reason !== 'skip' && reason !== 'timeout') {
-        button.classList.remove('btn-outline-secondary');
-        button.classList.add('btn-danger');
+        button.classList.add('is-wrong');
       }
 
       if (result === 'skip') {
-        setFeedback(`Skipped. Correct: ${current.correct} (${delta})`, 'warning');
+        setFeedback(
+          t('conjugationSprint.skipped', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       } else if (result === 'timeout') {
-        setFeedback(`Time ran out. Correct: ${current.correct} (${delta})`, 'warning');
+        setFeedback(
+          t('conjugationSprint.timeout', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       } else {
-        setFeedback(`Not quite. Correct: ${current.correct} (${delta})`, 'warning');
+        setFeedback(
+          t('conjugationSprint.wrong', { answer: current.correct, points: delta }),
+          'wrong',
+        );
       }
     }
 
     const correctButton = buttons.find((node) => node.textContent === current.correct);
     if (correctButton) {
-      correctButton.classList.remove('btn-outline-secondary');
-      correctButton.classList.add('btn-success');
+      correctButton.classList.add('is-correct');
     }
 
     answeredRounds += 1;
@@ -467,7 +476,31 @@ const syncMessages = {
     }
     updateHUD();
 
-    scheduleAdvance();
+    // A mistake stays on screen until Next, so the correct form can be read.
+    if (result === 'correct') {
+      scheduleAdvance();
+    } else {
+      nextBtn.hidden = false;
+      nextBtn.focus({ preventScroll: true });
+    }
+    revealInCard(feedbackEl.parentElement);
+  }
+
+  function advance() {
+    if (!canPlay() || !lock || !current) return;
+    window.clearTimeout(advanceTimerId);
+    advanceTimerId = null;
+    if (answeredRounds >= MAX_ROUNDS) {
+      finish();
+    } else {
+      nextRound();
+      focusRound();
+    }
+  }
+
+  /** The button just pressed is gone, so keyboard and screen reader users move on with the round. */
+  function focusRound() {
+    (awaitingTimedStart ? startTimedBtn : qEl).focus({ preventScroll: true });
   }
 
   function scheduleAdvance() {
@@ -477,12 +510,7 @@ const syncMessages = {
         scheduleAdvance();
         return;
       }
-      advanceTimerId = null;
-      if (answeredRounds >= MAX_ROUNDS) {
-        finish();
-      } else {
-        nextRound();
-      }
+      advance();
     }, ADVANCE_DELAY_MS);
   }
 
@@ -491,7 +519,8 @@ const syncMessages = {
     updateTimerBadge();
 
     roundTimerId = window.setInterval(() => {
-      if (!canPlay() || lock) return;
+      // Reading the settings must not cost answer time.
+      if (!canPlay() || lock || panel.isOpen()) return;
 
       remainingMs = Math.max(0, remainingMs - 100);
       updateTimerBadge();
@@ -509,27 +538,21 @@ const syncMessages = {
   }
 
   function updateHUD() {
-    if (scoreEl) scoreEl.textContent = `score ${score}`;
-    if (streakEl) streakEl.textContent = `streak ${streak}`;
+    if (scoreEl) scoreEl.textContent = t('conjugationSprint.score', { score });
+    if (streakEl) streakEl.textContent = t('conjugationSprint.streak', { streak });
 
-    const roundValue = Math.min(answeredRounds + 1, MAX_ROUNDS);
-    if (roundEl && answeredRounds >= MAX_ROUNDS) {
-      roundEl.textContent = `round ${MAX_ROUNDS}/${MAX_ROUNDS}`;
-    } else if (roundEl) {
-      roundEl.textContent = `round ${roundValue}/${MAX_ROUNDS}`;
-    }
+    // An answered question stays the current one until the next appears.
+    const roundValue = Math.min(answeredRounds + (lock ? 0 : 1), MAX_ROUNDS);
+    if (roundEl)
+      roundEl.textContent = t('conjugationSprint.round', {
+        current: roundValue,
+        total: MAX_ROUNDS,
+      });
 
     updateBestBadge();
     updateTimerBadge();
 
-    if (roundProgressFillEl) {
-      const pct = Math.max(0, Math.min(100, (answeredRounds / MAX_ROUNDS) * 100));
-      roundProgressFillEl.style.width = `${pct}%`;
-    }
-    if (roundProgressEl) {
-      roundProgressEl.setAttribute('aria-valuenow', String(answeredRounds));
-      roundProgressEl.setAttribute('aria-valuemax', String(MAX_ROUNDS));
-    }
+    roundProgressEl.value = answeredRounds;
 
     renderPronounStats();
   }
@@ -545,25 +568,13 @@ const syncMessages = {
       const pct = seen ? Math.round((100 * right) / seen) : 0;
 
       const wrapper = document.createElement('div');
-      wrapper.className = 'col';
-
-      const cell = document.createElement('div');
-      cell.className = 'cs-perstats__cell';
-
-      const pron = document.createElement('span');
-      pron.className = 'cs-perstats__pron';
+      const pron = document.createElement('dt');
+      pron.lang = 'lv';
       pron.textContent = pronoun;
+      const value = document.createElement('dd');
+      value.textContent = seen ? `${pct}% (${right}/${seen})` : '–';
 
-      const ratio = document.createElement('span');
-      ratio.className = 'cs-perstats__ratio';
-      ratio.textContent = `${right}/${seen}`;
-
-      const pctEl = document.createElement('strong');
-      pctEl.className = 'cs-perstats__pct';
-      pctEl.textContent = `${pct}%`;
-
-      cell.append(pron, pctEl, ratio);
-      wrapper.appendChild(cell);
+      wrapper.append(pron, value);
       perStatsEl.appendChild(wrapper);
     });
   }
@@ -571,28 +582,27 @@ const syncMessages = {
   function updateTimerBadge() {
     if (!timerEl) return;
 
-    timerEl.classList.remove('is-warning', 'is-off', 'is-ready');
-
-    if (paceMode === 'untimed') {
-      timerEl.textContent = 'timer off';
-      timerEl.classList.add('is-off');
-      return;
-    }
+    timerEl.hidden = paceMode === 'untimed';
+    timerEl.classList.remove('ex-chip--warn');
 
     if (awaitingTimedStart) {
-      timerEl.textContent = `timer ready ${(ROUND_DURATION_MS / 1000).toFixed(1)}s`;
-      timerEl.classList.add('is-ready');
+      timerEl.textContent = t('conjugationSprint.ready', {
+        seconds: (ROUND_DURATION_MS / 1000).toFixed(1),
+      });
       return;
     }
 
     const seconds = (remainingMs / 1000).toFixed(1);
-    timerEl.textContent = `timer ${seconds}s`;
-    timerEl.classList.toggle('is-warning', remainingMs <= 3000);
+    timerEl.textContent = t('conjugationSprint.time', { seconds });
+    timerEl.classList.toggle('ex-chip--warn', remainingMs <= 3000);
   }
 
   function updateBestBadge() {
     if (!bestEl) return;
-    bestEl.textContent = `best ${progress.bestScore} · streak ${progress.bestStreak}`;
+    bestEl.textContent = t('conjugationSprint.best', {
+      score: progress.bestScore,
+      streak: progress.bestStreak,
+    });
   }
 
   function finish(reasonMessage = '') {
@@ -602,29 +612,37 @@ const syncMessages = {
     current = null;
     setRoundInputsEnabled(false);
     setStartTimedButton(false, false);
+    skipBtn.hidden = true;
+    nextBtn.hidden = true;
+    againBtn.hidden = false;
+    againBtn.focus({ preventScroll: true });
 
-    if (qEl) qEl.textContent = 'Sprint complete!';
+    labelEl.textContent = t('conjugationSprint.yourResult');
+    if (qEl) qEl.textContent = t('conjugationSprint.complete');
 
     const weakest = findWeakestPronoun();
     if (mEl) {
       if (weakest) {
-        mEl.textContent = `Weakest slot: ${weakest.pronoun} (${weakest.pct}%). Replay and stabilize this ending.`;
+        mEl.textContent = t('conjugationSprint.weakest', {
+          pronoun: weakest.pronoun,
+          percent: weakest.pct,
+        });
       } else {
-        mEl.textContent = 'Replay to reinforce weak pronouns. Aim for 90%+ across all six slots.';
+        mEl.textContent = t('conjugationSprint.replay');
       }
     }
 
     if (cEl) cEl.replaceChildren();
 
     if (reasonMessage) {
-      setFeedback(reasonMessage, 'warning');
+      setFeedback(reasonMessage, 'wrong');
     } else {
-      setFeedback(`Final score ${score}. Best ${progress.bestScore}.`, 'success');
+      setFeedback(t('conjugationSprint.final', { score, best: progress.bestScore }), 'right');
     }
 
     showReward({
-      title: 'Sprint complete',
-      detail: `Score ${score}`,
+      title: t('conjugationSprint.complete'),
+      detail: t('conjugationSprint.finalScore', { score }),
       tone: 'accent',
     });
 
@@ -645,12 +663,9 @@ const syncMessages = {
     return rows[0];
   }
 
-  function setFeedback(message, tone = 'info') {
-    if (!feedbackEl) return;
-    feedbackEl.hidden = false;
+  function setFeedback(message, tone = '') {
     feedbackEl.textContent = message;
-    feedbackEl.classList.remove('is-success', 'is-warning', 'is-info');
-    feedbackEl.classList.add(`is-${tone}`);
+    feedbackEl.parentElement.dataset.tone = tone;
   }
 
   function persistProgress() {

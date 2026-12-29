@@ -9,6 +9,7 @@
 
 import { shuffle } from '../../lib/utils.js';
 import { showReward } from '../../lib/reward.js';
+import { t } from '../../lib/i18n.js';
 
 /**
  * Create game event handlers for duty dispatcher game.
@@ -28,6 +29,8 @@ export function createHandlers({
   disableRoles,
   markRole,
   persistProgress,
+  showTask,
+  showResult,
   dispatchAnalytics,
 }) {
   function currentTask() {
@@ -44,8 +47,8 @@ export function createHandlers({
       state.score += 10;
       bonus = 10;
       showReward({
-        title: `Streak ${state.streak}`,
-        detail: 'Bonus unlocked',
+        title: t('common.bonusStreak', { count: state.streak }),
+        detail: t('common.bonus'),
         points: bonus,
         pointsLabel: 'xp',
         tone: 'success',
@@ -99,21 +102,17 @@ export function createHandlers({
     disableRoles();
     state.readyForNext = true;
     const { earned, bonus } = awardScore();
-    const correctMsg = state.strings.correct ?? 'Correct!';
+    const correctMsg = t('common.correct');
     const bonusMsg = bonus ? ` (+${bonus})` : '';
     const base = `${correctMsg} +${earned}${bonusMsg}`.trim();
     const explain = ensureTrailingPeriod(buildExplain(task));
     const message = explain ? `${base}. ${explain}` : `${base}.`;
-    setFeedback(message);
+    setFeedback(message, 'right');
     setHint('');
-    if (elements.next) {
-      elements.next.disabled = false;
-      elements.next.focus({ preventScroll: true });
-    }
-    if (elements.dutyCard) {
-      elements.dutyCard.setAttribute('aria-disabled', 'true');
-      elements.dutyCard.draggable = false;
-    }
+    elements.next.disabled = false;
+    elements.next.focus({ preventScroll: true });
+    elements.dutyCard.draggable = false;
+    showResult();
     dispatchAnalytics('correct', { taskId: task.id });
   }
 
@@ -128,18 +127,11 @@ export function createHandlers({
 
     const btn = markRole(roleId, 'wrong');
     if (btn) {
-      btn.classList.remove('dd-role--hover');
-      window.setTimeout(() => {
-        btn.classList.remove('dd-role--wrong');
-        if (!btn.disabled) {
-          btn.focus({ preventScroll: false });
-        }
-      }, 600);
+      window.setTimeout(() => btn.classList.remove('is-wrong'), 600);
     }
-    const wrongMsg = state.strings.wrong ?? 'Try again!';
-    setFeedback(wrongMsg);
-    const hintLabel = state.strings.hintLabel ?? 'Hint';
-    setHint(task.hint ? `${hintLabel}: ${task.hint}` : '');
+    setFeedback(t('common.tryAgain'), 'wrong');
+    setHint(task.hint ? `${t('dutyDispatcher.hint')}: ${task.hint}` : '');
+    showResult();
     dispatchAnalytics('wrong', { taskId: task.id });
   }
 
@@ -155,7 +147,7 @@ export function createHandlers({
     }
   }
 
-  function prepareTask() {
+  function prepareTask(focus) {
     const task = currentTask();
     if (!task) return;
     state.potential = 10;
@@ -163,34 +155,22 @@ export function createHandlers({
     state.readyForNext = false;
 
     if (elements.scenario) elements.scenario.textContent = task.s ?? '—';
-    if (elements.dutyCard) {
-      elements.dutyCard.textContent = task.card ?? '—';
-      elements.dutyCard.removeAttribute('aria-disabled');
-      elements.dutyCard.draggable = true;
-      elements.dutyCard.setAttribute('aria-label', task.card ?? '');
-    }
+    elements.dutyCard.textContent = task.card ?? '—';
+    elements.dutyCard.draggable = true;
     setFeedback('');
     setHint('');
     clearRoleHighlights();
     if (elements.next) elements.next.disabled = true;
     updateProgress();
-    window.requestAnimationFrame(() => {
-      elements.dutyCard?.focus({ preventScroll: true });
-    });
+    if (focus) showTask();
   }
 
   function handleComplete() {
     state.started = false;
     state.readyForNext = false;
     disableRoles();
-    if (elements.dutyCard) {
-      elements.dutyCard.setAttribute('aria-disabled', 'true');
-      elements.dutyCard.draggable = false;
-    }
-    const message = state.strings.complete ?? 'Level complete!';
-    const goal = state.score >= 80 ? (state.strings.levelGoal ?? '') : '';
-    const combined = goal ? `${message} ${goal}`.trim() : message;
-    setFeedback(ensureTrailingPeriod(combined));
+    elements.dutyCard.draggable = false;
+    setFeedback(t('dutyDispatcher.complete'), 'right');
     setHint('');
     if (elements.next) {
       elements.next.disabled = true;
@@ -201,20 +181,21 @@ export function createHandlers({
     }
     dispatchAnalytics('complete', {});
     showReward({
-      title: state.strings.complete ?? 'Level complete!',
-      detail: `Score ${state.score}`,
+      title: t('dutyDispatcher.complete'),
+      detail: t('dutyDispatcher.finalScore', { score: state.score }),
       icon: '★',
       tone: 'accent',
     });
   }
 
-  function advance() {
+  /** @param {{ focus?: boolean }} [options] A round restored on load must not take the focus. */
+  function advance({ focus = true } = {}) {
     state.index += 1;
     if (state.index >= state.order.length) {
       handleComplete();
       return;
     }
-    prepareTask();
+    prepareTask(focus);
   }
 
   function startSession(order) {
@@ -226,7 +207,7 @@ export function createHandlers({
     if (elements.next) elements.next.disabled = true;
     if (elements.start) elements.start.disabled = true;
     dispatchAnalytics('start', {});
-    advance();
+    advance({ focus: !order });
   }
 
   function handleRoleActivation(event) {
@@ -261,18 +242,18 @@ export function createHandlers({
   function handleDragEnter(event) {
     if (!state.started || state.readyForNext) return;
     event.preventDefault();
-    event.currentTarget?.classList.add('dd-role--hover');
+    event.currentTarget?.classList.add('is-selected');
   }
 
   function handleDragLeave(event) {
-    event.currentTarget?.classList.remove('dd-role--hover');
+    event.currentTarget?.classList.remove('is-selected');
   }
 
   function handleDrop(event) {
     if (!state.started || state.readyForNext) return;
     event.preventDefault();
     const roleId = event.currentTarget?.dataset?.roleId;
-    event.currentTarget?.classList.remove('dd-role--hover');
+    event.currentTarget?.classList.remove('is-selected');
     if (!roleId) return;
     assignDuty(roleId);
   }

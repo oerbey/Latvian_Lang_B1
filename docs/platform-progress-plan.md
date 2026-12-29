@@ -16,7 +16,8 @@ Passive Voice Builder, Maini vai mainies, Kas jādara kam?, Kas ir manā mājā?
 Travel Tracker, both Rakstura īpašības pair pages, the Rakstura īpašības quiz,
 Pārvietošanās ar priedēkļiem and English → Latvian Word Catcher, so all 21
 exercises are connected. Step 9 is complete: the owner accepted Dev, and
-production release `38fcc9e` was deployed and accepted on 2026-12-27.
+production release `38fcc9e` was deployed and accepted on 2026-12-27. Follow-up release `5e7f50f`
+was accepted on 2026-12-28.
 
 The agreed experience is one email/password login across exercises and browser
 tabs, a My Progress page with summaries and Continue links, and cross-device

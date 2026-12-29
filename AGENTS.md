@@ -2,10 +2,10 @@
 
 ## Project Structure & Module Organization
 
-- `src/` hosts interactive page logic (e.g., `games/conjugation-sprint/index.js`) written in modern ES modules, with shared helpers in `src/lib/` (24 modules). Keep new gameplay code here.
+- `src/` hosts interactive page logic (e.g., `games/conjugation-sprint/index.js`) written in modern ES modules, with shared helpers in `src/lib/`. Keep new gameplay code here.
 - `data/` stores game data in JSON plus offline fallbacks; treat generated files like `words.offline.js` as build artifacts.
 - `data/personality/` uses a CSV source (`words.csv`) plus generated runtime JSON (`words.json`); regenerate via scripts instead of hand-editing output.
-- `data/lv-en/` and `data/lv-ru/` hold Latvian-English and Latvian-Russian forge/unit data for the canvas modes.
+- `data/lv-en/` and `data/lv-ru/` hold Latvian-English and Latvian-Russian prefix (forge) and word-pair (unit) data for `week1.html`.
 - `schemas/` contains JSON validation schemas for datasets (`words`, `duty-dispatcher`, `maini-vai-mainies`, `travel-tracker`).
 - `scripts/` contains Node build and validation utilities; favor these over editing JSON by hand.
 - `assets/` holds static assets (icons, game images, preview images). `styles.css` and the top-level `.html` files (one per page, 21 exercises) drive the static UI served by GitHub Pages.
@@ -34,7 +34,7 @@
 
 - Use ES modules with top-level `const`/`let`; prefer pure helpers near their usage.
 - Favor descriptive camelCase for variables and functions (`tenseMode`, `buildChoiceButtons`).
-- Keep UI text in Latvian/English strings close to components or in `i18n/` when shared.
+- Keep UI text in `i18n/lv.json`, `en.json` and `ru.json`, and read it with `t()` or `data-i18n` (see `documentation.md` 2.3).
 - Format files with `npm run format`; Prettier is configured with `printWidth: 100`, single quotes, trailing commas (see `.prettierrc.json`).
 - Match existing two-space indentation.
 

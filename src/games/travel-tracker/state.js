@@ -22,7 +22,6 @@ export function createState() {
     attempts: 0,
     started: false,
     routeCompleted: false,
-    inputLocked: true,
     totalRoutes: 0,
     seed: 0,
   };

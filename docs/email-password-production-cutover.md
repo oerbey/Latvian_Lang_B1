@@ -1,8 +1,19 @@
 # Email/password production cutover
 
-## Current release — 2026-12-27
+## Current release — 2026-12-28
 
-Production runs `38fcc9ec4f4bba4b59dc196aa29ce39598251895` (PR #214), with shared
+Production runs `5e7f50f60f64571eed74a47b1872dbde1f136456` (PR #215): shuffled Similar
+Word Groups choices and continued play when browser storage is full.
+[Release run #4](https://github.com/oerbey/Latvian_Lang_B1/actions/runs/52150729130)
+passed validation and all CI jobs; the owner approved the production environment and
+deployment succeeded at 07:05 UTC. No production settings changed. The owner confirmed
+that production works.
+
+To roll back, redeploy `38fcc9ec4f4bba4b59dc196aa29ce39598251895`. Stored progress stays compatible.
+
+## Progress sync release — 2026-12-27
+
+That release ran `38fcc9ec4f4bba4b59dc196aa29ce39598251895` (PR #214), with shared
 login and progress sync for all 21 exercises. [Release run](https://github.com/oerbey/Latvian_Lang_B1/actions/runs/52105186461)
 passed validation and all CI jobs; the owner approved the production environment and
 deployment succeeded at 12:12 UTC. No production settings changed.
@@ -12,7 +23,7 @@ exercise and My Progress, the same account in a second browser, and separation f
 second account. Password reset, a new registration and record counts were not
 separately reported for this release.
 
-To roll back, redeploy `7726f787768b3975c04be3a0692222218f64751e`. Word Quest records
+Its rollback target was `7726f787768b3975c04be3a0692222218f64751e`. Word Quest records
 stay compatible, and records for other exercises remain stored but unused.
 
 ## First release status — 2026-10-18
@@ -173,7 +184,7 @@ The following checklist is retained for future releases:
 
 ## Recovery to Microsoft-only sign-in
 
-For an ordinary rollback, use the version under Current release. As a last resort, redeploy `cbed2cc6f70f245a3673548cc5f2deb57e764950` through the manual main release
+For an ordinary rollback, use the version named under Current release. As a last resort, redeploy `cbed2cc6f70f245a3673548cc5f2deb57e764950` through the manual main release
 workflow, with its matching Microsoft-only route/authentication settings and
 `progress_prod`. New External ID records remain intact but are not accessible
 through the Microsoft-only owner scheme. The owner permits fresh accounts and

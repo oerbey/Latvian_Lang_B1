@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
@@ -29,97 +30,185 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/prefixed-coming-verbs/styles.css" />
   </head>
-  <body class="pcv-page game-theme theme-prefixed-coming">
-    <a class="dp-skip" href="#main">Skip to main content</a>
+  <body class="ex-page pcv-page game-theme theme-prefixed-coming">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to main content</a>
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <div class="pcv-shell">
-        <header class="pcv-hero">
-          <div class="pcv-hero__copy">
-            <p class="pcv-eyebrow">Priedēkļi un loģika</p>
-            <h1 id="pcvTitle" class="pcv-title">
-              Pienākt, nonākt, nākt, sanākt, pārnākt, atnākt, pienākties
-            </h1>
-            <p class="pcv-lead">
-              Izvēlies formu pēc konteksta: vieta, mājas, secinājums, kopā sanākšana, pienākums vai
-              tiesības.
+    <main id="main" class="ex-main">
+      <p id="pcvSyncStatus" class="ex-sync" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <header class="ex-header">
+        <div>
+          <p class="ex-eyebrow">
+            <span data-i18n="wordTasks.prefixes">Priedēkļi un loģika ·</span>
+            <span id="pcvLevel">B1-B2</span>
+          </p>
+          <h1 lang="lv" id="pcvTitle" class="ex-title ex-title--long">
+            Pienākt, nonākt, nākt, sanākt, pārnākt, atnākt, pienākties
+          </h1>
+        </div>
+        <button
+          class="ex-open ex-open--words"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="pcvPanel"
+        >
+          <span class="ex-open__label" data-i18n="common.wordMap">Vārdu karte</span>
+        </button>
+      </header>
+
+      <section id="pcvWorkspace" aria-labelledby="pcvTaskTitle" hidden>
+        <div class="ex-hud">
+          <p id="pcvProgress" class="ex-hud__round" data-i18n="wordTasks.progress16">
+            Uzdevums 1 / 16
+          </p>
+          <span id="pcvScore" class="ex-chip" data-i18n="wordTasks.correct0">Pareizi: 0</span>
+          <progress
+            id="pcvRoundProgress"
+            class="ex-progress"
+            value="0"
+            max="16"
+            aria-label="Atbildētie uzdevumi"
+            data-i18n-attrs="aria-label:common.answeredTasks"
+          ></progress>
+        </div>
+
+        <article class="ex-card">
+          <div class="ex-question">
+            <p id="pcvType" class="ex-label" data-i18n="wordTasks.completeSentence">
+              Teikuma papildināšana
             </p>
-            <div class="pcv-badges">
-              <span class="pcv-badge" id="pcvLevel">B1-B2</span>
-              <span class="pcv-badge">PREFIX</span>
-              <span class="pcv-badge">CASE</span>
-              <span class="pcv-badge">WORD ORDER</span>
-            </div>
+            <h2
+              id="pcvTaskTitle"
+              lang="lv"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="common.loadingDots"
+            >
+              Ielādē...
+            </h2>
           </div>
-          <aside class="pcv-reference" aria-labelledby="pcvReferenceTitle">
-            <h2 id="pcvReferenceTitle">Vārdu karte</h2>
-            <div id="pcvVerbList" class="pcv-verb-list"></div>
-          </aside>
-        </header>
 
-        <p id="pcvSyncStatus" class="pcv-sync-status" role="status">Ielādē progresu…</p>
-        <section id="pcvWorkspace" class="pcv-workspace" aria-labelledby="pcvTaskTitle" hidden>
-          <div class="pcv-card pcv-card--task">
-            <div class="pcv-task-head">
-              <div>
-                <p id="pcvProgress" class="pcv-progress">Uzdevums 1 / 16</p>
-                <p id="pcvType" class="pcv-type">Teikuma papildināšana</p>
-              </div>
-              <span id="pcvScore" class="pcv-score">Pareizi: 0</span>
+          <div id="pcvChoiceArea" lang="lv" class="ex-choices"></div>
+
+          <div id="pcvBuilderArea" class="ex-stack" hidden>
+            <div class="ex-field" role="group" aria-labelledby="pcvSelectedLabel">
+              <span id="pcvSelectedLabel" class="ex-field__label" data-i18n="wordTasks.yourSentence"
+                >Tavs teikums</span
+              >
+              <div id="pcvSelectedChunks" class="pcv-selected" aria-live="polite"></div>
             </div>
-
-            <h2 id="pcvTaskTitle" class="pcv-prompt">Ielādē...</h2>
-
-            <div id="pcvChoiceArea" class="pcv-choice-grid"></div>
-
-            <div id="pcvBuilderArea" class="pcv-builder" hidden>
-              <div>
-                <p class="pcv-builder__label">Vārdu banka</p>
-                <div id="pcvChunkBank" class="pcv-chip-row"></div>
-              </div>
-              <div>
-                <p class="pcv-builder__label">Tavs teikums</p>
-                <div id="pcvSelectedChunks" class="pcv-selected" aria-live="polite"></div>
-              </div>
-            </div>
-
-            <div class="pcv-actions">
-              <button id="pcvClear" class="btn btn-outline-secondary" type="button" hidden>
-                Notīrīt
-              </button>
-              <button id="pcvCheck" class="btn btn-primary" type="button" hidden>Pārbaudīt</button>
-              <button id="pcvNext" class="btn btn-primary" type="button" disabled>Nākamais</button>
-              <button id="pcvRestart" class="btn btn-outline-secondary" type="button">
-                Sākt no jauna
-              </button>
-            </div>
-
-            <div id="pcvFeedbackPanel" class="pcv-feedback" aria-live="polite">
-              <p id="pcvFeedback" class="pcv-feedback__title"></p>
-              <p id="pcvExplanation" class="pcv-feedback__text"></p>
-              <div id="pcvTags" class="pcv-tag-row" aria-label="Gramatikas birkas"></div>
+            <div class="ex-field" role="group" aria-labelledby="pcvBankLabel">
+              <span id="pcvBankLabel" class="ex-field__label" data-i18n="wordTasks.wordBank"
+                >Vārdu banka</span
+              >
+              <div id="pcvChunkBank" class="pcv-chip-row"></div>
             </div>
           </div>
 
-          <aside class="pcv-card pcv-card--list" aria-labelledby="pcvListTitle">
-            <h2 id="pcvListTitle">Uzdevumu saraksts</h2>
-            <ol id="pcvItemList" class="pcv-item-list"></ol>
-          </aside>
-        </section>
-      </div>
+          <div id="pcvFeedbackPanel" class="ex-feedback" role="status" aria-live="polite">
+            <strong id="pcvFeedback" class="ex-feedback__title"></strong>
+            <span id="pcvExplanation"></span>
+            <div
+              id="pcvTags"
+              class="ex-tags"
+              role="group"
+              aria-label="Gramatikas birkas"
+              data-i18n-attrs="aria-label:wordTasks.grammarTags"
+            ></div>
+          </div>
+
+          <div class="ex-actions">
+            <button
+              id="pcvClear"
+              class="ex-secondary"
+              type="button"
+              hidden
+              data-i18n="wordTasks.clear"
+            >
+              Notīrīt
+            </button>
+            <button
+              id="pcvCheck"
+              class="ex-next ex-waits"
+              type="button"
+              hidden
+              data-i18n="common.check"
+            >
+              Pārbaudīt
+            </button>
+            <button id="pcvNext" class="ex-next" type="button" disabled data-i18n="wordTasks.next">
+              Nākamais
+            </button>
+          </div>
+        </article>
+      </section>
     </main>
 
-    <dialog id="pcvSyncDialog" class="pcv-card pcv-sync-dialog" aria-labelledby="pcvSyncTitle">
-      <h2 id="pcvSyncTitle">Kuru progresu saglabāt?</h2>
+    <dialog class="ex-panel" id="pcvPanel" aria-labelledby="pcvPanelTitle">
+      <header class="ex-panel__header">
+        <h2 id="pcvPanelTitle" data-i18n="common.wordMap">Vārdu karte</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt vārdu karti"
+          data-i18n-attrs="aria-label:common.closeWordMap"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="pcvPanelTitle">
+        <section aria-labelledby="pcvPanelTitle">
+          <p data-i18n="wordTasks.comingHelp">
+            Izvēlies formu pēc konteksta: vieta, mājas, secinājums, kopā sanākšana, pienākums vai
+            tiesības. Katrā uzdevumā ir divi mēģinājumi.
+          </p>
+          <div id="pcvVerbList" class="ex-list"></div>
+        </section>
+        <section aria-labelledby="pcvListTitle">
+          <h3 id="pcvListTitle" data-i18n="wordTasks.taskList">Uzdevumu saraksts</h3>
+          <ol id="pcvItemList" class="ex-list"></ol>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="pcvRestart"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          data-i18n="common.startOver"
+        >
+          Sākt no jauna
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog id="pcvSyncDialog" class="pcv-sync-dialog" aria-labelledby="pcvSyncTitle">
+      <h2 id="pcvSyncTitle" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="pcvSyncComparison"></p>
-      <div class="pcv-actions">
-        <button class="btn btn-primary" type="button" data-progress-choice="local">
+      <div class="pcv-sync-actions">
+        <button
+          class="ex-next"
+          type="button"
+          data-progress-choice="local"
+          data-i18n="sync.keepLocal"
+        >
           Saglabāt šī pārlūka progresu
         </button>
-        <button class="btn btn-outline-secondary" type="button" data-progress-choice="cloud">
+        <button
+          class="ex-secondary"
+          type="button"
+          data-progress-choice="cloud"
+          data-i18n="sync.keepCloud"
+        >
           Izmantot mākoņa progresu
         </button>
       </div>

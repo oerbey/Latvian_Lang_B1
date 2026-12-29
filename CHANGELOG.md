@@ -19,6 +19,82 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+### Added
+
+- One language setting for the whole site. The LV, EN and RU buttons in the header (in the menu on phones) change every page, and the choice is remembered in the browser. A first visit follows the browser's language, or English when that is none of the three. Changing it during a round asks first.
+- Every exercise and Word Quest can be read in Latvian, English and Russian. Most had one language, or a mix. Exercise names, example sentences and the explanations stored with the exercise data are unchanged.
+- The home page suggests one exercise to review today: reviews that are due, then words matched wrongly, then results under 70%, then what was not practised for a week. It uses the progress of this browser or the signed-in account, and skips exercises already practised today.
+- The home page offers up to three exercises played last, from this browser or the signed-in account. First-time visitors see a starting point instead.
+- The home page lists Rakstura īpašības — pāri (paplašināta), which was missing.
+
+### Changed
+
+- The home page shows the versions of Darbības Vārdi, Form Factory and Rakstura īpašības — pāri together, one card for each with a line about every version.
+- Translations of practice words follow the site's language. With the site in Latvian, each exercise still offers English or Russian. This replaces the separate language settings of My Progress and Sentence Surgery.
+- Word Quest translates verbs and prefixes into Russian when the site is in Russian.
+- Exercises use the same words for the same things, such as sync messages, buttons and results.
+- Every exercise has the same screen order. Twenty share its code: Darbības Vārdi, Pārvietošanās ar priedēkļiem, both Rakstura īpašības — pāri exercises, Travel Tracker, Kāds es esmu?, Conjugation Sprint, Form Factory (all three versions), Darbības Vārdi V2, Galotņu veidotājs, Kas jādara kam?, Kas ir manā mājā?, Word Catcher, the Word Quest battles, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
+- Exercises with rounds are left with a button in the side panel. Escape now closes the panel instead of ending the round.
+- The matching boards (Darbības Vārdi, both Rakstura īpašības — pāri, Pārvietošanās ar priedēkļiem) use real buttons in two columns. They count found pairs and mistakes, mark both cards of a mistake, keep its explanation on screen, and offer the next board when every pair is found.
+- Pārvietošanās ar priedēkļiem is no longer drawn on a canvas, so it can be read by screen readers and used with the keyboard. A prefix answer stays with its explanation until Next. The keys are 1–5 for a prefix, N next, M mode, R new round, D number of pairs and H settings.
+- Travel Tracker answers with one tap on a form. Typing is a second way, the number keys work too, and the third mistake shows the answer. The map is cropped to the cities, and its Russian texts are now in Russian.
+- Kas ir manā mājā? shows its house as eleven room buttons instead of a drawn map with a walking detective. One tap searches a room. The arrow keys move between rooms, and the clock stops while the instructions are open.
+- Word Catcher shows the English prompt above the field instead of drawing it on the canvas, and has a field sized for phones. Each phrase falls in its own lane, feedback names the correct translation, and the game waits while the instructions are open.
+- Word Quest battles show the question first, without the animated opponent. After the last life the explanation stays until the learner moves on.
+- Galotņu veidotājs keeps typing behind “Ieraksti pilno formu” on phones, so the keyboard no longer covers the endings. The rule table marks the form that was asked for.
+- After a mistake, Conjugation Sprint and Kāds es esmu? wait for Next, so the correct answer can be read. Correct answers in Conjugation Sprint still move on by themselves, and its timer pauses while the settings are open.
+- Maini vai mainies?, Form Factory, Nākt ar priedēkļiem and Līdzīgo formu treniņš offer to start again after the last question.
+- The header is one row on every page: Home, Exercises, My Progress, the account button and the theme toggle. On phones the links open from a menu button. It follows the page's language and stays in view while scrolling.
+- Account messages appear in the header only when they need attention.
+- The home page is a short introduction followed by compact exercise cards that can be filtered by skill. Travel Tracker and Pārvietošanās ar priedēkļiem moved to a new Prefixes group.
+- Home page pictures load as small WebP files, about 50 kB in total instead of 3.7 MB.
+- The home page, footer and My Progress take exercise names from the same registry.
+
+### Removed
+
+- Pārvietošanās ar priedēkļiem no longer has a Previous button or a running clock. The time appears when a round ends and in the exported results.
+- Unused Passive Voice Builder pictures.
+- The full-screen and walking controls of Kas ir manā mājā?, which the room buttons replace.
+- The home page sections Skill Tracks and By the Numbers, whose counts were out of date.
+
+### Fixed
+
+- Screen readers read Latvian words with Latvian pronunciation when the site is in English or Russian.
+- Word Quest shows during a battle and on its result screen when progress is not being saved, with a button to try again. The warning was only on the title screen.
+- Answers that could not be stored for a while are kept when browser storage works again. If another tab has stored different progress meanwhile, the learner chooses which to keep. The browser also asks before closing a tab that holds the only copy.
+- A slow account no longer blocks an exercise. After six seconds the learner can play on with the progress of this browser, and different cloud progress still brings up the choice between the two. A request without an answer is tried again after 30 seconds.
+- Accepting an update reloads only that tab. Other tabs keep their round and show their own reload button.
+- Līdzīgo formu treniņš mixes its questions, which used to follow the order of the word guide. A saved round keeps its order.
+- My Progress keeps the label for answers waiting to sync when part of the account is unavailable.
+- Sentence Surgery stays centred when the Bootstrap stylesheet cannot be loaded.
+- Five exercise pages no longer contain their progress choice window twice.
+- The first visit no longer reloads the page by itself after a few seconds, which could interrupt a round.
+- The matching boards accept either card when two words have the same translation. One of them used to count as a mistake.
+- Form Factory no longer gives the answer away: its example sentence appears after answering instead of before.
+- Nākt ar priedēkļiem mixes the answers. The correct one was always first.
+- In Conjugation Sprint, pressing Enter on an answer or button no longer also skips the question.
+- Labels in the Kāds es esmu? summary and other small text are no longer stretched on touch screens.
+- Long Latvian phrases in Word Catcher are shrunk to fit instead of being cut off.
+- Darbības Vārdi V2 translates the open question when the language changes in the middle of a round.
+- In Word Quest, a tap on the start button is no longer lost when the saved progress arrives at the same moment.
+- The phone menu opens above the page. On themed exercise pages the content used to cover it.
+- Exercise pages no longer leave an empty strip below the header.
+- The Word Quest pop-up windows scroll on small phones instead of losing their top.
+- The page itself scrolls again. A nested scroller inside the page body could keep a phone's address bar from hiding.
+- Form Factory opens at its title on phones instead of scrolling down to the first answers.
+- Kas jādara kam? opens with a clear prompt and the Start button in view. During a round the Next button stays on screen and the recipients are more compact on phones.
+- Text that was too faint is readable: Conjugation Sprint labels in dark mode, the Kas ir manā mājā? intro in light mode, footers, and buttons and labels in several exercises.
+- The Rakstura īpašības — pāri instructions no longer collapse into a one-word column, and the question word in Rakstura īpašības is no longer clipped.
+- Menu links, footer links and small controls are easier to tap on phones.
+- The home page no longer loads the canvas game script, which raised an error there.
+- Remove a leftover merge marker in `styles.css` that disabled the rule after it.
+- The Sentence Surgery browser test picks its answers by exact match, so it no longer fails at random.
+
+## 2026-12-28 — Similar word choices and full-storage recovery (`5e7f50f`)
+
+Deployed through the manually approved Azure workflow on 2026-12-28. The owner
+confirmed that production works the same day.
+
 ### Fixed
 
 - Similar Word Groups now varies the position of the correct answer instead of listing the choices in question order.

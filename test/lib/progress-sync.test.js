@@ -459,8 +459,12 @@ test('storage filling up keeps the account snapshot in memory and uploads it onc
   assert.equal(JSON.parse(values.get(key)).data.xp, 30);
 });
 
-test('reconnecting stores the unsaved snapshot, but never over a newer one from another tab', async (t) => {
-  for (const otherTab of [false, true]) {
+test('reconnecting stores the unsaved snapshot, or asks when another tab has stored its own', async (t) => {
+  for (const [otherTab, choice, kept] of [
+    [false, null, 2],
+    [true, 'local', 2],
+    [true, 'cloud', 9],
+  ]) {
     const values = new Map();
     const { state, storage } = fillableStorage(values);
     const { sync } = setup(t, { storage });
@@ -477,9 +481,21 @@ test('reconnecting stores the unsaved snapshot, but never over a newer one from 
       values.set(guestKey, JSON.stringify({ data: snapshot(9), revision: null, pending: false }));
     state.full = false;
     await sync.setSession(null);
+    if (choice) {
+      const { status, conflict, data, atRisk } = sync.view();
+      assert.deepEqual([status, conflict.source, atRisk], ['conflict', 'tab', true]);
+      assert.deepEqual([data.xp, conflict.data.xp], [2, 9]);
+      assert.equal(JSON.parse(values.get(guestKey)).data.xp, 9);
+      // Nothing is stored before the choice, and reconnecting asks again.
+      assert.equal(sync.saveLocal(snapshot(3)), false);
+      await sync.setSession(null);
+      assert.equal(sync.resolveConflict(choice, conflict.id), false);
+      assert.equal(sync.resolveConflict(choice, sync.view().conflict.id), true);
+    }
     assert.equal(sync.view().status, 'local');
-    assert.equal(sync.view().data.xp, otherTab ? 9 : 2);
-    assert.equal(JSON.parse(values.get(guestKey)).data.xp, otherTab ? 9 : 2);
+    assert.equal(sync.view().atRisk, false);
+    assert.equal(sync.view().data.xp, kept);
+    assert.equal(JSON.parse(values.get(guestKey)).data.xp, kept);
   }
 });
 
@@ -494,4 +510,109 @@ test('a damaged record that cannot be copied is never overwritten by later saves
   state.full = false;
   assert.equal(sync.saveLocal(snapshot(4)), false);
   assert.equal(values.get(guestKey), '{oops');
+});
+
+test('the other tab saving again during the choice asks about its latest progress', async (t) => {
+  const values = new Map();
+  const { state, storage } = fillableStorage(values);
+  const { sync } = setup(t, { storage });
+  const other = (xp) =>
+    values.set(guestKey, JSON.stringify({ data: snapshot(xp), revision: null, pending: false }));
+  await sync.setSession(null);
+  sync.saveLocal(snapshot(1));
+  state.full = true;
+  sync.saveLocal(snapshot(2));
+  state.full = false;
+  other(9);
+  // The next answer finds the other copy, without waiting for a reconnect.
+  assert.equal(sync.saveLocal(snapshot(3)), false);
+  assert.equal(sync.view().status, 'conflict');
+  other(10);
+  assert.equal(sync.resolveConflict('local', sync.view().conflict.id), false);
+  assert.equal(sync.view().conflict.data.xp, 10);
+  assert.equal(sync.resolveConflict('local', sync.view().conflict.id), true);
+  assert.equal(JSON.parse(values.get(guestKey)).data.xp, 3);
+});
+
+test('answers given while storage was blocked are kept or offered once it can be read', async (t) => {
+  for (const stored of [false, true]) {
+    const values = new Map();
+    if (stored)
+      values.set(guestKey, JSON.stringify({ data: snapshot(9), revision: null, pending: false }));
+    const { state, storage } = fillableStorage(values);
+    const { sync } = setup(t, { storage });
+    state.blocked = true;
+    await sync.setSession(null);
+    sync.startOver();
+    sync.saveLocal(snapshot(2));
+    state.blocked = false;
+    await sync.setSession(null);
+    assert.equal(sync.view().data.xp, 2);
+    assert.equal(sync.view().status, stored ? 'conflict' : 'local');
+    assert.equal(JSON.parse(values.get(guestKey)).data.xp, stored ? 9 : 2);
+  }
+});
+
+test('answers kept over another tab’s are uploaded against its revision', async (t) => {
+  const key = `llb1:progress:v1:word-quest:${owner}`;
+  const values = new Map([
+    [key, JSON.stringify({ data: snapshot(1), revision: 1, pending: false })],
+  ]);
+  const { state, storage } = fillableStorage(values);
+  const writes = [];
+  const { sync, until } = setup(t, {
+    storage,
+    load: async () => loaded(9, 2),
+    save: async (_gameId, data, revision) => {
+      writes.push([data.xp, revision]);
+      return { status: 'saved', item: item(data.xp, revision + 1) };
+    },
+  });
+  await sync.setSession(owner, { online: false });
+  state.full = true;
+  sync.saveLocal(snapshot(5));
+  state.full = false;
+  values.set(key, JSON.stringify({ data: snapshot(9), revision: 2, pending: false }));
+  await sync.retry();
+  void sync.setOnline(true);
+  assert.equal(sync.view().status, 'conflict');
+  sync.resolveConflict('local', sync.view().conflict.id);
+  await until('saved');
+  assert.deepEqual(writes, [[5, 2]]);
+});
+
+test('a slow account lets the learner play on, and still asks about different progress', async (t) => {
+  const answer = deferred();
+  const { sync, until } = setup(t, { patience: 5, load: () => answer.promise });
+  void sync.setSession(owner);
+  assert.equal(sync.view().status, 'checking');
+  await until('retrying');
+  assert.equal(sync.saveLocal(snapshot(5)), true);
+  answer.resolve(loaded(9, 4));
+  const { data, conflict } = await until('conflict');
+  assert.deepEqual([data.xp, conflict.data.xp], [5, 9]);
+});
+
+test('a request that never ends counts as failed and is tried again', async (t) => {
+  let loads = 0;
+  const { sync, until } = setup(t, {
+    requestLimit: 5,
+    retryDelays: [0],
+    load: () => (++loads === 1 ? new Promise(() => {}) : loaded(9, 4)),
+  });
+  void sync.setSession(owner);
+  await until('saved');
+  assert.equal(loads, 2);
+  assert.equal(sync.view().data.xp, 9);
+});
+
+test('reconnecting does not take away progress that is already on the screen', async (t) => {
+  const seen = [];
+  const { sync } = setup(t, { load: async () => loaded(9, 4) });
+  await sync.setSession(owner);
+  const answer = sync.setSession(owner);
+  seen.push(sync.view().status);
+  await answer;
+  assert.deepEqual(seen, ['retrying']);
+  assert.equal(sync.view().status, 'saved');
 });

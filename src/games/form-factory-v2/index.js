@@ -7,6 +7,7 @@
  * the last deck; every visit starts a fresh round from the deck picker.
  */
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
 import { formFactoryV2Progress } from '../../lib/progress/form-factory-v2.js';
@@ -20,6 +21,7 @@ import {
   makeCloze,
   normalizeItems,
 } from './logic.js';
+import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory-v2';
@@ -44,6 +46,7 @@ function getElements(root) {
     subjectChip: q('#ffv2-subject-chip'),
     verbChip: q('#ffv2-verb-chip'),
     reflexChip: q('#ffv2-reflex-chip'),
+    cloze: q('#ffv2-cloze'),
     clozeBefore: q('#ffv2-cloze-before'),
     clozeGap: q('#ffv2-cloze-gap'),
     clozeAfter: q('#ffv2-cloze-after'),
@@ -51,7 +54,7 @@ function getElements(root) {
     feedback: q('#ffv2-feedback'),
     feedbackText: q('#ffv2-feedback-text'),
     next: q('#ffv2-next'),
-    quit: q('#ffv2-quit'),
+    quit: document.getElementById('ffv2-quit'),
     summaryScore: q('#ffv2-summary-score'),
     summaryAccuracy: q('#ffv2-summary-accuracy'),
     summaryStreak: q('#ffv2-summary-streak'),
@@ -64,6 +67,7 @@ function getElements(root) {
 
 function initFormFactoryV2(root) {
   const els = getElements(root);
+  const panel = createExercisePanel('ffv2-panel');
   const state = {
     items: [],
     deck: [],
@@ -80,8 +84,9 @@ function initFormFactoryV2(root) {
   };
 
   bindControls(els, state);
+  protectRound(() => !els.screens.play.hidden && state.answered > 0);
   showStart(els, state);
-  showLoading('Loading Form Factory v2 data...');
+  showLoading(t('common.loadingExercise'));
 
   fetch(assetUrl(DATA_PATH), { cache: 'no-store' })
     .then((response) => {
@@ -101,20 +106,21 @@ function initFormFactoryV2(root) {
         dialog: document.getElementById('ffv2-sync-dialog'),
         compare: document.getElementById('ffv2-sync-compare'),
         getScreen: () => root,
+        beforeCheck: panel.close,
         restore(progress) {
           state.progress = progress;
           showStart(els, state);
         },
         readLegacy: readLegacyFormFactoryV2,
         describeConflict: (local, cloud) =>
-          `Labākais rezultāts šajā pārlūkā: ${local.bestScore}. Mākonī: ${cloud.bestScore}.`,
+          t('sync.compareBest', { local: local.bestScore, cloud: cloud.bestScore }),
       });
     })
     .catch((err) => {
       console.error(err);
       document.getElementById('ffv2-sync-status').hidden = true;
       root.hidden = false;
-      showError(els, 'Neizdevās ielādēt datus. Pārbaudi savienojumu un mēģini vēlreiz.');
+      showError(els, t('common.loadError'));
     })
     .finally(() => hideLoading());
 
@@ -135,9 +141,9 @@ function bindControls(els, state) {
     });
   });
   els.next?.addEventListener('click', () => advance(els, state));
-  els.quit?.addEventListener('click', () => showStart(els, state));
+  els.quit?.addEventListener('click', () => returnToStart(els, state));
   els.replay?.addEventListener('click', () => startRound(els, state));
-  els.changeDeck?.addEventListener('click', () => showStart(els, state));
+  els.changeDeck?.addEventListener('click', () => returnToStart(els, state));
   document.addEventListener('keydown', (event) => {
     if (!canPlay(els, state) || state.locked || !state.current) return;
     if (!['1', '2', '3', '4'].includes(event.key)) return;
@@ -161,7 +167,7 @@ function startRound(els, state) {
     size: ROUND_SIZE,
   });
   if (!state.deck.length) {
-    showError(els, 'Šai kopai nav derīgu uzdevumu.');
+    showError(els, t('common.noTasks'));
     return;
   }
   state.index = 0;
@@ -187,7 +193,7 @@ function renderQuestion(els, state) {
   updateHud(els, state);
   setText(els.subjectChip, item.subject);
   setText(els.verbChip, `${item.lemma}${item.translation ? ` · ${item.translation}` : ''}`);
-  setText(els.reflexChip, item.reflexive ? 'atgriezenisks' : 'neatgriezenisks');
+  setText(els.reflexChip, t(item.reflexive ? 'grammar.reflexive' : 'grammar.nonReflexive'));
 
   const cloze = makeCloze(item);
   if (cloze.before !== null) {
@@ -200,8 +206,12 @@ function renderQuestion(els, state) {
   setText(els.clozeGap, item.stemHint.replace(/-+$/u, '') + '___');
   els.clozeGap?.classList.remove('is-correct', 'is-wrong');
 
-  if (els.feedback) els.feedback.hidden = true;
+  delete els.feedback.dataset.tone;
+  setText(els.feedbackText, '');
+  els.next.disabled = true;
   renderOptions(els, state);
+  els.cloze.focus({ preventScroll: true });
+  revealInCard(els.cloze.parentElement);
 }
 
 function renderOptions(els, state) {
@@ -210,16 +220,10 @@ function renderOptions(els, state) {
   buildOptions(state.current).forEach((option, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'ffv2-option';
+    button.className = 'ex-choice';
     button.dataset.answer = option;
-    const key = document.createElement('span');
-    key.className = 'ffv2-option__key';
-    key.textContent = String(index + 1);
-    key.setAttribute('aria-hidden', 'true');
-    const label = document.createElement('span');
-    label.className = 'ffv2-option__label';
-    label.textContent = option;
-    button.append(key, label);
+    button.dataset.key = String(index + 1);
+    button.textContent = option;
     button.addEventListener('click', () => submitAnswer(els, state, option, button));
     els.options.appendChild(button);
   });
@@ -259,15 +263,13 @@ function submitAnswer(els, state, answer, sourceButton) {
   setText(els.clozeGap, item.answer);
   els.clozeGap?.classList.add(correct ? 'is-correct' : 'is-wrong');
 
-  if (els.feedback) {
-    els.feedback.hidden = false;
-    els.feedback.dataset.tone = correct ? 'right' : 'wrong';
-  }
+  els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   setText(els.feedbackText, buildExplanation(item, correct));
-  if (els.next) {
-    els.next.textContent = state.index >= state.deck.length - 1 ? 'Rezultāti' : 'Tālāk';
-    requestAnimationFrame(() => els.next.focus());
-  }
+  els.next.textContent =
+    state.index >= state.deck.length - 1 ? t('common.results') : t('common.next');
+  els.next.disabled = false;
+  els.next.focus({ preventScroll: true });
+  revealInCard(els.feedback);
 }
 
 function advance(els, state) {
@@ -289,13 +291,14 @@ function finishRound(els, state) {
   setText(els.summaryBest, String(state.progress.bestScore));
   setText(els.summaryMessage, summaryMessage(accuracy));
   showScreen(els, 'summary');
+  focusTitle(els.screens.summary);
 }
 
 function summaryMessage(accuracy) {
-  if (accuracy === 100) return 'Perfekti! Visas divdabju formas pareizas.';
-  if (accuracy >= 80) return 'Lieliski! Vēl nedaudz, un būs perfekti.';
-  if (accuracy >= 50) return 'Labi! Atkārto atgriezeniskās formas un mēģini vēlreiz.';
-  return 'Turpini trenēties — atceries: -dams (viņš), -dama (viņa), -damies/-damās (refleksīvie).';
+  if (accuracy === 100) return t('formFactory.perfect');
+  if (accuracy >= 80) return t('formFactory.veryGood');
+  if (accuracy >= 50) return t('formFactory.good');
+  return t('formFactory.keepGoing');
 }
 
 function updateHud(els, state) {
@@ -303,12 +306,9 @@ function updateHud(els, state) {
   const position = Math.min(state.index + 1, total);
   setText(els.progressText, `${position}/${total}`);
   setText(els.score, String(state.score));
-  setText(els.streak, state.streak > 1 ? `×${state.streak}` : '—');
-  if (els.progressBar) {
-    const percent = Math.round((state.answered / total) * 100);
-    els.progressBar.style.width = `${percent}%`;
-    els.progressBar.parentElement?.setAttribute('aria-valuenow', String(percent));
-  }
+  setText(els.streak, String(state.streak));
+  els.progressBar.max = total;
+  els.progressBar.value = state.answered;
 }
 
 function showStart(els, state) {
@@ -323,12 +323,26 @@ function showStart(els, state) {
   setText(
     els.startBest,
     bestScore || bestStreak
-      ? `Labākais rezultāts: ${bestScore} · Labākā sērija: ${bestStreak}`
-      : 'Spēlē pirmo raundu, lai sāktu krāt rezultātus.',
+      ? t('formFactory.bestLine', { score: bestScore, streak: bestStreak })
+      : t('formFactory.firstRound'),
   );
 }
 
+/** Go back to the deck picker at the learner's request, so focus follows. */
+function returnToStart(els, state) {
+  showStart(els, state);
+  focusTitle(els.screens.start);
+}
+
+function focusTitle(screen) {
+  const title = screen.querySelector('.ex-prompt');
+  title.focus({ preventScroll: true });
+  // A summary can be taller than a phone, so aim for its title rather than the whole screen.
+  revealInCard(title.parentElement);
+}
+
 function showScreen(els, name) {
+  els.quit.hidden = name !== 'play';
   Object.entries(els.screens).forEach(([key, section]) => {
     if (section) section.hidden = key !== name;
   });
@@ -378,5 +392,8 @@ function renderGameToText(state) {
 
 if (typeof document !== 'undefined') {
   const root = document.querySelector('[data-form-factory-v2]');
-  if (root) initFormFactoryV2(root);
+  if (root) {
+    await loadLanguage();
+    initFormFactoryV2(root);
+  }
 }

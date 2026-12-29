@@ -9,13 +9,15 @@
 import { MAX_BOX, ROUND_SIZE } from '../../lib/progress/darbibas-vardi-v2.js';
 import { sanitizeText } from '../../lib/sanitize.js';
 import { clamp, pickRandom, shuffle } from '../../lib/utils.js';
+import { t } from '../../lib/i18n.js';
 
 export const STAGES = { MEANING: 'meaning', FORM: 'form', BUILD: 'build' };
 
+/** Translation keys of the stage names. */
 export const STAGE_LABELS = {
-  [STAGES.MEANING]: 'Nozīme',
-  [STAGES.FORM]: 'Forma',
-  [STAGES.BUILD]: 'Būve',
+  [STAGES.MEANING]: 'verbsV2.stageMeaning',
+  [STAGES.FORM]: 'verbsV2.stageForm',
+  [STAGES.BUILD]: 'verbsV2.stageBuild',
 };
 
 export { MAX_BOX, ROUND_SIZE };
@@ -35,9 +37,9 @@ export const PERSONS = [
 ];
 
 export const TENSES = [
-  { key: 'present', label: 'tagadne' },
-  { key: 'past', label: 'pagātne' },
-  { key: 'future', label: 'nākotne' },
+  { key: 'present', label: 'grammar.present' },
+  { key: 'past', label: 'grammar.past' },
+  { key: 'future', label: 'grammar.future' },
 ];
 
 const MINUTE = 60 * 1000;
@@ -149,7 +151,8 @@ export function pronounFor(person) {
 }
 
 export function tenseLabel(tense) {
-  return TENSES.find((entry) => entry.key === tense)?.label || '';
+  const entry = TENSES.find(({ key }) => key === tense);
+  return entry ? t(entry.label) : '';
 }
 
 export function createRecord() {
@@ -324,7 +327,7 @@ export function buildMeaningTask(verb, pool, options = {}) {
     stage: STAGES.MEANING,
     verbId: verb.id,
     direction: mode,
-    promptLabel: toLatvian ? 'Kurš darbības vārds tas ir?' : 'Ko nozīmē šis darbības vārds?',
+    promptLabel: t(toLatvian ? 'verbsV2.askVerb' : 'verbsV2.askMeaning'),
     prompt: toLatvian ? translation : verb.lv,
     pronoun: '',
     tenseLabel: '',
@@ -365,7 +368,7 @@ export function buildFormTask(verb, options = {}) {
     verbId: verb.id,
     tense: target.tense,
     person: target.person,
-    promptLabel: 'Izvēlies pareizo formu',
+    promptLabel: t('verbsV2.askForm'),
     prompt: verb.lv,
     pronoun: pronounFor(target.person),
     tenseLabel: tenseLabel(target.tense),
@@ -456,7 +459,7 @@ function assembleForTense(verb, tenseKey, stems, person, rng) {
     verbId: verb.id,
     tense: tenseKey,
     person: targetPerson,
-    promptLabel: 'Saliec formu no daļām',
+    promptLabel: t('verbsV2.askBuild'),
     prompt: verb.lv,
     pronoun: pronounFor(targetPerson),
     tenseLabel: tenseLabel(tenseKey),
@@ -543,10 +546,10 @@ export function buildExplanation(task, correct) {
   if (task.stage === STAGES.MEANING) {
     return `${task.lv} — ${task.translation}.`;
   }
-  const head = correct ? '' : `Pareizā atbilde: ${task.answer}. `;
+  const head = correct ? '' : `${t('common.rightAnswer', { answer: task.answer })} `;
   const context = `${task.pronoun} · ${task.tenseLabel} — ${task.lv} (${task.translation}).`;
   if (task.stage === STAGES.BUILD) {
-    return `${head}${context} Sakne ${task.stem} + galotne ${task.ending}.`;
+    return `${head}${context} ${t('verbsV2.parts', { stem: task.stem, ending: task.ending })}`;
   }
   return `${head}${context}`;
 }

@@ -43,7 +43,7 @@
   --wq-muted: #5a6b85;
   --wq-accent: #0d9488;
   --wq-accent-glow: rgba(13, 148, 136, 0.25);
-  --wq-gold: #d97706;
+  --wq-gold: #b45309;
   --wq-gold-glow: rgba(217, 119, 6, 0.25);
   --wq-danger: #dc2626;
   --wq-danger-glow: rgba(220, 38, 38, 0.2);
@@ -63,8 +63,7 @@
 }
 
 .wq-main {
-  padding-top: 56px; /* clear fixed navbar */
-  min-height: calc(100vh - 56px);
+  min-height: calc(100vh - 61px);
 }
 
 /* ── Screens ──────────────────────────────────────────────── */
@@ -209,6 +208,32 @@
   font-size: 0.8rem;
 }
 
+.wq-save-alert {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: min(100% - 1.5rem, 760px);
+  margin: 0.5rem auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b45309;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.9rem;
+}
+
+.wq-save-alert[hidden] {
+  display: none;
+}
+
+.wq-save-alert .wq-btn {
+  flex: none;
+}
+
 .wq-sync-modal-card {
   max-width: 560px;
 }
@@ -322,7 +347,7 @@
 
 .wq-btn--primary {
   background: var(--wq-accent);
-  color: #062626;
+  color: #021212;
   border-color: var(--wq-accent);
   box-shadow: 0 8px 24px var(--wq-accent-glow);
 }
@@ -359,7 +384,7 @@
 .wq-btn--sm {
   padding: 0.4rem 0.8rem;
   font-size: 0.85rem;
-  min-height: 36px;
+  min-height: 44px;
 }
 
 .wq-btn:disabled {
@@ -373,6 +398,11 @@
 }
 
 /* ── Modal ────────────────────────────────────────────────── */
+/* Modals live inside <main>, whose layer is otherwise below the site header. */
+.wq-page > .wq-main:has(.wq-modal:not([hidden])) {
+  z-index: 101;
+}
+
 .wq-modal {
   position: fixed;
   inset: 0;
@@ -399,6 +429,8 @@
   position: relative;
   max-width: 560px;
   width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
   padding: 2rem;
   border-radius: var(--wq-radius);
   border: 1px solid var(--wq-glass-border);
@@ -418,71 +450,11 @@
   }
 }
 
-.wq-modal-close {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  background: none;
-  border: none;
-  font-size: 1.6rem;
-  color: var(--wq-muted);
-  cursor: pointer;
-  padding: 0.25rem;
-  line-height: 1;
-}
-
 .wq-modal-card h2 {
   font-family: var(--wq-font-display);
   font-size: 1.8rem;
   margin: 0 0 1.5rem;
   text-align: center;
-}
-
-.wq-how-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.wq-how-step {
-  padding: 1.25rem;
-  border-radius: var(--wq-radius-sm);
-  border: 1px solid var(--wq-glass-border);
-  background: var(--wq-glass);
-  text-align: center;
-}
-
-.wq-how-num {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--wq-accent);
-  color: #062626;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1rem;
-  margin-bottom: 0.75rem;
-}
-
-.wq-how-step h3 {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 0.4rem;
-}
-
-.wq-how-step p {
-  font-size: 0.88rem;
-  color: var(--wq-muted);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.wq-how-close-btn {
-  display: block;
-  margin: 0 auto;
 }
 
 /* ═══════════════════════════
@@ -821,334 +793,36 @@
 /* ═══════════════════════════
    BATTLE SCREEN
    ═══════════════════════════ */
+/* The shared exercise layout brings its own width and spacing. */
 .wq-battle-screen {
-  gap: 1rem;
-  align-items: center;
-}
-
-.wq-battle-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  width: 100%;
-  max-width: 600px;
-}
-
-.wq-battle-heading {
-  font-family: var(--wq-font-display);
-  font-size: 1.4rem;
-  margin: 0;
-  flex: 1;
-  text-align: center;
-}
-
-.wq-battle-lives {
-  display: flex;
-  gap: 0.3rem;
-}
-
-.wq-heart {
-  font-size: 1.5rem;
-  transition:
-    opacity 0.3s,
-    transform 0.3s;
-}
-
-.wq-heart.active {
-  color: var(--wq-danger);
-}
-.wq-heart.lost {
-  color: var(--wq-muted);
-  opacity: 0.3;
-  transform: scale(0.8);
-}
-
-.wq-battle-streak-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
-
-.wq-battle-streak {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.wq-battle-mult {
-  font-size: 0.8rem;
-  color: var(--wq-gold);
-  font-weight: 700;
-}
-
-.wq-battle-arena {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: 100%;
-  max-width: 500px;
-  flex: 1;
-  justify-content: center;
-}
-
-/* Enemy */
-.wq-battle-enemy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.wq-enemy-orb {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--wq-surface-solid), var(--wq-bg-deep));
-  border: 3px solid var(--wq-accent);
-  box-shadow:
-    0 0 40px var(--wq-accent-glow),
-    inset 0 0 30px rgba(94, 234, 212, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: wqEnemyIdle 3s ease-in-out infinite;
-  transition:
-    border-color 0.3s,
-    box-shadow 0.3s;
-}
-
-.wq-enemy-orb.hit {
-  animation: wqEnemyHit 0.4s ease !important;
-  border-color: var(--wq-danger);
-  box-shadow: 0 0 40px var(--wq-danger-glow);
-}
-
-.wq-enemy-orb.heal {
-  animation: wqEnemyHeal 0.4s ease !important;
-  border-color: var(--wq-success);
-  box-shadow: 0 0 40px var(--wq-success-glow);
-}
-
-@keyframes wqEnemyIdle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes wqEnemyHit {
-  0% {
-    transform: scale(1);
-  }
-  30% {
-    transform: scale(0.9) rotate(-3deg);
-  }
-  60% {
-    transform: scale(1.05) rotate(2deg);
-  }
-  100% {
-    transform: scale(1) rotate(0);
-  }
-}
-
-@keyframes wqEnemyHeal {
-  0% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.08);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-.wq-enemy-word {
-  font-family: var(--wq-font-display);
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: var(--wq-accent);
-  text-shadow: 0 0 16px var(--wq-accent-glow);
-  text-align: center;
-  padding: 0.25rem;
-  word-break: break-word;
-}
-
-.wq-enemy-hp-bar-wrap {
-  width: 140px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-}
-
-.wq-enemy-hp-bar {
-  height: 100%;
-  border-radius: 4px;
-  background: linear-gradient(90deg, var(--wq-danger), var(--wq-gold));
-  transition: width 0.4s ease;
-}
-
-.wq-enemy-label {
-  font-size: 0.85rem;
-  color: var(--wq-muted);
-  text-align: center;
-}
-
-/* Prompt */
-.wq-battle-prompt {
-  text-align: center;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  font-weight: 600;
-  line-height: 1.5;
-  padding: 1rem 1.5rem;
-  border-radius: var(--wq-radius);
-  border: 1px solid var(--wq-glass-border);
-  background: var(--wq-glass);
-  backdrop-filter: blur(10px);
-  max-width: 100%;
-}
-
-.wq-battle-prompt .wq-prompt-hint {
   display: block;
-  font-size: 0.85rem;
-  color: var(--wq-muted);
-  margin-top: 0.5rem;
-  font-weight: 400;
+  padding: 0;
 }
 
-/* Choices */
-.wq-battle-choices {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  width: 100%;
+.wq-battle-screen .ex-main {
+  min-height: 0;
 }
 
-@media (max-width: 400px) {
-  .wq-battle-choices {
-    grid-template-columns: 1fr;
-  }
-}
-
-.wq-choice-btn {
-  padding: 0.85rem 1rem;
-  border-radius: var(--wq-radius-sm);
-  border: 2px solid var(--wq-glass-border);
-  background: var(--wq-surface);
-  backdrop-filter: blur(8px);
-  color: var(--wq-text);
+.wq-battle-screen .wq-prompt-hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-family: var(--wq-font);
   font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
-  text-align: center;
-  transition:
-    border-color var(--wq-transition),
-    background var(--wq-transition),
-    transform var(--wq-transition),
-    box-shadow var(--wq-transition);
-  min-height: 52px;
-  touch-action: manipulation;
+  font-weight: 500;
 }
 
-.wq-choice-btn:hover:not(:disabled) {
-  border-color: var(--wq-accent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-}
-
-.wq-choice-btn.correct {
-  border-color: var(--wq-success) !important;
-  background: rgba(52, 211, 153, 0.15) !important;
-  box-shadow: 0 0 16px var(--wq-success-glow) !important;
-  animation: wqCorrectPop 0.4s ease;
-}
-
-.wq-choice-btn.wrong {
-  border-color: var(--wq-danger) !important;
-  background: rgba(248, 113, 113, 0.12) !important;
-  box-shadow: 0 0 12px var(--wq-danger-glow) !important;
-  animation: wqShake 0.4s ease;
-}
-
-@keyframes wqCorrectPop {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.05);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-@keyframes wqShake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  20% {
-    transform: translateX(-6px);
-  }
-  40% {
-    transform: translateX(6px);
-  }
-  60% {
-    transform: translateX(-4px);
-  }
-  80% {
-    transform: translateX(4px);
-  }
-}
-
-.wq-choice-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
-}
-
-/* Feedback overlay */
-.wq-battle-feedback {
-  text-align: center;
-  padding: 1rem;
-  border-radius: var(--wq-radius);
-  border: 1px solid var(--wq-glass-border);
-  background: var(--wq-glass);
-  backdrop-filter: blur(10px);
-  animation: wqFadeIn 0.3s ease;
-  width: 100%;
-}
-
-.wq-battle-feedback[hidden] {
-  display: none !important;
-}
-
-.wq-feedback-icon {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-}
-
-.wq-feedback-text {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.wq-feedback-detail {
-  font-size: 0.88rem;
-  color: var(--wq-muted);
-  line-height: 1.5;
-}
-
-.wq-battle-footer {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 0;
+/* The shared card and panel take the quest's night palette instead of the site's warm dark one. */
+html[data-bs-theme='dark'] .wq-page :is(.wq-battle-screen, .ex-panel) {
+  --surface: #0f1d3a;
+  --surface-subtle: #182a50;
+  --bg: #0a1628;
+  --border: #34466f;
+  --text: #e8ecf4;
+  --muted: #a5b4d3;
+  --ex-card: var(--surface);
+  --ex-subtle: var(--surface-subtle);
+  --ex-primary-soft: color-mix(in srgb, var(--ex-primary) 14%, var(--surface));
 }
 
 /* ═══════════════════════════
@@ -1257,13 +931,6 @@
   .wq-title-heading {
     font-size: clamp(2.2rem, 10vw, 3.5rem);
   }
-  .wq-enemy-orb {
-    width: 90px;
-    height: 90px;
-  }
-  .wq-enemy-word {
-    font-size: 1.2rem;
-  }
   .wq-node-orb {
     width: 52px;
     height: 52px;
@@ -1281,8 +948,6 @@
   .wq-screen,
   .wq-node,
   .wq-world-card,
-  .wq-choice-btn,
-  .wq-enemy-orb,
   .wq-btn,
   .wq-modal-card,
   .wq-title-particles::before,

@@ -9,7 +9,6 @@
 
 import { mountDnD } from './dnd.js';
 import { getTable } from './endings-resolver.js';
-import { createIcon, updateIcon } from '../../lib/icon.js';
 
 function interpolate(template, values) {
   if (!template) return '';
@@ -39,13 +38,13 @@ export function buildRoundBrief({ round, state, strings }) {
   const meaning = round.item.translation?.en || round.item.translation?.lv || '';
 
   return {
-    eyebrow: interpolate(strings.round?.eyebrow || 'Round {round}', {
+    eyebrow: interpolate(strings.round.eyebrow, {
       round: `${state?.roundNumber || 1}`,
     }),
-    title: interpolate(strings.round?.targetTemplate || 'Build the {gram} form.', {
+    title: interpolate(strings.round.targetTemplate, {
       gram: gramLabel,
     }),
-    meta: interpolate(strings.round?.wordTemplate || 'Word: {lemma} ({meaning})', {
+    meta: interpolate(strings.round.wordTemplate, {
       lemma,
       meaning,
     }).trim(),
@@ -53,86 +52,11 @@ export function buildRoundBrief({ round, state, strings }) {
   };
 }
 
-export function applyStrings({ elements, strings }) {
-  const {
-    headingEl,
-    subtitleEl,
-    controlsHeadingEl,
-    boardHeadingEl,
-    buildZoneTitleEl,
-    optionsZoneTitleEl,
-    pickHelpEl,
-    roundBriefEl,
-    feedbackEl,
-    answerInput,
-    answerHelpEl,
-    keypadEl,
-    pool,
-  } = elements;
-
-  headingEl.textContent = strings.title;
-  subtitleEl.textContent = strings.subtitle;
-  if (controlsHeadingEl)
-    controlsHeadingEl.textContent = strings.sections?.controls || 'Round controls';
-  if (boardHeadingEl) boardHeadingEl.textContent = strings.sections?.workspace || 'Build workspace';
-  if (buildZoneTitleEl)
-    buildZoneTitleEl.textContent = strings.sections?.buildZone || 'Build the form';
-  if (optionsZoneTitleEl)
-    optionsZoneTitleEl.textContent =
-      strings.sections?.endingZone || strings.labels.options || 'Endings';
-  if (pickHelpEl)
-    pickHelpEl.textContent =
-      strings.labels.pickHelp || 'Tip: click an ending to place it instantly, or drag it.';
-
-  if (roundBriefEl) {
-    roundBriefEl.textContent = strings.round?.loading || 'Loading round...';
-  }
-
-  feedbackEl.setAttribute('aria-label', strings.subtitle);
-  answerInput.setAttribute('aria-label', strings.labels.answer);
-  answerInput.setAttribute(
-    'placeholder',
-    strings.labels.answerPlaceholder || strings.labels.answer,
-  );
-  if (answerHelpEl)
-    answerHelpEl.textContent =
-      strings.labels.answerHelp || 'Type the full form, then press Enter or Check.';
-  keypadEl.setAttribute('aria-label', strings.labels.keypad);
-  pool.setAttribute('aria-label', strings.labels.options || 'Endings');
-}
-
-export function setFeedback(feedbackEl, icon, text) {
-  if (!feedbackEl) return;
-  feedbackEl.dataset.result = icon === 'check' ? 'correct' : icon === 'close' ? 'wrong' : 'info';
-  let iconEl = feedbackEl.querySelector('.eb-feedback__icon');
-  if (!iconEl || iconEl.tagName.toLowerCase() !== 'img') {
-    const created = createIcon({
-      name: icon || 'info',
-      size: 20,
-      alt: '',
-      className: 'eb-feedback__icon',
-    });
-    if (iconEl) {
-      iconEl.replaceWith(created);
-    } else {
-      feedbackEl.prepend(created);
-    }
-    iconEl = created;
-  }
-  if (icon) {
-    updateIcon(iconEl, { name: icon, size: 20, alt: '' });
-    iconEl.hidden = false;
-  } else {
-    iconEl.hidden = true;
-  }
-
-  let textEl = feedbackEl.querySelector('.eb-feedback__text');
-  if (!textEl) {
-    textEl = document.createElement('span');
-    textEl.className = 'eb-feedback__text';
-    feedbackEl.append(textEl);
-  }
-  textEl.textContent = text || '';
+/** @param {'right' | 'wrong' | ''} tone Without a tone the text is a plain hint. */
+export function setFeedback(feedbackEl, tone, text) {
+  if (tone) feedbackEl.dataset.tone = tone;
+  else delete feedbackEl.dataset.tone;
+  feedbackEl.querySelector('[data-eb-feedback]').textContent = text;
 }
 
 export function insertChar(answerInput, ch) {
@@ -158,32 +82,15 @@ export function setupKeypad({ keypadEl, letters, onInsert }) {
   });
 }
 
-function renderRoundBrief({ round, state, strings, roundBriefEl }) {
-  if (!roundBriefEl) return;
-  const brief = buildRoundBrief({ round, state, strings });
-  roundBriefEl.replaceChildren();
-
-  const eyebrow = document.createElement('p');
-  eyebrow.className = 'eb-round-brief__eyebrow';
-  eyebrow.textContent = brief.eyebrow;
-
-  const title = document.createElement('p');
-  title.className = 'eb-round-brief__title';
-  title.textContent = brief.title;
-
-  const meta = document.createElement('p');
-  meta.className = 'eb-round-brief__meta';
-  meta.textContent = brief.meta;
-
-  roundBriefEl.append(eyebrow, title, meta);
-}
-
 export function renderRound({ round, state, elements, strings, buildOptions, onDrop }) {
-  const { board, pool, roundBriefEl } = elements;
+  const { board, pool } = elements;
   board.replaceChildren();
   pool.replaceChildren();
 
-  renderRoundBrief({ round, state, strings, roundBriefEl });
+  const brief = buildRoundBrief({ round, state, strings });
+  elements.roundEl.textContent = brief.eyebrow;
+  elements.targetEl.textContent = brief.title;
+  elements.wordEl.textContent = brief.meta;
 
   const stemEl = document.createElement('div');
   stemEl.className = 'eb-stem';
@@ -208,7 +115,7 @@ export function renderRound({ round, state, elements, strings, buildOptions, onD
   const options = buildOptions(round);
   options.forEach((text) => {
     const ending = document.createElement('div');
-    ending.className = 'eb-ending';
+    ending.className = 'ex-choice eb-ending';
     ending.textContent = text;
     pool.append(ending);
   });
@@ -232,20 +139,21 @@ export function renderExplanation({ round, strings, explainEl, shell }) {
   if (table) body.append(table);
   explainEl.replaceChildren();
   explainEl.append(body);
-  explainEl.classList.remove('visually-hidden');
-  shell.setRuleActive(true);
-  shell.setRuleLabel(strings.buttons.ruleHide);
+  explainEl.hidden = false;
+  shell.setRuleOpen(true);
 }
 
 function explain(round, strings) {
-  const gram = `${round.gram.case}/${round.gram.number}${round.gram.gender ? '/' + round.gram.gender : ''}`;
-  return `${strings.explain.prefix} ${round.item.stem} + (${gram}) → ${round.ending} [${round.item.pos}:${round.item.schema}]`;
+  const gram = formatGramLabel(round.gram, strings);
+  return `${strings.explain.prefix} ${round.item.stem}- + ${round.ending} → ${round.fullForm} (${gram})`;
 }
 
 function buildRuleTable(round, strings) {
   const tableData = getTable(round.item.pos, round.item.schema);
   if (!tableData) return null;
   const table = document.createElement('table');
+  table.className = 'ex-table';
+  const targetColumn = resolveGramColumnKey(round.gram);
   const header = document.createElement('tr');
   const headerCell = document.createElement('th');
   headerCell.textContent = strings.labels.case;
@@ -270,6 +178,7 @@ function buildRuleTable(round, strings) {
     columnKeys.forEach((key) => {
       const td = document.createElement('td');
       td.textContent = row[key] ?? '–';
+      td.classList.toggle('is-target', caseKey === round.gram.case && key === targetColumn);
       tr.append(td);
     });
     tbody.append(tr);

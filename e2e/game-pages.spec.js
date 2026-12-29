@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
+import { openPanel } from './exercise-screen.js';
 
 const prefixedVerbItems = JSON.parse(
   await fs.readFile('data/latvian_prefixed_verb_exercise.items.json', 'utf8'),
@@ -13,27 +14,23 @@ const similarWordTasks = similarWordGroups.groups.flatMap((group) =>
   })),
 );
 
-test('darbibas vardi page loads with prototype shell and mode toggle', async ({ page }) => {
+test('darbibas vardi page keeps its settings in the panel', async ({ page }) => {
   await page.goto('/darbibas-vards.html');
 
-  await expect(
-    page.getByRole('heading', { name: 'Latviešu valoda — Darbības Vārdi' }),
-  ).toBeVisible();
-  await expect(page.locator('.dp-ex-hero')).toBeVisible();
-  await expect(page.locator('.dp-ex-panel')).toBeVisible();
-  await expect(page.locator('.dp-ex-board')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Darbības Vārdi', exact: true })).toBeVisible();
+  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
+  await expect(page.locator('#list-tr .word-card').first()).toBeVisible();
+  await openPanel(page);
   await expect(page.locator('#btn-new')).toBeEnabled();
   const speakButton = page.locator('#btn-speak');
   await expect(speakButton).toBeVisible();
   await expect(speakButton).toHaveAttribute('aria-pressed', 'false');
-  await expect(speakButton).toContainText('Ieslēgt izrunu');
+  await expect(speakButton).toContainText('Izslēgta');
   await expect(page.locator('#mode-use-all')).toBeChecked();
-  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
-  await expect(page.locator('#list-tr .word-card').first()).toBeVisible();
 
   await speakButton.click();
   await expect(speakButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(speakButton).toContainText('Izslēgt izrunu');
+  await expect(speakButton).toContainText('Ieslēgta');
 
   await page.locator('label[for="mode-locked-set"]').click();
   await expect(page.locator('#mode-locked-set')).toBeChecked();
@@ -81,6 +78,7 @@ test('darbibas vardi v2 plays an adaptive round', async ({ page }) => {
   await expect(feedback).toBeHidden();
   await expect(options.first()).toBeEnabled();
 
+  await openPanel(page);
   await page.locator('#dv2-quit').click();
   await expect(page.locator('[data-screen="start"]')).toBeVisible();
 });
@@ -110,12 +108,12 @@ test('english-latvian arcade page loads and starts a round', async ({ page }) =>
   await expect(page.locator('#arcade-left')).toHaveCount(1);
   await expect(page.locator('#arcade-right')).toHaveCount(1);
 
-  await expect(page.locator('#arcade-mode')).toHaveText('Ready');
+  await expect(page.locator('#arcade-mode')).toHaveText('Gatavs');
   await expect(page.locator('#start-btn')).toBeEnabled();
 
   await page.locator('#start-btn').click();
 
-  await expect(page.locator('#arcade-mode')).toHaveText('Playing');
+  await expect(page.locator('#arcade-mode')).toHaveText('Spēle');
   await expect(page.locator('#restart-btn')).toBeEnabled();
   await expect(page.locator('#arcade-round')).toHaveText('0');
 });
@@ -128,7 +126,7 @@ test('week1 page applies its dark theme variables', async ({ page }) => {
   await page.goto('/week1.html');
 
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
-  await expect(page.locator('.week1-toolbar-shell')).toBeVisible();
+  await expect(page.locator('#match-screen .ex-card')).toBeVisible();
 
   const gameAccent = await page.locator('body.theme-week1').evaluate((element) => {
     return getComputedStyle(element).getPropertyValue('--game-accent').trim();
@@ -155,7 +153,10 @@ test('prefixed coming verbs exercise loads every item and gives feedback', async
   const firstWrong = prefixedVerbItems[0].choices.find(
     (choice) => choice !== prefixedVerbItems[0].answer,
   );
-  await page.locator('#pcvChoiceArea').getByRole('button', { name: firstWrong }).click();
+  await page
+    .locator('#pcvChoiceArea')
+    .getByRole('button', { name: firstWrong, exact: true })
+    .click();
   await expect(page.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
   await expect(page.locator('#pcvExplanation')).toContainText('Padoms:');
 
@@ -189,6 +190,9 @@ test('prefixed coming verbs exercise loads every item and gives feedback', async
   }
 
   await expect(page.locator('#pcvScore')).toHaveText(`Pareizi: ${prefixedVerbItems.length - 1}`);
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('#pcvTaskTitle')).toHaveText(prefixedVerbItems[0].prompt_lv);
+  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 0');
 });
 
 test('similar word groups exercise loads the supplied words and gives feedback', async ({
@@ -206,12 +210,21 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   );
   await expect(page.locator('#swgReference dt')).toHaveCount(similarWordTasks.length);
 
-  const firstTask = similarWordTasks[0];
+  // The questions are mixed, so the page says which one it shows.
+  const readTask = async () => {
+    const { task } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+    return similarWordTasks.find((item) => item.sentence_lv === task.sentence);
+  };
+  const order = [];
+  const firstTask = await readTask();
   const firstWrong = firstTask.choices.find((choice) => choice !== firstTask.word);
   await expect(page.locator('#swgPrompt')).toHaveText(firstTask.meaning_en);
   await expect(page.locator('#swgSentence')).toHaveText(firstTask.sentence_lv);
 
-  await page.locator('#swgChoiceArea').getByRole('button', { name: firstWrong }).click();
+  await page
+    .locator('#swgChoiceArea')
+    .getByRole('button', { name: firstWrong, exact: true })
+    .click();
   await expect(page.locator('#swgFeedback')).toHaveText('Mēģini vēlreiz.');
   await expect(page.locator('#swgExplanation')).toContainText('Pavediens:');
 
@@ -223,7 +236,16 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   await expect(page.locator('#swgExplanation')).toContainText(firstTask.word);
   await page.locator('#swgNext').click();
 
-  for (const task of similarWordTasks.slice(1)) {
+  order.push(firstTask.sentence_lv);
+  for (let index = 1; index < similarWordTasks.length; index += 1) {
+    if (index === 5) {
+      // A resumed round continues in the same order.
+      const before = await page.locator('#swgSentence').textContent();
+      await page.reload();
+      await expect(page.locator('#swgSentence')).toHaveText(before);
+    }
+    const task = await readTask();
+    order.push(task.sentence_lv);
     await expect(page.locator('#swgPrompt')).toHaveText(task.meaning_en);
     await expect(page.locator('#swgSentence')).toHaveText(task.sentence_lv);
     await page
@@ -231,14 +253,17 @@ test('similar word groups exercise loads the supplied words and gives feedback',
       .getByRole('button', { name: task.word, exact: true })
       .click();
     await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
-    if (task !== similarWordTasks.at(-1)) {
+    if (index < similarWordTasks.length - 1) {
       await page.locator('#swgNext').click();
     }
   }
 
   await expect(page.locator('#swgScore')).toHaveText(`Pareizi: ${similarWordTasks.length}`);
-  await expect(page.locator('#swgNext')).toHaveText('Pabeigts');
-  await expect(page.locator('#swgNext')).toBeDisabled();
+  const listed = similarWordTasks.map((task) => task.sentence_lv);
+  expect(order).not.toEqual(listed);
+  expect([...order].sort()).toEqual([...listed].sort());
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
 });
 
 test('similar word groups follows the shared dark theme palette', async ({ page }) => {
@@ -249,18 +274,17 @@ test('similar word groups follows the shared dark theme palette', async ({ page 
   await page.goto('/similar-word-groups.html');
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
 
-  const palette = await page.locator('.swg-card--task').evaluate((card) => {
-    const score = document.getElementById('swgScore');
-    return {
-      bodyBg: getComputedStyle(document.body).backgroundColor,
-      cardBg: getComputedStyle(card).backgroundColor,
-      scoreBg: score ? getComputedStyle(score).backgroundColor : '',
-    };
-  });
+  const palette = await page.locator('.ex-card').evaluate((card) => ({
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    cardBg: getComputedStyle(card).backgroundColor,
+    accent: getComputedStyle(card).getPropertyValue('--ex-primary').trim(),
+  }));
 
-  expect(palette.bodyBg).toBe('rgb(12, 16, 33)');
-  expect(palette.cardBg).toBe('rgb(21, 27, 46)');
-  expect(palette.scoreBg).toBe('rgb(45, 212, 191)');
+  expect(palette).toEqual({
+    bodyBg: 'rgb(22, 17, 13)',
+    cardBg: 'rgb(33, 25, 19)',
+    accent: '#9eb8ff',
+  });
 });
 
 test('word quest map flow renders worlds and nodes', async ({ page }) => {
@@ -281,7 +305,7 @@ test('word quest map flow renders worlds and nodes', async ({ page }) => {
 
   const worldCards = page.locator('#wq-map-grid .wq-world-card');
   await expect(worldCards).toHaveCount(6);
-  await expect(worldCards.filter({ hasText: 'Coming Verb Quest' })).toBeVisible();
+  await expect(worldCards.filter({ hasText: 'Nākšanas ceļš' })).toBeVisible();
 
   await worldCards.first().click();
 
@@ -293,17 +317,14 @@ test('word quest prefixed coming world matches target verb meanings', async ({ p
   await page.goto('/word-quest.html');
   await page.locator('#wq-btn-play').click();
   await expect(page.locator('#wq-map-grid .wq-world-card')).toHaveCount(6);
-  await page
-    .locator('#wq-map-grid .wq-world-card')
-    .filter({ hasText: 'Coming Verb Quest' })
-    .click();
+  await page.locator('#wq-map-grid .wq-world-card').filter({ hasText: 'Nākšanas ceļš' }).click();
 
-  await expect(page.locator('#wq-world-title')).toContainText('Coming Verb Quest');
+  await expect(page.locator('#wq-world-title')).toContainText('Nākšanas ceļš');
   await expect(page.locator('#wq-node-path .wq-node')).toHaveCount(7);
 
   await page.locator('#wq-node-path .wq-node').first().click();
   await expect(page.locator('#wq-battle-screen')).toBeVisible();
-  await expect(page.locator('#wq-enemy-label')).toHaveText('Meaning challenge');
+  await expect(page.locator('#wq-enemy-label')).toHaveText('Nākt formas');
 
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(gameState.battle.worldId).toBe('prefixed-coming');
@@ -317,7 +338,7 @@ test('word quest prefixed coming world matches target verb meanings', async ({ p
     button?.click();
   }, gameState.battle.challenge.correct);
 
-  await expect(page.locator('#wq-feedback-text')).toHaveText('Correct!');
+  await expect(page.locator('#wq-feedback-text')).toHaveText('Pareizi!');
   await expect(page.locator('#wq-feedback-detail')).toContainText(gameState.battle.challenge.word);
 });
 
@@ -347,4 +368,16 @@ test('similar word groups do not list the choices in question order', async ({ p
   expect(await choices.evaluateAll((all) => all.map((b) => b.dataset.answer))).toEqual(
     task.choices,
   );
+});
+
+test('Sentence Surgery stays centred without the Bootstrap stylesheet', async ({ page }) => {
+  await page.route('**/bootstrap*.css', (route) => route.abort());
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/sentence-surgery-passive.html');
+  await expect(page.locator('.sspv-stage')).toBeVisible();
+  const offset = await page.locator('.sspv-stage').evaluate((stage) => {
+    const { left, width } = stage.getBoundingClientRect();
+    return left + width / 2 - document.documentElement.clientWidth / 2;
+  });
+  expect(Math.abs(offset)).toBeLessThan(2);
 });

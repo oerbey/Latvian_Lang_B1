@@ -8,7 +8,6 @@
  */
 
 import { formatDateTime, formatNumber } from '../../lib/i18n-format.js';
-import { updateIcon } from '../../lib/icon.js';
 
 export function updateScoreboard(nodes, progress) {
   if (nodes.scoreValue) {
@@ -28,7 +27,7 @@ export function renderPatientChoices(nodes, choices, onSelect) {
   choices.forEach((choice) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'passive-lab-patient-option';
+    button.className = 'ex-choice passive-lab-patient-option';
     button.dataset.choiceKey = choice.key;
     button.setAttribute('aria-pressed', 'false');
     button.textContent = choice.label;
@@ -42,7 +41,6 @@ export function updatePatientSelection(nodes, selectedKey) {
   nodes.patientContainer.querySelectorAll('button').forEach((button) => {
     const isSelected = button.dataset.choiceKey === selectedKey;
     button.setAttribute('aria-pressed', String(Boolean(isSelected)));
-    button.classList.toggle('active', isSelected);
   });
 }
 
@@ -54,32 +52,15 @@ export function updateTargetLabel(nodes, tense, tensePrefix, getTranslation) {
 }
 
 export function showResult(nodes, sentence) {
-  if (nodes.resultPanel) {
-    nodes.resultPanel.classList.add('is-visible');
-  }
-  if (nodes.resultSentence) {
-    nodes.resultSentence.textContent = sentence || '—';
-  }
+  nodes.resultSentence.textContent = sentence || '';
 }
 
 export function hideResult(nodes) {
-  if (nodes.resultPanel) {
-    nodes.resultPanel.classList.remove('is-visible');
-  }
-  if (nodes.resultSentence) {
-    nodes.resultSentence.textContent = '—';
-  }
+  nodes.resultSentence.textContent = '';
 }
 
-export function setStatus(nodes, iconNames, message, state) {
-  if (!nodes.statusText || !nodes.feedback || !nodes.statusIcon) return;
-  nodes.statusText.textContent = message || '—';
-  nodes.feedback.classList.toggle('show', Boolean(state));
-  nodes.feedback.classList.toggle('passive-lab-feedback--success', state === 'success');
-  nodes.feedback.classList.toggle('passive-lab-feedback--error', state === 'error');
-  if (state && iconNames[state]) {
-    updateIcon(nodes.statusIcon, { name: iconNames[state], size: 20, alt: '' });
-  } else {
-    updateIcon(nodes.statusIcon, { name: 'info', size: 20, alt: '' });
-  }
+/** `tone` is 'right' or 'wrong'; without one the feedback box stays out of sight. */
+export function setStatus(nodes, message, tone = '') {
+  nodes.statusText.textContent = message || '';
+  nodes.feedback.dataset.tone = tone;
 }

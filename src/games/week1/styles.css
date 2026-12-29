@@ -1,0 +1,21 @@
+/* week1 — the mode switch and the prefix task; everything else is the shared exercise screen. */
+
+.week1-page .ex-segment--modes {
+  margin-bottom: 0.7rem;
+}
+
+/* The clue is half of the question, so it reads as clearly as the verb. */
+.week1-clue {
+  margin: 0.35rem 0 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+.week1-page #forge-options {
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+}
+
+.week1-page #forge-note {
+  color: var(--muted);
+}

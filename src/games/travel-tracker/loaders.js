@@ -2,12 +2,12 @@
  * @file travel-tracker/loaders.js
  * Asset loaders for the Travel Tracker game.
  *
- * Fetches JSON (route data, i18n strings), loads raw SVG text
- * for the Latvia map, and resolves game strings with fallback.
+ * Fetches the route data and loads the raw SVG text of the Latvia map.
  */
 
 import { assetUrl } from '../../lib/paths.js';
 import { setTrustedHTML } from '../../lib/safeHtml.js';
+import { t } from '../../lib/i18n.js';
 
 export async function fetchJSON(path) {
   const url = assetUrl(path);
@@ -23,22 +23,6 @@ export async function loadText(path) {
   return res.text();
 }
 
-export async function loadStrings(lang) {
-  const langToTry = [lang, 'en'];
-  for (const code of langToTry) {
-    try {
-      const payload = await fetchJSON(`i18n/${code}.json`);
-      if (payload?.travelTracker) {
-        return { data: payload.travelTracker, lang: code };
-      }
-      throw new Error(`Missing travelTracker strings in i18n/${code}.json`);
-    } catch (err) {
-      console.warn(`Travel tracker strings unavailable for ${code}`, err);
-    }
-  }
-  throw new Error('Travel tracker strings missing');
-}
-
 export async function loadMap(selectors, mapPath) {
   const markup = await loadText(mapPath);
   setTrustedHTML(selectors.mapInner, markup);
@@ -48,6 +32,8 @@ export async function loadMap(selectors, mapPath) {
   }
 
   let viewBox = { width: 800, height: 500 };
+  svg.setAttribute('aria-label', t('travelTracker.map'));
+
   if (svg.hasAttribute('viewBox')) {
     const parts = svg.getAttribute('viewBox').split(/\s+/).map(Number);
     viewBox = { width: parts[2], height: parts[3] };

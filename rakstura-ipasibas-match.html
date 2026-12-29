@@ -7,6 +7,7 @@
 <html lang="lv" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
+    <script src="language.js"></script>
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none';"
@@ -29,312 +30,333 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="assets/styles.css" />
-    <link rel="stylesheet" href="src/games/character-traits-match/styles.css" />
-    <link rel="stylesheet" href="src/games/character-traits-match/sync.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
   </head>
-  <body class="dp-page game-theme traits-page">
-    <a class="dp-skip" href="#main">Skip to content</a>
+  <body class="ex-page dp-page game-theme theme-traits-match">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Skip to content</a>
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <p class="traits-sync-status" id="traits-sync-status" role="status">Ielādē progresu…</p>
-      <div class="traits-app" id="traits-screen" data-traits-match hidden>
-        <div id="traits-error" class="traits-error" role="alert" hidden></div>
-        <p id="traits-live" class="visually-hidden" role="status" aria-live="polite"></p>
-
-        <section
-          id="traits-start-screen"
-          class="traits-screen traits-start"
-          data-screen="start"
-          aria-labelledby="traits-title"
-        >
-          <header class="traits-hero">
-            <span class="traits-eyebrow">Vārdu krājuma treniņš</span>
-            <h1 id="traits-title" class="traits-title">Rakstura īpašības</h1>
-            <p class="traits-lead">
-              Savieno latviešu rakstura īpašības ar angļu tulkojumiem. Trenē atpazīšanu īsos,
-              atkārtojamos komplektos.
-            </p>
-          </header>
-
-          <div class="traits-stat-row" aria-label="Vārdu krājuma pārskats">
-            <div class="traits-stat">
-              <strong id="traits-word-count">—</strong>
-              <span>vārdi kopā</span>
-            </div>
-            <div class="traits-stat">
-              <strong>LV → EN</strong>
-              <span>tulkojuma virziens</span>
-            </div>
-            <div class="traits-stat">
-              <strong>2</strong>
-              <span>rakstura grupas</span>
-            </div>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="traits-sync-status" role="status" data-i18n="sync.checking">
+        Ielādē progresu…
+      </p>
+      <div id="traits-screen" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="matching.wordPairs">Vārdu pāri</p>
+            <h1 lang="lv" id="match-title" class="ex-title">Rakstura īpašības</h1>
           </div>
-
-          <section class="traits-panel" aria-labelledby="traits-how-heading">
-            <h2 id="traits-how-heading" class="traits-panel__title">Kā spēlēt</h2>
-            <ol class="traits-steps">
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="traits-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+        <section data-screen="start" id="traits-start-screen" aria-labelledby="match-title">
+          <div class="ex-hud">
+            <p class="ex-hud__round">
+              <span data-i18n="matching.inStock">Vārdi krājumā:</span>
+              <span id="traits-word-count">—</span>
+            </p>
+            <span class="ex-chip ex-chip--plain" data-i18n="matching.latvianToEnglish"
+              >Latviešu → angļu</span
+            >
+          </div>
+          <div class="ex-card">
+            <div class="ex-question">
+              <h2
+                id="traits-start-title"
+                class="ex-prompt"
+                tabindex="-1"
+                data-i18n="matching.traitsStart"
+              >
+                Savieno rakstura īpašības ar tulkojumiem
+              </h2>
+            </div>
+            <ol class="ex-steps">
               <li>
-                <strong>Izvēlies vārdu</strong>
-                <span>Atrodi vienu latviešu rakstura īpašību.</span>
+                <strong data-i18n="matching.step1">Izvēlies vārdu</strong>
+                <span data-i18n="matching.step1Text">Atrodi vienu latviešu rakstura īpašību.</span>
               </li>
               <li>
-                <strong>Savieno pāri</strong>
-                <span>Izvēlies atbilstošo angļu tulkojumu otrā kolonnā.</span>
+                <strong data-i18n="matching.step2">Savieno pāri</strong>
+                <span data-i18n="matching.step2Text"
+                  >Izvēlies tās angļu tulkojumu otrā kolonnā.</span
+                >
               </li>
               <li>
-                <strong>Nostiprini zināšanas</strong>
-                <span>Kļūdas paliek statistikā un var tikt atkārtotas slēgtā kopā.</span>
+                <strong data-i18n="matching.step3">Nostiprini zināšanas</strong>
+                <span data-i18n="matching.step3Text"
+                  >Slēgtajā kopā kļūdas var atkārtot biežāk.</span
+                >
               </li>
             </ol>
-          </section>
-
-          <section class="traits-panel" aria-labelledby="traits-settings-heading">
-            <h2 id="traits-settings-heading" class="traits-panel__title">Iestatījumi</h2>
-
-            <div class="traits-setting">
-              <span class="traits-setting__label">Komplekta izmērs</span>
-              <select id="count-select" class="traits-select" aria-label="Komplekta izmērs">
-                <option value="6">6 pāri</option>
-                <option value="8">8 pāri</option>
-                <option value="10" selected>10 pāri</option>
-                <option value="12">12 pāri</option>
-              </select>
+            <div class="ex-actions">
+              <button
+                id="traits-start"
+                class="ex-next ex-waits"
+                type="button"
+                disabled
+                data-i18n="common.start"
+              >
+                Sākt treniņu
+              </button>
             </div>
-
-            <div class="traits-setting">
-              <span id="traits-mode-label" class="traits-setting__label">Mācību kopa</span>
-              <div class="traits-segment" role="group" aria-labelledby="traits-mode-label">
-                <input
-                  class="visually-hidden"
-                  type="radio"
-                  name="study-mode"
-                  id="mode-use-all"
-                  value="all"
-                  checked
-                />
-                <label class="traits-segment__btn" for="mode-use-all">Viss saraksts</label>
-                <input
-                  class="visually-hidden"
-                  type="radio"
-                  name="study-mode"
-                  id="mode-locked-set"
-                  value="locked"
-                />
-                <label class="traits-segment__btn" for="mode-locked-set">Slēgtā kopa</label>
-              </div>
-            </div>
-
-            <div id="locked-controls" class="traits-locked-controls d-none">
-              <div class="traits-setting">
-                <span class="traits-setting__label">Slēgtās kopas izmērs</span>
-                <div class="traits-inline-controls">
-                  <select
-                    id="locked-set-size"
-                    class="traits-select"
-                    aria-label="Slēgtās kopas izmērs"
-                  >
-                    <option value="10">10 vārdi</option>
-                    <option value="20">20 vārdi</option>
-                    <option value="custom">Pielāgots</option>
-                  </select>
-                  <input
-                    type="number"
-                    id="locked-set-custom"
-                    class="traits-number d-none"
-                    min="5"
-                    step="1"
-                    value="15"
-                    aria-label="Pielāgots kopas izmērs"
-                  />
-                </div>
-              </div>
-              <div class="traits-inline-controls">
-                <button id="btn-new-mix" class="traits-ghost" type="button">Jauna kopa</button>
-                <button id="btn-reset-locked" class="traits-text-button" type="button">
-                  Notīrīt progresu
-                </button>
-              </div>
-              <label class="traits-check">
-                <input type="checkbox" id="prioritize-mistakes" />
-                <span>Atkārto kļūdas biežāk</span>
-              </label>
-              <span id="locked-indicator" class="traits-note"></span>
-              <span id="locked-progress" class="traits-note"></span>
-              <span id="locked-feedback" class="traits-note traits-note--accent"></span>
-            </div>
-          </section>
-
-          <div class="traits-cta">
-            <button id="traits-start" class="traits-primary" type="button">Sākt treniņu</button>
           </div>
         </section>
 
         <section
-          id="traits-play-screen"
-          class="traits-screen traits-play"
           data-screen="play"
+          id="traits-play-screen"
           aria-label="Pāru spēle"
           hidden
+          data-i18n-attrs="aria-label:matching.game"
         >
-          <header class="traits-hud">
-            <button id="traits-quit" class="traits-icon-btn" type="button" aria-label="Uz sākumu">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M15 6l-6 6 6 6" />
-              </svg>
-            </button>
-
-            <div class="traits-hud__main">
-              <div class="traits-hud__line">
-                <span class="traits-stage-chip">LV → EN</span>
-                <strong id="traits-progress-text">0/0</strong>
-              </div>
-              <div
-                id="traits-progress"
-                class="traits-progress"
-                role="progressbar"
-                aria-label="Raunda progress"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
+          <div class="ex-hud">
+            <p class="ex-hud__round">
+              <span data-i18n="matching.connected">Savienoti</span> <span id="score">0/0</span>
+            </p>
+            <span class="ex-chip"
+              ><span
+                ><span data-i18n="common.mistakes">Kļūdas:</span>
+                <strong id="mistakes">0</strong></span
+              ></span
+            >
+            <progress
+              id="match-progress"
+              class="ex-progress"
+              value="0"
+              max="1"
+              aria-label="Savienotie pāri"
+              data-i18n-attrs="aria-label:matching.connectedPairs"
+            ></progress>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <h2
+                id="match-prompt"
+                class="ex-prompt ex-prompt--task"
+                tabindex="-1"
+                data-i18n="matching.prompt"
               >
-                <span id="traits-progress-bar"></span>
-              </div>
+                Savieno vārdu ar tulkojumu
+              </h2>
             </div>
-
-            <div class="traits-mini-stats" aria-label="Raunda rezultāts">
-              <span><small>Pāri</small><strong id="traits-round-score">0</strong></span>
-              <span><small>Kļūdas</small><strong id="traits-round-mistakes">0</strong></span>
+            <div class="ex-pairs">
+              <h3 id="lv-heading" class="ex-label" data-i18n="common.latvian">Latviešu</h3>
+              <h3 id="tr-heading" class="ex-label" data-i18n="common.english">Angļu</h3>
+              <div
+                id="list-lv"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="lv-heading"
+                lang="lv"
+              ></div>
+              <div
+                id="list-tr"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="tr-heading"
+                lang="en"
+              ></div>
             </div>
-          </header>
-
-          <article class="traits-card">
-            <div class="traits-card__head">
-              <div>
-                <p class="traits-prompt-label">Atrodi tulkojuma pāri</p>
-                <p class="traits-prompt">Savieno rakstura īpašību ar tās nozīmi.</p>
-              </div>
-              <div class="traits-card__actions">
-                <button
-                  id="btn-speak"
-                  class="traits-icon-btn traits-icon-btn--soft"
-                  type="button"
-                  aria-pressed="false"
-                >
-                  Izruna
-                </button>
-                <button id="btn-new" class="traits-ghost" type="button">Jauns raunds</button>
-              </div>
-            </div>
-
-            <div class="traits-context">
-              <span id="traits-group-progress" class="traits-chip">Komplekts tiek sagatavots…</span>
-              <span class="traits-chip">Izvēlies vienu kartīti katrā kolonnā</span>
-            </div>
-
-            <div class="traits-board" aria-label="Vārdu pāru laukums">
-              <section class="traits-column" aria-labelledby="traits-lv-heading">
-                <h2 id="traits-lv-heading" class="traits-column__title">Latviešu</h2>
-                <div
-                  id="list-lv"
-                  class="traits-list"
-                  role="listbox"
-                  aria-label="Latviešu vārdi"
-                ></div>
-              </section>
-              <section class="traits-column" aria-labelledby="traits-en-heading">
-                <h2 id="traits-en-heading" class="traits-column__title">English</h2>
-                <div
-                  id="list-tr"
-                  class="traits-list"
-                  role="listbox"
-                  aria-label="Angļu tulkojumi"
-                ></div>
-              </section>
-            </div>
-
-            <p class="traits-hint">Izmanto Tab un bulttaustiņus, lai pārvietotos pa kartītēm.</p>
-            <p id="score" class="visually-hidden" aria-live="polite">Pareizi: 0 | Nepareizi: 0</p>
+            <div
+              id="help"
+              class="ex-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <div class="ex-actions"></div>
           </article>
-
-          <aside
-            id="traits-feedback"
-            class="traits-feedback"
-            aria-live="polite"
-            aria-atomic="true"
-            hidden
-          >
-            <div class="traits-feedback__body">
-              <h2 id="traits-feedback-title" class="traits-feedback__title">Pareizi!</h2>
-              <p id="help" class="traits-feedback__text"></p>
-            </div>
-          </aside>
         </section>
 
         <section
-          id="traits-summary-screen"
-          class="traits-screen traits-summary"
           data-screen="summary"
+          id="traits-summary-screen"
+          class="ex-card"
           aria-labelledby="traits-summary-title"
           hidden
         >
-          <header class="traits-hero">
-            <span class="traits-eyebrow">Raunds pabeigts</span>
-            <h2 id="traits-summary-title" class="traits-title">Labs darbs!</h2>
-            <p id="traits-summary-message" class="traits-lead">—</p>
-          </header>
-
-          <div
-            id="traits-summary-ring"
-            class="traits-ring"
-            role="img"
-            aria-labelledby="traits-summary-accuracy-label"
-          >
-            <strong id="traits-summary-accuracy">0%</strong>
-            <span id="traits-summary-accuracy-label">precizitāte</span>
+          <div class="ex-question">
+            <h2
+              id="traits-summary-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="common.roundComplete"
+            >
+              Raunds pabeigts
+            </h2>
+            <p id="traits-summary-message" class="ex-meta">—</p>
           </div>
-
-          <dl class="traits-summary-grid">
+          <dl class="ex-stats">
             <div>
-              <dt>Pāri</dt>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="traits-summary-accuracy">0%</dd>
+            </div>
+            <div>
+              <dt data-i18n="matching.pairs">Pāri</dt>
               <dd id="traits-summary-score">0/0</dd>
             </div>
             <div>
-              <dt>Mēģinājumi</dt>
-              <dd id="traits-summary-attempts">0</dd>
-            </div>
-            <div>
-              <dt>Kļūdas</dt>
+              <dt data-i18n="common.mistakesTitle">Kļūdas</dt>
               <dd id="traits-summary-mistakes">0</dd>
             </div>
-            <div>
-              <dt>Šajā komplektā</dt>
-              <dd id="traits-summary-words">0</dd>
-            </div>
           </dl>
-
-          <section class="traits-panel" aria-labelledby="traits-review-heading">
-            <h3 id="traits-review-heading" class="traits-panel__title">Šī raunda vārdi</h3>
-            <ul id="traits-review" class="traits-review"></ul>
+          <section class="ex-stack" aria-labelledby="traits-review-heading">
+            <h3 id="traits-review-heading" class="ex-label" data-i18n="matching.roundWords">
+              Šī raunda vārdi
+            </h3>
+            <ul id="traits-review" class="ex-list ex-review"></ul>
           </section>
-
-          <div class="traits-cta">
-            <button id="traits-replay" class="traits-primary" type="button">
+          <div class="ex-actions">
+            <button id="traits-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button
+              id="traits-replay"
+              class="ex-next"
+              type="button"
+              data-i18n="common.anotherRound"
+            >
               Vēl viens raunds
             </button>
-            <button id="traits-home" class="traits-ghost" type="button">Uz sākumu</button>
           </div>
         </section>
       </div>
     </main>
 
-    <dialog class="traits-sync-dialog" id="traits-sync-dialog" aria-labelledby="traits-sync-title">
-      <h2 id="traits-sync-title">Kuru progresu saglabāt?</h2>
+    <dialog class="ex-panel" id="traits-panel" aria-labelledby="traits-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="traits-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section aria-labelledby="traits-panel-set">
+          <h3 id="traits-panel-set" data-i18n="matching.set">Komplekts</h3>
+          <div class="ex-field">
+            <label for="count-select" data-i18n="matching.pairCount">Pāru skaits</label>
+            <select id="count-select" class="form-select">
+              <option value="6" data-i18n="matching.pairs6">6 pāri</option>
+              <option value="8" data-i18n="matching.pairs8">8 pāri</option>
+              <option value="10" selected data-i18n="matching.pairs10">10 pāri</option>
+              <option value="12" data-i18n="matching.pairs12">12 pāri</option>
+            </select>
+          </div>
+          <button
+            class="ex-toggle"
+            id="btn-speak"
+            type="button"
+            aria-pressed="false"
+            aria-labelledby="speak-label"
+          >
+            <span id="speak-label" data-i18n="common.speech">Latviešu vārdu izruna</span>
+            <span class="ex-toggle__state" data-i18n="common.offF">Izslēgta</span>
+          </button>
+        </section>
+        <section aria-labelledby="traits-panel-mode">
+          <h3 id="traits-panel-mode" data-i18n="matching.mode">Mācību režīms</h3>
+          <div class="ex-segment" role="radiogroup" aria-labelledby="traits-panel-mode">
+            <input type="radio" name="study-mode" id="mode-use-all" value="all" checked />
+            <label for="mode-use-all" data-i18n="matching.wholeList">Viss saraksts</label>
+            <input type="radio" name="study-mode" id="mode-locked-set" value="locked" />
+            <label for="mode-locked-set" data-i18n="matching.lockedSet">Slēgtā kopa</label>
+          </div>
+          <p data-i18n="matching.lockedHelp">
+            Slēgtā kopa atkārto vienus un tos pašus vārdus, līdz izvēlies jaunu kopu.
+          </p>
+          <div id="locked-controls" class="ex-stack d-none">
+            <div class="ex-field">
+              <label for="locked-set-size" data-i18n="matching.lockedSize"
+                >Slēgtās kopas izmērs</label
+              >
+              <select id="locked-set-size" class="form-select">
+                <option value="10" data-i18n="matching.words10">10 vārdi</option>
+                <option value="20" data-i18n="matching.words20">20 vārdi</option>
+                <option value="custom" data-i18n="matching.custom">Pielāgots</option>
+              </select>
+              <input
+                type="number"
+                id="locked-set-custom"
+                class="form-control d-none"
+                min="5"
+                step="1"
+                value="15"
+                aria-label="Pielāgots kopas izmērs"
+                data-i18n-attrs="aria-label:matching.customSize"
+              />
+            </div>
+            <label class="ex-toggle">
+              <input class="visually-hidden" type="checkbox" id="prioritize-mistakes" />
+              <span data-i18n="matching.repeatMistakes">Atkārtot kļūdas biežāk</span>
+            </label>
+            <button id="btn-new-mix" class="ex-secondary" type="button" data-i18n="matching.newMix">
+              Jauna kopa
+            </button>
+            <button
+              id="btn-reset-locked"
+              class="ex-secondary"
+              type="button"
+              data-i18n="matching.clearSet"
+            >
+              Notīrīt kopu un statistiku
+            </button>
+            <p>
+              <span id="locked-indicator"></span><br />
+              <span id="locked-progress"></span>
+            </p>
+            <p id="locked-feedback"></p>
+          </div>
+        </section>
+        <section aria-labelledby="traits-panel-groups">
+          <h3 id="traits-panel-groups" data-i18n="matching.onBoard">Vārdi uz dēļa</h3>
+          <p id="group-progress"></p>
+        </section>
+        <section aria-labelledby="traits-panel-how">
+          <h3 id="traits-panel-how" data-i18n="common.howToPlay">Kā spēlēt</h3>
+          <p data-i18n="matching.how">
+            Izvēlies pa vienam vārdam no katras kolonnas. Ar bulttaustiņiem var pārvietoties pa
+            kartītēm un starp kolonnām, ar Enter — izvēlēties.
+          </p>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button id="btn-new" class="ex-secondary" type="button" hidden data-i18n="common.newSet">
+          Jauns komplekts
+        </button>
+        <button
+          id="traits-quit"
+          class="ex-secondary"
+          type="button"
+          hidden
+          data-i18n="common.endAndLeave"
+        >
+          Beigt un iet uz sākumu
+        </button>
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="traits-sync-dialog" aria-labelledby="traits-sync-title">
+      <h2 id="traits-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
       <p id="traits-sync-compare"></p>
-      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
-      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+      <button class="dp-btn" type="button" data-progress-choice="local" data-i18n="sync.local2">
+        Šajā pārlūkā
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloud2"
+      >
         Mākonī
       </button>
     </dialog>

@@ -17,7 +17,7 @@
 .swg-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
-  padding: clamp(5rem, 8vw, 6.5rem) 0 2.5rem;
+  padding: clamp(1rem, 3vw, 2rem) 0 2.5rem;
 }
 
 .swg-hero {
@@ -427,7 +427,6 @@ html[data-bs-theme='dark'] .swg-choice.is-wrong {
 @media (max-width: 680px) {
   .swg-shell {
     width: min(100% - 20px, 1180px);
-    padding-top: 4.5rem;
   }
 
   .swg-choice-grid {

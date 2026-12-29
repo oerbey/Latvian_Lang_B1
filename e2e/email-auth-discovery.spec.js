@@ -325,6 +325,7 @@ test('sign-in returns to the original matching exercise and navigation fits a ph
     document.documentElement.lang = 'ru';
   });
   await expect(page.locator('#site-progress-link')).toHaveText('Мой прогресс');
+  await page.locator('#menu-toggle').click();
   await page.locator('#site-progress-link').click();
   await expect(page.getByRole('heading', { name: 'My Progress', exact: true })).toBeVisible();
   await expect(page.locator('#site-account')).toHaveAttribute('data-auth-status', 'authenticated');
@@ -588,6 +589,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   const verbs = dashboard.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(quest.getByText('83', { exact: true })).toBeVisible();
   await expect(quest.getByText('3 of 49')).toBeVisible();
+  await expect(page.locator('#continueList a[href="word-quest.html"]')).toBeVisible();
   await expect(verbs.getByText('Progress unavailable')).toBeVisible();
   const retry = dashboard.getByRole('button', { name: 'Try again' });
   matchingStatus = 'not-started';
@@ -622,6 +624,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   } finally {
     finishSummary();
   }
+  await expect(page.locator('#continue')).toBeHidden();
   await expect(quest.getByText('83', { exact: true })).toHaveCount(0);
   await expect(verbs.getByText('6 of 358')).toHaveCount(0);
 });

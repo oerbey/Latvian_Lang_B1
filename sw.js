@@ -1,7 +1,7 @@
 /**
  * sw.js — Service Worker for the Latvian Language B PWA.
  * =======================================================
- * Implements an offline-first caching strategy so all 17 games work
+ * Implements an offline-first caching strategy so all exercises work
  * without a network connection once visited.
  *
  * Caching strategies per resource type:
@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v63';
+const CACHE_VERSION = 'v64';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -117,6 +117,7 @@ const CORE_ASSETS = [
   './data/endings-builder/offline.js',
   './data/week1.offline.js',
   './scripts/homepage.js',
+  './scripts/home-catalogue.js',
   './scripts/nav-config.js',
   './scripts/nav.js',
   './src/games/decl6-detective/data.js',
@@ -152,6 +153,7 @@ const CORE_ASSETS = [
   './src/lib/legacy-xp.js',
   './src/lib/exercise-progress-sync.js',
   './src/lib/progress-store.js',
+  './src/lib/recent-exercises.js',
   './src/lib/progress-sync.js',
   './src/lib/progress/common.js',
   './src/lib/progress/word-quest.js',

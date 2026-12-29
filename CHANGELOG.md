@@ -19,8 +19,28 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+### Added
+
+- The home page offers up to three exercises played last, from this browser or the signed-in account. First-time visitors see a starting point instead.
+- The home page lists Rakstura īpašības — pāri (paplašināta), which was missing.
+
+### Changed
+
+- The header is one row on every page: Home, Exercises, My Progress, the account button and the theme toggle. On phones the links open from a menu button. It follows the page's language and stays in view while scrolling.
+- Account messages appear in the header only when they need attention.
+- The home page is a short introduction followed by compact exercise cards that can be filtered by skill. Travel Tracker and Pārvietošanās ar priedēkļiem moved to a new Prefixes group.
+- Home page pictures load as small WebP files, about 50 kB in total instead of 3.7 MB.
+- The home page, footer and My Progress take exercise names from the same registry.
+
+### Removed
+
+- The home page sections Skill Tracks and By the Numbers, whose counts were out of date.
+
 ### Fixed
 
+- The phone menu opens above the page. On themed exercise pages the content used to cover it.
+- Exercise pages no longer leave an empty strip below the header.
+- The Word Quest pop-up windows scroll on small phones instead of losing their top.
 - The page itself scrolls again. A nested scroller inside the page body could keep a phone's address bar from hiding.
 - Form Factory opens at its title on phones instead of scrolling down to the first answers.
 - Kas jādara kam? opens with a clear prompt and the Start button in view. During a round the Next button stays on screen and the recipients are more compact on phones.

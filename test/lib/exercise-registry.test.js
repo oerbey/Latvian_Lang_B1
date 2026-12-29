@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { access, readFile } from 'node:fs/promises';
+import { access } from 'node:fs/promises';
 import { EXERCISES, getExercise } from '../../src/lib/exercise-registry.js';
 import { getProgressAdapter } from '../../src/lib/progress/index.js';
+import { CATEGORIES, HOME_CATALOGUE } from '../../scripts/home-catalogue.js';
 import { NAV_ITEMS } from '../../scripts/nav-config.js';
 
 test('registry covers every published exercise with a unique stable ID and existing page', async () => {
@@ -17,12 +18,15 @@ test('registry covers every published exercise with a unique stable ID and exist
     assert.equal(new Set(entry.metrics).size, entry.metrics.length);
     await access(new URL(`../../${entry.href}`, import.meta.url));
   }
-  const homepage = await readFile(new URL('../../scripts/homepage.js', import.meta.url), 'utf8');
-  for (const [, href] of homepage.matchAll(/href: '([^']+\.html)'/g)) {
-    assert.ok(
-      EXERCISES.some((entry) => entry.href === href),
-      href,
-    );
+});
+
+test('the home page has a complete card for every exercise', async () => {
+  assert.deepEqual(Object.keys(HOME_CATALOGUE).sort(), EXERCISES.map(({ id }) => id).sort());
+  for (const [id, { category, minutes, desc, image }] of Object.entries(HOME_CATALOGUE)) {
+    assert.ok(Object.hasOwn(CATEGORIES, category), id);
+    assert.match(minutes, /^\d+–\d+$/);
+    assert.ok(desc, id);
+    if (image) await access(new URL(`../../assets/previews/thumbs/${image}.webp`, import.meta.url));
   }
 });
 

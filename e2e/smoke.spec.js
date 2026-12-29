@@ -1,65 +1,62 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
+import { EXERCISES } from '../src/lib/exercise-registry.js';
 
-const homepagePreviewCards = [
-  { title: 'Darbības Vārdi', preview: 'verbs_preview.png', href: 'darbibas-vards.html' },
-  {
-    title: 'Darbības Vārdi V2',
-    preview: 'verbs_preview.png',
-    href: 'darbibas-vardi-v2.html',
-  },
-  {
-    title: 'Nākt ar priedēkļiem',
-    preview: 'verbs_preview.png',
-    href: 'prefixed-coming-verbs.html',
-  },
-  {
-    title: 'Līdzīgo formu treniņš',
-    preview: 'verbs_preview.png',
-    href: 'similar-word-groups.html',
-  },
-  { title: 'Conjugation Sprint', preview: 'sprint_preview.png', href: 'conjugation-sprint.html' },
-  { title: 'Endings Builder', preview: 'endings_preview.png', href: 'endings-builder.html' },
-  { title: 'Form Factory', preview: 'endings_preview.png', href: 'form-factory.html' },
-  { title: 'Form Factory v2', preview: 'endings_preview.png', href: 'form-factory-v2.html' },
-  { title: 'Form Factory v3', preview: 'endings_preview.png', href: 'form-factory-v3.html' },
-  { title: 'Passive Voice Builder', preview: 'passive_preview.png', href: 'passive-lab.html' },
-  {
-    title: 'Sentence Surgery — Ciešamā kārta',
-    preview: null,
-    href: 'sentence-surgery-passive.html',
-  },
-  { title: '⚔️ Word Quest — RPG Adventure', preview: null, href: 'word-quest.html' },
-  { title: 'English -> Latvian Word Catcher', preview: null, href: 'english-latvian-arcade.html' },
-  { title: 'Kas ir manā mājā?', preview: 'room_preview.png', href: 'decl6-detective.html' },
-  { title: 'Travel Tracker', preview: 'travel_preview.png', href: 'travel-tracker.html' },
-];
-
-test('homepage loads and lists games', async ({ page }) => {
+test('homepage lists every exercise and filters them by skill', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#hero-title')).toBeVisible();
   const cards = page.locator('#gamesGrid .dp-game-card');
-  await expect(cards.first()).toBeVisible();
+  await expect(cards).toHaveCount(EXERCISES.length);
+  for (const { title, href } of EXERCISES)
+    await expect(cards.and(page.locator(`[href="${href}"]`))).toContainText(title);
 
-  expect(await cards.count()).toBeGreaterThanOrEqual(homepagePreviewCards.length);
-  for (const expected of homepagePreviewCards) {
-    const card = cards.filter({ hasText: expected.title }).first();
-    await expect(card).toBeVisible();
-    const art = card.locator('.dp-game-card__art');
-    const icon = card.locator('.dp-game-card__art-icon');
-    const href = await card.getAttribute('href');
-
-    await expect(art).toBeVisible();
-    await expect(icon).toBeVisible();
-    expect(href).toContain(expected.href);
-
-    const backgroundImage = await art.evaluate((el) => getComputedStyle(el).backgroundImage);
-    if (expected.preview) {
-      expect(backgroundImage).toContain(expected.preview);
-    } else {
-      expect(backgroundImage.length).toBeGreaterThan(0);
-    }
+  // Lazy pictures load when reached; a wrong path would leave one without a size.
+  for (const thumb of await page.locator('#gamesGrid img').all()) {
+    await thumb.scrollIntoViewIfNeeded();
+    await expect.poll(() => thumb.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   }
+
+  await page.getByRole('button', { name: 'Passive voice' }).click();
+  await expect(cards.filter({ visible: true })).toHaveCount(2);
+  await expect(page.locator('.dp-sr-live')).toHaveText('Passive voice: 2 exercises');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await expect(cards.filter({ visible: true })).toHaveCount(EXERCISES.length);
+});
+
+test('homepage offers a first exercise, then the ones played last', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#hero-start')).toBeVisible();
+  await expect(page.locator('#continue')).toBeHidden();
+
+  await page.goto('/conjugation-sprint.html');
+  await page.locator('#choices button').first().click();
+  await page.goto('/');
+  const recent = page.locator('#continueList .dp-game-card');
+  await expect(recent).toHaveCount(1);
+  await expect(recent).toHaveAttribute('href', 'conjugation-sprint.html');
+  await expect(recent).toContainText('Last played today');
+  await expect(page.locator('#hero-start')).toBeHidden();
+});
+
+test('the phone header stays on one row and its menu opens and closes', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/form-factory.html');
+  const menu = page.locator('#menu-toggle');
+  const exercises = page.locator('#nav-links a', { hasText: 'Vingrinājumi' });
+  await expect(menu).toHaveAccessibleName('Izvēlne');
+  expect((await page.locator('[data-site-nav]').boundingBox()).height).toBeLessThanOrEqual(64);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await expect(exercises).toBeHidden();
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await expect(exercises).toHaveAttribute('aria-current', 'true');
+  await page.keyboard.press('Escape');
+  await expect(exercises).toBeHidden();
+  await expect(menu).toBeFocused();
+  await menu.click();
+  await exercises.click();
+  await expect(page).toHaveURL(/index\.html#games$/);
+  await expect(page.locator('#games-title')).toBeInViewport();
 });
 
 test('conjugation sprint supports timed and untimed play modes', async ({ page }) => {

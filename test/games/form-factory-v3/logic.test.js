@@ -29,11 +29,11 @@ import {
   stageForBox,
   xpForAnswer,
 } from '../../../src/games/form-factory-v3/logic.js';
+import { HOME_CATALOGUE } from '../../../scripts/home-catalogue.js';
+import { NAV_ITEMS } from '../../../scripts/nav-config.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const html = readFileSync(resolve(__dirname, '../../../form-factory-v3.html'), 'utf8');
-const homepageScript = readFileSync(resolve(__dirname, '../../../scripts/homepage.js'), 'utf8');
-const navConfig = readFileSync(resolve(__dirname, '../../../scripts/nav-config.js'), 'utf8');
 const serviceWorker = readFileSync(resolve(__dirname, '../../../sw.js'), 'utf8');
 
 const item = {
@@ -102,9 +102,12 @@ test('form factory v3 page includes required elements', () => {
 });
 
 test('form factory v3 is registered in navigation, homepage, and offline cache', () => {
-  assert.ok(navConfig.includes("{ href: 'form-factory-v3.html', label: 'Form Factory v3' }"));
-  assert.ok(homepageScript.includes("title: 'Form Factory v3'"));
-  assert.ok(homepageScript.includes("href: 'form-factory-v3.html'"));
+  assert.ok(
+    NAV_ITEMS.some(
+      ({ href, label }) => href === 'form-factory-v3.html' && label === 'Form Factory v3',
+    ),
+  );
+  assert.ok(HOME_CATALOGUE['form-factory-v3']);
   [
     './form-factory-v3.html',
     './src/games/form-factory-v3/index.js',

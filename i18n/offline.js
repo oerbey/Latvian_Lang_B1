@@ -13,6 +13,12 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       signInFailed: 'Neizdevās sākt pierakstīšanos. Mēģini vēlreiz.',
       signOutFailed:
         'Šajā ierīcē izrakstījies. Neizdevās pabeigt izrakstīšanos pie konta nodrošinātāja.',
+      home: 'Sākums',
+      exercises: 'Vingrinājumi',
+      menu: 'Izvēlne',
+      theme: 'Pārslēgt tumšo režīmu',
+      signInShort: 'Pierakstīties',
+      reauthShort: 'Pieraksties vēlreiz',
     },
     myProgress: {
       title: 'Mans progress',
@@ -554,6 +560,12 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       progress: 'My Progress',
       signInFailed: 'Sign-in could not start. Please try again.',
       signOutFailed: 'Signed out locally. Provider sign-out could not complete.',
+      home: 'Home',
+      exercises: 'Exercises',
+      menu: 'Menu',
+      theme: 'Toggle dark mode',
+      signInShort: 'Sign in',
+      reauthShort: 'Sign in again',
     },
     myProgress: {
       title: 'My Progress',
@@ -1094,6 +1106,12 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       signInFailed: 'Не удалось начать вход. Попробуйте снова.',
       signOutFailed:
         'Вы вышли на этом устройстве. Не удалось завершить выход у провайдера аккаунта.',
+      home: 'Главная',
+      exercises: 'Упражнения',
+      menu: 'Меню',
+      theme: 'Переключить тёмный режим',
+      signInShort: 'Войти',
+      reauthShort: 'Войдите снова',
     },
     myProgress: {
       title: 'Мой прогресс',

@@ -37,13 +37,9 @@ html[data-bs-theme='dark'] .sspv-page {
     radial-gradient(circle at 12% 6%, rgba(103, 139, 235, 0.18), transparent 34rem), var(--bg);
 }
 
-.sspv-page .navbar.fixed-top {
-  top: 0;
-}
-
 .sspv-main {
   min-height: calc(100vh - 5rem);
-  padding: calc(4.35rem + env(safe-area-inset-top)) 0.75rem 2.5rem;
+  padding: 1rem 0.75rem 2.5rem;
 }
 
 .sspv-stage,
@@ -817,7 +813,7 @@ html[data-bs-theme='dark'] .sspv-feedback[data-tone='success'] .sspv-feedback__i
 @media (min-width: 560px) {
   .sspv-main {
     padding-inline: 1.25rem;
-    padding-top: calc(5rem + env(safe-area-inset-top));
+    padding-top: 1.5rem;
   }
 
   .sspv-round {

@@ -8,9 +8,8 @@
  *   3. Set the copyright year in the footer.
  *   4. Ensure browser-tab favicon matches landing-page icon defaults.
  *   5. Show / hide an "Offline mode" banner based on navigator.onLine.
- *   6. Adjust body padding-top to account for the fixed nav bar height.
- *   7. Apply an anti-scroll-trap workaround for mobile Safari.
- *   8. Register the service worker (sw.js) and prompt for updates.
+ *   6. Apply an anti-scroll-trap workaround for mobile Safari.
+ *   7. Register the service worker (sw.js) and prompt for updates.
  */
 import { installGlobalErrorHandlers } from '../src/lib/errors.js';
 import { upgradeIcons } from '../src/lib/icon.js';
@@ -76,47 +75,6 @@ if (document.readyState === 'loading') {
 
 window.addEventListener('online', updateOfflineBanner);
 window.addEventListener('offline', updateOfflineBanner);
-
-// --- Step 6: Nav offset — adjust body padding for the fixed nav bar ---
-const nav = document.querySelector('[data-site-nav]');
-const main = document.querySelector('main');
-const baseBodyPaddingTop = (() => {
-  const padding = Number.parseFloat(getComputedStyle(document.body).paddingTop);
-  return Number.isFinite(padding) ? padding : 0;
-})();
-
-/**
- * Recalculate body padding-top so page content doesn't sit behind
- * the fixed navigation bar. Called on load, resize, and font-ready events.
- */
-function updateNavOffset() {
-  if (!nav) return;
-  const navStyle = getComputedStyle(nav);
-  const navIsFixed = navStyle.position === 'fixed';
-  if (!navIsFixed) {
-    document.body.style.paddingTop = `${baseBodyPaddingTop}px`;
-    return;
-  }
-  const navHeight = nav.getBoundingClientRect().height;
-  let mainMarginTop = 0;
-  if (main) {
-    const mt = Number.parseFloat(getComputedStyle(main).marginTop);
-    mainMarginTop = Number.isFinite(mt) ? mt : 0;
-  }
-  const extraOffset = Math.max(0, navHeight - (baseBodyPaddingTop + mainMarginTop));
-  const totalPadding = baseBodyPaddingTop + extraOffset;
-  document.body.style.paddingTop = `${totalPadding}px`;
-}
-
-updateNavOffset();
-if (document.fonts?.ready) {
-  document.fonts.ready.then(updateNavOffset).catch(() => {});
-}
-window.addEventListener('resize', updateNavOffset);
-if ('ResizeObserver' in window && nav) {
-  const observer = new ResizeObserver(updateNavOffset);
-  observer.observe(nav);
-}
 
 /**
  * Anti-scroll-trap for mobile:
@@ -200,7 +158,7 @@ if ('ResizeObserver' in window && nav) {
   }
 })();
 
-// --- Step 8: Service Worker registration ---
+// --- Step 7: Service Worker registration ---
 // Register the service worker after the window has fully loaded
 function showUpdatePrompt(registration) {
   if (!registration?.waiting) return;

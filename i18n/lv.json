@@ -9,7 +9,13 @@
     "signOut": "Izrakstīties",
     "progress": "Mans progress",
     "signInFailed": "Neizdevās sākt pierakstīšanos. Mēģini vēlreiz.",
-    "signOutFailed": "Šajā ierīcē izrakstījies. Neizdevās pabeigt izrakstīšanos pie konta nodrošinātāja."
+    "signOutFailed": "Šajā ierīcē izrakstījies. Neizdevās pabeigt izrakstīšanos pie konta nodrošinātāja.",
+    "home": "Sākums",
+    "exercises": "Vingrinājumi",
+    "menu": "Izvēlne",
+    "theme": "Pārslēgt tumšo režīmu",
+    "signInShort": "Pierakstīties",
+    "reauthShort": "Pieraksties vēlreiz"
   },
   "myProgress": {
     "title": "Mans progress",

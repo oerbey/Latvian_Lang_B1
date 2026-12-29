@@ -9,7 +9,13 @@
     "signOut": "Sign out",
     "progress": "My Progress",
     "signInFailed": "Sign-in could not start. Please try again.",
-    "signOutFailed": "Signed out locally. Provider sign-out could not complete."
+    "signOutFailed": "Signed out locally. Provider sign-out could not complete.",
+    "home": "Home",
+    "exercises": "Exercises",
+    "menu": "Menu",
+    "theme": "Toggle dark mode",
+    "signInShort": "Sign in",
+    "reauthShort": "Sign in again"
   },
   "myProgress": {
     "title": "My Progress",

@@ -16,13 +16,19 @@ Design goals:
 
 ### 2.1 Main Shell
 
-- `index.html` loads the homepage game-card grid and canvas-based core
-  modes.
+- `index.html` shows recent exercises and the exercise cards.
 - `scripts/page-init.js` handles shared bootstrapping (service worker
-  registration, error handling, nav offset, offline banner).
-- `scripts/nav.js` + `scripts/nav-config.js` provide shared navigation.
-- `scripts/homepage.js` renders the game-card grid with filter/reveal
-  logic.
+  registration, error handling, offline banner).
+- `scripts/nav.js` builds the shared header (Home, Exercises, My Progress, account,
+  theme) and the footer. `scripts/nav-config.js` takes the footer links from the
+  exercise registry.
+- `scripts/homepage.js` renders the exercise cards and filter. Names and links come from
+  `src/lib/exercise-registry.js`; `scripts/home-catalogue.js` adds the category, time,
+  description and picture, and a unit test checks that no exercise is missing.
+- `src/lib/recent-exercises.js` picks the exercises played last from this browser's
+  records and, when signed in, the account summary.
+- Card pictures are 240 px WebP files in `assets/previews/thumbs/`, made from the
+  originals one level up.
 - `theme.js` manages Bootstrap 5.3 light/dark theme toggle with
   localStorage persistence.
 

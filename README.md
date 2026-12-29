@@ -15,7 +15,8 @@ from September 2026 onward.
 - PWA support with service-worker caching and offline fallbacks
 - Latvian / English / Russian UI translations (`i18n/`)
 - Mobile-friendly responsive layouts with keyboard and screen-reader support
-- Canvas-based core modes (Match & Forge) on the home page
+- Home page that lists every exercise, filters them by skill and offers the ones played last
+- Canvas-based core modes (Match & Forge) in Pārvietošanās ar priedēkļiem
 - Data build pipeline for generated JSON artifacts
 - Comprehensive CI: lint, format, typecheck, unit tests, data/i18n
   validation, and Playwright E2E

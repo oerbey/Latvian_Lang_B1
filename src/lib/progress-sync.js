@@ -2,6 +2,11 @@ import { loadCloudProgress, saveCloudProgress } from './cloud-progress.js';
 import { getProgressAdapter } from './progress/index.js';
 import { openProgressStore } from './progress-store.js';
 
+/** The learner may play on with the progress of this browser after waiting this long. */
+const PATIENCE = 6000;
+/** A request without an answer by now counts as failed, so that it is tried again. */
+const REQUEST_LIMIT = 30000;
+
 const authFailures = new Set(['reauth', 'unauthenticated', 'forbidden']);
 
 function sameData(left, right) {
@@ -32,6 +37,8 @@ export function createProgressSync(
     onChange = () => {},
     saveDelay = 750,
     retryDelays = [1000, 2000, 4000, 8000, 16000],
+    patience = PATIENCE,
+    requestLimit = REQUEST_LIMIT,
   } = {},
 ) {
   const adapter = getProgressAdapter(gameId);
@@ -51,11 +58,15 @@ export function createProgressSync(
       data: record?.data ?? null,
       pending: record?.pending ?? false,
       conflict,
+      // Answers only this tab holds although storage works, so waiting or retrying can save them.
+      atRisk: status === 'unsaved' ? Boolean(scope.storable) : conflict?.source === 'tab',
     });
   }
 
   function publish(current, status) {
     current.status = status;
+    // From now on the learner sees this progress, so later checks must not take it away.
+    if (status !== 'checking' && current.record) current.shown = true;
     onChange(view());
   }
 
@@ -64,6 +75,7 @@ export function createProgressSync(
     run = null;
     previous?.controller.abort();
     clearTimeout(previous?.timer);
+    clearTimeout(previous?.patience);
   }
 
   function persist(current, record) {
@@ -107,6 +119,16 @@ export function createProgressSync(
     } else {
       publish(current, 'unavailable');
     }
+  }
+
+  /** Settle as unavailable when the network never answers. */
+  function limited(request, signal) {
+    let timer;
+    signal.addEventListener('abort', () => clearTimeout(timer), { once: true });
+    const limit = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ status: 'unavailable' }), requestLimit);
+    });
+    return Promise.race([request, limit]).finally(() => clearTimeout(timer));
   }
 
   function cloudRecord(operation, item) {
@@ -168,10 +190,19 @@ export function createProgressSync(
   async function reconcile(operation) {
     if (!active(operation)) return;
     operation.ready = false;
-    publish(operation.scope, 'checking');
+    const current = operation.scope;
+    if (current.shown) publish(current, current.record.pending ? 'syncing' : 'retrying');
+    else {
+      publish(current, 'checking');
+      // A slow answer is still compared with whatever the learner does in the meantime.
+      operation.patience = setTimeout(() => {
+        if (active(operation) && !current.shown) publish(current, 'retrying');
+      }, patience);
+    }
     if (!active(operation)) return;
     try {
-      const response = await load(gameId, operation.options);
+      const response = await limited(load(gameId, operation.options), operation.controller.signal);
+      clearTimeout(operation.patience);
       if (!active(operation)) return;
       if (response.status === 'missing') {
         reconcileRecord(operation, { data: adapter.createDefault(), revision: 0, pending: false });
@@ -202,7 +233,10 @@ export function createProgressSync(
     if (!active(operation)) return;
     let response;
     try {
-      response = await save(gameId, record.data, record.revision, operation.options);
+      response = await limited(
+        save(gameId, record.data, record.revision, operation.options),
+        operation.controller.signal,
+      );
     } catch {
       response = { status: 'unavailable' };
     }
@@ -242,6 +276,8 @@ export function createProgressSync(
 
   function resume() {
     stop();
+    // The learner has to choose between two tabs before anything is stored or uploaded.
+    if (scope?.conflict?.source === 'tab') return;
     if (!scope?.record || ['local-conflict', 'storage-error', 'unsaved'].includes(scope.status))
       return;
     if (scope.userId === null || !online) {
@@ -266,9 +302,14 @@ export function createProgressSync(
 
   function setSession(userId, { online: connected = online } = {}) {
     stop();
-    const unsaved = scope?.status === 'unsaved' && scope.userId === userId ? scope : null;
+    const unsaved =
+      scope?.userId === userId && (scope.status === 'unsaved' || scope.conflict?.source === 'tab')
+        ? scope
+        : null;
     online = connected;
-    scope = { userId, record: null, conflict: null, status: 'checking' };
+    // Reconnecting the same owner must not take away a screen that is already in use.
+    const shown = scope?.userId === userId && Boolean(scope.shown);
+    scope = { userId, record: null, conflict: null, status: 'checking', shown };
     try {
       scope.store = openProgressStore(
         gameId,
@@ -278,10 +319,17 @@ export function createProgressSync(
         readLegacy,
       );
       scope.record = scope.store.read();
-      // The stored copy is older than what is in memory, unless another tab has replaced it.
-      if (unsaved?.storable && unsaved.store.isCurrent()) {
-        scope.store.write(unsaved.record);
-        scope.record = unsaved.record;
+      if (unsaved && !sameData(unsaved.record.data, scope.record.data)) {
+        // The stored copy is older than what is in memory, unless another tab has replaced it.
+        const outdated = unsaved.storable && !unsaved.conflict && unsaved.store.isCurrent();
+        const untouched = sameData(unsaved.record.data, adapter.createDefault());
+        if (scope.store.isEmpty() || outdated) {
+          scope.store.write(unsaved.record);
+          scope.record = unsaved.record;
+        } else if (!untouched) {
+          askAboutTabs(unsaved.record);
+          return;
+        }
       }
     } catch {
       // Reconnecting must not interrupt an owner who is playing without saving.
@@ -293,6 +341,43 @@ export function createProgressSync(
       return;
     }
     return resume();
+  }
+
+  /** Another tab stored different progress while this one could not save. */
+  function askAboutTabs(record) {
+    const { data, revision } = scope.record;
+    scope.stored = scope.record;
+    scope.record = record;
+    scope.storable = true;
+    scope.conflict = { data, revision, id: ++conflictId, source: 'tab' };
+    publish(scope, 'conflict');
+  }
+
+  function resolveTabs(choice) {
+    const current = scope;
+    try {
+      if (!current.store.isCurrent()) {
+        // The other tab has moved on, so ask again about its latest progress.
+        void setSession(current.userId);
+        return false;
+      }
+    } catch {
+      continueUnsaved(current.record, { storable: true });
+      return false;
+    }
+    const { stored } = current;
+    if (choice === 'cloud') current.record = stored;
+    else {
+      const next = {
+        data: current.record.data,
+        revision: stored.revision,
+        pending: current.userId !== null,
+      };
+      if (!persist(current, next)) return false;
+    }
+    current.conflict = null;
+    void resume();
+    return true;
   }
 
   function saveLocal(data) {
@@ -312,6 +397,11 @@ export function createProgressSync(
       continueUnsaved(next);
       return false;
     }
+    if (current.status === 'unsaved' && isReplaced(current)) {
+      current.record = next;
+      void setSession(current.userId);
+      return false;
+    }
     if (!persist(current, next)) return false;
     if (current.status === 'unsaved') {
       // There is room again. Announce this snapshot before syncing, so it is not redrawn.
@@ -327,7 +417,19 @@ export function createProgressSync(
     return true;
   }
 
+  function isReplaced({ store }) {
+    try {
+      return !store.isCurrent();
+    } catch {
+      return false;
+    }
+  }
+
   function resolveConflict(choice, id) {
+    if (scope?.conflict?.source === 'tab')
+      return scope.conflict.id === id && ['local', 'cloud'].includes(choice)
+        ? resolveTabs(choice)
+        : false;
     if (
       !run ||
       !scope.conflict ||
@@ -391,7 +493,7 @@ export function createProgressSync(
     reset: () => saveLocal(adapter.createDefault()),
     retry: () =>
       scope &&
-      (['local-conflict', 'storage-error'].includes(scope.status)
+      (['local-conflict', 'storage-error', 'unsaved'].includes(scope.status)
         ? setSession(scope.userId)
         : resume()),
     setOnline(value) {

@@ -19,6 +19,7 @@ import { getCurrentUser, onAuthChange } from '../../lib/email-auth.js';
 import { createRecoveryControls } from '../../lib/progress-recovery.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { createProgressSync } from '../../lib/progress-sync.js';
+import { guardUnsaved } from '../../lib/unsaved-guard.js';
 import { wordQuestProgress } from '../../lib/progress/word-quest.js';
 import { WORD_QUEST_NODE_COUNTS } from '../../lib/progress/word-quest-worlds.js';
 import { readLegacyWordQuestProgress } from './legacy-progress.js';
@@ -93,6 +94,19 @@ function describeSync({ userId }, status, previousStatus) {
   return t(`sync.${status}`);
 }
 
+/** The status line is on the title screen only, but a failed save matters most during a battle. */
+function renderSaveAlert(view) {
+  const failed = view.data !== null && ['unsaved', 'local-conflict'].includes(view.status);
+  if (failed) {
+    $id('wq-save-alert-text').textContent = t(`sync.${view.status}`);
+    $id('wq-save-retry').textContent = t(
+      view.status === 'unsaved' ? 'sync.recoveryRetry' : 'common.reload',
+    );
+  }
+  $id('wq-save-alert').hidden = !failed;
+  guardUnsaved(view.atRisk);
+}
+
 function renderProgress(view) {
   const previous = lastView;
   lastView = view;
@@ -110,6 +124,12 @@ function renderProgress(view) {
     $id(`wq-sync-use-${choice}`).disabled = view.status !== 'conflict';
   }
   if (hasConflict) {
+    const fromTab = view.conflict.source === 'tab';
+    $id('wq-sync-differs').textContent = t(fromTab ? 'sync.tabsDiffer' : 'wordQuest.differs');
+    $id('wq-sync-local-label').textContent = t(fromTab ? 'sync.keepTab' : 'wordQuest.useLocal');
+    $id('wq-sync-cloud-label').textContent = t(
+      fromTab ? 'sync.keepOtherTab' : 'wordQuest.useCloud',
+    );
     $id('wq-sync-local-summary').textContent = describeProgress(view.data);
     $id('wq-sync-cloud-summary').textContent = describeProgress(view.conflict.data);
     // An open panel would cover the choice and keep the focus.
@@ -125,6 +145,7 @@ function renderProgress(view) {
   $id('wq-auth-label').textContent = t(
     view.userId ? 'wordQuest.signedIn' : 'wordQuest.playingLocally',
   );
+  renderSaveAlert(view);
   recovery ??= createRecoveryControls($id('wq-sync-status'), {
     retry: () => void sync.retry(),
     startOver: () => void sync.startOver(),
@@ -898,6 +919,7 @@ function init() {
     if (reason === 'signing-in') setGameReady(false);
     if (!['signed-out', 'signing-in'].includes(reason)) void initializeCloudSync();
   });
+  $id('wq-save-retry').addEventListener('click', () => void sync.retry());
   for (const choice of ['local', 'cloud']) {
     $id(`wq-sync-use-${choice}`).addEventListener('click', () => {
       const conflict = lastView?.conflict;

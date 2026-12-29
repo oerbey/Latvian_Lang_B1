@@ -1,4 +1,5 @@
 import { assetUrl } from '../../lib/paths.js';
+import { shuffle } from '../../lib/utils.js';
 
 export const SIMILAR_WORDS_DATA_PATH = 'data/similar-word-groups.json';
 
@@ -77,6 +78,23 @@ export function buildTasks(groups) {
       choices,
     }));
   });
+}
+
+/**
+ * Mix the questions the same way for the same seed, so a saved round can be resumed.
+ * Without a seed the round is older than the mixing and keeps the order of the data.
+ */
+export function orderTasks(tasks, seed) {
+  if (seed === undefined) return [...tasks];
+  let value = seed;
+  // The mulberry32 generator, because Math.random cannot be repeated.
+  const random = () => {
+    value = (value + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(value ^ (value >>> 15), 1 | value);
+    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+  return shuffle(tasks, random);
 }
 
 export function fillBlank(sentence, word) {

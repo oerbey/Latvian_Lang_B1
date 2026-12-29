@@ -208,6 +208,32 @@
   font-size: 0.8rem;
 }
 
+.wq-save-alert {
+  position: sticky;
+  top: 4rem;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: min(100% - 1.5rem, 760px);
+  margin: 0.5rem auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b45309;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 0.9rem;
+}
+
+.wq-save-alert[hidden] {
+  display: none;
+}
+
+.wq-save-alert .wq-btn {
+  flex: none;
+}
+
 .wq-sync-modal-card {
   max-width: 560px;
 }

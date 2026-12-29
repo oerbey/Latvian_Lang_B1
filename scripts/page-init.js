@@ -161,9 +161,10 @@ window.addEventListener('offline', updateOfflineBanner);
 
 // --- Step 7: Service Worker registration ---
 // Register the service worker after the window has fully loaded
+let updateAccepted = false;
+
 async function showUpdatePrompt(registration) {
   await loadLanguage();
-  if (!registration?.waiting) return;
   if (document.getElementById('llb1-sw-update')) return;
 
   const banner = document.createElement('div');
@@ -177,7 +178,10 @@ async function showUpdatePrompt(registration) {
   button.type = 'button';
   button.textContent = t('common.reload');
   button.addEventListener('click', () => {
-    registration.waiting?.postMessage({ type: 'SKIP_WAITING' });
+    updateAccepted = true;
+    // Another tab may have started the new version already; then only this page is old.
+    if (registration.waiting) registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+    else window.location.reload();
   });
 
   banner.append(text, button);
@@ -188,16 +192,15 @@ window.addEventListener('load', () => {
   if (!('serviceWorker' in navigator)) return;
 
   let firstWorker = !navigator.serviceWorker.controller;
-  let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     // On a first visit the page is already current, and a reload could interrupt a round.
     if (firstWorker) {
       firstWorker = false;
       return;
     }
-    if (refreshing) return;
-    refreshing = true;
-    window.location.reload();
+    if (updateAccepted) window.location.reload();
+    // Accepted in another tab: this one may be in the middle of a round, so it decides itself.
+    else void navigator.serviceWorker.ready.then(showUpdatePrompt);
   });
 
   navigator.serviceWorker

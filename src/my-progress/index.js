@@ -313,7 +313,7 @@ function renderPage() {
 async function deviceEntry(exercise, owner) {
   try {
     const { adapter, legacy, summaryContext } = localAdapters[exercise.id];
-    const { data } = openProgressStore(
+    const { data, pending } = openProgressStore(
       exercise.id,
       owner,
       window.localStorage,
@@ -335,7 +335,7 @@ async function deviceEntry(exercise, owner) {
     if (!played) return { status: owner === null ? 'not-started' : 'unavailable' };
     return {
       status: 'saved',
-      source: owner === null ? 'guestSaved' : 'deviceSaved',
+      source: owner === null ? 'guestSaved' : pending ? 'pendingUpload' : 'deviceSaved',
       summary: adapter.summarize(data, await summaryContext()),
     };
   } catch {

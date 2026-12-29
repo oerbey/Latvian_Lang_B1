@@ -111,20 +111,34 @@
         <div class="wq-modal-backdrop"></div>
         <div class="wq-modal-card wq-sync-modal-card">
           <h2 id="wq-sync-title" data-i18n="wordQuest.chooseProgress">Choose your progress</h2>
-          <p data-i18n="wordQuest.differs">
+          <p id="wq-sync-differs" data-i18n="wordQuest.differs">
             We found different progress on this device and in the cloud.
           </p>
           <div class="wq-sync-choices">
             <button id="wq-sync-use-local" class="wq-btn wq-btn--primary">
-              <span data-i18n="wordQuest.useLocal">Use this device</span>
+              <span id="wq-sync-local-label" data-i18n="wordQuest.useLocal">Use this device</span>
               <small id="wq-sync-local-summary"></small>
             </button>
             <button id="wq-sync-use-cloud" class="wq-btn wq-btn--ghost">
-              <span data-i18n="wordQuest.useCloud">Use cloud progress</span>
+              <span id="wq-sync-cloud-label" data-i18n="wordQuest.useCloud"
+                >Use cloud progress</span
+              >
               <small id="wq-sync-cloud-summary"></small>
             </button>
           </div>
         </div>
+      </div>
+
+      <div id="wq-save-alert" class="wq-save-alert" role="alert" hidden>
+        <span id="wq-save-alert-text"></span>
+        <button
+          id="wq-save-retry"
+          class="wq-btn wq-btn--primary wq-btn--sm"
+          type="button"
+          data-i18n="sync.recoveryRetry"
+        >
+          Try again
+        </button>
       </div>
 
       <!-- ═══════════ WORLD MAP ═══════════ -->

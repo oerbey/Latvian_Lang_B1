@@ -5,7 +5,7 @@ import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { shuffle } from '../../lib/utils.js';
 import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
-import { fillBlank, isCorrectChoice, loadSimilarWordGroups } from './logic.js';
+import { fillBlank, isCorrectChoice, loadSimilarWordGroups, orderTasks } from './logic.js';
 import { loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'similar-word-groups';
@@ -35,7 +35,10 @@ const panel = createExercisePanel('swgPanel');
 
 const state = {
   groups: [],
+  /** Questions in the order of the data, and mixed for the current round. */
+  allTasks: [],
   tasks: [],
+  seed: newSeed(),
   index: 0,
   score: 0,
   progress: similarWordGroupsProgress.createDefault(),
@@ -45,6 +48,15 @@ const state = {
   answered: false,
   completedIds: new Set(),
 };
+
+function newSeed() {
+  return Math.floor(Math.random() * 2 ** 32);
+}
+
+function startRound(seed) {
+  state.seed = seed;
+  state.tasks = orderTasks(state.allTasks, seed);
+}
 
 function currentTask() {
   return state.tasks[state.index] ?? null;
@@ -143,6 +155,7 @@ function persist() {
       taskId: currentTask().id,
       wrongChoices: state.wrongChoices,
       outcome: state.outcome,
+      ...(state.seed === undefined ? {} : { seed: state.seed }),
     },
   };
   saveProgress(state.progress);
@@ -320,6 +333,7 @@ function restoreProgress(snapshot) {
   state.completedIds = new Set(state.progress.completedItemIds);
   state.score = state.progress.roundScore;
   const checkpoint = state.progress.checkpoint;
+  startRound(checkpoint ? checkpoint.seed : (state.seed ?? newSeed()));
   const savedIndex = state.tasks.findIndex(({ id }) => id === checkpoint?.taskId);
   const unfinishedIndex = state.tasks.findIndex(({ id }) => !state.completedIds.has(id));
   state.index = savedIndex >= 0 ? savedIndex : Math.max(0, unfinishedIndex);
@@ -353,6 +367,7 @@ function restoreProgress(snapshot) {
 }
 
 function restart() {
+  startRound(newSeed());
   state.index = 0;
   state.score = 0;
   updateScore();
@@ -388,6 +403,7 @@ function renderGameToText() {
       ? {
           id: task.id,
           groupId: task.groupId,
+          sentence: task.sentenceLv,
           answer: task.answer,
           choices: state.choices,
           meaningEn: task.meaningEn,
@@ -408,7 +424,8 @@ async function bootstrap() {
 
     const { payload, groups, tasks } = await loadSimilarWordGroups();
     state.groups = groups;
-    state.tasks = tasks;
+    state.allTasks = tasks;
+    startRound(state.seed);
 
     setText(selectors.title, payload.title);
     setText(selectors.level, payload.level);

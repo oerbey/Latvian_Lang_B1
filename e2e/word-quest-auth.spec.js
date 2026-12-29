@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { EXERCISES } from '../src/lib/exercise-registry.js';
 
 test.use({ locale: 'en-US' });
 const owners = { A: `extid:${'a'.repeat(64)}`, B: `extid:${'b'.repeat(64)}` };
@@ -412,4 +413,116 @@ test('existing Word Quest saves and pending edits migrate once for each owner', 
   await page.locator('#site-sign-out').click();
   await expect(page.locator('#wq-title-xp')).toHaveText('11');
   expect(saves).toHaveLength(1);
+});
+
+/** Make saving progress fail while `window.storageFull` is set. */
+async function fillableStorage(page) {
+  await page.addInitScript(() => {
+    const setItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (window.storageFull && key.startsWith('llb1:progress:v1:'))
+        throw new DOMException('Full', 'QuotaExceededError');
+      return setItem.call(this, key, value);
+    };
+  });
+}
+
+test('a battle that cannot be saved says so at once, and a retry keeps its XP', async ({
+  page,
+}) => {
+  await fillableStorage(page);
+  await page.goto('/word-quest.html');
+  await expect(page.locator('#wq-btn-play')).toBeEnabled();
+  await page.evaluate(() => (window.storageFull = true));
+  await earnXP(page);
+  const alert = page.getByRole('alert').filter({ hasText: 'Progress is not being saved' });
+  await expect(alert).toBeVisible();
+  const { xp } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  expect(xp).toBeGreaterThan(0);
+
+  await alert.getByRole('button', { name: 'Try again' }).click();
+  await expect(alert).toBeVisible();
+  await page.evaluate(() => (window.storageFull = false));
+  await alert.getByRole('button', { name: 'Try again' }).click();
+  await expect(alert).toBeHidden();
+  // Saving must not throw the learner out of the result screen.
+  await expect(page.locator('#wq-result-screen')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#wq-title-xp')).toHaveText(String(xp));
+});
+
+test('two tabs with different answers ask which to keep', async ({ page, context }) => {
+  await fillableStorage(page);
+  const read = (tab) => tab.evaluate(() => JSON.parse(window.render_game_to_text()));
+  const answer = async (tab) => {
+    await expect(tab.locator('#swgChoiceArea button').first()).toBeVisible();
+    const { task } = await read(tab);
+    await tab
+      .locator('#swgChoiceArea')
+      .getByRole('button', { name: task.answer, exact: true })
+      .click();
+    await tab.locator('#swgNext').click();
+  };
+  await page.goto('/similar-word-groups.html');
+  await answer(page);
+  await page.evaluate(() => (window.storageFull = true));
+  await answer(page);
+  await answer(page);
+  const other = await context.newPage();
+  await other.goto('/similar-word-groups.html');
+  await answer(other);
+  await page.evaluate(() => {
+    window.storageFull = false;
+    window.dispatchEvent(new Event('online'));
+  });
+  await expect(page.locator('#swgSyncComparison')).toHaveText(
+    'Answers in this tab: 3. In the other tab: 2.',
+  );
+  await page.getByRole('button', { name: 'Keep the answers from this tab' }).click();
+  await expect(page.locator('#swgSyncDialog')).toBeHidden();
+  await page.reload();
+  await expect(page.locator('#swgChoiceArea button').first()).toBeVisible();
+  expect((await read(page)).attempts).toBe(3);
+});
+
+test('answers waiting to upload keep their label when part of the account is unavailable', async ({
+  page,
+}) => {
+  const offline = (route) => route.fulfill({ status: 503, json: {} }).then(() => true);
+  await fixture(page, { loadHook: offline });
+  await page.route('**/api/getProgressSummary', (route) =>
+    route.fulfill({
+      json: {
+        userId: owners.A,
+        exercises: EXERCISES.map(({ id }) => ({
+          gameId: id,
+          tracking: 'cloud',
+          status: id === 'week1' ? 'unavailable' : 'not-started',
+          summary: null,
+        })),
+      },
+    }),
+  );
+  await page.addInitScript(
+    ([key, data]) =>
+      localStorage.setItem(key, JSON.stringify({ data, revision: null, pending: true })),
+    [`llb1:progress:v1:word-quest:${owners.A}`, state(40)],
+  );
+  await page.goto('/my-progress.html');
+  await expect(page.locator('#progress-notice')).toContainText('Some cloud progress');
+  await expect(page.getByRole('article', { name: 'Word Quest' })).toContainText('waiting to sync');
+});
+
+test('a slow account does not keep the learner from practising', async ({ page }) => {
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await fixture(page, { loadHook: () => held.then(() => false) });
+  await page.goto('/word-quest.html');
+  await expect(page.locator('#wq-sync-status')).toHaveText('Loading progress…');
+  await expect(page.locator('#wq-btn-play')).toBeDisabled();
+  await expect(page.locator('#wq-btn-play')).toBeEnabled();
+  await earnXP(page);
+  release();
+  await expect(page.locator('#wq-sync-status')).toHaveText('Saved to cloud.');
+  await expect(page.locator('#wq-result-screen')).toBeVisible();
 });

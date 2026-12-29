@@ -584,7 +584,11 @@
     "compareWords": "Words in this browser: {local}. In the cloud: {cloud}.",
     "compareTasks": "Browser · {local} finished, {localAttempts} attempts. Cloud · {cloud} finished, {cloudAttempts} attempts.",
     "compareRecord": "This browser {local} points (best {localBest}) · Cloud {cloud} points (best {cloudBest})",
-    "replaceNote": "The progress you keep replaces the other."
+    "replaceNote": "The progress you keep replaces the other.",
+    "keepTab": "Keep the answers from this tab",
+    "keepOtherTab": "Use the other tab’s progress",
+    "tabsDiffer": "This tab could not save for a while, and another tab saved different progress.",
+    "compareTabs": "Answers in this tab: {local}. In the other tab: {other}."
   },
   "arcade": {
     "eyebrow": "Vocabulary arcade",

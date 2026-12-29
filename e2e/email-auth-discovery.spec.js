@@ -938,8 +938,6 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await readFile(new URL(`../${SIMILAR_WORDS_DATA_PATH}`, import.meta.url), 'utf8'),
   );
   const tasks = buildTasks(normalizeSimilarWordData(raw));
-  const [first, next] = tasks;
-  const [wrong, otherWrong] = next.choices.filter((choice) => choice !== next.answer);
   const { connectDevice, saves } = exerciseProgressFixture(
     'similar-word-groups',
     similarWordGroupsProgress,
@@ -947,20 +945,35 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
   );
   const choose = (gamePage, choice) =>
     gamePage.locator('#swgChoiceArea').getByRole('button', { name: choice, exact: true });
+  // The questions are mixed, so the page says which one it shows.
+  const readTask = async () => {
+    await expect(page.locator('#swgChoiceArea button').first()).toBeVisible();
+    const { task } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+    return tasks.find(({ id }) => id === task.id);
+  };
   await connectDevice(context);
   await page.goto('/similar-word-groups.html');
-  await choose(page, first.answer).click();
+  const guestTask = await readTask();
+  await choose(page, guestTask.answer).click();
   await expect(page.locator('#swgScore')).toHaveText('Correct: 1');
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#swgSyncStatus')).toContainText('to your account');
   await expect(page.locator('#swgScore')).toHaveText('Correct: 0');
+  const first = await readTask();
   await choose(page, first.answer).click();
   await page.locator('#swgNext').click();
+  const next = await readTask();
+  const [wrong, otherWrong] = next.choices.filter((choice) => choice !== next.answer);
   await choose(page, wrong).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
 
   const checkpoint = saves.at(-1).data.checkpoint;
-  expect(checkpoint).toEqual({ taskId: next.id, wrongChoices: [wrong], outcome: null });
+  expect(checkpoint).toEqual({
+    taskId: next.id,
+    wrongChoices: [wrong],
+    outcome: null,
+    seed: expect.any(Number),
+  });
   const writes = saves.length;
   const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
   try {
@@ -999,7 +1012,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await device.close();
   }
   await signOutAndReturn(page);
-  await expect(page.locator('#swgPrompt')).toHaveText(first.meaningEn);
+  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaningEn);
   await expect(page.locator('#swgFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });

@@ -584,7 +584,11 @@
     "compareWords": "Vārdi šajā pārlūkā: {local}. Mākonī: {cloud}.",
     "compareTasks": "Pārlūkā · pabeigti {local}, mēģinājumi {localAttempts}. Mākonī · pabeigti {cloud}, mēģinājumi {cloudAttempts}.",
     "compareRecord": "Šajā pārlūkā {local} p. (rekords {localBest}) · Mākonī {cloud} p. (rekords {cloudBest})",
-    "replaceNote": "Paturētais progress aizstās otru."
+    "replaceNote": "Paturētais progress aizstās otru.",
+    "keepTab": "Paturēt atbildes no šīs cilnes",
+    "keepOtherTab": "Izmantot citas cilnes progresu",
+    "tabsDiffer": "Šī cilne kādu laiku nevarēja saglabāt progresu, un tikmēr cita cilne saglabāja citu.",
+    "compareTabs": "Atbildes šajā cilnē: {local}. Citā cilnē: {other}."
   },
   "arcade": {
     "eyebrow": "Vārdu krājuma arkāde",

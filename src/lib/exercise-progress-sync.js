@@ -2,6 +2,8 @@ import { getCurrentUser, onAuthChange } from './email-auth.js';
 import { t } from './i18n.js';
 import { createProgressSync } from './progress-sync.js';
 import { createRecoveryControls } from './progress-recovery.js';
+import { getProgressAdapter } from './progress/index.js';
+import { guardUnsaved } from './unsaved-guard.js';
 
 /** Connect a game screen and conflict dialog to its scoped progress store. */
 export function connectExerciseProgress(
@@ -28,6 +30,21 @@ export function connectExerciseProgress(
     startOver: () => void sync.startOver(),
   });
 
+  /** The other copy is in the cloud, or in another tab when this one could not save for a while. */
+  function describeChoices({ data, conflict }) {
+    const fromTab = conflict.source === 'tab';
+    const attempts = (snapshot) => getProgressAdapter(gameId).summarize(snapshot).attempts;
+    compare.textContent = fromTab
+      ? t('sync.compareTabs', { local: attempts(data), other: attempts(conflict.data) })
+      : describeConflict(data, conflict.data);
+    for (const button of dialog.querySelectorAll('[data-progress-choice]')) {
+      button.dataset.cloudLabel ??= button.textContent;
+      button.textContent = fromTab
+        ? t(button.dataset.progressChoice === 'local' ? 'sync.keepTab' : 'sync.keepOtherTab')
+        : button.dataset.cloudLabel;
+    }
+  }
+
   function setChecking() {
     checking = true;
     getScreen().hidden = true;
@@ -39,6 +56,7 @@ export function connectExerciseProgress(
 
   const sync = createProgressSync(gameId, {
     onChange(view) {
+      guardUnsaved(view.atRisk);
       if (checking) return;
       let syncStatus =
         ['offline', 'local'].includes(view.status) && ['unavailable', 'reauth'].includes(authStatus)
@@ -71,7 +89,7 @@ export function connectExerciseProgress(
       screen.hidden = false;
       screen.inert = ['conflict', 'storage-error', 'local-conflict'].includes(view.status);
       if (view.conflict) {
-        compare.textContent = describeConflict(view.data, view.conflict.data);
+        describeChoices(view);
         if (!dialog.open) dialog.showModal();
       } else if (dialog.open) dialog.close();
     },

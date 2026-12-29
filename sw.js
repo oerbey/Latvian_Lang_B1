@@ -83,6 +83,7 @@ const CORE_ASSETS = [
   './src/lib/errors.js',
   './src/lib/loading.js',
   './src/lib/daily-review.js',
+  './src/lib/unsaved-guard.js',
   './src/lib/i18n.js',
   './src/lib/paths.js',
   './src/lib/safeHtml.js',

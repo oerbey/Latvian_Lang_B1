@@ -8,6 +8,9 @@ export function openProgressStore(gameId, userId, storage, adapter, readLegacy) 
   let raw;
   const isCurrent = () => storage.getItem(key) === raw;
 
+  /** Nothing is stored; `read` may still have returned older progress it could not convert. */
+  const isEmpty = () => raw === null;
+
   function write(record) {
     // Avoid replacing a known newer local record from another tab, including on acknowledgement.
     if (!isCurrent()) return 'local-conflict';
@@ -27,6 +30,7 @@ export function openProgressStore(gameId, userId, storage, adapter, readLegacy) 
 
   return {
     isCurrent,
+    isEmpty,
     write,
     quarantine,
     read({ migrateLegacy = true } = {}) {

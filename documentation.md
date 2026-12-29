@@ -171,6 +171,10 @@ environment separation and recovery, and the
   guest/legacy import or account linking. Writes retain pending local state
   until acknowledged; revision conflicts require an explicit choice and
   authentication failures require renewed sign-in.
+- Answers that browser storage refuses stay in memory and are stored on the next
+  answer, retry or reconnect. If another tab has stored different progress
+  meanwhile, the learner chooses. After 6 seconds without a cloud answer the
+  learner can play on; a request fails after 30 seconds (`progress-sync.js`).
 
 | Endpoint                                 | Purpose                                                                               |
 | ---------------------------------------- | ------------------------------------------------------------------------------------- |
@@ -343,7 +347,8 @@ E2E tests in `e2e/`:
 - `game-pages.spec.js` — page-load validation
 - `exercise-layout.spec.js` — the shared exercise screen on a phone, and each exercise's flow
 - `email-auth-discovery.spec.js` — real SDK discovery and synthetic callback/logout flows
-- `word-quest-auth.spec.js` — cloud save/restore, account changes, conflicts and offline guest play
+- `word-quest-auth.spec.js` — cloud save/restore, account changes, conflicts, slow accounts, full storage
+  and offline guest play
 
 ## 6. PWA and Offline
 

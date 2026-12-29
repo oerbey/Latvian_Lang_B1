@@ -608,6 +608,11 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       compareRecord:
         'Šajā pārlūkā {local} p. (rekords {localBest}) · Mākonī {cloud} p. (rekords {cloudBest})',
       replaceNote: 'Paturētais progress aizstās otru.',
+      keepTab: 'Paturēt atbildes no šīs cilnes',
+      keepOtherTab: 'Izmantot citas cilnes progresu',
+      tabsDiffer:
+        'Šī cilne kādu laiku nevarēja saglabāt progresu, un tikmēr cita cilne saglabāja citu.',
+      compareTabs: 'Atbildes šajā cilnē: {local}. Citā cilnē: {other}.',
     },
     arcade: {
       eyebrow: 'Vārdu krājuma arkāde',
@@ -1837,6 +1842,10 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       compareRecord:
         'This browser {local} points (best {localBest}) · Cloud {cloud} points (best {cloudBest})',
       replaceNote: 'The progress you keep replaces the other.',
+      keepTab: 'Keep the answers from this tab',
+      keepOtherTab: 'Use the other tab’s progress',
+      tabsDiffer: 'This tab could not save for a while, and another tab saved different progress.',
+      compareTabs: 'Answers in this tab: {local}. In the other tab: {other}.',
     },
     arcade: {
       eyebrow: 'Vocabulary arcade',
@@ -3069,6 +3078,11 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       compareRecord:
         'Этот браузер {local} очк. (рекорд {localBest}) · Облако {cloud} очк. (рекорд {cloudBest})',
       replaceNote: 'Выбранный прогресс заменит другой.',
+      keepTab: 'Оставить ответы из этой вкладки',
+      keepOtherTab: 'Взять прогресс из другой вкладки',
+      tabsDiffer:
+        'Эта вкладка какое-то время не могла сохранять прогресс, и другая вкладка сохранила другой.',
+      compareTabs: 'Ответы в этой вкладке: {local}. В другой вкладке: {other}.',
     },
     arcade: {
       eyebrow: 'Словарная аркада',

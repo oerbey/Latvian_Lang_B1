@@ -7,6 +7,7 @@ import {
   fillBlank,
   isCorrectChoice,
   normalizeSimilarWordData,
+  orderTasks,
 } from '../../../src/games/similar-word-groups/logic.js';
 
 const payload = JSON.parse(
@@ -22,6 +23,19 @@ describe('similar-word-groups logic', () => {
     assert.equal(tasks.length, 33);
     assert.equal(tasks.filter((task) => task.answer === 'nepieciešama').length, 2);
     assert.equal(new Set(tasks.map((task) => task.id)).size, tasks.length);
+  });
+
+  it('mixes the questions the same way for the same seed', () => {
+    const tasks = buildTasks(normalizeSimilarWordData(payload));
+    const ids = (seed) => orderTasks(tasks, seed).map(({ id }) => id);
+    const listed = tasks.map(({ id }) => id);
+
+    assert.deepEqual(ids(7), ids(7));
+    assert.notDeepEqual(ids(7), ids(8));
+    assert.notDeepEqual(ids(7), listed);
+    assert.deepEqual(ids(7).sort(), [...listed].sort());
+    // Rounds saved before the questions were mixed keep their order.
+    assert.deepEqual(ids(undefined), listed);
   });
 
   it('builds tasks with group-local choices and the correct answer included', () => {

@@ -60,6 +60,14 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 ### Fixed
 
 - Screen readers read Latvian words with Latvian pronunciation when the site is in English or Russian.
+- Word Quest shows during a battle and on its result screen when progress is not being saved, with a button to try again. The warning was only on the title screen.
+- Answers that could not be stored for a while are kept when browser storage works again. If another tab has stored different progress meanwhile, the learner chooses which to keep. The browser also asks before closing a tab that holds the only copy.
+- A slow account no longer blocks an exercise. After six seconds the learner can play on with the progress of this browser, and different cloud progress still brings up the choice between the two. A request without an answer is tried again after 30 seconds.
+- Accepting an update reloads only that tab. Other tabs keep their round and show their own reload button.
+- Līdzīgo formu treniņš mixes its questions, which used to follow the order of the word guide. A saved round keeps its order.
+- My Progress keeps the label for answers waiting to sync when part of the account is unavailable.
+- Sentence Surgery stays centred when the Bootstrap stylesheet cannot be loaded.
+- Five exercise pages no longer contain their progress choice window twice.
 - The first visit no longer reloads the page by itself after a few seconds, which could interrupt a round.
 - The matching boards accept either card when two words have the same translation. One of them used to count as a mistake.
 - Form Factory no longer gives the answer away: its example sentence appears after answering instead of before.

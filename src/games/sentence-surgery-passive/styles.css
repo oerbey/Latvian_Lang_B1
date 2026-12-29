@@ -46,6 +46,7 @@ html[data-bs-theme='dark'] .sspv-page {
 .sspv-sync-status {
   width: 100%;
   max-width: 800px;
+  margin-inline: auto;
   padding: 0;
 }
 

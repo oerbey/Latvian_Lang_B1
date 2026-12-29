@@ -153,7 +153,10 @@ test('prefixed coming verbs exercise loads every item and gives feedback', async
   const firstWrong = prefixedVerbItems[0].choices.find(
     (choice) => choice !== prefixedVerbItems[0].answer,
   );
-  await page.locator('#pcvChoiceArea').getByRole('button', { name: firstWrong }).click();
+  await page
+    .locator('#pcvChoiceArea')
+    .getByRole('button', { name: firstWrong, exact: true })
+    .click();
   await expect(page.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
   await expect(page.locator('#pcvExplanation')).toContainText('Padoms:');
 
@@ -207,12 +210,21 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   );
   await expect(page.locator('#swgReference dt')).toHaveCount(similarWordTasks.length);
 
-  const firstTask = similarWordTasks[0];
+  // The questions are mixed, so the page says which one it shows.
+  const readTask = async () => {
+    const { task } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
+    return similarWordTasks.find((item) => item.sentence_lv === task.sentence);
+  };
+  const order = [];
+  const firstTask = await readTask();
   const firstWrong = firstTask.choices.find((choice) => choice !== firstTask.word);
   await expect(page.locator('#swgPrompt')).toHaveText(firstTask.meaning_en);
   await expect(page.locator('#swgSentence')).toHaveText(firstTask.sentence_lv);
 
-  await page.locator('#swgChoiceArea').getByRole('button', { name: firstWrong }).click();
+  await page
+    .locator('#swgChoiceArea')
+    .getByRole('button', { name: firstWrong, exact: true })
+    .click();
   await expect(page.locator('#swgFeedback')).toHaveText('Mēģini vēlreiz.');
   await expect(page.locator('#swgExplanation')).toContainText('Pavediens:');
 
@@ -224,7 +236,16 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   await expect(page.locator('#swgExplanation')).toContainText(firstTask.word);
   await page.locator('#swgNext').click();
 
-  for (const task of similarWordTasks.slice(1)) {
+  order.push(firstTask.sentence_lv);
+  for (let index = 1; index < similarWordTasks.length; index += 1) {
+    if (index === 5) {
+      // A resumed round continues in the same order.
+      const before = await page.locator('#swgSentence').textContent();
+      await page.reload();
+      await expect(page.locator('#swgSentence')).toHaveText(before);
+    }
+    const task = await readTask();
+    order.push(task.sentence_lv);
     await expect(page.locator('#swgPrompt')).toHaveText(task.meaning_en);
     await expect(page.locator('#swgSentence')).toHaveText(task.sentence_lv);
     await page
@@ -232,14 +253,16 @@ test('similar word groups exercise loads the supplied words and gives feedback',
       .getByRole('button', { name: task.word, exact: true })
       .click();
     await expect(page.locator('#swgFeedback')).toHaveText('Pareizi!');
-    if (task !== similarWordTasks.at(-1)) {
+    if (index < similarWordTasks.length - 1) {
       await page.locator('#swgNext').click();
     }
   }
 
   await expect(page.locator('#swgScore')).toHaveText(`Pareizi: ${similarWordTasks.length}`);
+  const listed = similarWordTasks.map((task) => task.sentence_lv);
+  expect(order).not.toEqual(listed);
+  expect([...order].sort()).toEqual([...listed].sort());
   await page.getByRole('button', { name: 'Sākt no jauna' }).click();
-  await expect(page.locator('#swgSentence')).toHaveText(firstTask.sentence_lv);
   await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
 });
 
@@ -345,4 +368,16 @@ test('similar word groups do not list the choices in question order', async ({ p
   expect(await choices.evaluateAll((all) => all.map((b) => b.dataset.answer))).toEqual(
     task.choices,
   );
+});
+
+test('Sentence Surgery stays centred without the Bootstrap stylesheet', async ({ page }) => {
+  await page.route('**/bootstrap*.css', (route) => route.abort());
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/sentence-surgery-passive.html');
+  await expect(page.locator('.sspv-stage')).toBeVisible();
+  const offset = await page.locator('.sspv-stage').evaluate((stage) => {
+    const { left, width } = stage.getBoundingClientRect();
+    return left + width / 2 - document.documentElement.clientWidth / 2;
+  });
+  expect(Math.abs(offset)).toBeLessThan(2);
 });

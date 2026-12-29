@@ -50,7 +50,7 @@
 
 .ff-page .ff-controls-row .dp-mode-group label.is-active {
   background: var(--dp-accent);
-  color: #fff;
+  color: var(--dp-accent-contrast);
 }
 
 .ff-page .ff-controls-row .dp-mode-group label:not(.is-active) {

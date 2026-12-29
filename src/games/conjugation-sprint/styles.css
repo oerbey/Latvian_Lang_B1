@@ -162,7 +162,7 @@
   background: color-mix(in srgb, var(--dp-surface) 90%, #f8fbff 10%);
   color: var(--dp-text);
   font-weight: 700;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0.45rem 0.72rem;
 }
 
@@ -310,7 +310,7 @@
 }
 
 .cs-actions .dp-btn {
-  min-height: 42px;
+  min-height: 44px;
   font-weight: 700;
 }
 
@@ -483,11 +483,21 @@
   color: #ffffff;
 }
 
+[data-bs-theme='dark'] .cs-hud {
+  background: linear-gradient(
+    170deg,
+    color-mix(in srgb, var(--dp-surface) 88%, var(--dp-accent) 12%) 0%,
+    var(--dp-surface-subtle) 100%
+  );
+}
+
+[data-bs-theme='dark'] .cs-shortcuts,
+[data-bs-theme='dark'] .cs-badge--timer.is-off,
 [data-bs-theme='dark'] .cs-hud__title,
 [data-bs-theme='dark'] .cs-progress-label,
 [data-bs-theme='dark'] .cs-meta-label,
 [data-bs-theme='dark'] .cs-control-card__label {
-  color: #274265;
+  color: #cbd9ec;
 }
 
 [data-bs-theme='dark'] .cs-feedback.is-info {

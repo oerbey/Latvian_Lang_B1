@@ -494,6 +494,7 @@
   "dutyDispatcher": {
     "title": "Duty Dispatcher",
     "start": "Start",
+    "idle": "Press “Start” to get your first task.",
     "check": "Check",
     "next": "Next task",
     "score": "Score",

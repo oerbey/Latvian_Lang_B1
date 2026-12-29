@@ -125,6 +125,11 @@ body {
     top left;
   color: var(--text);
   font-family: var(--font-body);
+}
+
+/* Only body clips sideways overflow. With html left visible it applies to the viewport,
+   so the page itself scrolls; setting it on both turns body into a nested scroller. */
+body {
   overflow-x: hidden;
 }
 
@@ -912,7 +917,7 @@ a {
 @supports (-webkit-touch-callout: none) {
   /* iOS Safari viewport fix */
   body {
-    height: -webkit-fill-available;
+    min-height: -webkit-fill-available;
   }
 
   /* Improve touch responsiveness on iOS */
@@ -922,13 +927,6 @@ a {
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
-  }
-
-  .week1-page #wrap {
-    min-height: 100dvh;
-    height: -webkit-fill-available;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -989,10 +987,15 @@ a {
 }
 
 /* --- UI polish on top of Bootstrap --- */
-html,
-body {
+html {
   height: 100%;
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 .navbar-brand i {
@@ -1231,13 +1234,13 @@ body {
   --lp-border: #d4dbe6;
   --lp-border-soft: #e2e8f0;
   --lp-text: #0f172a;
-  --lp-muted: #64748b;
+  --lp-muted: #566479;
   --lp-accent: #2563eb;
   --lp-accent-hover: #1d4ed8;
   --lp-accent-contrast: #ffffff;
   --lp-accent-soft: rgba(37, 99, 235, 0.08);
   --lp-accent-shadow: rgba(37, 99, 235, 0.18);
-  --lp-teal: #0d9488;
+  --lp-teal: #0f766e;
   --lp-amber: #d97706;
   --lp-shadow: rgba(15, 23, 42, 0.08);
   --lp-shadow-strong: rgba(15, 23, 42, 0.14);
@@ -1920,14 +1923,9 @@ body {
 [data-bs-theme='light'] #game #choices .btn.btn-outline-secondary {
   color: #212529;
 }
->>>>>>> origin/main
 
-/* Page must be scrollable unless you explicitly open a modal */
-html,
 body {
   min-height: 100%;
-  overflow-y: auto;
-  overscroll-behavior-y: auto; /* allow scroll chaining instead of trapping */
 }
 
 /* If you use full-screen sections, avoid a hard 100vh; use dynamic viewport units */
@@ -2776,14 +2774,13 @@ body.game-theme
   box-shadow: 0 18px 34px var(--accent-shadow);
 }
 
-body.game-theme :where(.btn-outline-secondary, .btn-secondary, .btn-light) {
-  opacity: 0.86;
-  border-color: var(--border);
-  background: color-mix(in srgb, var(--surface-subtle) 70%, transparent);
+body.game-theme :where(.btn-outline-secondary) {
+  --bs-btn-color: var(--muted);
 }
 
-body.game-theme :where(.btn-outline-secondary, .btn-secondary, .btn-light):hover:not(:disabled) {
-  opacity: 1;
+body.game-theme :where(.btn-outline-secondary, .btn-secondary, .btn-light) {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface-subtle) 70%, transparent);
 }
 
 body.game-theme :where(.is-invalid, [aria-invalid='true'], .eb-slot.is-wrong) {
@@ -2832,14 +2829,14 @@ body.game-theme
   --dp-border: #d4dbe6;
   --dp-border-soft: #e2e8f0;
   --dp-text: #0f172a;
-  --dp-muted: #64748b;
+  --dp-muted: #566479;
   --dp-accent: #2563eb;
   --dp-accent-hover: #1d4ed8;
   --dp-accent-contrast: #ffffff;
   --dp-accent-soft: rgba(37, 99, 235, 0.08);
   --dp-accent-shadow: rgba(37, 99, 235, 0.18);
   --dp-accent-focus: rgba(37, 99, 235, 0.45);
-  --dp-teal: #0d9488;
+  --dp-teal: #0f766e;
   --dp-amber: #d97706;
   --dp-success: #16a34a;
   --dp-success-soft: rgba(22, 163, 74, 0.12);
@@ -2946,6 +2943,15 @@ body {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+
+@media (pointer: coarse) {
+  .dp-nav__brand,
+  .dp-account__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 .dp-nav__brand-icon {
@@ -3108,6 +3114,20 @@ body {
     max-height: 70vh;
     overflow-y: auto;
   }
+
+  .dp-nav__links.open > li {
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .dp-nav__links.open .dp-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    white-space: normal;
+    text-align: center;
+  }
 }
 
 .dp-hero {
@@ -3218,6 +3238,12 @@ body {
   min-height: 36px;
   font-size: 0.85rem;
   border-radius: 10px;
+}
+
+@media (pointer: coarse) {
+  .dp-btn--sm {
+    min-height: 44px;
+  }
 }
 
 .dp-badge {
@@ -3392,7 +3418,7 @@ body {
   color: var(--dp-text);
   font-size: 0.85rem;
   font-weight: 600;
-  min-height: 40px;
+  min-height: 44px;
   transition:
     background 0.15s,
     border-color 0.15s,
@@ -3672,6 +3698,31 @@ body {
   font-size: 0.88rem;
 }
 
+/* Bootstrap's secondary colour utilities use !important and miss AA on these surfaces. */
+[data-site-footer] :is(.text-secondary, .link-secondary) {
+  color: var(--dp-muted) !important;
+}
+
+[data-site-footer] nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5rem;
+}
+
+[data-site-footer] nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding-inline: 0.35rem;
+}
+
+@media (pointer: coarse) {
+  [data-site-footer] nav a {
+    min-height: 44px;
+  }
+}
+
 .dp-reveal {
   opacity: 0;
   transform: translateY(30px);
@@ -3784,7 +3835,7 @@ body {
   border: 1px solid var(--dp-border);
   background: var(--dp-surface);
   color: var(--dp-text);
-  min-height: 40px;
+  min-height: 44px;
 }
 
 .dp-ex-control select:focus,
@@ -3805,7 +3856,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 40px;
+  min-height: 44px;
   border-radius: 999px;
   border: 1px solid var(--dp-border);
   background: var(--dp-surface);
@@ -4090,7 +4141,7 @@ body {
   }
 
   .dp-page .word-card {
-    min-height: 36px;
+    min-height: 44px;
     padding: 0.44rem 0.4rem;
     font-size: 0.86rem;
     border-radius: 10px;

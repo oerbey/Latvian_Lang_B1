@@ -87,6 +87,7 @@ export function applyStrings(elements, strings) {
   if (elements.title && strings?.title) elements.title.textContent = strings.title;
   if (elements.instructions && strings?.instructions)
     elements.instructions.textContent = strings.instructions;
+  if (elements.idle && strings?.idle) elements.idle.textContent = strings.idle;
   if (elements.start && strings?.start) elements.start.textContent = strings.start;
   if (elements.next && strings?.next) elements.next.textContent = strings.next;
   return merged;

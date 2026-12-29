@@ -54,8 +54,9 @@
           </div>
         </header>
 
-        <section class="dd-board card">
+        <section class="dd-board dd-board--idle card" id="ddBoard">
           <div class="card-body">
+            <p class="dd-idle h5" id="ddIdle">Nospied „Sākt”, lai saņemtu pirmo uzdevumu.</p>
             <div class="dd-top">
               <div class="dd-scene">
                 <div class="dd-scene__img" role="img" aria-hidden="true"></div>
@@ -82,7 +83,7 @@
 
             <div class="dd-grid mt-4" id="ddRoles" role="list"></div>
           </div>
-          <div class="card-footer bg-transparent d-flex flex-wrap align-items-center gap-3">
+          <div class="card-footer dd-actions d-flex flex-wrap align-items-center gap-3">
             <div class="d-flex flex-wrap gap-3">
               <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddScore"
                 >Punkti: 0</span
@@ -92,7 +93,7 @@
               >
             </div>
             <div class="ms-auto d-flex gap-2">
-              <button class="btn btn-outline-secondary" id="ddStart">Sākt</button>
+              <button class="btn btn-primary" id="ddStart">Sākt</button>
               <button class="btn btn-primary" id="ddNext" disabled>Nākamais uzdevums</button>
             </div>
           </div>

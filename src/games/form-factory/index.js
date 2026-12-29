@@ -333,7 +333,7 @@ function bindControls(els, state) {
   els.modeBuild?.addEventListener('change', () => setMode(els, state, 'build'));
   els.restart?.addEventListener('click', () => {
     if (!canPlay(els, state)) return;
-    startRound(els, state);
+    startRound(els, state, { focus: true });
     persistProgress(state);
   });
   els.next?.addEventListener('click', () => {
@@ -343,7 +343,7 @@ function bindControls(els, state) {
       return;
     }
     state.index += 1;
-    renderCurrentRound(els, state);
+    renderCurrentRound(els, state, { focus: true });
   });
   els.checkBuild?.addEventListener('click', () => submitBuildAnswer(els, state));
   els.input?.addEventListener('keydown', (event) => {
@@ -375,7 +375,7 @@ function setMode(els, state, mode) {
   if (!canPlay(els, state) || state.progress.mode === mode) return;
   state.progress = { ...state.progress, mode };
   syncModeControls(els, state);
-  renderAnswerArea(els, state);
+  renderAnswerArea(els, state, { focus: true });
   persistProgress(state);
 }
 
@@ -393,7 +393,7 @@ function canPlay(els, state) {
   return state.items.length > 0 && !els.root.hidden && !els.root.inert;
 }
 
-function startRound(els, state) {
+function startRound(els, state, options) {
   hideError(els);
   state.deck = createRoundDeck(state.items);
   state.index = 0;
@@ -407,10 +407,10 @@ function startRound(els, state) {
     showError(els, 'Nav derīgu Form Factory uzdevumu.');
     return;
   }
-  renderCurrentRound(els, state);
+  renderCurrentRound(els, state, options);
 }
 
-function renderCurrentRound(els, state) {
+function renderCurrentRound(els, state, options) {
   const item = state.deck[state.index];
   state.current = item || null;
   state.locked = false;
@@ -435,19 +435,20 @@ function renderCurrentRound(els, state) {
     els.next.textContent =
       state.index >= state.deck.length - 1 ? 'Pabeigt raundu' : 'Nākamais uzdevums';
   }
-  renderAnswerArea(els, state);
+  renderAnswerArea(els, state, options);
 }
 
-function renderAnswerArea(els, state) {
+function renderAnswerArea(els, state, { focus = false } = {}) {
   if (state.progress.mode === 'choice') {
-    renderChoices(els, state);
+    renderChoices(els, state, focus);
   } else {
     renderBuildMode(els, state);
   }
   if (state.submittedAnswer) lockAnswerControls(els, state);
 }
 
-function renderChoices(els, state) {
+/** Focus moves to the answers only after a learner's action; on load it would scroll past the title. */
+function renderChoices(els, state, focus) {
   if (!els.choices) return;
   els.choices.replaceChildren();
   const item = state.current;
@@ -462,7 +463,7 @@ function renderChoices(els, state) {
     button.addEventListener('click', () => submitAnswer(els, state, choice));
     els.choices.appendChild(button);
   });
-  requestAnimationFrame(() => els.choices?.querySelector('button')?.focus());
+  if (focus) requestAnimationFrame(() => els.choices?.querySelector('button')?.focus());
 }
 
 function renderBuildMode(els, state) {

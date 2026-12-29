@@ -125,10 +125,6 @@ if ('ResizeObserver' in window && nav) {
  * - Runs on every element that can vertically scroll OR that might capture touches.
  */
 (function () {
-  // Make sure the page itself is allowed to scroll
-  document.documentElement.style.overflowY = 'auto';
-  document.body.style.overflowY = 'auto';
-
   // If any ancestor wrongly sets touch-action:none, neutralize it up the chain of likely containers.
   const neutralizeTouchAction = (el) => {
     for (let n = el; n; n = n.parentElement) {

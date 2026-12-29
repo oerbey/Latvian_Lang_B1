@@ -494,6 +494,7 @@
   "dutyDispatcher": {
     "title": "Kas jādara kam?",
     "start": "Sākt",
+    "idle": "Nospied „Sākt”, lai saņemtu pirmo uzdevumu.",
     "check": "Pārbaudīt",
     "next": "Nākamais uzdevums",
     "score": "Punkti",

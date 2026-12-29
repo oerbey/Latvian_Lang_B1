@@ -177,6 +177,7 @@
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
+  color: var(--text);
   padding: 0.1rem 0.32rem;
   font-size: 0.78rem;
 }

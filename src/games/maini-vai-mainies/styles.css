@@ -9,6 +9,7 @@
   --mvm-line: #dcdff1;
   --mvm-brand: #4f46e5;
   --mvm-brand-strong: #4338ca;
+  --mvm-on-brand: #ffffff;
   --mvm-brand-soft: rgba(79, 70, 229, 0.1);
   --mvm-success: #15803d;
   --mvm-success-soft: rgba(21, 128, 61, 0.12);
@@ -61,6 +62,7 @@
   --mvm-line: #313a5e;
   --mvm-brand: #9b8cff;
   --mvm-brand-strong: #b4a7ff;
+  --mvm-on-brand: #12132a;
   --mvm-brand-soft: rgba(155, 140, 255, 0.18);
   --mvm-success: #5fd693;
   --mvm-success-soft: rgba(95, 214, 147, 0.16);
@@ -299,7 +301,7 @@
 }
 .mvm-primary {
   background: var(--mvm-brand);
-  color: #fff;
+  color: var(--mvm-on-brand);
 }
 .mvm-primary:hover {
   background: var(--mvm-brand-strong);

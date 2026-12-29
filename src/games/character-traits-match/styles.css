@@ -5,7 +5,7 @@
   --traits-surface: #ffffff;
   --traits-surface-2: #eef0fa;
   --traits-line: #dfe2f0;
-  --traits-brand: #7567e8;
+  --traits-brand: #6253d6;
   --traits-brand-strong: #5e50d0;
   --traits-brand-soft: rgba(117, 103, 232, 0.13);
   --traits-on-brand: #ffffff;
@@ -187,7 +187,7 @@
 .traits-steps li {
   display: grid;
   grid-template-columns: 2rem 1fr;
-  gap: 0.65rem;
+  column-gap: 0.65rem;
   align-items: center;
   counter-increment: traits-step;
 }
@@ -201,6 +201,7 @@
   background: var(--traits-brand-soft);
   color: var(--traits-brand);
   content: counter(traits-step);
+  grid-row: span 2;
   font-size: 0.85rem;
   font-weight: 850;
 }
@@ -208,6 +209,7 @@
 .traits-steps strong,
 .traits-steps span {
   display: block;
+  grid-column: 2;
 }
 
 .traits-steps strong {

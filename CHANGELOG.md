@@ -19,6 +19,18 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ## Unreleased
 
+### Fixed
+
+- The page itself scrolls again. A nested scroller inside the page body could keep a phone's address bar from hiding.
+- Form Factory opens at its title on phones instead of scrolling down to the first answers.
+- Kas jādara kam? opens with a clear prompt and the Start button in view. During a round the Next button stays on screen and the recipients are more compact on phones.
+- Text that was too faint is readable: Conjugation Sprint labels in dark mode, the Kas ir manā mājā? intro in light mode, footers, and buttons and labels in several exercises.
+- The Rakstura īpašības — pāri instructions no longer collapse into a one-word column, and the question word in Rakstura īpašības is no longer clipped.
+- Menu links, footer links and small controls are easier to tap on phones.
+- The home page no longer loads the canvas game script, which raised an error there.
+- Remove a leftover merge marker in `styles.css` that disabled the rule after it.
+- The Sentence Surgery browser test picks its answers by exact match, so it no longer fails at random.
+
 ## 2026-12-28 — Similar word choices and full-storage recovery (`5e7f50f`)
 
 Deployed through the manually approved Azure workflow on 2026-12-28. The owner

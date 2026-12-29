@@ -79,12 +79,33 @@
 }
 
 .dd-board {
-  min-height: 460px;
-  overflow: hidden;
+  /* clip rounds the corners like hidden, but lets the action bar stick to the viewport. */
+  overflow: clip;
   border-radius: 24px;
   border: 1px solid var(--border);
   background: linear-gradient(180deg, var(--surface) 0%, var(--surface-subtle) 100%);
   box-shadow: 0 24px 55px var(--shadow-soft, rgba(15, 23, 42, 0.12));
+}
+
+.dd-idle {
+  margin: 0;
+}
+
+/* Before a round there is no task to show, so only the prompt and Start remain. */
+.dd-board--idle :is(.dd-top, .dd-grid, #ddNext),
+.dd-board:not(.dd-board--idle) .dd-idle {
+  display: none;
+}
+
+.dd-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: var(--surface-subtle);
+}
+
+.dd-page .dd-actions .btn-primary {
+  animation: none;
 }
 
 .dd-top {
@@ -258,5 +279,30 @@
 @media (max-width: 720px) {
   .dd-hero__meta {
     justify-content: flex-start;
+  }
+
+  .dd-scene__img {
+    min-height: 96px;
+  }
+
+  .dd-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .dd-role {
+    padding: 0.6rem 0.35rem;
+    gap: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .dd-role__avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .dd-role__avatar img {
+    width: 32px;
+    height: 32px;
   }
 }

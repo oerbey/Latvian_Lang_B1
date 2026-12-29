@@ -9,6 +9,7 @@
   --ct-line: #dcdff1;
   --ct-brand: #4f46e5;
   --ct-brand-strong: #4338ca;
+  --ct-on-brand: #ffffff;
   --ct-brand-soft: rgba(79, 70, 229, 0.1);
   --ct-success: #15803d;
   --ct-success-soft: rgba(21, 128, 61, 0.12);
@@ -32,6 +33,7 @@
   --ct-line: #313a5e;
   --ct-brand: #9b8cff;
   --ct-brand-strong: #b4a7ff;
+  --ct-on-brand: #12132a;
   --ct-brand-soft: rgba(155, 140, 255, 0.18);
   --ct-success: #5fd693;
   --ct-success-soft: rgba(95, 214, 147, 0.16);
@@ -200,6 +202,10 @@
   gap: 1rem;
   padding: 1.1rem;
 }
+#question-area:not([hidden]) {
+  display: grid;
+  gap: 1rem;
+}
 .ct-card__head {
   display: flex;
   gap: 0.75rem;
@@ -339,7 +345,7 @@
 .ct-primary {
   margin-inline-start: auto;
   background: var(--ct-brand);
-  color: #fff;
+  color: var(--ct-on-brand);
 }
 .ct-primary:hover {
   background: var(--ct-brand-strong);

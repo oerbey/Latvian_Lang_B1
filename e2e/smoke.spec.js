@@ -464,9 +464,8 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   const wrongToken = initial.round.choices[wrongIndex].token;
   const correctToken = initial.round.choices[correctIndex].token;
   await choices.evaluateAll((buttons, token) => {
-    const button = buttons.find(
-      (candidate) => candidate.dataset.choice === token || candidate.textContent.includes(token),
-    );
+    // Match exactly: some choices contain another, such as mācīta in mācītas.
+    const button = buttons.find((candidate) => candidate.dataset.choice === token);
     if (!button) throw new Error(`Missing wrong choice: ${token}`);
     button.click();
   }, wrongToken);
@@ -489,9 +488,8 @@ test('sentence surgery supports an exact-target keyboard repair flow', async ({ 
   await expect(page.locator('#sspv-next')).toBeHidden();
 
   await choices.evaluateAll((buttons, token) => {
-    const button = buttons.find(
-      (candidate) => candidate.dataset.choice === token || candidate.textContent.includes(token),
-    );
+    // Match exactly: some choices contain another, such as mācīta in mācītas.
+    const button = buttons.find((candidate) => candidate.dataset.choice === token);
     if (!button) throw new Error(`Missing correct choice: ${token}`);
     button.click();
   }, correctToken);
@@ -833,4 +831,52 @@ test('travel tracker keeps the bus and route on their cities', async ({ page }) 
       });
     await expect.poll(gap).toBeLessThan(2);
   }
+});
+
+test('the page itself scrolls, so mobile browser bars and sticky parts work', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ['/index.html', '/week1.html', '/conjugation-sprint.html']) {
+    await page.goto(path);
+    await expect(page.locator('main')).toBeVisible();
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          window.scrollTo({ top: 200, behavior: 'instant' });
+          return [window.scrollY, document.body.scrollTop];
+        }),
+      )
+      .toEqual([200, 0]);
+  }
+});
+
+test('form factory opens at its title on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/form-factory.html');
+  await expect(page.locator('.ff-choice').first()).toBeVisible();
+  // Two frames cover the focus that new answers used to take on load.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+});
+
+test('duty dispatcher keeps Start and Next in view on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/duty-dispatcher.html');
+  await expect(page.locator('#ddStart')).toBeEnabled();
+  await expect(page.locator('#ddStart')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#ddDutyCard')).toBeHidden();
+  await page.locator('#ddStart').click();
+  await expect(page.locator('#ddDutyCard')).toBeVisible();
+  await expect(page.locator('#ddDutyCard')).not.toHaveText('—');
+  await expect(page.locator('#ddNext')).toBeInViewport({ ratio: 1 });
+});
+
+test('home page loads without script errors', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/index.html');
+  await expect(page.locator('.dp-game-card').first()).toBeVisible();
+  expect(errors).toEqual([]);
 });

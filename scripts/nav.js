@@ -128,11 +128,9 @@ function renderFooter() {
   const footer = document.querySelector('[data-site-footer]');
   if (!footer) return;
 
-  const links = NAV_ITEMS.map((item, index) => {
-    const spacing = index < NAV_ITEMS.length - 1 ? 'me-3' : '';
-    const classes = ['link-secondary', spacing].filter(Boolean).join(' ');
-    return `<a class="${classes}" href="${item.href}">${item.label}</a>`;
-  }).join('');
+  const links = NAV_ITEMS.map(
+    (item) => `<a class="link-secondary" href="${item.href}">${item.label}</a>`,
+  ).join('');
 
   footer.innerHTML = `
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">

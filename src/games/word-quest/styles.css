@@ -322,7 +322,7 @@
 
 .wq-btn--primary {
   background: var(--wq-accent);
-  color: #062626;
+  color: #021212;
   border-color: var(--wq-accent);
   box-shadow: 0 8px 24px var(--wq-accent-glow);
 }

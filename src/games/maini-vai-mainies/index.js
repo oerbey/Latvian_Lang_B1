@@ -173,7 +173,8 @@ function prepareNextItem() {
   setFeedback('');
   setHint('');
   window.requestAnimationFrame(() => {
-    selectors.buttons[0]?.focus();
+    // The first sentence appears on load, when scrolling would skip the title.
+    selectors.buttons[0]?.focus({ preventScroll: true });
   });
 }
 

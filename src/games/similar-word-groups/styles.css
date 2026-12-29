@@ -178,7 +178,7 @@
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
   background: var(--swg-accent);
-  color: #ffffff;
+  color: var(--dp-accent-contrast);
   font-weight: 800;
 }
 

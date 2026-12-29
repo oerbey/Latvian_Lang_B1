@@ -516,6 +516,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Kas jādara kam?',
       start: 'Sākt',
+      idle: 'Nospied „Sākt”, lai saņemtu pirmo uzdevumu.',
       check: 'Pārbaudīt',
       next: 'Nākamais uzdevums',
       score: 'Punkti',
@@ -1055,6 +1056,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Duty Dispatcher',
       start: 'Start',
+      idle: 'Press “Start” to get your first task.',
       check: 'Check',
       next: 'Next task',
       score: 'Score',
@@ -1597,6 +1599,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Duty Dispatcher',
       start: 'Start',
+      idle: 'Нажмите «Start», чтобы получить первое задание.',
       check: 'Check',
       next: 'Next task',
       score: 'Score',

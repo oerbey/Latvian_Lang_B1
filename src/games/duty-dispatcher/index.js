@@ -36,6 +36,8 @@ const GAME_NAME = 'duty-dispatcher';
 const elements = {
   title: mustId('ddTitle'),
   instructions: mustId('ddInstructions'),
+  board: mustId('ddBoard'),
+  idle: mustId('ddIdle'),
   scenario: mustId('ddScenario'),
   dutyCard: mustId('ddDutyCard'),
   rolesGrid: mustId('ddRoles'),
@@ -83,6 +85,7 @@ function dispatchAnalytics(event, meta = {}) {
 
 /** A restored round holds only unsolved tasks, so count the solved ones back in. */
 function showPosition() {
+  elements.board.classList.toggle('dd-board--idle', !state.started);
   const solved = state.order.length ? state.tasks.length - state.order.length : 0;
   updateProgress(elements, state.strings, state.index + solved, state.order.length + solved);
 }

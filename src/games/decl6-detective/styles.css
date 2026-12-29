@@ -55,6 +55,11 @@
   max-width: 760px;
 }
 
+/* The page is dark in both themes, so Bootstrap's muted text colour is unreadable in light mode. */
+.decl6-hero .text-muted {
+  color: var(--decl6-muted) !important;
+}
+
 .decl6-eyebrow {
   font-size: 0.75rem;
   font-weight: 800;

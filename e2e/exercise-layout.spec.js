@@ -442,7 +442,7 @@ test('week 1 keeps a prefix answer on screen until Next', async ({ page }) => {
   const { entries } = await readData('lv-en/forge.json');
   await page.goto('/week1.html');
   await page.locator('label[for="mode-forge"]').click();
-  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 1/53');
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 1/52');
   const options = page.locator('#forge-options button');
   await expect(options).toHaveCount(5);
   const { base, correct } = entries[0];
@@ -456,10 +456,10 @@ test('week 1 keeps a prefix answer on screen until Next', async ({ page }) => {
   await expect(page.locator('#forge-answer')).toContainText(correct + base);
   await expect(page.locator('#forge-next')).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 2/53');
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 2/52');
   await expect(page.locator('#forge-feedback')).toHaveText(/^\s*$/);
   await page.locator('#forge-skip').click();
-  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 3/53');
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 3/52');
   await expect(page.locator('#forge-score')).toHaveText('Pareizi: 0/1');
 });
 

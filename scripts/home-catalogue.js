@@ -102,6 +102,11 @@ export const HOME_CATALOGUE = {
     minutes: '6–9',
     image: 'debitive',
   },
+  'flash-cards': {
+    category: 'vocabulary',
+    minutes: '3–6',
+    image: 'flashcards',
+  },
   'similar-word-groups': {
     category: 'vocabulary',
     minutes: '6–9',

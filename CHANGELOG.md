@@ -21,6 +21,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Vārdu kartītes, a flash card exercise with three sets: verbs, movement verbs with prefixes, and character traits. The learner turns a card and says whether they knew it. Missed cards return in the same round, and known ones after 1, 3, 7 and 21 days. The back shows the present and past forms of a verb, or how a prefixed verb is built. Cards start with the Latvian word or with the translation, and can be swiped on a phone. Progress follows the account and feeds the daily review on the home page.
+- The flash cards leave out 59 verbs of `data/words.json` and two prefixed verbs that are missing from a Latvian spelling dictionary, have wrong forms or translations, or are doubtful. They are listed in `src/games/flash-cards/skipped-words.js`. The other exercises still use them.
 - One language setting for the whole site. The LV, EN and RU buttons in the header (in the menu on phones) change every page, and the choice is remembered in the browser. A first visit follows the browser's language, or English when that is none of the three. Changing it during a round asks first.
 - Every exercise and Word Quest can be read in Latvian, English and Russian. Most had one language, or a mix. Exercise names, example sentences and the explanations stored with the exercise data are unchanged.
 - The home page suggests one exercise to review today: reviews that are due, then words matched wrongly, then results under 70%, then what was not practised for a week. It uses the progress of this browser or the signed-in account, and skips exercises already practised today.

@@ -11,6 +11,7 @@ import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
+import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
 import {
@@ -926,6 +927,54 @@ test('Sentence Surgery restores an unfinished repair and advances a solved repai
   await page.waitForURL('**/sentence-surgery-passive.html');
   await page.waitForFunction(() => typeof window.render_game_to_text === 'function');
   await expect.poll(async () => (await readGame(page)).progress?.attempts).toBe(4);
+});
+
+test('Vārdu kartītes continue the round in a second browser and keep guest cards separate', async ({
+  page,
+  context,
+  browser,
+  baseURL,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('flash-cards', flashCardsProgress, []);
+  const answer = async (tab, button) => {
+    await tab.locator('#fc-flip').click();
+    await tab.locator(button).click();
+  };
+  await connectDevice(context);
+  await page.goto('/flash-cards.html');
+  await page.locator('[data-deck="traits"]').click();
+  await answer(page, '#fc-knew');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#fc-sync-status')).toContainText('to your account');
+  await expect(page.locator('#fc-resume')).toBeHidden();
+
+  await page.locator('[data-deck="verbs"]').click();
+  await answer(page, '#fc-knew');
+  await answer(page, '#fc-again');
+  await expect.poll(() => saves.at(-1)?.data.checkpoint?.missed.length).toBe(1);
+  const { checkpoint, records } = saves.at(-1).data;
+  expect(Object.keys(records)).toHaveLength(2);
+
+  const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
+  try {
+    await connectDevice(device);
+    const second = await device.newPage();
+    await second.goto('/my-progress.html');
+    await second.locator('#site-sign-in').click();
+    const card = second.getByRole('article', { name: 'Vārdu kartītes' });
+    await expect(card.getByText('50%', { exact: true })).toBeVisible();
+    await card.getByRole('link', { name: 'Continue Vārdu kartītes' }).click();
+    await second.locator('#fc-resume').click();
+    await expect(second.locator('#fc-known')).toHaveText('Known: 1 / 10');
+    const { card: shown } = await second.evaluate(() => JSON.parse(window.render_game_to_text()));
+    expect(shown).toBe(checkpoint.queue[0]);
+  } finally {
+    await device.close();
+  }
+  await signOutAndReturn(page);
+  await page.locator('#fc-resume').click();
+  await expect(page.locator('#fc-deck-name')).toHaveText('Character traits');
+  await expect(page.locator('#fc-known')).toHaveText('Known: 1 / 10');
 });
 
 test('Līdzīgo formu treniņš resumes the task and keeps guest progress separate', async ({

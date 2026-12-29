@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v66';
+const CACHE_VERSION = 'v67';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -99,6 +99,7 @@ const CORE_ASSETS = [
   './src/lib/progress/adaptive-learning.js',
   './src/lib/progress/form-factory-v3.js',
   './src/lib/progress/sentence-surgery-passive.js',
+  './src/lib/progress/flash-cards.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -192,6 +193,7 @@ const CORE_ASSETS = [
   './passive-lab.html',
   './prefixed-coming-verbs.html',
   './similar-word-groups.html',
+  './flash-cards.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -239,6 +241,11 @@ const CORE_ASSETS = [
   './src/games/prefixed-coming-verbs/index.js',
   './src/games/prefixed-coming-verbs/logic.js',
   './src/games/prefixed-coming-verbs/styles.css',
+  './src/games/flash-cards/index.js',
+  './src/games/flash-cards/data.js',
+  './src/games/flash-cards/logic.js',
+  './src/games/flash-cards/skipped-words.js',
+  './src/games/flash-cards/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',

@@ -129,7 +129,7 @@ test('darbibas vardi v2 page exposes the elements the game wires up', () => {
     'dv2-quit',
     'dv2-stage-label',
     'dv2-progress',
-    'dv2-progress-bar',
+    'dv2-panel',
     'dv2-progress-text',
     'dv2-round-xp',
     'dv2-streak',

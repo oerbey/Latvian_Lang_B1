@@ -17,6 +17,7 @@
 
 import { getCurrentUser, onAuthChange } from '../../lib/email-auth.js';
 import { createRecoveryControls } from '../../lib/progress-recovery.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { createProgressSync } from '../../lib/progress-sync.js';
 import { wordQuestProgress } from '../../lib/progress/word-quest.js';
 import { WORD_QUEST_NODE_COUNTS } from '../../lib/progress/word-quest-worlds.js';
@@ -35,6 +36,8 @@ let authUnverified = false;
 let recovery = null;
 let lastView;
 let savingLocally = false;
+/** @type {ReturnType<typeof createExercisePanel>} */
+let panel;
 
 const sync = createProgressSync('word-quest', {
   readLegacy: readLegacyWordQuestProgress,
@@ -88,6 +91,8 @@ function renderProgress(view) {
   if (hasConflict) {
     $id('wq-sync-local-summary').textContent = describeProgress(view.data);
     $id('wq-sync-cloud-summary').textContent = describeProgress(view.conflict.data);
+    // An open panel would cover the choice and keep the focus.
+    panel.close();
     show(modal);
   } else hide(modal);
 
@@ -293,6 +298,7 @@ function hide(el) {
 }
 
 function showScreen(screenId) {
+  $id('wq-btn-exit-battle').hidden = screenId !== 'wq-battle-screen';
   $$('.wq-screen').forEach((s) => (s.hidden = true));
   const screen = $id(screenId);
   if (screen) {
@@ -302,6 +308,12 @@ function showScreen(screenId) {
     screen.offsetHeight; // reflow
     screen.style.animation = '';
   }
+}
+
+/** After a step the learner took: start the new screen at its top, with the focus on its heading. */
+function focusHeading(id) {
+  window.scrollTo(0, 0);
+  $id(id).focus({ preventScroll: true });
 }
 
 // ═══════════════════════════════════════════
@@ -466,7 +478,8 @@ function renderTitleScreen() {
     $id('wq-title-level').textContent = state.level;
     $id('wq-title-xp').textContent = state.xp;
     $id('wq-title-streak').textContent = state.bestStreak;
-    $id('wq-btn-play').innerHTML = '<span class="wq-btn-icon">▶</span> Continue Quest';
+    // Only the label changes: replacing the button's content during a tap would lose the tap.
+    $id('wq-play-label').textContent = 'Continue Quest';
   }
 }
 
@@ -501,7 +514,7 @@ function renderWorldMap() {
 
     card.innerHTML = `
       <div class="wq-world-emoji">${world.emoji}</div>
-      <h3 class="wq-world-name">${world.name}</h3>
+      <h2 class="wq-world-name">${world.name}</h2>
       <p class="wq-world-desc">${world.desc}</p>
       <div class="wq-world-meta">
         ${world.tags.map((t) => `<span class="wq-world-tag">${t}</span>`).join('')}
@@ -509,10 +522,10 @@ function renderWorldMap() {
       <div class="wq-world-card-bar-wrap">
         <div class="wq-world-card-bar" style="width:${progress}%"></div>
       </div>
-      <button class="wq-btn wq-btn--primary wq-btn--sm
+      <span class="wq-btn wq-btn--primary wq-btn--sm
         wq-world-card-play">
         ${completionText}
-      </button>
+      </span>
     `;
 
     const handler = () => renderWorldNodes(world);
@@ -570,6 +583,7 @@ function renderWorldNodes(world) {
     node.className = classNames;
     node.setAttribute('role', 'button');
     node.setAttribute('tabindex', isLocked ? '-1' : '0');
+    if (isLocked) node.setAttribute('aria-disabled', 'true');
     const ariaText = isCompleted ? ' (completed)' : isCurrent ? ' (current)' : ' (locked)';
     node.setAttribute('aria-label', `Node ${i + 1}${ariaText}`);
 
@@ -599,7 +613,16 @@ let battleState = null;
 
 async function startBattle(world, nodeIndex) {
   const epoch = ++gameplayGeneration;
+  battleState = null;
+  $id('wq-battle-world').textContent = world.name;
+  $id('wq-battle-title').textContent = `Stage ${nodeIndex + 1}`;
+  $id('wq-enemy-label').textContent = '';
+  $id('wq-battle-choices').replaceChildren();
+  setFeedback('');
+  $id('wq-btn-next-battle').disabled = true;
+  $id('wq-battle-prompt').textContent = 'Loading…';
   showScreen('wq-battle-screen');
+  focusHeading('wq-battle-prompt');
 
   // Load data
   let data;
@@ -608,7 +631,7 @@ async function startBattle(world, nodeIndex) {
   } catch (err) {
     if (epoch !== gameplayGeneration) return;
     console.error('Data load error:', err);
-    $id('wq-battle-prompt').textContent = 'Failed to load challenge data. Please try again.';
+    showBattleProblem('Failed to load challenge data. Please try again.');
     return;
   }
 
@@ -616,7 +639,7 @@ async function startBattle(world, nodeIndex) {
     return;
   const challenges = world.buildChallenges(data, CHALLENGES_PER_NODE);
   if (!challenges || challenges.length === 0) {
-    $id('wq-battle-prompt').textContent = 'No challenges available for this node.';
+    showBattleProblem('No challenges available for this stage.');
     return;
   }
 
@@ -636,53 +659,70 @@ async function startBattle(world, nodeIndex) {
   renderBattleChallenge();
 }
 
+/** Without challenges the only way on is back to the world. */
+function showBattleProblem(message) {
+  $id('wq-battle-prompt').textContent = message;
+  $id('wq-btn-next-battle').textContent = 'Back to world';
+  $id('wq-btn-next-battle').disabled = false;
+}
+
+function returnToWorld() {
+  if (!currentWorld) return renderWorldMap();
+  renderWorldNodes(currentWorld);
+  focusHeading('wq-world-title');
+}
+
+/** @param {'right' | 'wrong' | ''} [tone] */
+function setFeedback(text, detail = '', tone = '') {
+  const feedback = $id('wq-battle-feedback');
+  if (tone) feedback.dataset.tone = tone;
+  else delete feedback.dataset.tone;
+  $id('wq-feedback-text').textContent = text;
+  $id('wq-feedback-detail').textContent = detail;
+}
+
+function updateBattleScore() {
+  const { lives, streak } = battleState;
+  $id('wq-battle-lives').textContent = lives;
+  $id('wq-battle-lives-chip').classList.toggle('ex-chip--warn', lives === 1);
+  $id('wq-battle-streak').textContent = streak;
+  $id('wq-battle-mult').textContent = streak >= 5 ? '×3' : streak >= 3 ? '×2' : '';
+}
+
 function renderBattleChallenge() {
   if (!battleState) return;
 
-  const ch = battleState.challenges[battleState.currentIndex];
-  if (!ch) {
-    // all challenges done — victory!
-    showResult(true);
-    return;
-  }
-
+  const { challenges, currentIndex } = battleState;
+  const ch = challenges[currentIndex];
   battleState.isAnswered = false;
 
-  // Update header
-  updateBattleLives();
-  $id('wq-battle-streak').textContent = `🔥 ${battleState.streak}`;
-  const mult = battleState.streak >= 5 ? '×3' : battleState.streak >= 3 ? '×2' : '';
-  $id('wq-battle-mult').textContent = mult;
-
-  // Enemy
-  $id('wq-enemy-word').textContent = ch.word;
-  const typeLabel = ch.type.charAt(0).toUpperCase() + ch.type.slice(1) + ' challenge';
-  $id('wq-enemy-label').textContent = typeLabel;
-  const hpPct =
-    ((battleState.challenges.length - battleState.currentIndex) / battleState.challenges.length) *
-    100;
-  $id('wq-enemy-hp-bar').style.width = `${hpPct}%`;
-
-  const orb = $id('wq-enemy-orb');
-  orb.classList.remove('hit', 'heal');
-
-  // Prompt
+  updateBattleScore();
+  $id('wq-battle-round').textContent = `Challenge ${currentIndex + 1} / ${challenges.length}`;
+  $id('wq-battle-progress').max = challenges.length;
+  $id('wq-battle-progress').value = currentIndex;
+  $id('wq-enemy-label').textContent =
+    `${ch.type.charAt(0).toUpperCase()}${ch.type.slice(1)} challenge`;
   $id('wq-battle-prompt').innerHTML = ch.prompt;
 
-  // Choices
   const choicesEl = $id('wq-battle-choices');
-  choicesEl.innerHTML = '';
-  ch.options.forEach((opt) => {
-    const btn = document.createElement('button');
-    btn.className = 'wq-choice-btn';
-    btn.textContent = opt;
-    btn.addEventListener('click', () => handleAnswer(opt, btn));
-    choicesEl.appendChild(btn);
-  });
+  // Screen readers need the language of the answers: some worlds ask for Latvian forms.
+  choicesEl.lang = ['prefix', 'reflexive', 'passive'].includes(ch.type) ? 'lv' : 'en';
+  choicesEl.replaceChildren(
+    ...ch.options.map((opt, index) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ex-choice wq-choice-btn';
+      btn.dataset.key = String(index + 1);
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleAnswer(opt, btn));
+      return btn;
+    }),
+  );
 
-  // Hide feedback & next button
-  hide($id('wq-battle-feedback'));
-  hide($id('wq-btn-next-battle'));
+  setFeedback('');
+  $id('wq-btn-next-battle').textContent = 'Next challenge';
+  $id('wq-btn-next-battle').disabled = true;
+  focusHeading('wq-battle-prompt');
 }
 
 function handleAnswer(chosen, btnEl) {
@@ -692,24 +732,11 @@ function handleAnswer(chosen, btnEl) {
   const ch = battleState.challenges[battleState.currentIndex];
   const isCorrect = chosen === ch.correct;
 
-  // Disable all buttons
   $$('.wq-choice-btn').forEach((btn) => {
     btn.disabled = true;
+    btn.classList.toggle('is-correct', btn.textContent === ch.correct);
+    btn.classList.toggle('is-wrong', btn === btnEl && !isCorrect);
   });
-
-  // Mark correct/wrong
-  $$('.wq-choice-btn').forEach((btn) => {
-    if (btn.textContent === ch.correct) btn.classList.add('correct');
-    if (btn === btnEl && !isCorrect) btn.classList.add('wrong');
-  });
-
-  // Animate enemy
-  const orb = $id('wq-enemy-orb');
-  if (isCorrect) {
-    orb.classList.add('hit');
-  } else {
-    orb.classList.add('heal');
-  }
 
   // Update state
   if (isCorrect) {
@@ -727,56 +754,36 @@ function handleAnswer(chosen, btnEl) {
     state.totalWrong++;
     battleState.streak = 0;
     state.streak = 0;
-    updateBattleLives();
   }
 
-  // Show feedback
-  const fb = $id('wq-battle-feedback');
-  show(fb);
-  $id('wq-feedback-icon').textContent = isCorrect ? '✅' : '❌';
-  $id('wq-feedback-text').textContent = isCorrect ? 'Correct!' : 'Wrong!';
-  $id('wq-feedback-detail').textContent = ch.explain;
-
-  // Update streak display
-  $id('wq-battle-streak').textContent = `🔥 ${battleState.streak}`;
-  const mult = battleState.streak >= 5 ? '×3' : battleState.streak >= 3 ? '×2' : '';
-  $id('wq-battle-mult').textContent = mult;
+  updateBattleScore();
+  $id('wq-battle-progress').value = battleState.currentIndex + 1;
+  setFeedback(isCorrect ? 'Correct!' : 'Wrong!', ch.explain, isCorrect ? 'right' : 'wrong');
 
   saveState();
 
-  // Check if battle is over
-  if (battleState.lives <= 0) {
-    const lostBattle = battleState;
-    setTimeout(() => {
-      if (battleState === lostBattle && !$id('wq-battle-screen').hidden) showResult(false);
-    }, 1200);
-    return;
-  }
-
-  // Show next button
-  show($id('wq-btn-next-battle'));
-}
-
-function updateBattleLives() {
-  if (!battleState) return;
-  const hearts = $$('#wq-battle-lives .wq-heart');
-  hearts.forEach((h, i) => {
-    if (i < battleState.lives) {
-      h.className = 'wq-heart active';
-    } else {
-      h.className = 'wq-heart lost';
-    }
-  });
+  // The learner moves on when ready, also after the last life: the explanation is worth reading.
+  const next = $id('wq-btn-next-battle');
+  const over =
+    battleState.lives <= 0 || battleState.currentIndex + 1 >= battleState.challenges.length;
+  next.textContent = over ? 'See the result' : 'Next challenge';
+  next.disabled = false;
+  next.focus({ preventScroll: true });
+  revealInCard($id('wq-battle-feedback'));
 }
 
 function nextChallenge() {
-  if (!battleState) return;
-  battleState.currentIndex++;
-  if (battleState.currentIndex >= battleState.challenges.length) {
-    showResult(true);
-  } else {
-    renderBattleChallenge();
+  if (!battleState) {
+    returnToWorld();
+    return;
   }
+  if (battleState.lives <= 0) {
+    showResult(false);
+    return;
+  }
+  battleState.currentIndex++;
+  if (battleState.currentIndex >= battleState.challenges.length) showResult(true);
+  else renderBattleChallenge();
 }
 
 // ─── Result Screen ───
@@ -829,6 +836,7 @@ function showResult(victory) {
   `;
 
   saveState();
+  focusHeading('wq-result-title');
 }
 
 function spawnConfetti() {
@@ -866,6 +874,7 @@ function updatePlayerBar() {
 //  EVENT WIRING
 // ═══════════════════════════════════════════
 function init() {
+  panel = createExercisePanel('wq-how-modal');
   setGameReady(false);
   renderTitleScreen();
 
@@ -893,12 +902,6 @@ function init() {
   $id('wq-btn-play').addEventListener('click', () => renderWorldMap());
 
   // How to play
-  $id('wq-btn-how').addEventListener('click', () => show($id('wq-how-modal')));
-  const howModal = $id('wq-how-modal');
-  howModal.querySelector('.wq-modal-close').addEventListener('click', () => hide(howModal));
-  howModal.querySelector('.wq-how-close-btn').addEventListener('click', () => hide(howModal));
-  howModal.querySelector('.wq-modal-backdrop').addEventListener('click', () => hide(howModal));
-
   window.addEventListener('online', () => {
     void initializeCloudSync();
   });
@@ -919,10 +922,7 @@ function init() {
   $id('wq-btn-next-battle').addEventListener('click', () => nextChallenge());
 
   // Battle: retreat
-  $id('wq-btn-exit-battle').addEventListener('click', () => {
-    if (currentWorld) renderWorldNodes(currentWorld);
-    else renderWorldMap();
-  });
+  $id('wq-btn-exit-battle').addEventListener('click', returnToWorld);
 
   // Result: retry
   $id('wq-btn-retry').addEventListener('click', () => {
@@ -930,21 +930,11 @@ function init() {
   });
 
   // Result: back to world
-  $id('wq-btn-to-world').addEventListener('click', () => {
-    if (currentWorld) renderWorldNodes(currentWorld);
-    else renderWorldMap();
-  });
+  $id('wq-btn-to-world').addEventListener('click', returnToWorld);
 
   // Keyboard shortcuts
   document.addEventListener('keydown', (e) => {
-    if (!$id('wq-sync-modal').hidden) return;
-    if (e.key === 'Escape') {
-      const howModal = $id('wq-how-modal');
-      if (!howModal.hidden) {
-        hide(howModal);
-        return;
-      }
-    }
+    if (!$id('wq-sync-modal').hidden || panel.isOpen()) return;
     // Number keys for quick answer in battle
     if (battleState && !battleState.isAnswered && !$id('wq-battle-screen').hidden) {
       const num = parseInt(e.key);
@@ -953,12 +943,12 @@ function init() {
         if (btns[num - 1]) btns[num - 1].click();
       }
     }
-    // Enter for next challenge
+    // Enter for next challenge. Buttons and links keep their own Enter.
     if (
       e.key === 'Enter' &&
+      !e.target?.closest?.('a, button') &&
       battleState?.isAnswered &&
-      !$id('wq-battle-screen').hidden &&
-      !$id('wq-btn-next-battle').hidden
+      !$id('wq-battle-screen').hidden
     ) {
       nextChallenge();
     }

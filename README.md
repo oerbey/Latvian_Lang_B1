@@ -51,7 +51,7 @@ updates from `main` for guest play only; it does not deploy the Azure API.
 | `endings-builder.html`             | Morphology / endings drag-and-drop                     |
 | `passive-lab.html`                 | Passive voice building                                 |
 | `sentence-surgery-passive.html`    | Passive sentence repair                                |
-| `decl6-detective.html`             | 6th declension detective — canvas investigation        |
+| `decl6-detective.html`             | 6th declension detective — search rooms, pick forms    |
 | `travel-tracker.html`              | Route / prefix practice on a Latvia map                |
 | `maini-vai-mainies.html`           | Reflexive vs non-reflexive verbs                       |
 | `duty-dispatcher.html`             | Debitive / dative role assignment (drag-and-drop)      |

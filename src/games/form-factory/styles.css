@@ -36,27 +36,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.ff-rules {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.ff-rules :is(th, td) {
-  padding: 0.45rem 0.6rem;
-  border-bottom: 1px solid var(--border);
-  text-align: start;
-}
-
-.ff-error {
-  margin-bottom: 0.65rem;
-  padding: 0.8rem 0.9rem;
-  border: 1px solid var(--ex-error);
-  border-radius: 12px;
-  background: var(--ex-error-soft);
-  color: var(--ex-error);
-  font-weight: 700;
-}
-
 .ff-sync-dialog:not([open]) {
   display: none;
 }

@@ -26,76 +26,140 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/duty-dispatcher/styles.css" />
   </head>
-  <body class="dd-page game-theme theme-duty">
+  <body class="ex-page dd-page game-theme theme-duty">
     <a class="skip-link" href="#main">Skip to main content</a>
     <nav data-site-nav></nav>
 
-    <main id="main" class="container py-4 dd-shell">
-      <p class="dd-sync-status" id="dd-sync-status" role="status">Ielādē progresu…</p>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="dd-sync-status" role="status">Ielādē progresu…</p>
       <div id="ddScreen" hidden>
-        <header class="dd-hero mb-4">
-          <div class="dd-hero__copy">
-            <p class="dd-eyebrow">Debitive mission</p>
-            <h1 class="dd-title mb-2" id="ddTitle">Kas jādara kam?</h1>
-            <p class="dd-lead mb-0" id="ddInstructions">
-              Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).
-            </p>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow">Vajadzības izteiksme</p>
+            <h1 id="ddTitle" class="ex-title">Kas jādara kam?</h1>
           </div>
-          <div class="dd-hero__meta">
-            <span class="dd-tag">Focus: debitive</span>
-            <span class="dd-tag">Mode: drag &amp; assign</span>
-            <span class="dd-tag">Level: B</span>
-          </div>
+          <button
+            class="ex-open ex-open--help"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="dd-panel"
+          >
+            <span class="ex-open__label">Kā spēlēt</span>
+          </button>
         </header>
 
-        <section class="dd-board dd-board--idle card" id="ddBoard">
-          <div class="card-body">
-            <p class="dd-idle h5" id="ddIdle">Nospied „Sākt”, lai saņemtu pirmo uzdevumu.</p>
-            <div class="dd-top">
-              <div class="dd-scene">
-                <div class="dd-scene__img" role="img" aria-hidden="true"></div>
-                <p class="dd-scenario h5" id="ddScenario">—</p>
-                <p class="dd-progress text-secondary" id="ddProgress">0/0</p>
-              </div>
-              <div class="dd-duty">
-                <span class="dd-duty__label text-uppercase text-secondary fw-semibold">jā</span>
-                <button
-                  class="dd-duty__card btn btn-lg btn-outline-primary"
-                  id="ddDutyCard"
-                  type="button"
-                  draggable="true"
-                  aria-describedby="ddScenario"
-                >
-                  —
-                </button>
-              </div>
-            </div>
+        <div class="ex-hud">
+          <p class="ex-hud__round">Uzdevums <span id="ddProgress">0/0</span></p>
+          <span class="ex-chip" id="ddScore">Punkti: 0</span>
+          <span class="ex-chip" id="ddStreak">Sērija: 0</span>
+          <progress
+            class="ex-progress"
+            id="ddProgressBar"
+            value="0"
+            max="1"
+            aria-label="Atrisinātie uzdevumi"
+          ></progress>
+        </div>
 
-            <div class="dd-live visually-hidden" id="ddLive" role="status" aria-live="polite"></div>
-            <div class="dd-feedback mt-3" id="ddFeedback"></div>
-            <div class="dd-hint text-secondary" id="ddHint"></div>
-
-            <div class="dd-grid mt-4" id="ddRoles" role="list"></div>
+        <section class="ex-card" aria-labelledby="ddTitle">
+          <div class="ex-question" id="ddIntro">
+            <p class="ex-prompt" id="ddInstructions" tabindex="-1">
+              Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).
+            </p>
+            <p class="ex-meta">Vari arī vienkārši pieskarties cilvēkam.</p>
           </div>
-          <div class="card-footer dd-actions d-flex flex-wrap align-items-center gap-3">
-            <div class="d-flex flex-wrap gap-3">
-              <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddScore"
-                >Punkti: 0</span
-              >
-              <span class="badge bg-secondary-subtle text-secondary-emphasis" id="ddStreak"
-                >Sērija: 0</span
-              >
+
+          <div class="ex-stack" id="ddTask" hidden>
+            <div class="ex-question" id="ddQuestion">
+              <p class="ex-label" id="ddLabel">Kam tas jādara?</p>
+              <p class="ex-prompt" id="ddScenario" lang="lv" tabindex="-1">—</p>
             </div>
-            <div class="ms-auto d-flex gap-2">
-              <button class="btn btn-primary" id="ddStart">Sākt</button>
-              <button class="btn btn-primary" id="ddNext" disabled>Nākamais uzdevums</button>
-            </div>
+            <p class="dd-duty" id="ddDutyCard" lang="lv" draggable="true">—</p>
+            <div
+              class="ex-choices dd-roles"
+              id="ddRoles"
+              role="group"
+              aria-labelledby="ddLabel"
+            ></div>
+          </div>
+
+          <div
+            class="ex-feedback"
+            id="ddFeedbackBox"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <strong class="ex-feedback__title" id="ddFeedback"></strong>
+            <span id="ddHint"></span>
+          </div>
+
+          <div class="ex-actions">
+            <button class="ex-next" id="ddStart" type="button">Sākt</button>
+            <button class="ex-next ex-waits" id="ddNext" type="button" disabled>
+              Nākamais uzdevums
+            </button>
           </div>
         </section>
       </div>
     </main>
+
+    <dialog class="ex-panel" id="dd-panel" aria-labelledby="dd-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="dd-panel-title">Kā spēlēt</h2>
+        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt pamācību">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="dd-panel-title">
+        <section aria-labelledby="dd-how-heading">
+          <h3 id="dd-how-heading">Uzdevums</h3>
+          <ol class="ex-steps">
+            <li>Izlasi, kas noticis un kas jādara.</li>
+            <li>Pieskaries cilvēkam, kuram tas jādara, vai ievelc kartīti pie viņa.</li>
+            <li>Par pirmo mēģinājumu saņem 10 punktus, par katru kļūdu — par 3 mazāk.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="dd-rule-heading">
+          <h3 id="dd-rule-heading">Likums</h3>
+          <p><strong>Kam?</strong> (datīvs) + <strong>jā-</strong> + tagadnes 3. persona</p>
+          <table class="ex-table" lang="lv">
+            <tbody>
+              <tr>
+                <th scope="row">Tagadne</th>
+                <td>Man jāmācās.</td>
+              </tr>
+              <tr>
+                <th scope="row">Pagātne</th>
+                <td>Man bija jāmācās.</td>
+              </tr>
+              <tr>
+                <th scope="row">Nākotne</th>
+                <td>Man būs jāmācās.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+        <button class="ex-secondary" id="ddRestart" type="button" data-ex-close hidden>
+          Sākt no jauna
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="dd-sync-dialog" aria-labelledby="dd-sync-title">
+      <h2 id="dd-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="dd-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <dialog class="dd-sync-dialog" id="dd-sync-dialog" aria-labelledby="dd-sync-title">
       <h2 id="dd-sync-title">Kuru progresu saglabāt?</h2>

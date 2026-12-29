@@ -34,9 +34,10 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/word-quest/styles.css" />
   </head>
-  <body class="wq-page game-theme theme-word-quest">
+  <body class="ex-page wq-page game-theme theme-word-quest">
     <a class="skip-link" href="#main">Skip to main content</a>
     <nav data-site-nav></nav>
 
@@ -75,58 +76,22 @@
           </div>
           <div class="wq-title-actions">
             <button id="wq-btn-play" class="wq-btn wq-btn--primary wq-btn--xl">
-              <span class="wq-btn-icon">▶</span> Enter the Map
+              <span class="wq-btn-icon" aria-hidden="true">▶</span>
+              <span id="wq-play-label">Enter the Map</span>
             </button>
-            <button id="wq-btn-how" class="wq-btn wq-btn--ghost">How to play</button>
+            <button
+              id="wq-btn-how"
+              class="wq-btn wq-btn--ghost"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="wq-how-modal"
+            >
+              How to play
+            </button>
           </div>
         </div>
         <div class="wq-title-particles" aria-hidden="true"></div>
       </section>
-
-      <!-- ═══════════ HOW TO PLAY MODAL ═══════════ -->
-      <div
-        id="wq-how-modal"
-        class="wq-modal"
-        hidden
-        aria-modal="true"
-        role="dialog"
-        aria-labelledby="wq-how-title"
-      >
-        <div class="wq-modal-backdrop"></div>
-        <div class="wq-modal-card">
-          <button class="wq-modal-close" aria-label="Close">&times;</button>
-          <h2 id="wq-how-title">How to Play</h2>
-          <div class="wq-how-grid">
-            <div class="wq-how-step">
-              <div class="wq-how-num">1</div>
-              <h3>Choose a World</h3>
-              <p>
-                Pick from 6 themed worlds — verbs, prefixes, prefixed nākt verbs, reflexives,
-                personality, and passive voice.
-              </p>
-            </div>
-            <div class="wq-how-step">
-              <div class="wq-how-num">2</div>
-              <h3>Battle Words</h3>
-              <p>
-                Each node is a challenge. Answer correctly to defeat it and earn XP. Get 3 wrong and
-                the battle is lost!
-              </p>
-            </div>
-            <div class="wq-how-step">
-              <div class="wq-how-num">3</div>
-              <h3>Level Up</h3>
-              <p>Gain XP to level up. Higher levels unlock harder challenges and bonus rounds.</p>
-            </div>
-            <div class="wq-how-step">
-              <div class="wq-how-num">4</div>
-              <h3>Keep Your Streak</h3>
-              <p>Consecutive correct answers build a streak multiplier for bonus XP!</p>
-            </div>
-          </div>
-          <button class="wq-btn wq-btn--primary wq-how-close-btn">Got it!</button>
-        </div>
-      </div>
 
       <!-- ═══════════ SYNC CONFLICT MODAL ═══════════ -->
       <div
@@ -169,7 +134,7 @@
           >
             ← Back
           </button>
-          <h2 id="wq-map-title" class="wq-map-heading">World Map</h2>
+          <h1 id="wq-map-title" class="wq-map-heading">World Map</h1>
           <div class="wq-player-bar">
             <div class="wq-xp-bar-wrap">
               <div class="wq-xp-bar" id="wq-xp-bar" style="width: 0%"></div>
@@ -192,7 +157,7 @@
       >
         <div class="wq-world-header">
           <button id="wq-btn-back-map" class="wq-btn wq-btn--ghost wq-btn--sm">← Map</button>
-          <h2 id="wq-world-title" class="wq-world-heading">World</h2>
+          <h1 id="wq-world-title" tabindex="-1" class="wq-world-heading">World</h1>
           <div class="wq-world-progress">
             <span id="wq-world-progress-text">0 / 10</span>
             <div class="wq-world-progress-bar-wrap">
@@ -212,50 +177,63 @@
         hidden
         aria-labelledby="wq-battle-title"
       >
-        <div class="wq-battle-header">
-          <div class="wq-battle-lives" id="wq-battle-lives" aria-label="Lives remaining">
-            <span class="wq-heart active">♥</span>
-            <span class="wq-heart active">♥</span>
-            <span class="wq-heart active">♥</span>
-          </div>
-          <h2 id="wq-battle-title" class="wq-battle-heading">Battle!</h2>
-          <div class="wq-battle-streak-wrap">
-            <span class="wq-battle-streak" id="wq-battle-streak">🔥 0</span>
-            <span class="wq-battle-mult" id="wq-battle-mult"></span>
-          </div>
-        </div>
-
-        <div class="wq-battle-arena" id="wq-battle-arena">
-          <div class="wq-battle-enemy" id="wq-battle-enemy">
-            <div class="wq-enemy-orb" id="wq-enemy-orb">
-              <span class="wq-enemy-word" id="wq-enemy-word"></span>
+        <div class="ex-main">
+          <header class="ex-header">
+            <div>
+              <p class="ex-eyebrow" id="wq-battle-world">World</p>
+              <h1 id="wq-battle-title" class="ex-title">Stage 1</h1>
             </div>
-            <div class="wq-enemy-hp-bar-wrap">
-              <div class="wq-enemy-hp-bar" id="wq-enemy-hp-bar" style="width: 100%"></div>
+            <button
+              class="ex-open ex-open--help"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="wq-how-modal"
+            >
+              <span class="ex-open__label">Rules and retreat</span>
+            </button>
+          </header>
+
+          <div class="ex-hud">
+            <p class="ex-hud__round" id="wq-battle-round">Challenge 1 / 3</p>
+            <span class="ex-chip" id="wq-battle-lives-chip"
+              ><span>Lives: <strong id="wq-battle-lives">3</strong></span></span
+            >
+            <span class="ex-chip"
+              ><span
+                >Streak: <strong id="wq-battle-streak">0</strong>
+                <strong id="wq-battle-mult"></strong></span
+            ></span>
+            <progress
+              class="ex-progress"
+              id="wq-battle-progress"
+              value="0"
+              max="3"
+              aria-label="Challenges finished"
+            ></progress>
+          </div>
+
+          <article class="ex-card" aria-labelledby="wq-battle-title">
+            <div class="ex-question">
+              <p class="ex-label" id="wq-enemy-label"></p>
+              <p class="ex-prompt" id="wq-battle-prompt" tabindex="-1"></p>
             </div>
-            <div class="wq-enemy-label" id="wq-enemy-label"></div>
-          </div>
-
-          <div class="wq-battle-prompt" id="wq-battle-prompt">
-            <!-- Challenge prompt -->
-          </div>
-
-          <div class="wq-battle-choices" id="wq-battle-choices">
-            <!-- Answer buttons -->
-          </div>
-
-          <div class="wq-battle-feedback" id="wq-battle-feedback" hidden>
-            <div class="wq-feedback-icon" id="wq-feedback-icon"></div>
-            <div class="wq-feedback-text" id="wq-feedback-text"></div>
-            <div class="wq-feedback-detail" id="wq-feedback-detail"></div>
-          </div>
-        </div>
-
-        <div class="wq-battle-footer">
-          <button id="wq-btn-next-battle" class="wq-btn wq-btn--primary" hidden>
-            Next Challenge →
-          </button>
-          <button id="wq-btn-exit-battle" class="wq-btn wq-btn--ghost wq-btn--sm">Retreat</button>
+            <div class="ex-choices" id="wq-battle-choices" role="group" aria-label="Answers"></div>
+            <div
+              class="ex-feedback"
+              id="wq-battle-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <strong class="ex-feedback__title" id="wq-feedback-text"></strong>
+              <span id="wq-feedback-detail"></span>
+            </div>
+            <div class="ex-actions">
+              <button class="ex-next" id="wq-btn-next-battle" type="button" disabled>
+                Next challenge
+              </button>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -268,7 +246,7 @@
       >
         <div class="wq-result-card">
           <div class="wq-result-icon" id="wq-result-icon"></div>
-          <h2 id="wq-result-title" class="wq-result-heading"></h2>
+          <h1 id="wq-result-title" tabindex="-1" class="wq-result-heading"></h1>
           <p class="wq-result-sub" id="wq-result-sub"></p>
           <div class="wq-result-stats" id="wq-result-stats"></div>
           <div class="wq-result-actions">
@@ -278,6 +256,48 @@
         </div>
       </section>
     </main>
+
+    <dialog class="ex-panel" id="wq-how-modal" aria-labelledby="wq-how-title">
+      <header class="ex-panel__header">
+        <h2 id="wq-how-title">How to play</h2>
+        <button class="ex-close" type="button" data-ex-close aria-label="Close the instructions">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="wq-how-title">
+        <section aria-labelledby="wq-how-steps">
+          <h3 id="wq-how-steps">The quest</h3>
+          <ol class="ex-steps">
+            <li>
+              <strong>Choose a world</strong> Verbs, prefixes, prefixed nākt verbs, reflexives,
+              personality or passive voice.
+            </li>
+            <li>
+              <strong>Win the stage</strong> Every stage has three challenges, and a wrong answer
+              costs a life. The stage is lost when all three lives are gone.
+            </li>
+            <li>
+              <strong>Level up</strong> A correct answer is worth 10 XP. You collect the XP when you
+              win the stage.
+            </li>
+            <li>
+              <strong>Keep your streak</strong> The third correct answer in a row is worth double
+              XP.
+            </li>
+          </ol>
+        </section>
+        <section aria-labelledby="wq-how-keys">
+          <h3 id="wq-how-keys">Keyboard</h3>
+          <p>1–4 choose an answer, Enter moves on.</p>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close>Continue</button>
+        <button id="wq-btn-exit-battle" class="ex-secondary" type="button" data-ex-close hidden>
+          Retreat from the stage
+        </button>
+      </footer>
+    </dialog>
 
     <footer class="border-top py-4 bg-body-tertiary" data-site-footer></footer>
 

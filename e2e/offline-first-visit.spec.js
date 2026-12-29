@@ -44,10 +44,13 @@ test('the offline worker installs on a host without the sign-in library', async 
   await page.goto('/index.html');
   await expect
     .poll(() =>
-      page.evaluate(async () => {
-        const registration = await navigator.serviceWorker.getRegistration();
-        return registration?.active?.state ?? null;
-      }),
+      page
+        .evaluate(async () => {
+          const registration = await navigator.serviceWorker.getRegistration();
+          return registration?.active?.state ?? null;
+        })
+        // The page can reload while the worker takes over; the next poll asks again.
+        .catch(() => null),
     )
     .toBe('activated');
 });

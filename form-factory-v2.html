@@ -30,156 +30,211 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="src/games/form-factory-v2/styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
   </head>
-  <body class="dp-page game-theme theme-endings ffv2-page">
+  <body class="ex-page dp-page game-theme theme-endings ffv2-page">
     <a class="dp-skip" href="#main">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <p class="ffv2-sync-status" id="ffv2-sync-status" role="status">Ielādē progresu…</p>
-      <div class="ffv2-shell" data-form-factory-v2 hidden>
-        <div id="ffv2-error" class="ffv2-error" role="alert" hidden></div>
-
-        <!-- Start screen: pick a deck -->
-        <section class="ffv2-start" data-screen="start" aria-labelledby="ffv2-title">
-          <p class="ffv2-eyebrow">Divdabju darbnīca · v2</p>
-          <h1 id="ffv2-title" class="ffv2-title">Form Factory v2</h1>
-          <p class="ffv2-lead">
-            Aizpildi teikuma tukšo vietu ar pareizo divdabja formu: -dams, -dama, -damies vai
-            -damās.
-          </p>
-          <div class="ffv2-endings-strip" aria-hidden="true">
-            <span>-dams</span>
-            <span>-dama</span>
-            <span>-damies</span>
-            <span>-damās</span>
-            <span>-dami</span>
-            <span>-damas</span>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="ffv2-sync-status" role="status">Ielādē progresu…</p>
+      <div data-form-factory-v2 hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow">Divdabju darbnīca</p>
+            <h1 id="ffv2-title" class="ex-title">Form Factory v2</h1>
           </div>
-          <div class="ffv2-deck-grid" role="group" aria-label="Izvēlies uzdevumu kopu">
-            <button class="ffv2-deck" type="button" data-deck="core">
+          <button
+            class="ex-open ex-open--help"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="ffv2-panel"
+          >
+            <span class="ex-open__label">Kā spēlēt</span>
+          </button>
+        </header>
+
+        <div id="ffv2-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="ffv2-start-title">
+          <div class="ex-question">
+            <h2 id="ffv2-start-title" class="ex-prompt" tabindex="-1">Ko trenēsi?</h2>
+            <p class="ex-meta">Raundā ir 10 teikumi. Ieliec tukšajā vietā pareizo divdabi.</p>
+          </div>
+          <div class="ex-decks" role="group" aria-label="Izvēlies uzdevumu kopu">
+            <button class="ex-deck" type="button" data-deck="core">
               <strong>Pamata raunds</strong>
               <span>Vienskaitļa formas · 1.–3. līmenis</span>
-              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
+              <small class="ex-deck__note" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
-            <button class="ffv2-deck" type="button" data-deck="plural">
+            <button class="ex-deck" type="button" data-deck="plural">
               <strong>Daudzskaitlis</strong>
               <span>-dami un -damas · paplašinājums</span>
-              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
+              <small class="ex-deck__note" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
-            <button class="ffv2-deck" type="button" data-deck="all">
+            <button class="ex-deck" type="button" data-deck="all">
               <strong>Viss kopā</strong>
               <span>Jauktas formas · pilnais izaicinājums</span>
-              <small class="ffv2-deck__last" data-last-deck hidden>Pēdējā izvēle</small>
+              <small class="ex-deck__note" data-last-deck hidden>Pēdējā izvēle</small>
             </button>
           </div>
-          <p id="ffv2-start-best" class="ffv2-start-best">
-            Spēlē pirmo raundu, lai sāktu krāt rezultātus.
-          </p>
+          <p id="ffv2-start-best" class="ex-meta">Spēlē pirmo raundu, lai sāktu krāt rezultātus.</p>
         </section>
 
-        <!-- Play screen: cloze card -->
-        <section class="ffv2-play" data-screen="play" aria-label="Uzdevums" hidden>
-          <div class="ffv2-hud">
-            <div class="ffv2-hud__stat">
-              <small>Uzdevums</small>
-              <strong id="ffv2-progress-text">0/0</strong>
-            </div>
-            <div
-              class="ffv2-progress"
-              role="progressbar"
-              aria-label="Raunda progress"
-              aria-valuemin="0"
-              aria-valuemax="100"
-              aria-valuenow="0"
+        <section data-screen="play" aria-label="Uzdevums" hidden>
+          <div class="ex-hud">
+            <p class="ex-hud__round">Uzdevums <span id="ffv2-progress-text">0/0</span></p>
+            <span class="ex-chip"
+              ><span>Punkti: <strong id="ffv2-score">0</strong></span></span
             >
-              <div id="ffv2-progress-bar" class="ffv2-progress__bar"></div>
-            </div>
-            <div class="ffv2-hud__stat">
-              <small>Sērija</small>
-              <strong id="ffv2-streak">—</strong>
-            </div>
-            <div class="ffv2-hud__stat">
-              <small>Punkti</small>
-              <strong id="ffv2-score">0</strong>
-            </div>
+            <span class="ex-chip"
+              ><span>Sērija: <strong id="ffv2-streak">0</strong></span></span
+            >
+            <progress
+              class="ex-progress"
+              id="ffv2-progress-bar"
+              value="0"
+              max="1"
+              aria-label="Atbildētie uzdevumi"
+            ></progress>
           </div>
 
-          <article class="ffv2-card" aria-live="polite">
-            <div class="ffv2-chips">
-              <span id="ffv2-subject-chip" class="ffv2-chip ffv2-chip--subject">—</span>
-              <span id="ffv2-verb-chip" class="ffv2-chip">—</span>
-              <span id="ffv2-reflex-chip" class="ffv2-chip ffv2-chip--reflex">—</span>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p class="ex-label">Izvēlies formu, kas pabeidz teikumu</p>
+              <p id="ffv2-cloze" class="ex-prompt" lang="lv" tabindex="-1">
+                <span id="ffv2-cloze-before">—</span>
+                <span id="ffv2-cloze-gap" class="ex-gap">___</span>
+                <span id="ffv2-cloze-after"></span>
+              </p>
+              <div class="ex-tags">
+                <span id="ffv2-subject-chip" class="ex-tag">—</span>
+                <span id="ffv2-verb-chip" class="ex-tag">—</span>
+                <span id="ffv2-reflex-chip" class="ex-tag">—</span>
+              </div>
             </div>
 
-            <p class="ffv2-cloze">
-              <span id="ffv2-cloze-before">—</span>
-              <span id="ffv2-cloze-gap" class="ffv2-cloze__gap">___</span>
-              <span id="ffv2-cloze-after"></span>
-            </p>
-
-            <div id="ffv2-options" class="ffv2-options" aria-label="Atbilžu varianti"></div>
+            <div
+              id="ffv2-options"
+              class="ex-choices"
+              role="group"
+              aria-label="Atbilžu varianti"
+            ></div>
 
             <div
               id="ffv2-feedback"
-              class="ffv2-feedback"
+              class="ex-feedback"
               role="status"
               aria-live="polite"
               aria-atomic="true"
-              hidden
             >
               <p id="ffv2-feedback-text"></p>
-              <button id="ffv2-next" class="dp-btn dp-btn--primary ffv2-next" type="button">
-                Tālāk
-              </button>
+            </div>
+
+            <div class="ex-actions">
+              <button id="ffv2-next" class="ex-next" type="button" disabled>Tālāk</button>
             </div>
           </article>
-
-          <div class="ffv2-quit-row">
-            <button id="ffv2-quit" class="ffv2-quit" type="button">Pārtraukt raundu</button>
-          </div>
         </section>
 
-        <!-- Summary screen -->
-        <section
-          class="ffv2-summary"
-          data-screen="summary"
-          aria-labelledby="ffv2-summary-title"
-          hidden
-        >
-          <h2 id="ffv2-summary-title" class="ffv2-title">Raunds pabeigts!</h2>
-          <p id="ffv2-summary-message" class="ffv2-summary-message">—</p>
-          <div class="ffv2-summary-grid">
-            <div class="ffv2-summary-stat">
-              <small>Rezultāts</small>
-              <strong id="ffv2-summary-score">0/0</strong>
-            </div>
-            <div class="ffv2-summary-stat">
-              <small>Precizitāte</small>
-              <strong id="ffv2-summary-accuracy">0%</strong>
-            </div>
-            <div class="ffv2-summary-stat">
-              <small>Labākā sērija</small>
-              <strong id="ffv2-summary-streak">0</strong>
-            </div>
-            <div class="ffv2-summary-stat">
-              <small>Labākais rezultāts</small>
-              <strong id="ffv2-summary-best">0</strong>
-            </div>
+        <section class="ex-card" data-screen="summary" aria-labelledby="ffv2-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="ffv2-summary-title" class="ex-prompt" tabindex="-1">Raunds pabeigts!</h2>
+            <p id="ffv2-summary-message" class="ex-meta">—</p>
           </div>
-          <div class="ffv2-summary-actions">
-            <button id="ffv2-replay" class="dp-btn dp-btn--primary" type="button">
-              Spēlēt vēlreiz
-            </button>
-            <button id="ffv2-change-deck" class="dp-btn dp-btn--outline" type="button">
-              Mainīt kopu
-            </button>
+          <dl class="ex-stats">
+            <div>
+              <dt>Rezultāts</dt>
+              <dd id="ffv2-summary-score">0/0</dd>
+            </div>
+            <div>
+              <dt>Precizitāte</dt>
+              <dd id="ffv2-summary-accuracy">0%</dd>
+            </div>
+            <div>
+              <dt>Labākā sērija</dt>
+              <dd id="ffv2-summary-streak">0</dd>
+            </div>
+            <div>
+              <dt>Labākais rezultāts</dt>
+              <dd id="ffv2-summary-best">0</dd>
+            </div>
+          </dl>
+          <div class="ex-actions">
+            <button id="ffv2-change-deck" class="ex-secondary" type="button">Mainīt kopu</button>
+            <button id="ffv2-replay" class="ex-next" type="button">Spēlēt vēlreiz</button>
           </div>
         </section>
       </div>
     </main>
+
+    <dialog class="ex-panel" id="ffv2-panel" aria-labelledby="ffv2-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="ffv2-panel-title">Kā spēlēt</h2>
+        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt pamācību">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="ffv2-panel-title">
+        <section aria-labelledby="ffv2-how-heading">
+          <h3 id="ffv2-how-heading">Uzdevums</h3>
+          <p>
+            Izlasi teikumu, atrodi, kurš dara darbību, un izvēlies divdabi ar pareizo galotni.
+            Taustiņi 1–4 izvēlas atbildi.
+          </p>
+        </section>
+        <section aria-labelledby="ffv2-rule-heading">
+          <h3 id="ffv2-rule-heading">Galotnes</h3>
+          <table class="ex-table">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">lasīt</th>
+                <th scope="col">mācīties</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">viņš</th>
+                <td>-dams</td>
+                <td>-damies</td>
+              </tr>
+              <tr>
+                <th scope="row">viņa</th>
+                <td>-dama</td>
+                <td>-damās</td>
+              </tr>
+              <tr>
+                <th scope="row">viņi</th>
+                <td>-dami</td>
+                <td>-damies</td>
+              </tr>
+              <tr>
+                <th scope="row">viņas</th>
+                <td>-damas</td>
+                <td>-damās</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+        <button id="ffv2-quit" class="ex-secondary" type="button" data-ex-close hidden>
+          Pārtraukt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="ffv2-sync-dialog" aria-labelledby="ffv2-sync-title">
+      <h2 id="ffv2-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="ffv2-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <dialog class="ffv2-sync-dialog" id="ffv2-sync-dialog" aria-labelledby="ffv2-sync-title">
       <h2 id="ffv2-sync-title">Kuru progresu saglabāt?</h2>

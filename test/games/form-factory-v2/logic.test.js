@@ -41,7 +41,7 @@ test('form factory v2 page includes required elements', () => {
   [
     'ffv2-error',
     'ffv2-start-best',
-    'ffv2-progress-bar',
+    'ffv2-panel',
     'ffv2-progress-text',
     'ffv2-streak',
     'ffv2-score',
@@ -79,7 +79,7 @@ test('form factory v2 is registered in navigation, homepage, and offline cache',
     './src/games/form-factory-v2/logic.js',
     './src/games/form-factory-v2/legacy-progress.js',
     './src/lib/progress/form-factory-v2.js',
-    './src/games/form-factory-v2/styles.css',
+    './src/lib/exercise-screen.css',
     './data/form-factory/items.json',
   ].forEach((asset) => {
     assert.ok(serviceWorker.includes(asset), `missing offline asset ${asset}`);

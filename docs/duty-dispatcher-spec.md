@@ -15,7 +15,7 @@ A drag‑and‑drop board for the **Debitive (Vajadzības izteiksme)**: players 
 ## Game loop
 
 1. Read a short scenario (e.g., “Rīt eksāmens.”) and a duty card (e.g., **“jāmācīties”**).
-2. Drag the card onto the correct recipient tile (e.g., **studentam/studentei**, **tev**, **viņam/viņai**, **mums**, etc.).
+2. Tap the correct recipient tile, or drag the card onto it (e.g., **studentam/studentei**, **tev**, **viņam/viņai**, **mums**, etc.).
 3. Immediate feedback: correct (snap + green glow) or hint with a rule cue (“**kam** Dative + **jā** + 3rd‑person”).
 4. Score, streak, level unlocks; keyboard alternative for accessibility.
 
@@ -29,7 +29,6 @@ A drag‑and‑drop board for the **Debitive (Vajadzības izteiksme)**: players 
 /data/duty-dispatcher/tasks.json        <-- this content pack (CSV also provided)
 /i18n/duty-dispatcher.lv.json
 /i18n/duty-dispatcher.en.json
-/assets/img/duty-dispatcher/office.svg  <-- background
 /assets/img/duty-dispatcher/role-*.svg  <-- simple role avatars
 ```
 

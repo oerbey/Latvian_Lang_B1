@@ -133,34 +133,22 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       title: 'Galotņu veidotājs',
       subtitle: 'Nomet pareizo galotni, lai pabeigtu vārdu.',
       buttons: {
-        check: 'Pārbaudīt (Enter)',
-        next: 'Nākamais (N)',
-        skip: 'Izlaist (N)',
-        rule: 'Rādīt noteikumu',
-        ruleHide: 'Slēpt noteikumu',
+        check: 'Pārbaudīt',
+        next: 'Nākamais',
+        skip: 'Izlaist',
+        rule: 'Noteikums',
         report: 'Ziņot par kļūdu',
       },
-      sections: {
-        controls: 'Raunda vadība',
-        workspace: 'Veidošanas zona',
-        buildZone: 'Veido formu',
-        endingZone: 'Galotņu banka',
-      },
       round: {
-        loading: 'Ielādē raundu...',
         eyebrow: 'Raunds {round}',
-        targetTemplate: 'Izveido formu: {gram}.',
+        targetTemplate: 'Izveido formu: {gram}',
         wordTemplate: 'Vārds: {lemma} ({meaning})',
       },
       labels: {
         score: 'Rezultāts',
         streak: 'Sērija',
-        accuracy: 'Precizitāte',
-        strict: 'Stingrais režīms',
         answer: 'Ieraksti pilno formu',
         answerPlaceholder: 'Ieraksti pilno formu un spied Enter',
-        answerHelp: 'Ieraksti pilno formu un spied Enter vai “Pārbaudīt”.',
-        pickHelp: 'Padoms: uzklikšķini uz galotnes, lai to ievietotu uzreiz, vai velc to.',
         keypad: 'Latviešu burti',
         options: 'Galotnes',
         dropPlaceholder: 'Nomet galotni',
@@ -183,21 +171,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         fallback:
           'Pieņēmu formu bez diakritiskajām zīmēm. Ieslēdz stingro režīmu, lai tās vingrinātu.',
       },
-      icons: {
-        correct: '✔️',
-        incorrect: '✖️',
-        info: 'ℹ️',
-      },
-      announce: {
-        correct: 'Pareiza galotne ievietota.',
-        incorrect: 'Nepareiza galotne. Mēģini vēlreiz.',
-      },
       explain: {
         prefix: '⇒',
-      },
-      strictMode: {
-        on: 'Stingrais režīms ieslēgts.',
-        off: 'Stingrais režīms izslēgts.',
       },
       reportTemplate:
         '### Kas notika?\n\nApraksti kļūdaino galotni vai noteikumu.\n\n### Konteksts\n- Sakne: (ieraksti)\n- Locījums/skaitlis: (ieraksti)\n- Ierīce/pārlūks: \n',
@@ -525,7 +500,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Kas jādara kam?',
       start: 'Sākt',
-      idle: 'Nospied „Sākt”, lai saņemtu pirmo uzdevumu.',
       check: 'Pārbaudīt',
       next: 'Nākamais uzdevums',
       score: 'Punkti',
@@ -535,6 +509,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wrong: 'Mēģini vēlreiz!',
       level_complete: 'Līmenis pabeigts!',
       instructions: 'Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).',
+      question: 'Kam tas jādara?',
     },
     mainiVaiMainies: {
       title: 'Maini vai mainies?',
@@ -684,21 +659,13 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       title: 'Endings Builder',
       subtitle: 'Drop the correct ending to complete the word.',
       buttons: {
-        check: 'Check (Enter)',
-        next: 'Next (N)',
-        skip: 'Skip (N)',
-        rule: 'Show rule',
-        ruleHide: 'Hide rule',
+        check: 'Check',
+        next: 'Next',
+        skip: 'Skip',
+        rule: 'Rule',
         report: 'Report error',
       },
-      sections: {
-        controls: 'Round controls',
-        workspace: 'Build workspace',
-        buildZone: 'Build the form',
-        endingZone: 'Ending bank',
-      },
       round: {
-        loading: 'Loading round...',
         eyebrow: 'Round {round}',
         targetTemplate: 'Build the {gram} form.',
         wordTemplate: 'Word: {lemma} ({meaning})',
@@ -706,12 +673,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       labels: {
         score: 'Score',
         streak: 'Streak',
-        accuracy: 'Accuracy',
-        strict: 'Strict diacritics',
         answer: 'Type the full form',
         answerPlaceholder: 'Type the full form and press Enter',
-        answerHelp: 'Type the full form, then press Enter or Check.',
-        pickHelp: 'Tip: click an ending to place it instantly, or drag it.',
         keypad: 'Latvian letters',
         options: 'Endings',
         dropPlaceholder: 'Drop ending',
@@ -733,21 +696,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         empty: 'Type an answer first.',
         fallback: 'Accepted without diacritics. Enable strict mode to practise marks.',
       },
-      icons: {
-        correct: '✔️',
-        incorrect: '✖️',
-        info: 'ℹ️',
-      },
-      announce: {
-        correct: 'Correct ending placed.',
-        incorrect: 'Wrong ending. Try again.',
-      },
       explain: {
         prefix: '⇒',
-      },
-      strictMode: {
-        on: 'Strict mode enabled.',
-        off: 'Strict mode disabled.',
       },
       reportTemplate:
         '### What happened?\n\nDescribe the incorrect ending or rule.\n\n### Context\n- Stem: (fill in)\n- Case/number: (fill in)\n- Device/browser: \n',
@@ -1075,7 +1025,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Duty Dispatcher',
       start: 'Start',
-      idle: 'Press “Start” to get your first task.',
       check: 'Check',
       next: 'Next task',
       score: 'Score',
@@ -1085,6 +1034,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wrong: 'Try again!',
       level_complete: 'Level complete!',
       instructions: 'Drag the duty card onto the correct recipient (Dative: kam?).',
+      question: 'Who has to do it?',
     },
     mainiVaiMainies: {
       title: 'Maini vai mainies?',
@@ -1235,34 +1185,22 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       title: 'Конструктор окончаний',
       subtitle: 'Перетащите правильное окончание, чтобы завершить слово.',
       buttons: {
-        check: 'Проверить (Enter)',
-        next: 'Далее (N)',
-        skip: 'Пропустить (N)',
-        rule: 'Показать правило',
-        ruleHide: 'Скрыть правило',
+        check: 'Проверить',
+        next: 'Далее',
+        skip: 'Пропустить',
+        rule: 'Правило',
         report: 'Сообщить об ошибке',
       },
-      sections: {
-        controls: 'Управление раундом',
-        workspace: 'Рабочая зона',
-        buildZone: 'Соберите форму',
-        endingZone: 'Банк окончаний',
-      },
       round: {
-        loading: 'Загрузка раунда...',
         eyebrow: 'Раунд {round}',
-        targetTemplate: 'Соберите форму: {gram}.',
+        targetTemplate: 'Соберите форму: {gram}',
         wordTemplate: 'Слово: {lemma} ({meaning})',
       },
       labels: {
         score: 'Счёт',
         streak: 'Серия',
-        accuracy: 'Точность',
-        strict: 'Строгий режим',
         answer: 'Введите полную форму',
         answerPlaceholder: 'Введите полную форму и нажмите Enter',
-        answerHelp: 'Введите полную форму и нажмите Enter или «Проверить».',
-        pickHelp: 'Подсказка: нажмите на окончание, чтобы сразу поставить его, или перетащите.',
         keypad: 'Латышские буквы',
         options: 'Окончания',
         dropPlaceholder: 'Перетащите окончание',
@@ -1284,21 +1222,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         empty: 'Сначала введите ответ.',
         fallback: 'Принято без диакритики. Включите строгий режим для тренировки знаков.',
       },
-      icons: {
-        correct: '✔️',
-        incorrect: '✖️',
-        info: 'ℹ️',
-      },
-      announce: {
-        correct: 'Окончание выбрано правильно.',
-        incorrect: 'Неверное окончание. Попробуйте снова.',
-      },
       explain: {
         prefix: '⇒',
-      },
-      strictMode: {
-        on: 'Строгий режим включён.',
-        off: 'Строгий режим отключён.',
       },
       reportTemplate:
         '### Что произошло?\n\nОпишите неверное окончание или правило.\n\n### Контекст\n- Основа: (впишите)\n- Падеж/число: (впишите)\n- Устройство/браузер: \n',
@@ -1628,7 +1553,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     dutyDispatcher: {
       title: 'Duty Dispatcher',
       start: 'Start',
-      idle: 'Нажмите «Start», чтобы получить первое задание.',
       check: 'Check',
       next: 'Next task',
       score: 'Score',
@@ -1638,6 +1562,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wrong: 'Try again!',
       level_complete: 'Level complete!',
       instructions: 'Drag the duty card onto the correct recipient (Dative: kam?).',
+      question: 'Кто должен это сделать?',
     },
     mainiVaiMainies: {
       title: 'Maini vai mainies?',

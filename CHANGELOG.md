@@ -26,7 +26,12 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
-- Seven exercises share one screen: Kāds es esmu?, Conjugation Sprint, Form Factory, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
+- Fifteen exercises share one screen: Kāds es esmu?, Conjugation Sprint, Form Factory (all three versions), Darbības Vārdi V2, Galotņu veidotājs, Kas jādara kam?, Kas ir manā mājā?, Word Catcher, the Word Quest battles, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
+- Exercises with rounds are left with a button in the side panel. Escape now closes the panel instead of ending the round.
+- Kas ir manā mājā? shows its house as eleven room buttons instead of a drawn map with a walking detective. One tap searches a room. The arrow keys move between rooms, and the clock stops while the instructions are open.
+- Word Catcher shows the English prompt above the field instead of drawing it on the canvas, and has a field sized for phones. Each phrase falls in its own lane, feedback names the correct translation, and the game waits while the instructions are open.
+- Word Quest battles show the question first, without the animated opponent. After the last life the explanation stays until the learner moves on.
+- Galotņu veidotājs keeps typing behind “Ieraksti pilno formu” on phones, so the keyboard no longer covers the endings. The rule table marks the form that was asked for.
 - After a mistake, Conjugation Sprint and Kāds es esmu? wait for Next, so the correct answer can be read. Correct answers in Conjugation Sprint still move on by themselves, and its timer pauses while the settings are open.
 - Maini vai mainies?, Form Factory, Nākt ar priedēkļiem and Līdzīgo formu treniņš offer to start again after the last question.
 - The header is one row on every page: Home, Exercises, My Progress, the account button and the theme toggle. On phones the links open from a menu button. It follows the page's language and stays in view while scrolling.
@@ -38,6 +43,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 ### Removed
 
 - Unused Passive Voice Builder pictures.
+- The full-screen and walking controls of Kas ir manā mājā?, which the room buttons replace.
 - The home page sections Skill Tracks and By the Numbers, whose counts were out of date.
 
 ### Fixed
@@ -46,6 +52,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - Nākt ar priedēkļiem mixes the answers. The correct one was always first.
 - In Conjugation Sprint, pressing Enter on an answer or button no longer also skips the question.
 - Labels in the Kāds es esmu? summary and other small text are no longer stretched on touch screens.
+- Long Latvian phrases in Word Catcher are shrunk to fit instead of being cut off.
+- Darbības Vārdi V2 translates the open question when the language changes in the middle of a round.
+- In Word Quest, a tap on the start button is no longer lost when the saved progress arrives at the same moment.
 - The phone menu opens above the page. On themed exercise pages the content used to cover it.
 - Exercise pages no longer leave an empty strip below the header.
 - The Word Quest pop-up windows scroll on small phones instead of losing their top.
@@ -58,6 +67,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 - The home page no longer loads the canvas game script, which raised an error there.
 - Remove a leftover merge marker in `styles.css` that disabled the rule after it.
 - The Sentence Surgery browser test picks its answers by exact match, so it no longer fails at random.
+- The offline worker browser test tolerates the page reloading while the worker takes over.
 
 ## 2026-12-28 — Similar word choices and full-storage recovery (`5e7f50f`)
 

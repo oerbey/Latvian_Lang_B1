@@ -17,58 +17,51 @@ function formatStreak(strings, value) {
   return `${strings.streakLabel ?? 'Streak'}: ${value}`;
 }
 
-export function setFeedback(elements, message = '') {
-  if (elements.feedback) elements.feedback.textContent = message;
-  if (elements.live) elements.live.textContent = message;
+/** @param {'right' | 'wrong' | ''} [tone] Without a tone the text is a plain note. */
+export function setFeedback(elements, message = '', tone = '') {
+  elements.feedback.textContent = message;
+  if (tone) elements.feedbackBox.dataset.tone = tone;
+  else delete elements.feedbackBox.dataset.tone;
 }
 
 export function setHint(elements, message = '') {
-  if (elements.hint) elements.hint.textContent = message;
+  elements.hint.textContent = message;
 }
 
 export function updateMetrics(elements, strings, score, streak) {
-  if (elements.score) elements.score.textContent = formatScore(strings, score);
-  if (elements.streak) elements.streak.textContent = formatStreak(strings, streak);
+  elements.score.textContent = formatScore(strings, score);
+  elements.streak.textContent = formatStreak(strings, streak);
 }
 
-export function updateProgress(elements, strings, index, total) {
-  if (!elements.progress) return;
+export function updateProgress(elements, index, total) {
   const current = index >= 0 ? Math.min(index + 1, total) : 0;
   elements.progress.textContent = `${current}/${total}`;
-  const label = strings.progressLabel ?? 'Task';
-  elements.progress.setAttribute('aria-label', `${label} ${current} / ${total}`);
+  elements.progressBar.max = total || 1;
+  elements.progressBar.value = Math.max(0, index);
 }
 
 export function clearRoleHighlights(rolesGrid) {
-  const buttons = rolesGrid ? [...rolesGrid.querySelectorAll('.dd-role')] : [];
-  buttons.forEach((btn) => {
-    btn.classList.remove('dd-role--correct', 'dd-role--wrong', 'dd-role--hover');
-    btn.disabled = false;
-    const dutyEl = btn.querySelector('.dd-role__duty');
-    if (dutyEl) dutyEl.textContent = '';
+  rolesGrid.querySelectorAll('.dd-role').forEach((button) => {
+    button.classList.remove('is-correct', 'is-wrong', 'is-selected');
+    button.disabled = false;
+    button.querySelector('.dd-role__duty').textContent = '';
   });
 }
 
 export function disableRoles(rolesGrid) {
-  const buttons = rolesGrid ? [...rolesGrid.querySelectorAll('.dd-role')] : [];
-  buttons.forEach((btn) => {
-    btn.disabled = true;
-    btn.classList.remove('dd-role--hover');
+  rolesGrid.querySelectorAll('.dd-role').forEach((button) => {
+    button.disabled = true;
+    button.classList.remove('is-selected');
   });
 }
 
-export function markRole(rolesGrid, roleId, status, dutyText) {
-  if (!rolesGrid) return null;
+/** @param {'correct' | 'wrong'} status */
+export function markRole(rolesGrid, roleId, status, dutyText = '') {
   const node = rolesGrid.querySelector(`.dd-role[data-role-id="${roleId}"]`);
   if (!node) return null;
-  node.classList.remove('dd-role--correct', 'dd-role--wrong', 'dd-role--hover');
-  if (status === 'correct') {
-    node.classList.add('dd-role--correct');
-    const dutyEl = node.querySelector('.dd-role__duty');
-    if (dutyEl) dutyEl.textContent = dutyText ?? '';
-  } else if (status === 'wrong') {
-    node.classList.add('dd-role--wrong');
-  }
+  node.classList.remove('is-correct', 'is-wrong', 'is-selected');
+  node.classList.add(`is-${status}`);
+  if (status === 'correct') node.querySelector('.dd-role__duty').textContent = dutyText;
   return node;
 }
 
@@ -82,12 +75,11 @@ export function applyStrings(elements, strings) {
     wrong: strings?.wrong ?? 'Try again!',
     complete: strings?.level_complete ?? 'Level complete!',
     levelGoal: strings?.level_goal ?? 'Sasniedz 80 punktus!',
-    progressLabel: strings?.progress_label ?? 'Uzdevums',
   };
   if (elements.title && strings?.title) elements.title.textContent = strings.title;
   if (elements.instructions && strings?.instructions)
     elements.instructions.textContent = strings.instructions;
-  if (elements.idle && strings?.idle) elements.idle.textContent = strings.idle;
+  if (strings?.question) elements.label.textContent = strings.question;
   if (elements.start && strings?.start) elements.start.textContent = strings.start;
   if (elements.next && strings?.next) elements.next.textContent = strings.next;
   return merged;
@@ -99,27 +91,21 @@ export function renderRoles(roles, elements, handlers) {
   roles.forEach((role) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'dd-role';
+    button.className = 'ex-choice dd-role';
     button.dataset.roleId = role.id;
-    button.setAttribute('role', 'listitem');
     button.setAttribute('aria-label', `${role.dative} — ${role.label}`);
 
-    const avatarWrapper = document.createElement('span');
-    avatarWrapper.className = 'dd-role__avatar';
     const img = document.createElement('img');
     img.src = assetUrl(`assets/img/duty-dispatcher/${role.avatar}.svg`);
-    img.alt = role.label;
-    avatarWrapper.appendChild(img);
+    img.alt = '';
 
     const dative = document.createElement('span');
-    dative.className = 'dd-role__dative';
     dative.textContent = role.dative;
 
     const duty = document.createElement('span');
     duty.className = 'dd-role__duty';
-    duty.textContent = '';
 
-    button.append(avatarWrapper, dative, duty);
+    button.append(img, dative, duty);
 
     button.addEventListener('click', handlers.handleRoleActivation);
     button.addEventListener('keydown', handlers.handleRoleKeydown);

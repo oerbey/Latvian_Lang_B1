@@ -125,21 +125,13 @@
     "title": "Endings Builder",
     "subtitle": "Drop the correct ending to complete the word.",
     "buttons": {
-      "check": "Check (Enter)",
-      "next": "Next (N)",
-      "skip": "Skip (N)",
-      "rule": "Show rule",
-      "ruleHide": "Hide rule",
+      "check": "Check",
+      "next": "Next",
+      "skip": "Skip",
+      "rule": "Rule",
       "report": "Report error"
     },
-    "sections": {
-      "controls": "Round controls",
-      "workspace": "Build workspace",
-      "buildZone": "Build the form",
-      "endingZone": "Ending bank"
-    },
     "round": {
-      "loading": "Loading round...",
       "eyebrow": "Round {round}",
       "targetTemplate": "Build the {gram} form.",
       "wordTemplate": "Word: {lemma} ({meaning})"
@@ -147,12 +139,8 @@
     "labels": {
       "score": "Score",
       "streak": "Streak",
-      "accuracy": "Accuracy",
-      "strict": "Strict diacritics",
       "answer": "Type the full form",
       "answerPlaceholder": "Type the full form and press Enter",
-      "answerHelp": "Type the full form, then press Enter or Check.",
-      "pickHelp": "Tip: click an ending to place it instantly, or drag it.",
       "keypad": "Latvian letters",
       "options": "Endings",
       "dropPlaceholder": "Drop ending",
@@ -174,21 +162,8 @@
       "empty": "Type an answer first.",
       "fallback": "Accepted without diacritics. Enable strict mode to practise marks."
     },
-    "icons": {
-      "correct": "✔️",
-      "incorrect": "✖️",
-      "info": "ℹ️"
-    },
-    "announce": {
-      "correct": "Correct ending placed.",
-      "incorrect": "Wrong ending. Try again."
-    },
     "explain": {
       "prefix": "⇒"
-    },
-    "strictMode": {
-      "on": "Strict mode enabled.",
-      "off": "Strict mode disabled."
     },
     "reportTemplate": "### What happened?\n\nDescribe the incorrect ending or rule.\n\n### Context\n- Stem: (fill in)\n- Case/number: (fill in)\n- Device/browser: \n",
     "cases": {
@@ -503,7 +478,6 @@
   "dutyDispatcher": {
     "title": "Duty Dispatcher",
     "start": "Start",
-    "idle": "Press “Start” to get your first task.",
     "check": "Check",
     "next": "Next task",
     "score": "Score",
@@ -512,7 +486,8 @@
     "correct": "Correct!",
     "wrong": "Try again!",
     "level_complete": "Level complete!",
-    "instructions": "Drag the duty card onto the correct recipient (Dative: kam?)."
+    "instructions": "Drag the duty card onto the correct recipient (Dative: kam?).",
+    "question": "Who has to do it?"
   },
   "mainiVaiMainies": {
     "title": "Maini vai mainies?",

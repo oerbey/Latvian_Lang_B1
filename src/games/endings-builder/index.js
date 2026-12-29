@@ -17,6 +17,7 @@
 import { mountGameShell } from './game-shell.js';
 import { norm, equalsLoose } from './norm.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadItems, loadStrings } from './data.js';
@@ -51,7 +52,17 @@ function showScreen(name) {
   root.querySelectorAll('[data-eb-screen]').forEach((screen) => {
     screen.hidden = screen.dataset.ebScreen !== name;
   });
-  root.scrollIntoView({ block: 'start' });
+  document.querySelector('[data-eb-quit]').hidden = name !== 'play';
+}
+
+/** Move to the question, or straight to the answer field where a keyboard is at hand. */
+function focusRound(elements) {
+  if (root.dataset.screen !== 'play') return;
+  // On a phone this would open the on-screen keyboard over the endings.
+  const types =
+    shell.typing.open && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  (types ? elements.answerInput : elements.targetEl).focus({ preventScroll: true });
+  revealInCard(elements.targetEl.parentElement);
 }
 
 function updateStartOverview() {
@@ -69,21 +80,12 @@ function updateStartOverview() {
   if (start) start.textContent = progress.checkpoint ? 'Turpināt treniņu' : 'Sākt treniņu';
 }
 
-function syncStartStrictControl() {
-  if (!root) return;
-  const control = root.querySelector('[data-eb-strict-start]');
-  if (!(control instanceof HTMLButtonElement)) return;
-  control.setAttribute('aria-pressed', progress.strict ? 'true' : 'false');
-  const label = control.querySelector('.eb-switch__text');
-  if (label) label.textContent = progress.strict ? 'Ieslēgts' : 'Izslēgts';
-}
-
 function installAutomationHooks(elements) {
   window.render_game_to_text = () =>
     JSON.stringify({
       mode: root?.dataset.screen || 'loading',
       round: state?.roundNumber || 0,
-      target: elements.roundBriefEl?.textContent?.trim() || '',
+      target: elements.targetEl.textContent.trim() || '',
       stem: elements.board?.querySelector('.eb-stem')?.textContent?.trim() || '',
       answer: state?.current?.ending || '',
       fullForm: state?.current?.fullForm || '',
@@ -129,21 +131,16 @@ async function init() {
       explainEl: mustQuery('[data-eb-explain]'),
       headingEl: mustQuery('[data-eb-heading]'),
       subtitleEl: mustQuery('[data-eb-subtitle]'),
-      controlsHeadingEl: mustQuery('[data-eb-controls-heading]'),
-      boardHeadingEl: mustQuery('[data-eb-board-heading]'),
-      buildZoneTitleEl: mustQuery('[data-eb-build-zone-title]'),
-      optionsZoneTitleEl: mustQuery('[data-eb-options-zone-title]'),
-      pickHelpEl: mustQuery('[data-eb-pick-help]'),
-      roundBriefEl: mustQuery('[data-eb-round-brief]'),
+      roundEl: mustQuery('[data-eb-round]'),
+      targetEl: mustQuery('[data-eb-target]'),
+      wordEl: mustQuery('[data-eb-word]'),
+      answerLabelEl: mustQuery('#ebAnswerLabel'),
       answerInput: mustQuery('.eb-answer'),
-      answerHelpEl: mustQuery('[data-eb-answer-help]'),
       keypadEl: mustQuery('.eb-keypad'),
       startButton: mustQuery('[data-eb-start]'),
-      startStrictButton: mustQuery('[data-eb-strict-start]'),
     };
 
     elements.startButton.disabled = true;
-    elements.startStrictButton.disabled = true;
 
     strings = await loadStrings();
     applyStrings({ elements, strings });
@@ -178,6 +175,8 @@ async function init() {
       getProgress: () => progress.itemProgress,
       getStrict: () => progress.strict,
       onAnswer: recordAnswer,
+      onRoundShown: () => focusRound(elements),
+      onFeedback: () => revealInCard(elements.feedbackEl),
       buildOptions: (round) => buildOptions(round, items),
       renderRound: ({ onDrop, ...options }) =>
         renderRound({
@@ -188,7 +187,7 @@ async function init() {
         }),
       renderExplanation: ({ round, strings: roundStrings, explainEl, shell: roundShell }) =>
         renderExplanation({ round, strings: roundStrings, explainEl, shell: roundShell }),
-      setFeedback: (icon, text) => setFeedback(elements.feedbackEl, icon, text),
+      setFeedback: (tone, text) => setFeedback(elements.feedbackEl, tone, text),
       norm,
       equalsLoose,
     });
@@ -208,25 +207,26 @@ async function init() {
     });
 
     installAutomationHooks(elements);
-    shell.onQuit(() => {
+    const panel = createExercisePanel('eb-panel');
+    document.querySelector('[data-eb-quit]').addEventListener('click', () => {
       updateStartOverview();
       showScreen('start');
-      elements.startButton.focus();
+      elements.subtitleEl.focus({ preventScroll: true });
+      revealInCard(elements.subtitleEl.parentElement);
     });
+    // Typing is the quick way with a real keyboard; on a phone the endings come first.
+    shell.typing.open = window.matchMedia('(min-width: 768px)').matches;
     elements.startButton.addEventListener('click', () => {
       showScreen('play');
-      elements.answerInput.focus();
-    });
-    elements.startStrictButton.addEventListener('click', () => {
-      setStrict(!progress.strict);
+      focusRound(elements);
     });
     elements.startButton.disabled = false;
-    elements.startStrictButton.disabled = false;
     saveSnapshot = connectExerciseProgress('endings-builder', {
       status: document.getElementById('eb-sync-status'),
       dialog: document.getElementById('eb-sync-dialog'),
       compare: document.getElementById('eb-sync-compare'),
       getScreen: () => root,
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyEndingsBuilder,
       describeConflict: (local, cloud) =>
@@ -261,7 +261,6 @@ function restore(saved) {
   else handlers.nextRound();
   shell.setScore(state);
   shell.setStrict(progress.strict);
-  syncStartStrictControl();
   updateStartOverview();
   showScreen('start');
 }
@@ -299,8 +298,6 @@ function setStrict(value) {
   progress.strict = value;
   save();
   shell.setStrict(value);
-  syncStartStrictControl();
-  shell.announce(value ? strings.strictMode.on : strings.strictMode.off);
 }
 
 init();

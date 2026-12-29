@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
-import { inPanel, openPanel } from './exercise-screen.js';
+import { closePanel, inPanel, openPanel } from './exercise-screen.js';
 
 import { readFile } from 'node:fs/promises';
 import { getTranslation, normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
@@ -701,7 +701,7 @@ test('Darbības Vārdi V2 resumes the next unanswered verb across browsers', asy
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#dv2-sync-status')).toContainText('tavā kontā');
   await expect(page.locator('#dv2-xp')).toHaveText('0');
-  await page.locator('[data-language="ru"]').click();
+  await inPanel(page, () => page.locator('[data-language="ru"]').click());
   await page.locator('#dv2-start').click();
   const { verbId } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   const toLatvian = (await page.locator('#dv2-prompt-label').textContent()).startsWith('Kurš');
@@ -1314,6 +1314,7 @@ test('Form Factory v2 restores results and the last deck, then starts a fresh ro
     expect(saves.at(-1).data).toMatchObject({ correct: 1, bestScore: 1, bestStreak: 1 });
 
     await second.locator('#ffv2-next').click();
+    await openPanel(second);
     await second.locator('#ffv2-quit').click();
     await second.keyboard.press('1');
     expect((await readGame(second)).attempts).toBe(2);
@@ -1356,11 +1357,13 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
   await expect(page.locator('[data-eb-start]')).toHaveText('Sākt treniņu');
   expect(saves).toHaveLength(0);
 
-  await page.locator('[data-eb-strict-start]').click();
+  await openPanel(page);
+  await page.locator('[data-eb-strict]').click();
+  await closePanel(page);
   await page.locator('[data-eb-start]').click();
   const first = await readState(page);
   await page.locator('#ebOptions').getByText(first.answer, { exact: true }).click();
-  await page.locator('.eb-shell__controls .eb-secondary').click();
+  await page.locator('[data-eb-next]').click();
   const second = await readState(page);
   const wrong = second.endings.find((ending) => ending !== second.answer);
   await page.locator('#ebOptions').getByText(wrong, { exact: true }).click();
@@ -1381,12 +1384,12 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
     const card = other.getByRole('article', { name: 'Endings Builder' });
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Endings Builder' }).click();
-    await expect(other.locator('[data-eb-strict-start]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('[data-eb-strict]')).toHaveAttribute('aria-pressed', 'true');
     await expect(other.locator('[data-eb-start]')).toHaveText('Turpināt treniņu');
     await other.locator('[data-eb-start]').click();
     const restored = await readState(other);
     expect(restored.round).toBe(2);
-    await expect(other.locator('.eb-round-brief__eyebrow')).toHaveText('Raunds 2');
+    await expect(other.locator('[data-eb-round]')).toHaveText('Raunds 2');
     expect(restored.fullForm).toBe(second.fullForm);
     expect(restored.score).toEqual({ attempts: 2, correct: 1, streak: 0 });
     expect(saves).toHaveLength(writes);
@@ -1398,7 +1401,7 @@ test('Endings Builder restores its prompt, practice and strict setting in a seco
   }
   await page.locator('#site-sign-out').click();
   await expect(page.locator('[data-eb-practised]')).toHaveText('2');
-  await expect(page.locator('[data-eb-strict-start]')).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('[data-eb-strict]')).toHaveAttribute('aria-pressed', 'false');
 });
 
 test('Passive Voice Builder restores its prompt, mode and XP in a second browser', async ({
@@ -1614,11 +1617,9 @@ test('Kas ir manā mājā? restores results in a second browser and starts afres
   expect(saves).toHaveLength(0);
 
   const readState = () => page.evaluate(() => JSON.parse(window.render_game_to_text()));
-  // The animated board never reads as stable, as in the smoke test.
-  await page.locator('#decl6-start').click({ force: true });
+  await page.locator('#decl6-start').click();
   const { clue } = await readState();
-  await page.evaluate((scene) => window.__decl6SelectScene(scene), clue.scene);
-  await page.locator('#decl6-inspect').click();
+  await page.locator(`.decl6-room[data-scene="${clue.scene}"]`).click();
   await page.locator(`#decl6-options button[data-option="${clue.expectedAnswer}"]`).click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
   await expect(page.locator('#decl6-sync-status')).toHaveText('Progress saglabāts tavā kontā.');

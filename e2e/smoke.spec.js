@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { inPanel } from './exercise-screen.js';
+import { closePanel, inPanel, openPanel, pressStart } from './exercise-screen.js';
 import { readFile } from 'node:fs/promises';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 
@@ -120,28 +120,26 @@ test('endings builder opens its focused trainer and accepts an ending', async ({
   await expect(page.locator('[data-eb-total]')).not.toHaveText('0');
   await expect(page.locator('[data-eb-start]')).toBeEnabled();
 
-  const howTo = page.locator('.eb-howto');
-  await expect(howTo).toBeVisible();
-  await howTo.locator('summary').click();
-  await expect(howTo).toHaveAttribute('open', '');
-  await expect(howTo).toContainText('Latviski');
-  await expect(howTo).toContainText('English');
+  await openPanel(page);
+  await expect(page.locator('.eb-howto').first()).toBeVisible();
+  await expect(page.locator('#eb-panel')).toContainText('Latviski');
+  await expect(page.locator('#eb-panel')).toContainText('English');
+  await closePanel(page);
 
   await page.locator('[data-eb-start]').click();
   await expect(page.locator('[data-eb-screen="play"]')).toBeVisible();
-  await expect(page.locator('[data-eb-round-brief]')).toContainText(/Raunds|Round/);
+  await expect(page.locator('[data-eb-round]')).toContainText(/Raunds|Round/);
   await expect(page.locator('#ebBoard .eb-slot')).toBeVisible();
   await expect(page.locator('#ebOptions .eb-ending').first()).toBeVisible();
-  await expect(page.locator('.eb-shell')).toBeVisible();
   await expect(page.getByRole('button', { name: /Izlaist|Skip/ })).toBeVisible();
 
-  const actionBarBox = await page.locator('.eb-shell__controls').boundingBox();
+  const actionBarBox = await page.locator('.eb-actions').boundingBox();
   const viewport = page.viewportSize();
   expect(actionBarBox).not.toBeNull();
   expect(actionBarBox.y).toBeGreaterThanOrEqual(0);
   expect(actionBarBox.y + actionBarBox.height).toBeLessThanOrEqual(viewport.height + 1);
 
-  const hits = page.locator('.eb-shell__stat[data-value="hits"] .eb-shell__value');
+  const hits = page.locator('[data-eb-hits]');
   const slot = page.locator('#ebBoard .eb-slot');
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   const wrongEnding = gameState.endings.find((ending) => ending !== gameState.answer);
@@ -246,7 +244,13 @@ test('form factory v3 keeps the adaptive dark desktop card readable', async ({ p
   await page.getByRole('button', { name: /Pamata/ }).click();
 
   const layout = await page.evaluate(() => {
-    const rgb = (value) => (value.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+    // Drawing a colour turns every CSS notation, color-mix() included, into RGB numbers.
+    const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const rgb = (value) => {
+      canvas.fillStyle = value;
+      canvas.fillRect(0, 0, 1, 1);
+      return [...canvas.getImageData(0, 0, 1, 1).data].slice(0, 3);
+    };
     const luminance = (value) => {
       const channels = rgb(value).map((channel) => {
         const normalized = channel / 255;
@@ -269,7 +273,7 @@ test('form factory v3 keeps the adaptive dark desktop card readable', async ({ p
     return {
       promptContrast: pairContrast('.ffv3-prompt', '.ffv3-card'),
       mutedContrast: pairContrast('.ffv3-prompt-label', '.ffv3-card'),
-      optionContrast: pairContrast('.ffv3-option__text', '.ffv3-option'),
+      optionContrast: pairContrast('#ffv3-options .ex-choice', '#ffv3-options .ex-choice'),
       hasHorizontalOverflow: document.documentElement.scrollWidth > window.innerWidth,
     };
   });
@@ -390,35 +394,27 @@ test('form factory v3 adaptive flow fits a phone viewport', async ({ page }) => 
 
 test('decl6 detective starts and solves a clue', async ({ page }) => {
   await page.goto('/decl6-detective.html');
-  await expect(page.locator('#decl6-canvas')).toBeVisible();
+  await expect(page.locator('#decl6-case-card')).toBeHidden();
   await expect(page.locator('#decl6-start')).toHaveAttribute('data-ready', 'true');
 
-  await page.locator('#decl6-start').click({ force: true });
+  await page.locator('#decl6-start').click();
   await expect(page.locator('#decl6-round')).toContainText(/1\s*\/\s*8/);
-  await expect(page.locator('#decl6-overlay')).toHaveClass(/is-hidden/);
+  await expect(page.locator('#decl6-overlay')).toBeHidden();
+  await expect(page.locator('#decl6-options')).toBeHidden();
 
   const gameState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(gameState.mode).toBe('playing');
   expect(gameState.clue).toBeTruthy();
 
-  const target = gameState.rooms.find((room) => room.scene === gameState.clue.scene);
-  expect(target).toBeTruthy();
-
-  expect(target).toBeTruthy();
-  await page.evaluate((scene) => {
-    if (!window.__decl6SelectScene?.(scene)) throw new Error(`Unable to select scene: ${scene}`);
-    document.getElementById('decl6-inspect')?.click();
-  }, target.scene);
+  await page.locator(`.decl6-room[data-scene="${gameState.clue.scene}"]`).click();
 
   await expect(page.locator('#decl6-feedback')).toContainText(/Pavediens atrasts/);
 
-  // Exact labels distinguish valid forms from distractors such as “brokastis (sg)”.
-  const expectedAnswer = gameState.clue.expectedAnswer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const answerOption = page.locator('#decl6-options').getByRole('button', {
-    name: new RegExp(`^\\d+\\.\\s*${expectedAnswer}$`),
-  });
-  await expect(answerOption).toBeEnabled();
-  await answerOption.evaluate((button) => button.click());
+  // The exact name distinguishes valid forms from distractors such as “brokastis (sg)”.
+  await page
+    .locator('#decl6-options')
+    .getByRole('button', { name: gameState.clue.expectedAnswer, exact: true })
+    .click();
 
   await expect(page.locator('#decl6-next')).toBeEnabled();
   await expect(page.locator('#decl6-solved')).toHaveText('1/8');
@@ -863,7 +859,7 @@ test('duty dispatcher keeps Start and Next in view on a phone', async ({ page })
   await expect(page.locator('#ddStart')).toBeEnabled();
   await expect(page.locator('#ddStart')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('#ddDutyCard')).toBeHidden();
-  await page.locator('#ddStart').click();
+  await pressStart(page, '#ddStart');
   await expect(page.locator('#ddDutyCard')).toBeVisible();
   await expect(page.locator('#ddDutyCard')).not.toHaveText('—');
   await expect(page.locator('#ddNext')).toBeInViewport({ ratio: 1 });

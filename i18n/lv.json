@@ -125,34 +125,22 @@
     "title": "Galotņu veidotājs",
     "subtitle": "Nomet pareizo galotni, lai pabeigtu vārdu.",
     "buttons": {
-      "check": "Pārbaudīt (Enter)",
-      "next": "Nākamais (N)",
-      "skip": "Izlaist (N)",
-      "rule": "Rādīt noteikumu",
-      "ruleHide": "Slēpt noteikumu",
+      "check": "Pārbaudīt",
+      "next": "Nākamais",
+      "skip": "Izlaist",
+      "rule": "Noteikums",
       "report": "Ziņot par kļūdu"
     },
-    "sections": {
-      "controls": "Raunda vadība",
-      "workspace": "Veidošanas zona",
-      "buildZone": "Veido formu",
-      "endingZone": "Galotņu banka"
-    },
     "round": {
-      "loading": "Ielādē raundu...",
       "eyebrow": "Raunds {round}",
-      "targetTemplate": "Izveido formu: {gram}.",
+      "targetTemplate": "Izveido formu: {gram}",
       "wordTemplate": "Vārds: {lemma} ({meaning})"
     },
     "labels": {
       "score": "Rezultāts",
       "streak": "Sērija",
-      "accuracy": "Precizitāte",
-      "strict": "Stingrais režīms",
       "answer": "Ieraksti pilno formu",
       "answerPlaceholder": "Ieraksti pilno formu un spied Enter",
-      "answerHelp": "Ieraksti pilno formu un spied Enter vai “Pārbaudīt”.",
-      "pickHelp": "Padoms: uzklikšķini uz galotnes, lai to ievietotu uzreiz, vai velc to.",
       "keypad": "Latviešu burti",
       "options": "Galotnes",
       "dropPlaceholder": "Nomet galotni",
@@ -174,21 +162,8 @@
       "empty": "Vispirms ieraksti atbildi.",
       "fallback": "Pieņēmu formu bez diakritiskajām zīmēm. Ieslēdz stingro režīmu, lai tās vingrinātu."
     },
-    "icons": {
-      "correct": "✔️",
-      "incorrect": "✖️",
-      "info": "ℹ️"
-    },
-    "announce": {
-      "correct": "Pareiza galotne ievietota.",
-      "incorrect": "Nepareiza galotne. Mēģini vēlreiz."
-    },
     "explain": {
       "prefix": "⇒"
-    },
-    "strictMode": {
-      "on": "Stingrais režīms ieslēgts.",
-      "off": "Stingrais režīms izslēgts."
     },
     "reportTemplate": "### Kas notika?\n\nApraksti kļūdaino galotni vai noteikumu.\n\n### Konteksts\n- Sakne: (ieraksti)\n- Locījums/skaitlis: (ieraksti)\n- Ierīce/pārlūks: \n",
     "cases": {
@@ -503,7 +478,6 @@
   "dutyDispatcher": {
     "title": "Kas jādara kam?",
     "start": "Sākt",
-    "idle": "Nospied „Sākt”, lai saņemtu pirmo uzdevumu.",
     "check": "Pārbaudīt",
     "next": "Nākamais uzdevums",
     "score": "Punkti",
@@ -512,7 +486,8 @@
     "correct": "Pareizi!",
     "wrong": "Mēģini vēlreiz!",
     "level_complete": "Līmenis pabeigts!",
-    "instructions": "Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?)."
+    "instructions": "Velc pienākuma kartīti pie pareizā adresāta (Dativs: kam?).",
+    "question": "Kam tas jādara?"
   },
   "mainiVaiMainies": {
     "title": "Maini vai mainies?",

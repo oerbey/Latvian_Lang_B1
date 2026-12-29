@@ -14,6 +14,7 @@ import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadRoles, loadStrings, loadTasks } from './data.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { dutyDispatcherProgress } from '../../lib/progress/duty-dispatcher.js';
 import { readLegacyDutyDispatcher } from './legacy-progress.js';
 import {
@@ -36,19 +37,23 @@ const GAME_NAME = 'duty-dispatcher';
 const elements = {
   title: mustId('ddTitle'),
   instructions: mustId('ddInstructions'),
-  board: mustId('ddBoard'),
-  idle: mustId('ddIdle'),
+  intro: mustId('ddIntro'),
+  task: mustId('ddTask'),
+  question: mustId('ddQuestion'),
+  label: mustId('ddLabel'),
   scenario: mustId('ddScenario'),
   dutyCard: mustId('ddDutyCard'),
   rolesGrid: mustId('ddRoles'),
+  feedbackBox: mustId('ddFeedbackBox'),
   feedback: mustId('ddFeedback'),
   hint: mustId('ddHint'),
   score: mustId('ddScore'),
   streak: mustId('ddStreak'),
   start: mustId('ddStart'),
   next: mustId('ddNext'),
-  live: mustId('ddLive'),
+  restart: mustId('ddRestart'),
   progress: mustId('ddProgress'),
+  progressBar: mustId('ddProgressBar'),
 };
 
 const state = {
@@ -85,15 +90,17 @@ function dispatchAnalytics(event, meta = {}) {
 
 /** A restored round holds only unsolved tasks, so count the solved ones back in. */
 function showPosition() {
-  elements.board.classList.toggle('dd-board--idle', !state.started);
+  elements.intro.hidden = state.started;
+  elements.task.hidden = !state.started;
+  elements.restart.hidden = !state.started;
   const solved = state.order.length ? state.tasks.length - state.order.length : 0;
-  updateProgress(elements, state.strings, state.index + solved, state.order.length + solved);
+  updateProgress(elements, state.index + solved, state.tasks.length);
 }
 
 const handlers = createHandlers({
   state,
   elements,
-  setFeedback: (message) => setFeedback(elements, message),
+  setFeedback: (message, tone) => setFeedback(elements, message, tone),
   setHint: (message) => setHint(elements, message),
   updateMetrics: () => updateMetrics(elements, state.strings, state.score, state.streak),
   updateProgress: showPosition,
@@ -101,6 +108,11 @@ const handlers = createHandlers({
   disableRoles: () => disableRoles(elements.rolesGrid),
   markRole: (roleId, status, dutyText) => markRole(elements.rolesGrid, roleId, status, dutyText),
   persistProgress: recordAnswer,
+  showTask: () => {
+    elements.scenario.focus({ preventScroll: true });
+    revealInCard(elements.question);
+  },
+  showResult: () => revealInCard(elements.feedbackBox),
   dispatchAnalytics,
 });
 
@@ -127,7 +139,6 @@ function showIdle() {
   Object.assign(state, { order: [], index: -1, started: false, readyForNext: false });
   elements.scenario.textContent = '—';
   elements.dutyCard.textContent = '—';
-  elements.dutyCard.removeAttribute('aria-label');
   setFeedback(elements, '');
   setHint(elements, '');
   clearRoleHighlights(elements.rolesGrid);
@@ -159,21 +170,15 @@ async function bootstrap() {
   try {
     elements.start.disabled = true;
     elements.next.disabled = true;
-    if (elements.dutyCard) {
-      elements.dutyCard.addEventListener('dragstart', handlers.handleDragStart);
-    }
-    if (elements.start) {
-      elements.start.addEventListener('click', () => {
-        handlers.startSession();
-      });
-    }
-    if (elements.next) {
-      elements.next.addEventListener('click', () => {
-        if (!state.readyForNext) return;
-        if (elements.next) elements.next.disabled = true;
-        handlers.advance();
-      });
-    }
+    const panel = createExercisePanel('dd-panel');
+    elements.dutyCard.addEventListener('dragstart', handlers.handleDragStart);
+    elements.start.addEventListener('click', () => handlers.startSession());
+    elements.restart.addEventListener('click', () => handlers.startSession());
+    elements.next.addEventListener('click', () => {
+      if (!state.readyForNext) return;
+      elements.next.disabled = true;
+      handlers.advance();
+    });
 
     const strings = await loadStrings();
     state.strings = applyStrings(elements, strings);
@@ -195,6 +200,7 @@ async function bootstrap() {
       dialog: mustId('dd-sync-dialog'),
       compare: mustId('dd-sync-compare'),
       getScreen: () => mustId('ddScreen'),
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyDutyDispatcher,
       describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,

@@ -18,6 +18,8 @@ export function createHandlers({
   getProgress,
   getStrict,
   onAnswer,
+  onRoundShown,
+  onFeedback,
   buildOptions,
   renderRound,
   renderExplanation,
@@ -26,11 +28,6 @@ export function createHandlers({
   equalsLoose,
 }) {
   const { answerInput, explainEl, pool } = elements;
-  const feedbackIcons = {
-    correct: 'check',
-    incorrect: 'close',
-    info: 'info',
-  };
 
   function bumpProgress(id, correct) {
     const progress = getProgress();
@@ -53,14 +50,14 @@ export function createHandlers({
           tone: 'success',
         });
       }
-      const icon = fallback ? feedbackIcons.info : feedbackIcons.correct;
-      setFeedback(icon, fallback ? strings.feedback.fallback : strings.feedback.correct);
+      setFeedback('right', fallback ? strings.feedback.fallback : strings.feedback.correct);
     } else {
       state.streak = 0;
-      setFeedback(feedbackIcons.incorrect, strings.feedback.incorrect);
+      setFeedback('wrong', strings.feedback.incorrect);
     }
     shell.setScore({ attempts: state.attempts, correct: state.correct, streak: state.streak });
     bumpProgress(state.current.id, correct);
+    onFeedback();
   }
 
   function renderCurrentRound() {
@@ -82,22 +79,39 @@ export function createHandlers({
 
   /** Present a prompt unanswered, under the current round number. */
   function showRound(round) {
-    const strings = getStrings();
     state.current = round;
-    shell.setRound?.(state.roundNumber);
     state.solved = false;
     state.lastAttemptKey = null;
-    shell.disableCheck(false);
-    shell.setRuleActive(false);
-    shell.setRuleLabel(strings.buttons.rule);
-    shell.setNextLabel(strings.buttons.skip || strings.buttons.next);
-    explainEl.classList.add('visually-hidden');
-    explainEl.replaceChildren();
+    elements.pool.inert = false;
+    shell.setSolved(false);
+    hideRule();
     setFeedback('', '');
     answerInput.value = '';
     answerInput.disabled = false;
     renderCurrentRound();
-    answerInput.focus();
+    onRoundShown();
+  }
+
+  function hideRule() {
+    explainEl.hidden = true;
+    explainEl.replaceChildren();
+    shell.setRuleOpen(false);
+  }
+
+  /** Lock the finished word, explain it and offer the next one. */
+  function markSolved() {
+    answerInput.value = state.current.fullForm;
+    answerInput.disabled = true;
+    state.solved = true;
+    elements.pool.inert = true;
+    // The slot is no longer a control: its word part should simply be read out.
+    elements.board.querySelectorAll('.eb-slot, .eb-slot *').forEach((element) => {
+      ['role', 'tabindex', 'aria-label', 'aria-grabbed', 'aria-pressed'].forEach((name) =>
+        element.removeAttribute(name),
+      );
+    });
+    renderExplanation({ round: state.current, strings: getStrings(), explainEl, shell });
+    shell.setSolved(true);
   }
 
   function pickNextRound(rounds) {
@@ -133,16 +147,9 @@ export function createHandlers({
     if (correct) {
       slotEl.classList.remove('is-wrong');
       slotEl.classList.add('is-correct');
-      shell.announce(strings.announce.correct);
-      answerInput.value = state.current.fullForm;
-      answerInput.disabled = true;
-      state.solved = true;
-      shell.disableCheck(true);
-      shell.setNextLabel(strings.buttons.next);
-      renderExplanation({ round: state.current, strings, explainEl, shell });
+      markSolved();
     } else {
       slotEl.classList.add('is-wrong');
-      shell.announce(strings.announce.incorrect);
       setTimeout(() => {
         if (!slotEl.isConnected) return;
         slotEl.classList.remove('is-wrong');
@@ -160,7 +167,7 @@ export function createHandlers({
     if (state.solved) return;
     const value = norm(answerInput.value.trim());
     if (!value) {
-      setFeedback(feedbackIcons.info, strings.feedback.empty || 'Type an answer first.');
+      setFeedback('', strings.feedback.empty);
       return;
     }
     const attemptKey = `type:${state.current.id}:${value}`;
@@ -177,16 +184,8 @@ export function createHandlers({
 
     handleResult({ correct, fallback, source: 'type' });
     if (correct) {
-      answerInput.value = state.current.fullForm;
-      answerInput.disabled = true;
-      state.solved = true;
-      shell.disableCheck(true);
-      shell.setNextLabel(strings.buttons.next);
       placeSolvedEnding();
-      renderExplanation({ round: state.current, strings, explainEl, shell });
-      shell.announce(strings.announce.correct);
-    } else {
-      shell.announce(strings.announce.incorrect);
+      markSolved();
     }
     onAnswer(correct);
   }
@@ -196,9 +195,8 @@ export function createHandlers({
     if (!slot) return;
     slot.replaceChildren();
     const endingEl = document.createElement('div');
-    endingEl.className = 'eb-ending is-locked';
+    endingEl.className = 'eb-ending';
     endingEl.textContent = state.current.ending;
-    endingEl.setAttribute('aria-hidden', 'true');
     slot.append(endingEl);
     slot.classList.add('has-ending', 'is-correct');
     slot.classList.remove('is-wrong');
@@ -206,16 +204,9 @@ export function createHandlers({
   }
 
   function toggleRule() {
-    const strings = getStrings();
-    const active = !explainEl.classList.contains('visually-hidden');
-    if (active) {
-      explainEl.classList.add('visually-hidden');
-      explainEl.replaceChildren();
-      shell.setRuleActive(false);
-      shell.setRuleLabel(strings.buttons.rule);
-      return;
-    }
-    renderExplanation({ round: state.current, strings, explainEl, shell });
+    if (explainEl.hidden)
+      renderExplanation({ round: state.current, strings: getStrings(), explainEl, shell });
+    else hideRule();
   }
 
   return {

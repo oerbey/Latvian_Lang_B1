@@ -29,163 +29,186 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
     <link rel="stylesheet" href="src/games/endings-builder/styles.css" />
   </head>
-  <body class="dp-page game-theme eb-page">
+  <body class="ex-page dp-page game-theme eb-page">
     <a class="dp-skip" href="#main">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <div class="eb-app">
-        <p class="eb-sync-status" id="eb-sync-status" role="status">Ielādē progresu…</p>
-        <div class="eb-wrapper" id="ebRoot" data-screen="start" hidden>
-          <section class="eb-screen eb-start" data-eb-screen="start" aria-labelledby="eb-title">
-            <header class="eb-hero">
-              <span class="eb-eyebrow">Morfoloģijas treniņš</span>
-              <h1 id="eb-title" class="eb-title" data-eb-heading>Galotņu veidotājs</h1>
-              <p class="eb-lead" data-eb-subtitle>
-                Izvēlies pareizo galotni un izveido pilno vārda formu.
-              </p>
-            </header>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="eb-sync-status" role="status">Ielādē progresu…</p>
+      <div class="eb-wrapper" id="ebRoot" data-screen="start" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow">Morfoloģijas treniņš</p>
+            <h1 id="eb-title" class="ex-title" data-eb-heading>Galotņu veidotājs</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="eb-panel">
+            <span class="ex-open__label">Iestatījumi</span>
+          </button>
+        </header>
 
-            <div class="eb-stat-row" aria-label="Treniņa pārskats">
-              <div class="eb-stat">
-                <strong data-eb-practised>0</strong>
-                <span>vingrinātas formas</span>
-              </div>
-              <div class="eb-stat">
-                <strong data-eb-strong>0</strong>
-                <span>droši apgūtas</span>
-              </div>
-              <div class="eb-stat">
-                <strong data-eb-total>0</strong>
-                <span>formas kopā</span>
-              </div>
+        <section data-eb-screen="start" aria-labelledby="eb-title">
+          <div class="ex-hud">
+            <p class="ex-hud__round">
+              Vingrinātas <span data-eb-practised>0</span> no <span data-eb-total>0</span> formām
+            </p>
+            <span class="ex-chip"
+              ><span>Droši apgūtas: <strong data-eb-strong>0</strong></span></span
+            >
+          </div>
+          <div class="ex-card">
+            <div class="ex-question">
+              <h2 class="ex-prompt" data-eb-subtitle tabindex="-1">
+                Nomet pareizo galotni, lai pabeigtu vārdu.
+              </h2>
+            </div>
+            <ol class="ex-steps">
+              <li><strong>Nolasi mērķi</strong> Atrodi vajadzīgo locījumu, skaitli un dzimti.</li>
+              <li><strong>Izvēlies galotni</strong> Pieskaries tai vai ievelc to pie celma.</li>
+              <li>
+                <strong>Vai ieraksti pilno vārdu</strong> Noteikumu tabula palīdz, kad tā vajadzīga.
+              </li>
+            </ol>
+            <div class="ex-actions">
+              <button class="ex-next ex-waits" type="button" data-eb-start>Sākt treniņu</button>
+            </div>
+          </div>
+        </section>
+
+        <section data-eb-screen="play" aria-label="Galotņu uzdevums" hidden>
+          <div class="ex-hud">
+            <p class="ex-hud__round" data-eb-round>Raunds 1</p>
+            <span class="ex-chip"
+              ><span
+                ><span data-eb-hits-label>Rezultāts</span>: <strong data-eb-hits>0/0</strong></span
+              ></span
+            >
+            <span class="ex-chip"
+              ><span
+                ><span data-eb-streak-label>Sērija</span>: <strong data-eb-streak>0</strong></span
+              ></span
+            >
+          </div>
+
+          <article class="ex-card">
+            <div class="ex-question">
+              <p class="ex-label" data-eb-word></p>
+              <h2 class="ex-prompt" data-eb-target tabindex="-1"></h2>
             </div>
 
-            <section class="eb-panel" aria-labelledby="eb-method-title">
-              <h2 id="eb-method-title" class="eb-panel__title">Kā notiek treniņš</h2>
-              <ol class="eb-ladder">
-                <li>
-                  <strong>Nolasi mērķi</strong>
-                  <span>Atrodi vajadzīgo locījumu, skaitli un dzimti.</span>
-                </li>
-                <li>
-                  <strong>Izvēlies galotni</strong>
-                  <span>Pieskaries galotnei vai ievelc to pie vārda celma.</span>
-                </li>
-                <li>
-                  <strong>Nostiprini formu</strong>
-                  <span>Ieraksti pilno vārdu un izmanto noteikumu tabulu, kad tā vajadzīga.</span>
-                </li>
-              </ol>
-            </section>
+            <div class="eb-board" id="ebBoard" lang="lv"></div>
+            <div class="ex-choices" id="ebOptions" role="group" aria-label="Galotnes"></div>
 
-            <section class="eb-panel" aria-labelledby="eb-settings-title">
-              <h2 id="eb-settings-title" class="eb-panel__title">Iestatījumi</h2>
-              <div class="eb-setting">
-                <span class="eb-setting__copy">
-                  <strong>Stingrais režīms</strong>
-                  <small>Atbildei jābūt ar pareizām diakritiskajām zīmēm.</small>
-                </span>
-                <button class="eb-switch" type="button" data-eb-strict-start aria-pressed="false">
-                  <span class="eb-switch__track" aria-hidden="true"></span>
-                  <span class="eb-switch__text">Izslēgts</span>
-                </button>
-              </div>
-            </section>
-
-            <details class="eb-howto eb-panel">
-              <summary>Pilna pamācība / Full instructions</summary>
-              <div class="eb-howto__grid">
-                <section aria-labelledby="eb-howto-lv">
-                  <h3 id="eb-howto-lv">Latviski</h3>
-                  <ol>
-                    <li>Nolasi mērķa formu uzdevuma kartītē.</li>
-                    <li>Uzklikšķini galotni vai ievelc to pie celma.</li>
-                    <li>Vari arī ierakstīt pilno formu un spiest Enter.</li>
-                    <li>“Rādīt noteikumu” atver locīšanas tabulu.</li>
-                  </ol>
-                </section>
-                <section aria-labelledby="eb-howto-en">
-                  <h3 id="eb-howto-en">English</h3>
-                  <ol>
-                    <li>Read the target form on the exercise card.</li>
-                    <li>Tap an ending or drag it next to the stem.</li>
-                    <li>You can also type the full form and press Enter.</li>
-                    <li>“Show rule” opens the declension table.</li>
-                  </ol>
-                </section>
-              </div>
-            </details>
-
-            <button class="eb-primary eb-start-button" type="button" data-eb-start>
-              Sākt treniņu
-            </button>
-          </section>
-
-          <section
-            class="eb-screen eb-play"
-            data-eb-screen="play"
-            aria-label="Galotņu uzdevums"
-            hidden
-          >
-            <div data-game-shell></div>
-
-            <article class="eb-card" aria-labelledby="eb-board-heading">
-              <div class="eb-card__head">
-                <h2 id="eb-board-heading" class="eb-prompt-label" data-eb-board-heading>
-                  Veidošanas zona
-                </h2>
-                <span class="eb-mode-chip">Galotne + pilnā forma</span>
-              </div>
-
-              <article class="eb-round-brief" data-eb-round-brief aria-live="polite"></article>
-
-              <section class="eb-build-zone" aria-labelledby="eb-build-zone-title">
-                <h3 id="eb-build-zone-title" class="visually-hidden" data-eb-build-zone-title>
-                  Veido formu
-                </h3>
-                <div class="eb-board" id="ebBoard"></div>
-              </section>
-
-              <section class="eb-ending-zone" aria-labelledby="eb-options-zone-title">
-                <h3 id="eb-options-zone-title" class="eb-zone__title" data-eb-options-zone-title>
-                  Galotņu banka
-                </h3>
-                <div class="eb-board eb-board--options" id="ebOptions" aria-label="Galotnes"></div>
-                <p class="eb-pick-help" data-eb-pick-help></p>
-              </section>
-
-              <div class="eb-divider"><span>vai ieraksti pilno formu</span></div>
-
-              <label class="eb-answer-wrap">
-                <span class="visually-hidden" id="ebAnswerLabel">Ieraksti pilno formu</span>
+            <details class="eb-typing" data-eb-typing>
+              <summary id="ebAnswerLabel">Ieraksti pilno formu</summary>
+              <div class="ex-field">
                 <input
                   type="text"
-                  class="eb-answer"
+                  class="form-control eb-answer"
                   aria-labelledby="ebAnswerLabel"
                   autocomplete="off"
                   autocapitalize="none"
                   spellcheck="false"
+                  lang="lv"
                 />
-              </label>
-              <p class="eb-answer-help" data-eb-answer-help></p>
-              <div class="eb-keypad" aria-label="Latviešu burti"></div>
-
-              <div class="eb-feedback" aria-live="polite" aria-atomic="true">
-                <span class="eb-feedback__icon" data-feedback-icon></span>
-                <span class="eb-feedback__text" data-feedback-text></span>
+                <div class="eb-keypad" role="group" aria-label="Latviešu burti"></div>
               </div>
-              <div class="eb-explain visually-hidden" data-eb-explain aria-live="polite"></div>
-            </article>
-          </section>
+            </details>
 
-          <span class="visually-hidden" data-eb-controls-heading>Raunda vadība</span>
-        </div>
+            <div
+              class="ex-feedback eb-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <strong class="ex-feedback__title" data-eb-feedback></strong>
+            </div>
+            <div id="eb-explain" class="eb-explain" data-eb-explain hidden></div>
+
+            <div class="ex-actions eb-actions">
+              <button
+                class="ex-secondary"
+                type="button"
+                data-eb-rule
+                aria-expanded="false"
+                aria-controls="eb-explain"
+              >
+                Noteikums
+              </button>
+              <button class="ex-secondary" type="button" data-eb-next>Izlaist</button>
+              <button class="ex-next" type="button" data-eb-check hidden>Pārbaudīt</button>
+            </div>
+          </article>
+        </section>
       </div>
     </main>
+
+    <dialog class="ex-panel" id="eb-panel" aria-labelledby="eb-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="eb-panel-title">Iestatījumi</h2>
+        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section aria-labelledby="eb-strict-heading">
+          <h3 id="eb-strict-heading">Pārbaude</h3>
+          <button
+            class="ex-toggle"
+            type="button"
+            data-eb-strict
+            aria-pressed="false"
+            aria-labelledby="eb-strict-label"
+            aria-describedby="eb-strict-help"
+          >
+            <span id="eb-strict-label">Stingrais režīms</span>
+            <span class="ex-toggle__state">Izslēgts</span>
+          </button>
+          <p id="eb-strict-help">Atbildei jābūt ar pareizām garumzīmēm un mīkstinājuma zīmēm.</p>
+        </section>
+        <section class="eb-howto" aria-labelledby="eb-howto-lv">
+          <h3 id="eb-howto-lv">Latviski</h3>
+          <ol class="ex-steps">
+            <li>Nolasi mērķa formu uzdevuma kartītē.</li>
+            <li>Uzklikšķini galotni vai ievelc to pie celma.</li>
+            <li>Vari arī ierakstīt pilno formu un spiest Enter. N izlaiž uzdevumu.</li>
+            <li>“Noteikums” atver locīšanas tabulu.</li>
+          </ol>
+        </section>
+        <section class="eb-howto" aria-labelledby="eb-howto-en" lang="en">
+          <h3 id="eb-howto-en">English</h3>
+          <ol class="ex-steps">
+            <li>Read the target form on the exercise card.</li>
+            <li>Tap an ending or drag it next to the stem.</li>
+            <li>You can also type the full form and press Enter. N skips the task.</li>
+            <li>“Rule” opens the declension table.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="eb-stats-heading">
+          <h3 id="eb-stats-heading">Šis treniņš</h3>
+          <p>Precizitāte: <strong data-eb-accuracy>0%</strong></p>
+          <button class="ex-secondary" type="button" data-eb-report>Ziņot par kļūdu</button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+        <button class="ex-secondary" type="button" data-eb-quit data-ex-close hidden>
+          Uz sākumu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="eb-sync-dialog" aria-labelledby="eb-sync-title">
+      <h2 id="eb-sync-title">Kuru progresu saglabāt?</h2>
+      <p id="eb-sync-compare"></p>
+      <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
+      <button class="dp-btn dp-btn--outline" type="button" data-progress-choice="cloud">
+        Mākonī
+      </button>
+    </dialog>
 
     <dialog class="eb-sync-dialog" id="eb-sync-dialog" aria-labelledby="eb-sync-title">
       <h2 id="eb-sync-title">Kuru progresu saglabāt?</h2>

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import fs from 'node:fs/promises';
+import { openPanel } from './exercise-screen.js';
 
 const prefixedVerbItems = JSON.parse(
   await fs.readFile('data/latvian_prefixed_verb_exercise.items.json', 'utf8'),
@@ -81,6 +82,7 @@ test('darbibas vardi v2 plays an adaptive round', async ({ page }) => {
   await expect(feedback).toBeHidden();
   await expect(options.first()).toBeEnabled();
 
+  await openPanel(page);
   await page.locator('#dv2-quit').click();
   await expect(page.locator('[data-screen="start"]')).toBeVisible();
 });

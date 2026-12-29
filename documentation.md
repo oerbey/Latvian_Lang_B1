@@ -52,7 +52,7 @@ Current standalone modules:
 | `character-traits-expansion` | `index.js` | —                                                                                                                                        |
 | `character-traits-match`     | `index.js` | `matching.js`                                                                                                                            |
 | `conjugation-sprint`         | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
-| `decl6-detective`            | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
+| `decl6-detective`            | `index.js` | `data.js`, `styles.css`                                                                                                                  |
 | `duty-dispatcher`            | `index.js` | `data.js`, `handlers.js`, `progress.js`, `ui.js`, `styles.css`                                                                           |
 | `endings-builder`            | `index.js` | `data.js`, `dnd.js`, `endings-resolver.js`, `game-shell.js`, `handlers.js`, `norm.js`, `progress.js`, `rounds.js`, `ui.js`, `styles.css` |
 | `english-latvian-arcade`     | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
@@ -74,11 +74,21 @@ add `ex-page` to `<body>` and follow the order in `form-factory.html`:
 3. One `.ex-card`: `.ex-question`, `.ex-choices`, `.ex-feedback` and `.ex-actions`.
 4. After `<main>`, a `<dialog class="ex-panel">` with settings, instructions and statistics.
 
-`.ex-feedback` shows only while `data-tone` is `right` or `wrong`, and a disabled `.ex-next`
-is hidden. Game stylesheets add only what is unique to the game.
+`.ex-feedback` stays unstyled until `data-tone` is `right` or `wrong`. A disabled `.ex-next` is
+hidden unless it also has `.ex-waits`. Game stylesheets add only what is unique to the game.
 
-Using it so far: `character-traits`, `conjugation-sprint`, `form-factory`,
-`maini-vai-mainies`, `passive-lab`, `prefixed-coming-verbs` and `similar-word-groups`.
+More shared parts, for exercises that need them: `.ex-decks` (choose a deck on a start screen),
+`.ex-steps` (numbered instructions), `.ex-toggle` (on/off setting), `.ex-gap` (gap in a sentence),
+`.ex-review` (word list in a summary), `.ex-table`, `.ex-error` and `.ex-sync-dialog`.
+
+An exercise with rounds puts its “leave the round” button in the panel footer and shows it only
+during a round. Timers stop while the panel is open. Keyboard handlers ignore keys pressed inside
+a dialog and leave Enter to the focused button.
+
+Using it so far: `character-traits`, `conjugation-sprint`, `darbibas-vardi-v2`,
+`decl6-detective`, `duty-dispatcher`, `endings-builder`, `english-latvian-arcade`,
+`form-factory`, `form-factory-v2`, `form-factory-v3`, `maini-vai-mainies`, `passive-lab`,
+`prefixed-coming-verbs`, `similar-word-groups` and the battles in `word-quest`.
 
 ### 2.4 Shared Libraries (`src/lib/`)
 

@@ -13,7 +13,6 @@ import {
   pricedThing,
   priceWords,
   PRODUCTS_PATH,
-  recordAnswer,
 } from '../../../src/games/market-day/logic.js';
 
 const products = JSON.parse(
@@ -125,14 +124,4 @@ test('sums to choose from are different, positive and include the total', () => 
       assert.equal(new Set(sums).size, 4);
       assert.ok(sums.includes(total) && sums.every((sum) => sum > 0));
     }
-});
-
-test('answers are counted per product without changing the earlier statistics', () => {
-  const before = { medus: right(1) };
-  const after = recordAnswer(recordAnswer(before, 'medus', false, 7), 'olas', true, 8);
-  assert.deepEqual(before, { medus: right(1) });
-  assert.deepEqual(after, {
-    medus: { correct: 3, incorrect: 1, lastSeen: 7 },
-    olas: { correct: 1, incorrect: 0, lastSeen: 8 },
-  });
 });

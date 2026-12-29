@@ -1,0 +1,217 @@
+/* Ledus iet! — the river with its floes and the cat. Layout: src/lib/exercise-screen.css. */
+
+.li-river {
+  --li-water: #6fb0cf;
+  --li-deep: #4d93b8;
+  --li-ice: #f5fbff;
+  --li-edge: #b9d9e8;
+  --li-ink: #12344a;
+  --li-shore: #dfe7d2;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--li-deep) 45%, var(--border));
+  border-radius: 18px;
+  background:
+    radial-gradient(60px 7px at 18% 34%, #ffffff38, transparent 70%),
+    radial-gradient(80px 7px at 76% 58%, #ffffff30, transparent 70%),
+    radial-gradient(70px 7px at 36% 88%, #ffffff2e, transparent 70%),
+    linear-gradient(var(--li-water), var(--li-deep));
+}
+
+[data-bs-theme='dark'] .li-river {
+  --li-water: #245574;
+  --li-deep: #173c56;
+  --li-ice: #d7e8f2;
+  --li-edge: #8fb4c8;
+  --li-shore: #33483a;
+}
+
+/* The far bank, with how many jumps are left. */
+.li-bank {
+  display: flex;
+  min-height: 2.1rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.2rem 0.75rem;
+  border-radius: 0 0 50% 50% / 0 0 10px 10px;
+  background: var(--li-shore);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.li-floes,
+.li-near {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.85rem 0.6rem;
+}
+
+.li-floe {
+  position: relative;
+  min-height: 74px;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.45rem 0.2rem 0.6rem;
+  border-color: var(--li-edge);
+  border-radius: 38% 62% 46% 54% / 56% 44% 58% 42%;
+  background: var(--li-ice);
+  box-shadow: 0 6px 0 var(--li-edge);
+  color: var(--li-ink);
+  font-size: clamp(0.88rem, 4vw, 1.05rem);
+  animation: li-drift 520ms ease-out backwards;
+}
+
+.li-floe:nth-child(2) {
+  border-radius: 58% 42% 40% 60% / 46% 58% 42% 54%;
+  animation-delay: 70ms;
+}
+
+.li-floe:nth-child(3) {
+  border-radius: 44% 56% 60% 40% / 60% 48% 52% 40%;
+  animation-delay: 140ms;
+}
+
+.li-floe:hover:not(:disabled) {
+  border-color: var(--ex-primary);
+  background: #ffffff;
+}
+
+.li-floe.is-correct {
+  border-color: var(--ex-success);
+  background: var(--ex-success-soft);
+  color: var(--ex-success);
+}
+
+.li-floe.is-wrong {
+  border-color: var(--ex-error);
+  background: var(--ex-error-soft);
+  box-shadow: none;
+  color: var(--ex-error);
+  animation: li-sink 420ms ease-out forwards;
+}
+
+/* The longest forms, such as “kaimiņienēm”, still stand on one line. */
+@media (max-width: 420px) {
+  .li-floes {
+    gap: 0.3rem;
+    padding-inline: 0.3rem;
+  }
+
+  .li-floe {
+    padding-inline: 0;
+    font-size: 0.86rem;
+  }
+}
+
+/* Each sentence to repeat has its translation underneath. */
+#li-repeat-list small {
+  display: block;
+  color: var(--muted);
+}
+
+/* Where the cat stands: the near bank at first, then the floe it has landed on. */
+.li-near {
+  position: relative;
+  min-height: 64px;
+  align-items: end;
+  padding-block: 0.2rem 0.75rem;
+}
+
+.li-stand,
+.li-cat {
+  grid-column: var(--li-column) / span 1;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.li-stand {
+  display: grid;
+  width: 100%;
+  min-height: 34px;
+  align-items: end;
+  padding: 0.35rem 0.2rem 0.3rem;
+  border-radius: 48% 52% 44% 56% / 60% 52% 48% 40%;
+  background: var(--li-ice);
+  box-shadow: 0 5px 0 var(--li-edge);
+  color: var(--li-ink);
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.li-near[data-place='bank'] {
+  padding: 0;
+}
+
+.li-near[data-place='bank'] .li-stand {
+  min-height: 24px;
+  grid-column: 1 / -1;
+  border-radius: 50% 50% 0 0 / 10px 10px 0 0;
+  background: var(--li-shore);
+  box-shadow: none;
+}
+
+.li-cat {
+  z-index: 1;
+  margin-bottom: 1.35rem;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.li-near[data-place='bank'] .li-cat {
+  margin-bottom: 0.6rem;
+}
+
+.li-cat.is-jumping {
+  transform: translate(var(--li-x), var(--li-y));
+  animation: li-jump 460ms ease-in-out;
+}
+
+.li-cat.is-startled {
+  animation: li-startle 420ms ease-in-out;
+}
+
+/* The floes float in with the current once and then hold still to be read and pressed. */
+@keyframes li-drift {
+  from {
+    opacity: 0;
+    transform: translateX(-26px) rotate(-3deg);
+  }
+}
+
+@keyframes li-sink {
+  to {
+    opacity: 0.75;
+    transform: translateY(7px) scale(0.93);
+  }
+}
+
+@keyframes li-jump {
+  from {
+    transform: none;
+  }
+
+  50% {
+    transform: translate(calc(var(--li-x) / 2), calc(var(--li-y) / 2 - 34px));
+  }
+}
+
+@keyframes li-startle {
+  25% {
+    transform: translate(-5px, -6px) rotate(-8deg);
+  }
+
+  70% {
+    transform: translate(4px, 0) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .li-floe,
+  .li-cat {
+    animation: none !important;
+  }
+}

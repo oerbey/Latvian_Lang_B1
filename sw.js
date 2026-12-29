@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v69';
+const CACHE_VERSION = 'v70';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -100,7 +100,10 @@ const CORE_ASSETS = [
   './src/lib/progress/form-factory-v3.js',
   './src/lib/progress/sentence-surgery-passive.js',
   './src/lib/progress/flash-cards.js',
+  './src/lib/answer-stats.js',
+  './src/lib/progress/scored-answers.js',
   './src/lib/progress/market-day.js',
+  './src/lib/progress/ledus-iet.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -196,6 +199,7 @@ const CORE_ASSETS = [
   './similar-word-groups.html',
   './flash-cards.html',
   './market-day.html',
+  './ledus-iet.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -251,6 +255,9 @@ const CORE_ASSETS = [
   './src/games/market-day/index.js',
   './src/games/market-day/logic.js',
   './src/games/market-day/styles.css',
+  './src/games/ledus-iet/index.js',
+  './src/games/ledus-iet/logic.js',
+  './src/games/ledus-iet/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',
@@ -288,6 +295,7 @@ const CORE_ASSETS = [
   './data/latvian_prefixed_verb_exercise.items.json',
   './data/similar-word-groups.json',
   './data/market-day/products.json',
+  './data/ledus-iet/sentences.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
   './data/personality/words.json',

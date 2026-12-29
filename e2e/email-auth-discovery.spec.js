@@ -12,6 +12,7 @@ import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
 import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
+import { ledusIetProgress } from '../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../src/lib/progress/market-day.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
@@ -961,6 +962,27 @@ test('Tirgus diena shows the best trip of an account in a second browser', async
   } finally {
     await device.close();
   }
+});
+
+test('Ledus iet! saves a crossing to the account and shows it on My Progress', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('ledus-iet', ledusIetProgress, []);
+  await connectDevice(context);
+  await page.goto('/ledus-iet.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#li-sync-status')).toContainText('to your account');
+  await page.locator('[data-river="daugava"]').click();
+  while (await page.locator('#li-floes').isVisible()) {
+    await page.locator('#li-floes [data-correct="true"]').click();
+    await page.locator('#li-next').click();
+  }
+  await expect.poll(() => saves.at(-1)?.data.bestScore).toBe(100);
+  expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(8);
+  await page.goto('/my-progress.html');
+  const card = page.getByRole('article', { name: 'Ledus iet!' });
+  await expect(card.getByText('100', { exact: true })).toBeVisible();
 });
 
 test('Vārdu kartītes continue the round in a second browser and keep guest cards separate', async ({

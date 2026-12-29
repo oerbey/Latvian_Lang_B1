@@ -2,6 +2,7 @@
  * Tirgus diena — the shopping list, prices in words, phrases and money. Nothing here touches the
  * page. Money is counted in cents.
  */
+import { chooseItems } from '../../lib/answer-stats.js';
 import { pickRandom, shuffle } from '../../lib/utils.js';
 
 export const PRODUCTS_PATH = 'data/market-day/products.json';
@@ -129,16 +130,6 @@ function finishPhrases(answer, rule, candidates) {
 
 /* ---------- The round ---------- */
 
-const isMissed = (entry) => entry?.incorrect > 0 && entry.incorrect >= entry.correct;
-
-/** Goods that went wrong before come first, then new ones, then those not seen for longest. */
-function chooseProducts(products, stats, count, rng) {
-  const rank = ({ id }) => (isMissed(stats[id]) ? -1 : (stats[id]?.lastSeen ?? 0));
-  return shuffle(products, rng)
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, count);
-}
-
 const roundTo = (value, step) => Math.round(value / step) * step;
 
 /** Two different prices for the same thing, the lower one on a random side. */
@@ -155,13 +146,13 @@ export const costOf = (price, amount) => Math.round(price * amount);
  * expensive choice may be fine and several are not.
  */
 export function buildRound(products, stats = {}, rng = Math.random) {
-  const pieces = chooseProducts(
+  const pieces = chooseItems(
     products.filter(({ unit }) => !unit),
     stats,
     PIECE_GOODS,
     rng,
   );
-  const measured = chooseProducts(
+  const measured = chooseItems(
     products.filter(({ unit }) => unit),
     stats,
     LIST_SIZE - PIECE_GOODS,
@@ -191,17 +182,4 @@ export function buildOrderChoices(product, amount, rng = Math.random) {
 export function buildPayChoices(total, rng = Math.random) {
   const near = [100, -100, 10, -10, 50, -50].map((step) => total + step).filter((sum) => sum > 0);
   return shuffle([total, ...shuffle(near, rng).slice(0, 3)], rng);
-}
-
-/** Count one answer for a product. */
-export function recordAnswer(stats, id, correct, now = Date.now()) {
-  const entry = stats[id] ?? { correct: 0, incorrect: 0, lastSeen: 0 };
-  return {
-    ...stats,
-    [id]: {
-      correct: entry.correct + Number(correct),
-      incorrect: entry.incorrect + Number(!correct),
-      lastSeen: now,
-    },
-  };
 }

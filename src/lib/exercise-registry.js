@@ -118,6 +118,7 @@ export const EXERCISES = Object.freeze([
     ['bestScore', 'wordsPractised'],
     'cloud',
   ),
+  exercise('ledus-iet', 'Ledus iet!', 'ledus-iet.html', 'round', ['bestScore'], 'cloud'),
   exercise(
     'travel-tracker',
     'Travel Tracker',

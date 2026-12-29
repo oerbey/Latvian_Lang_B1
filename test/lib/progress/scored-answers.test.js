@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { marketDayProgress as progress } from '../../../src/lib/progress/market-day.js';
+import { ledusIetProgress } from '../../../src/lib/progress/ledus-iet.js';
+import { marketDayProgress } from '../../../src/lib/progress/market-day.js';
+import { scoredAnswersProgress as progress } from '../../../src/lib/progress/scored-answers.js';
 
 const sample = () => ({
   ...progress.createDefault(),
@@ -12,7 +14,12 @@ const sample = () => ({
   lastPlayedAt: '2026-12-29T10:00:00.000Z',
 });
 
-test('Tirgus diena keeps a detached snapshot and adds up its answers', () => {
+test('Tirgus diena and Ledus iet! save in the same shape', () => {
+  assert.equal(marketDayProgress, progress);
+  assert.equal(ledusIetProgress, progress);
+});
+
+test('scored answers keep a detached snapshot and add up', () => {
   const data = sample();
   const copy = progress.normalize({ ...data, extra: true });
   assert.deepEqual(copy, data);
@@ -28,7 +35,7 @@ test('Tirgus diena keeps a detached snapshot and adds up its answers', () => {
   assert.equal(progress.summarize(progress.createDefault()).accuracy, null);
 });
 
-test('Tirgus diena rejects broken statistics, scores and preferences', () => {
+test('scored answers reject broken statistics, scores and preferences', () => {
   const data = sample();
   assert.equal(progress.validate(data), null);
   for (const change of [

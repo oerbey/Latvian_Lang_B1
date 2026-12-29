@@ -1,0 +1,920 @@
+{
+  "nouns": [
+    {
+      "id": "jautājums",
+      "gender": "m",
+      "sg": ["jautājums", "jautājuma", "jautājumam", "jautājumu", "jautājumā"],
+      "pl": ["jautājumi", "jautājumu", "jautājumiem", "jautājumus", "jautājumos"]
+    },
+    {
+      "id": "bērns",
+      "gender": "m",
+      "sg": ["bērns", "bērna", "bērnam", "bērnu", "bērnā"],
+      "pl": ["bērni", "bērnu", "bērniem", "bērnus", "bērnos"]
+    },
+    {
+      "id": "galds",
+      "gender": "m",
+      "sg": ["galds", "galda", "galdam", "galdu", "galdā"],
+      "pl": ["galdi", "galdu", "galdiem", "galdus", "galdos"]
+    },
+    {
+      "id": "laiks",
+      "gender": "m",
+      "sg": ["laiks", "laika", "laikam", "laiku", "laikā"],
+      "pl": ["laiki", "laiku", "laikiem", "laikus", "laikos"]
+    },
+    {
+      "id": "ciems",
+      "gender": "m",
+      "sg": ["ciems", "ciema", "ciemam", "ciemu", "ciemā"],
+      "pl": ["ciemi", "ciemu", "ciemiem", "ciemus", "ciemos"]
+    },
+    {
+      "id": "nams",
+      "gender": "m",
+      "sg": ["nams", "nama", "namam", "namu", "namā"],
+      "pl": ["nami", "namu", "namiem", "namus", "namos"]
+    },
+    {
+      "id": "draugs",
+      "gender": "m",
+      "sg": ["draugs", "drauga", "draugam", "draugu", "draugā"],
+      "pl": ["draugi", "draugu", "draugiem", "draugus", "draugos"]
+    },
+    {
+      "id": "students",
+      "gender": "m",
+      "sg": ["students", "studenta", "studentam", "studentu", "studentā"],
+      "pl": ["studenti", "studentu", "studentiem", "studentus", "studentos"]
+    },
+    {
+      "id": "vilciens",
+      "gender": "m",
+      "sg": ["vilciens", "vilciena", "vilcienam", "vilcienu", "vilcienā"],
+      "pl": ["vilcieni", "vilcienu", "vilcieniem", "vilcienus", "vilcienos"]
+    },
+    {
+      "id": "darbs",
+      "gender": "m",
+      "sg": ["darbs", "darba", "darbam", "darbu", "darbā"],
+      "pl": ["darbi", "darbu", "darbiem", "darbus", "darbos"]
+    },
+    {
+      "id": "stāsts",
+      "gender": "m",
+      "sg": ["stāsts", "stāsta", "stāstam", "stāstu", "stāstā"],
+      "pl": ["stāsti", "stāstu", "stāstiem", "stāstus", "stāstos"]
+    },
+    {
+      "id": "ezers",
+      "gender": "m",
+      "sg": ["ezers", "ezera", "ezeram", "ezeru", "ezerā"],
+      "pl": ["ezeri", "ezeru", "ezeriem", "ezerus", "ezeros"]
+    },
+    {
+      "id": "kalns",
+      "gender": "m",
+      "sg": ["kalns", "kalna", "kalnam", "kalnu", "kalnā"],
+      "pl": ["kalni", "kalnu", "kalniem", "kalnus", "kalnos"]
+    },
+    {
+      "id": "vārds",
+      "gender": "m",
+      "sg": ["vārds", "vārda", "vārdam", "vārdu", "vārdā"],
+      "pl": ["vārdi", "vārdu", "vārdiem", "vārdus", "vārdos"]
+    },
+    {
+      "id": "cilvēks",
+      "gender": "m",
+      "sg": ["cilvēks", "cilvēka", "cilvēkam", "cilvēku", "cilvēkā"],
+      "pl": ["cilvēki", "cilvēku", "cilvēkiem", "cilvēkus", "cilvēkos"]
+    },
+    {
+      "id": "ābols",
+      "gender": "m",
+      "sg": ["ābols", "ābola", "ābolam", "ābolu", "ābolā"],
+      "pl": ["āboli", "ābolu", "āboliem", "ābolus", "ābolos"]
+    },
+    {
+      "id": "mežs",
+      "gender": "m",
+      "sg": ["mežs", "meža", "mežam", "mežu", "mežā"],
+      "pl": ["meži", "mežu", "mežiem", "mežus", "mežos"]
+    },
+    {
+      "id": "ārsts",
+      "gender": "m",
+      "sg": ["ārsts", "ārsta", "ārstam", "ārstu", "ārstā"],
+      "pl": ["ārsti", "ārstu", "ārstiem", "ārstus", "ārstos"]
+    },
+    {
+      "id": "kaķis",
+      "gender": "m",
+      "sg": ["kaķis", "kaķa", "kaķim", "kaķi", "kaķī"],
+      "pl": ["kaķi", "kaķu", "kaķiem", "kaķus", "kaķos"]
+    },
+    {
+      "id": "tornis",
+      "gender": "m",
+      "sg": ["tornis", "torņa", "tornim", "torni", "tornī"],
+      "pl": ["torņi", "torņu", "torņiem", "torņus", "torņos"]
+    },
+    {
+      "id": "vīrietis",
+      "gender": "m",
+      "sg": ["vīrietis", "vīrieša", "vīrietim", "vīrieti", "vīrietī"],
+      "pl": ["vīrieši", "vīriešu", "vīriešiem", "vīriešus", "vīriešos"]
+    },
+    {
+      "id": "suns",
+      "gender": "m",
+      "sg": ["suns", "suņa", "sunim", "suni", "sunī"],
+      "pl": ["suņi", "suņu", "suņiem", "suņus", "suņos"]
+    },
+    {
+      "id": "aptieka",
+      "gender": "f",
+      "sg": ["aptieka", "aptiekas", "aptiekai", "aptieku", "aptiekā"],
+      "pl": ["aptiekas", "aptieku", "aptiekām", "aptiekas", "aptiekās"]
+    },
+    {
+      "id": "tēja",
+      "gender": "f",
+      "sg": ["tēja", "tējas", "tējai", "tēju", "tējā"],
+      "pl": ["tējas", "tēju", "tējām", "tējas", "tējās"]
+    },
+    {
+      "id": "kafija",
+      "gender": "f",
+      "sg": ["kafija", "kafijas", "kafijai", "kafiju", "kafijā"],
+      "pl": ["kafijas", "kafiju", "kafijām", "kafijas", "kafijās"]
+    },
+    {
+      "id": "skola",
+      "gender": "f",
+      "sg": ["skola", "skolas", "skolai", "skolu", "skolā"],
+      "pl": ["skolas", "skolu", "skolām", "skolas", "skolās"]
+    },
+    {
+      "id": "grāmata",
+      "gender": "f",
+      "sg": ["grāmata", "grāmatas", "grāmatai", "grāmatu", "grāmatā"],
+      "pl": ["grāmatas", "grāmatu", "grāmatām", "grāmatas", "grāmatās"]
+    },
+    {
+      "id": "dziesma",
+      "gender": "f",
+      "sg": ["dziesma", "dziesmas", "dziesmai", "dziesmu", "dziesmā"],
+      "pl": ["dziesmas", "dziesmu", "dziesmām", "dziesmas", "dziesmās"]
+    },
+    {
+      "id": "iela",
+      "gender": "f",
+      "sg": ["iela", "ielas", "ielai", "ielu", "ielā"],
+      "pl": ["ielas", "ielu", "ielām", "ielas", "ielās"]
+    },
+    {
+      "id": "jaka",
+      "gender": "f",
+      "sg": ["jaka", "jakas", "jakai", "jaku", "jakā"],
+      "pl": ["jakas", "jaku", "jakām", "jakas", "jakās"]
+    },
+    {
+      "id": "baznīca",
+      "gender": "f",
+      "sg": ["baznīca", "baznīcas", "baznīcai", "baznīcu", "baznīcā"],
+      "pl": ["baznīcas", "baznīcu", "baznīcām", "baznīcas", "baznīcās"]
+    },
+    {
+      "id": "soma",
+      "gender": "f",
+      "sg": ["soma", "somas", "somai", "somu", "somā"],
+      "pl": ["somas", "somu", "somām", "somas", "somās"]
+    },
+    {
+      "id": "pilsēta",
+      "gender": "f",
+      "sg": ["pilsēta", "pilsētas", "pilsētai", "pilsētu", "pilsētā"],
+      "pl": ["pilsētas", "pilsētu", "pilsētām", "pilsētas", "pilsētās"]
+    },
+    {
+      "id": "māja",
+      "gender": "f",
+      "sg": ["māja", "mājas", "mājai", "māju", "mājā"],
+      "pl": ["mājas", "māju", "mājām", "mājas", "mājās"]
+    },
+    {
+      "id": "mašīna",
+      "gender": "f",
+      "sg": ["mašīna", "mašīnas", "mašīnai", "mašīnu", "mašīnā"],
+      "pl": ["mašīnas", "mašīnu", "mašīnām", "mašīnas", "mašīnās"]
+    },
+    {
+      "id": "zemene",
+      "gender": "f",
+      "sg": ["zemene", "zemenes", "zemenei", "zemeni", "zemenē"],
+      "pl": ["zemenes", "zemeņu", "zemenēm", "zemenes", "zemenēs"]
+    },
+    {
+      "id": "vēstule",
+      "gender": "f",
+      "sg": ["vēstule", "vēstules", "vēstulei", "vēstuli", "vēstulē"],
+      "pl": ["vēstules", "vēstuļu", "vēstulēm", "vēstules", "vēstulēs"]
+    },
+    {
+      "id": "kaimiņiene",
+      "gender": "f",
+      "sg": ["kaimiņiene", "kaimiņienes", "kaimiņienei", "kaimiņieni", "kaimiņienē"],
+      "pl": ["kaimiņienes", "kaimiņieņu", "kaimiņienēm", "kaimiņienes", "kaimiņienēs"]
+    },
+    {
+      "id": "meitene",
+      "gender": "f",
+      "sg": ["meitene", "meitenes", "meitenei", "meiteni", "meitenē"],
+      "pl": ["meitenes", "meiteņu", "meitenēm", "meitenes", "meitenēs"]
+    },
+    {
+      "id": "roze",
+      "gender": "f",
+      "sg": ["roze", "rozes", "rozei", "rozi", "rozē"],
+      "pl": ["rozes", "rožu", "rozēm", "rozes", "rozēs"]
+    },
+    {
+      "id": "sieviete",
+      "gender": "f",
+      "sg": ["sieviete", "sievietes", "sievietei", "sievieti", "sievietē"],
+      "pl": ["sievietes", "sieviešu", "sievietēm", "sievietes", "sievietēs"]
+    },
+    {
+      "id": "pudele",
+      "gender": "f",
+      "sg": ["pudele", "pudeles", "pudelei", "pudeli", "pudelē"],
+      "pl": ["pudeles", "pudeļu", "pudelēm", "pudeles", "pudelēs"]
+    },
+    {
+      "id": "avīze",
+      "gender": "f",
+      "sg": ["avīze", "avīzes", "avīzei", "avīzi", "avīzē"],
+      "pl": ["avīzes", "avīžu", "avīzēm", "avīzes", "avīzēs"]
+    },
+    {
+      "id": "kaste",
+      "gender": "f",
+      "sg": ["kaste", "kastes", "kastei", "kasti", "kastē"],
+      "pl": ["kastes", "kastu", "kastēm", "kastes", "kastēs"]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "labs-jautajums-nom-sg",
+      "endings": "indefinite",
+      "before": "Tas ir",
+      "after": ".",
+      "adjective": "labs",
+      "noun": "jautājums",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Tas ir kas?",
+      "avoid": ["laba"],
+      "en": "That is a good question.",
+      "ru": "Это хороший вопрос."
+    },
+    {
+      "id": "jauns-aptieka-nom-sg",
+      "endings": "indefinite",
+      "before": "Mūsu ielā ir",
+      "after": ".",
+      "adjective": "jauns",
+      "noun": "aptieka",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Ielā ir kas?",
+      "en": "There is a new pharmacy in our street.",
+      "ru": "На нашей улице есть новая аптека."
+    },
+    {
+      "id": "mazs-berns-nom-pl",
+      "endings": "indefinite",
+      "before": "Viņiem ir",
+      "after": ".",
+      "adjective": "mazs",
+      "noun": "bērns",
+      "case": "nom",
+      "number": "pl",
+      "asks": "Viņiem ir kas?",
+      "en": "They have small children.",
+      "ru": "У них маленькие дети."
+    },
+    {
+      "id": "svaigs-zemene-nom-pl",
+      "endings": "indefinite",
+      "before": "Uz galda ir",
+      "after": ".",
+      "adjective": "svaigs",
+      "noun": "zemene",
+      "case": "nom",
+      "number": "pl",
+      "asks": "Uz galda ir kas?",
+      "en": "There are fresh strawberries on the table.",
+      "ru": "На столе свежая клубника."
+    },
+    {
+      "id": "karsts-teja-nom-sg",
+      "endings": "indefinite",
+      "before": "Man garšo",
+      "after": ".",
+      "adjective": "karsts",
+      "noun": "tēja",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Man garšo kas?",
+      "en": "I like hot tea.",
+      "ru": "Мне нравится горячий чай."
+    },
+    {
+      "id": "gars-vestule-nom-sg",
+      "endings": "indefinite",
+      "before": "Man jāraksta",
+      "after": ".",
+      "adjective": "garš",
+      "noun": "vēstule",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Man jāraksta kas?",
+      "note": "debitive",
+      "en": "I have to write a long letter.",
+      "ru": "Мне нужно написать длинное письмо."
+    },
+    {
+      "id": "liels-galds-nom-sg",
+      "endings": "indefinite",
+      "before": "Mums jāpērk",
+      "after": ".",
+      "adjective": "liels",
+      "noun": "galds",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Mums jāpērk kas?",
+      "note": "debitive",
+      "en": "We have to buy a big table.",
+      "ru": "Нам нужно купить большой стол."
+    },
+    {
+      "id": "brivs-laiks-gen-sg",
+      "endings": "indefinite",
+      "before": "Man nav",
+      "after": ".",
+      "adjective": "brīvs",
+      "noun": "laiks",
+      "case": "gen",
+      "number": "sg",
+      "asks": "Man nav kā?",
+      "en": "I have no free time.",
+      "ru": "У меня нет свободного времени."
+    },
+    {
+      "id": "stiprs-kafija-gen-sg",
+      "endings": "indefinite",
+      "before": "Viņš nevar dzīvot bez",
+      "after": ".",
+      "adjective": "stiprs",
+      "noun": "kafija",
+      "case": "gen",
+      "number": "sg",
+      "asks": "Bez kā?",
+      "en": "He cannot live without strong coffee.",
+      "ru": "Он не может жить без крепкого кофе."
+    },
+    {
+      "id": "mazs-ciems-gen-sg",
+      "endings": "indefinite",
+      "before": "Viņa ir no",
+      "after": ".",
+      "adjective": "mazs",
+      "noun": "ciems",
+      "case": "gen",
+      "number": "sg",
+      "asks": "No kā?",
+      "en": "She is from a small village.",
+      "ru": "Она из маленькой деревни."
+    },
+    {
+      "id": "vecs-nams-gen-pl",
+      "endings": "indefinite",
+      "before": "Pilsētā ir daudz",
+      "after": ".",
+      "adjective": "vecs",
+      "noun": "nams",
+      "case": "gen",
+      "number": "pl",
+      "asks": "Daudz kā?",
+      "en": "There are many old buildings in the city.",
+      "ru": "В городе много старых домов."
+    },
+    {
+      "id": "liels-skola-gen-sg",
+      "endings": "indefinite",
+      "before": "Autobuss pietur pie",
+      "after": ".",
+      "adjective": "liels",
+      "noun": "skola",
+      "case": "gen",
+      "number": "sg",
+      "asks": "Pie kā?",
+      "en": "The bus stops by a big school.",
+      "ru": "Автобус останавливается у большой школы."
+    },
+    {
+      "id": "labs-draugs-dat-sg",
+      "endings": "indefinite",
+      "before": "Es palīdzu",
+      "after": ".",
+      "adjective": "labs",
+      "noun": "draugs",
+      "case": "dat",
+      "number": "sg",
+      "asks": "Palīdzu kam?",
+      "en": "I am helping a good friend.",
+      "ru": "Я помогаю хорошему другу."
+    },
+    {
+      "id": "vecs-kaiminiene-dat-sg",
+      "endings": "indefinite",
+      "before": "Viņš zvana",
+      "after": ".",
+      "adjective": "vecs",
+      "noun": "kaimiņiene",
+      "case": "dat",
+      "number": "sg",
+      "asks": "Zvana kam?",
+      "en": "He is calling an old neighbour.",
+      "ru": "Он звонит старой соседке."
+    },
+    {
+      "id": "jauns-students-dat-pl",
+      "endings": "indefinite",
+      "before": "Skolotāja palīdz",
+      "after": ".",
+      "adjective": "jauns",
+      "noun": "students",
+      "case": "dat",
+      "number": "pl",
+      "asks": "Palīdz kam?",
+      "en": "The teacher helps new students.",
+      "ru": "Учительница помогает новым студентам."
+    },
+    {
+      "id": "skaists-roze-dat-pl",
+      "endings": "indefinite",
+      "before": "Istaba ir pilna ar",
+      "after": ".",
+      "adjective": "skaists",
+      "noun": "roze",
+      "case": "dat",
+      "number": "pl",
+      "asks": "Pilna ar ko?",
+      "note": "plural",
+      "en": "The room is full of beautiful roses.",
+      "ru": "Комната полна красивых роз."
+    },
+    {
+      "id": "jauns-darbs-acc-sg",
+      "endings": "indefinite",
+      "before": "Es meklēju",
+      "after": ".",
+      "adjective": "jauns",
+      "noun": "darbs",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Meklēju ko?",
+      "avoid": ["darbam"],
+      "en": "I am looking for a new job.",
+      "ru": "Я ищу новую работу."
+    },
+    {
+      "id": "interesants-gramata-acc-sg",
+      "endings": "indefinite",
+      "before": "Viņa lasa",
+      "after": ".",
+      "adjective": "interesants",
+      "noun": "grāmata",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Lasa ko?",
+      "en": "She is reading an interesting book.",
+      "ru": "Она читает интересную книгу."
+    },
+    {
+      "id": "drosmigs-meitene-acc-sg",
+      "endings": "indefinite",
+      "before": "Tā ir filma par",
+      "after": ".",
+      "adjective": "drosmīgs",
+      "noun": "meitene",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Par ko?",
+      "en": "It is a film about a brave girl.",
+      "ru": "Это фильм о смелой девочке."
+    },
+    {
+      "id": "jocigs-stasts-acc-pl",
+      "endings": "indefinite",
+      "before": "Vectēvs stāsta",
+      "after": ".",
+      "adjective": "jocīgs",
+      "noun": "stāsts",
+      "case": "acc",
+      "number": "pl",
+      "asks": "Stāsta ko?",
+      "en": "Grandfather tells funny stories.",
+      "ru": "Дедушка рассказывает смешные истории."
+    },
+    {
+      "id": "sens-dziesma-acc-pl",
+      "endings": "indefinite",
+      "before": "Mēs dziedam",
+      "after": ".",
+      "adjective": "sens",
+      "noun": "dziesma",
+      "case": "acc",
+      "number": "pl",
+      "asks": "Dziedam ko?",
+      "en": "We sing very old songs.",
+      "ru": "Мы поём старинные песни."
+    },
+    {
+      "id": "melns-kakis-acc-sg",
+      "endings": "indefinite",
+      "before": "Kaimiņš baro",
+      "after": ".",
+      "adjective": "melns",
+      "noun": "kaķis",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Baro ko?",
+      "en": "The neighbour is feeding a black cat.",
+      "ru": "Сосед кормит чёрную кошку."
+    },
+    {
+      "id": "silts-ezers-loc-sg",
+      "endings": "indefinite",
+      "before": "Viņi peldas",
+      "after": ".",
+      "adjective": "silts",
+      "noun": "ezers",
+      "case": "loc",
+      "number": "sg",
+      "asks": "Peldas kur?",
+      "en": "They are swimming in a warm lake.",
+      "ru": "Они купаются в тёплом озере."
+    },
+    {
+      "id": "kluss-iela-loc-sg",
+      "endings": "indefinite",
+      "before": "Es dzīvoju",
+      "after": ".",
+      "adjective": "kluss",
+      "noun": "iela",
+      "case": "loc",
+      "number": "sg",
+      "asks": "Dzīvoju kur?",
+      "avoid": ["klusu"],
+      "en": "I live in a quiet street.",
+      "ru": "Я живу на тихой улице."
+    },
+    {
+      "id": "augsts-kalns-loc-pl",
+      "endings": "indefinite",
+      "before": "Sniegs vēl ir",
+      "after": ".",
+      "adjective": "augsts",
+      "noun": "kalns",
+      "case": "loc",
+      "number": "pl",
+      "asks": "Sniegs ir kur?",
+      "en": "There is still snow in high mountains.",
+      "ru": "В высоких горах ещё лежит снег."
+    },
+    {
+      "id": "vecs-nams-nom-sg",
+      "endings": "definite",
+      "before": "Man patīk šis",
+      "after": ".",
+      "adjective": "vecs",
+      "noun": "nams",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Man patīk kas?",
+      "en": "I like this old building.",
+      "ru": "Мне нравится этот старый дом."
+    },
+    {
+      "id": "peleks-jaka-nom-sg",
+      "endings": "definite",
+      "before": "Cik maksā šī",
+      "after": "?",
+      "adjective": "pelēks",
+      "noun": "jaka",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Kas maksā?",
+      "en": "How much is this grey jacket?",
+      "ru": "Сколько стоит эта серая куртка?"
+    },
+    {
+      "id": "jauns-vilciens-nom-pl",
+      "endings": "definite",
+      "before": "Šie",
+      "after": "ir ļoti ātri.",
+      "adjective": "jauns",
+      "noun": "vilciens",
+      "case": "nom",
+      "number": "pl",
+      "asks": "Kas ir ātri?",
+      "en": "These new trains are very fast.",
+      "ru": "Эти новые поезда очень быстрые."
+    },
+    {
+      "id": "sarkans-roze-nom-pl",
+      "endings": "definite",
+      "before": "Kur aug tās",
+      "after": "?",
+      "adjective": "sarkans",
+      "noun": "roze",
+      "case": "nom",
+      "number": "pl",
+      "asks": "Kas aug?",
+      "avoid": ["roze"],
+      "en": "Where do those red roses grow?",
+      "ru": "Где растут те красные розы?"
+    },
+    {
+      "id": "biezs-gramata-nom-sg",
+      "endings": "definite",
+      "before": "Man jāizlasa šī",
+      "after": ".",
+      "adjective": "biezs",
+      "noun": "grāmata",
+      "case": "nom",
+      "number": "sg",
+      "asks": "Man jāizlasa kas?",
+      "note": "debitive",
+      "en": "I have to read this thick book.",
+      "ru": "Мне нужно прочитать эту толстую книгу."
+    },
+    {
+      "id": "sens-vards-gen-sg",
+      "endings": "definite",
+      "before": "Es nezinu šī",
+      "after": "nozīmi.",
+      "adjective": "sens",
+      "noun": "vārds",
+      "case": "gen",
+      "number": "sg",
+      "asks": "Kā nozīmi?",
+      "avoid": ["vārdu"],
+      "en": "I do not know the meaning of this old word.",
+      "ru": "Я не знаю значения этого старинного слова."
+    },
+    {
+      "id": "augsts-baznica-gen-sg",
+      "endings": "definite",
+      "before": "Mēs satiekamies pie tās",
+      "after": ".",
+      "adjective": "augsts",
+      "noun": "baznīca",
+      "case": "gen",
+      "number": "sg",
+      "asks": "Pie kā?",
+      "en": "We are meeting by that tall church.",
+      "ru": "Мы встречаемся у той высокой церкви."
+    },
+    {
+      "id": "zals-abols-nom-pl",
+      "endings": "definite",
+      "before": "Cik maksā tie",
+      "after": "?",
+      "adjective": "zaļš",
+      "noun": "ābols",
+      "case": "nom",
+      "number": "pl",
+      "asks": "Kas maksā?",
+      "en": "How much are those green apples?",
+      "ru": "Сколько стоят те зелёные яблоки?"
+    },
+    {
+      "id": "augsts-tornis-gen-sg",
+      "endings": "definite",
+      "before": "No šī",
+      "after": "var redzēt jūru.",
+      "adjective": "augsts",
+      "noun": "tornis",
+      "case": "gen",
+      "number": "sg",
+      "asks": "No kā?",
+      "avoid": ["torņu"],
+      "en": "You can see the sea from this high tower.",
+      "ru": "С этой высокой башни видно море."
+    },
+    {
+      "id": "mazs-suns-dat-sg",
+      "endings": "definite",
+      "before": "Iedod ūdeni tam",
+      "after": "!",
+      "adjective": "mazs",
+      "noun": "suns",
+      "case": "dat",
+      "number": "sg",
+      "asks": "Iedod kam?",
+      "en": "Give some water to that little dog!",
+      "ru": "Дай воды той маленькой собаке!"
+    },
+    {
+      "id": "gudrs-sieviete-dat-sg",
+      "endings": "definite",
+      "before": "Es ticu šai",
+      "after": ".",
+      "adjective": "gudrs",
+      "noun": "sieviete",
+      "case": "dat",
+      "number": "sg",
+      "asks": "Ticu kam?",
+      "en": "I believe this clever woman.",
+      "ru": "Я верю этой умной женщине."
+    },
+    {
+      "id": "laipns-cilveks-dat-pl",
+      "endings": "definite",
+      "before": "Pasaki paldies šiem",
+      "after": "!",
+      "adjective": "laipns",
+      "noun": "cilvēks",
+      "case": "dat",
+      "number": "pl",
+      "asks": "Pasaki kam?",
+      "en": "Say thank you to these kind people!",
+      "ru": "Скажи спасибо этим добрым людям!"
+    },
+    {
+      "id": "tukss-pudele-dat-pl",
+      "endings": "definite",
+      "before": "Ko tu darīsi ar tām",
+      "after": "?",
+      "adjective": "tukšs",
+      "noun": "pudele",
+      "case": "dat",
+      "number": "pl",
+      "asks": "Ar ko?",
+      "note": "plural",
+      "en": "What will you do with those empty bottles?",
+      "ru": "Что ты будешь делать с теми пустыми бутылками?"
+    },
+    {
+      "id": "gars-virietis-acc-sg",
+      "endings": "definite",
+      "before": "Vai tu pazīsti to",
+      "after": "?",
+      "adjective": "garš",
+      "noun": "vīrietis",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Pazīsti ko?",
+      "avoid": ["vīriešus"],
+      "en": "Do you know that tall man?",
+      "ru": "Ты знаешь того высокого мужчину?"
+    },
+    {
+      "id": "smags-soma-acc-sg",
+      "endings": "definite",
+      "before": "Paņem, lūdzu, to",
+      "after": "!",
+      "adjective": "smags",
+      "noun": "soma",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Paņem ko?",
+      "en": "Please take that heavy bag!",
+      "ru": "Возьми, пожалуйста, ту тяжёлую сумку!"
+    },
+    {
+      "id": "sarkans-abols-acc-pl",
+      "endings": "definite",
+      "before": "Nopērc tos",
+      "after": "!",
+      "adjective": "sarkans",
+      "noun": "ābols",
+      "case": "acc",
+      "number": "pl",
+      "asks": "Nopērc ko?",
+      "en": "Buy those red apples!",
+      "ru": "Купи те красные яблоки!"
+    },
+    {
+      "id": "vecs-avize-acc-pl",
+      "endings": "definite",
+      "before": "Izmet tās",
+      "after": "!",
+      "adjective": "vecs",
+      "noun": "avīze",
+      "case": "acc",
+      "number": "pl",
+      "asks": "Izmet ko?",
+      "avoid": ["avīzi"],
+      "en": "Throw out those old newspapers!",
+      "ru": "Выбрось те старые газеты!"
+    },
+    {
+      "id": "skaists-pilseta-acc-sg",
+      "endings": "definite",
+      "before": "Pastāsti par šo",
+      "after": "!",
+      "adjective": "skaists",
+      "noun": "pilsēta",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Par ko?",
+      "en": "Tell me about this beautiful city!",
+      "ru": "Расскажи об этом красивом городе!"
+    },
+    {
+      "id": "jauns-arsts-acc-sg",
+      "endings": "definite",
+      "before": "Es gribu runāt ar to",
+      "after": ".",
+      "adjective": "jauns",
+      "noun": "ārsts",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Runāt ar ko?",
+      "en": "I want to talk to that new doctor.",
+      "ru": "Я хочу поговорить с тем новым врачом."
+    },
+    {
+      "id": "vecs-masina-acc-sg",
+      "endings": "definite",
+      "before": "Mēs braucam ar šo",
+      "after": ".",
+      "adjective": "vecs",
+      "noun": "mašīna",
+      "case": "acc",
+      "number": "sg",
+      "asks": "Braucam ar ko?",
+      "en": "We are driving this old car.",
+      "ru": "Мы едем на этой старой машине."
+    },
+    {
+      "id": "mazs-ciems-loc-sg",
+      "endings": "definite",
+      "before": "Mēs dzīvojam šajā",
+      "after": ".",
+      "adjective": "mazs",
+      "noun": "ciems",
+      "case": "loc",
+      "number": "sg",
+      "asks": "Dzīvojam kur?",
+      "en": "We live in this small village.",
+      "ru": "Мы живём в этой маленькой деревне."
+    },
+    {
+      "id": "zils-maja-loc-sg",
+      "endings": "definite",
+      "before": "Kas dzīvo tajā",
+      "after": "?",
+      "adjective": "zils",
+      "noun": "māja",
+      "case": "loc",
+      "number": "sg",
+      "asks": "Dzīvo kur?",
+      "en": "Who lives in that blue house?",
+      "ru": "Кто живёт в том синем доме?"
+    },
+    {
+      "id": "tumss-mezs-loc-pl",
+      "endings": "definite",
+      "before": "Šajos",
+      "after": "dzīvo lāči.",
+      "adjective": "tumšs",
+      "noun": "mežs",
+      "case": "loc",
+      "number": "pl",
+      "asks": "Dzīvo kur?",
+      "en": "Bears live in these dark forests.",
+      "ru": "В этих тёмных лесах живут медведи."
+    },
+    {
+      "id": "liels-kaste-loc-pl",
+      "endings": "definite",
+      "before": "Ko tu glabā šajās",
+      "after": "?",
+      "adjective": "liels",
+      "noun": "kaste",
+      "case": "loc",
+      "number": "pl",
+      "asks": "Glabā kur?",
+      "en": "What do you keep in these big boxes?",
+      "ru": "Что ты хранишь в этих больших коробках?"
+    }
+  ]
+}

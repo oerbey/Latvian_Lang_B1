@@ -32,9 +32,12 @@ function describe(summary) {
   return `${summary.attempts} ${attempts} · ${accuracy} accuracy · ${summary.wordsPractised} ${words} practised`;
 }
 
-/** Keep account transitions and conflict UI outside the shared matching engine. */
-export function createMatchingAccountProgress() {
-  const shell = document.querySelector('.dp-ex-shell');
+/**
+ * Keep account transitions and conflict UI outside the shared matching engine.
+ * @param {{ beforeHide: () => void }} options beforeHide runs whenever the board is hidden.
+ */
+export function createMatchingAccountProgress({ beforeHide }) {
+  const shell = document.getElementById('dv-screen');
   const status = document.getElementById('dv-sync-status');
   const summary = document.getElementById('dv-learning-summary');
   const coverage = document.getElementById('dv-coverage');
@@ -74,6 +77,7 @@ export function createMatchingAccountProgress() {
     const view = lastView;
     shell.inert = !game || checkingAuth || view.status === 'checking' || Boolean(view.conflict);
     shell.hidden = checkingAuth || view.status === 'checking';
+    if (shell.hidden) beforeHide();
     const displayStatus =
       view.status === 'offline' && ['reauth', 'unavailable'].includes(authStatus)
         ? authStatus
@@ -87,6 +91,7 @@ export function createMatchingAccountProgress() {
       // Never leave the previous owner's board or results on screen.
       shell.hidden = true;
       shell.inert = true;
+      beforeHide();
       appliedView = undefined;
       if (dialog.open) dialog.close();
       recovery.show();
@@ -125,6 +130,7 @@ export function createMatchingAccountProgress() {
     checkingAuth = true;
     void sync.setOnline(false);
     shell.inert = true;
+    beforeHide();
     recovery.hide();
     status.textContent = 'Checking sign-in…';
     const auth = await getCurrentUser();

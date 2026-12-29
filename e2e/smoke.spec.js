@@ -827,7 +827,7 @@ test('travel tracker keeps the bus and route on their cities', async ({ page }) 
 
 test('the page itself scrolls, so mobile browser bars and sticky parts work', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ['/index.html', '/week1.html', '/conjugation-sprint.html']) {
+  for (const path of ['/index.html', '/similar-word-groups.html', '/conjugation-sprint.html']) {
     await page.goto(path);
     await expect(page.locator('main')).toBeVisible();
     await expect

@@ -66,60 +66,78 @@
       "bestStreak": "Лучшая серия"
     }
   },
-  "html": {
-    "title": "LV→RU: Match Rush + Prefix Forge, уровень B"
-  },
-  "badge": "Pārvietošanās ar priedēkļiem",
-  "gameTitle": "Pārvietošanās ar priedēkļiem",
-  "buttons": {
-    "modeMatch": "▶ Match Rush",
-    "modeForge": "▶ Prefix Forge",
-    "practice": "Практика",
-    "challenge": "Игра",
-    "prevAria": "Предыдущая карточка",
-    "nextAria": "Следующая карточка",
-    "deckSizeAria": "Переключить размер колоды",
-    "deckSizeTitle": "Переключить размер колоды",
-    "export": "Экспорт результатов (CSV)",
-    "exportAria": "Экспортировать результаты в CSV",
-    "help": "Помощь",
-    "helpAria": "Помощь"
-  },
-  "labels": {
-    "loading": "Загрузка...",
+  "week1": {
+    "title": "Глаголы движения с приставками — уровень B",
+    "heading": "Pārvietošanās ar priedēkļiem",
+    "eyebrow": "Пары и приставки",
+    "settings": "Настройки",
+    "closeSettings": "Закрыть настройки",
+    "resume": "Продолжить",
     "loadError": "Не удалось загрузить данные.",
-    "legend": "<b>Управление:</b> клики мышью. — <span class=\"kbd\">H</span> помощь, <span class=\"kbd\">R</span> заново, <span class=\"kbd\">1</span> Match, <span class=\"kbd\">2</span> Forge, <span class=\"kbd\">D</span> размер колоды. <br/>📏 = Под экран (без прокрутки), 📝 = Полная колода (с прокруткой).",
-    "languageSelect": "Выберите язык",
-    "controls": "Элементы управления",
-    "gameState": "Состояние игры"
-  },
-  "status": {
-    "ready": "Готово. Выберите режим.",
-    "practice": "Режим практики",
-    "challenge": "Режим вызова (Match = ♥♥♥)",
-    "fit": "Режим под экран",
-    "full": "Режим полной колоды (прокрутка)"
-  },
-  "deckSize": {
-    "titleAuto": "Переключить на полную колоду (прокрутка)",
-    "titleFull": "Переключить на размер по экрану (без прокрутки)"
-  },
-  "help": {
-    "title": "Помощь",
-    "close": "Закрыть",
-    "lines": [
-      "▶ MATCH RUSH — Сначала щёлкните LV слово, затем его значение.",
-      "Ошибки в практике показывают подсказку (напр., -ties = возвратный).",
-      "В режиме вызова есть таймер и сердца.",
-      "",
-      "📏 Размер колоды — Переключение между 'под экран' (без прокрутки)",
-      "и 'полная колода' (с прокруткой, больше слов).",
-      "",
-      "▶ PREFIX FORGE — Добавьте правильный префикс к корню глагола",
-      "(напр., __mainīt → izmainīt) по данному значению.",
-      "",
-      "Сочетания клавиш: [1] Match, [2] Forge, [H] помощь, [R] заново, [D] размер."
-    ]
+    "modes": {
+      "label": "Режим",
+      "match": "Пары слов",
+      "forge": "Приставки"
+    },
+    "match": {
+      "paired": "Найдено",
+      "mistakes": "Ошибки:",
+      "lives": "Жизни:",
+      "progress": "Найденные пары",
+      "prompt": "Соедините слово с переводом",
+      "latvian": "Латышский",
+      "translation": "Перевод",
+      "correct": "Правильно!",
+      "cleared": "Все пары найдены! Пары: {total}, ошибки: {wrong}, время: {seconds} с.",
+      "clearedTitle": "Все пары найдены!",
+      "clearedDetail": "Хорошая работа.",
+      "lost": "Жизни закончились. Найдено пар: {done} из {total}.",
+      "empty": "На этом языке нет слов для пар.",
+      "next": "Новый раунд"
+    },
+    "hints": {
+      "reflexive": "Подсказка: -ties = возвратный глагол (изменение самого себя).",
+      "prefix": "Приставка: {note}",
+      "lookAtPrefix": "Посмотрите на значение приставки.",
+      "tryAgain": "Не совпадает. Попробуйте ещё раз!"
+    },
+    "forge": {
+      "task": "Задание {number}/{total}",
+      "score": "Правильно: {correct}/{attempts}",
+      "progress": "Прогресс заданий",
+      "prompt": "Добавьте правильную приставку",
+      "options": "Приставки",
+      "correct": "Правильно!",
+      "wrong": "Не совсем.",
+      "answer": "{verb} — {clue}",
+      "empty": "На этом языке нет заданий с приставками.",
+      "skip": "Пропустить",
+      "next": "Дальше"
+    },
+    "panel": {
+      "language": "Язык",
+      "difficulty": "Сложность",
+      "practice": "Практика",
+      "challenge": "Испытание",
+      "difficultyHelp": "В испытании у раунда три жизни: каждая неверная пара отнимает одну.",
+      "deckSize": "Количество пар",
+      "auto": "По размеру экрана",
+      "full": "До 15 пар",
+      "prefixes": "Значения приставок",
+      "results": "Результаты",
+      "resultsHelp": "Ответы этого посещения в файле таблицы.",
+      "export": "Скачать (CSV)",
+      "newRound": "Новый раунд",
+      "shortcuts": "Клавиши"
+    },
+    "shortcuts": {
+      "choose": "выбрать приставку",
+      "next": "следующее задание",
+      "mode": "сменить режим",
+      "settings": "открыть настройки",
+      "restart": "новый раунд",
+      "deckSize": "изменить количество пар"
+    }
   },
   "endingsBuilder": {
     "title": "Конструктор окончаний",
@@ -177,32 +195,37 @@
   },
   "travelTracker": {
     "title": "Travel Tracker",
-    "start": "Start",
-    "restart": "Restart",
-    "restartShort": "Restart",
-    "check": "Check",
-    "next": "Next route",
-    "score": "Score",
-    "streak": "Streak",
-    "level": "Level",
-    "prompt": "Your answer",
-    "enterAnswer": "Type an answer first.",
-    "hint": "Hint",
-    "noHint": "No hint yet.",
-    "correct": "Correct!",
-    "wrong": "Try again!",
-    "level_complete": "Level complete!",
-    "progressLabel": {
-      "one": "Вопрос",
-      "few": "Вопроса",
-      "many": "Вопросов",
-      "other": "Вопросов"
-    },
-    "progressOf": "of",
-    "progressIdle": "Ready",
-    "noQuestion": "No questions available.",
-    "noRoute": "No route selected.",
-    "instructions": "Fill the gap with the correct verb form (prefix + tense/person) to move the bus to the next city."
+    "eyebrow": "Приставки в пути",
+    "startTitle": "Проведите автобус по Латвии",
+    "start": "Начать",
+    "restart": "Начать заново",
+    "restartHelp": "Маршруты перемешаются, а счёт начнётся с нуля. Рекорд сохранится.",
+    "check": "Проверить",
+    "next": "Следующий маршрут",
+    "route": "Маршрут",
+    "score": "Очки",
+    "streak": "Серия",
+    "prompt": "Или введите ответ",
+    "question": "Какая форма подходит?",
+    "correct": "Правильно!",
+    "alsoRight": "Также верно",
+    "answerLabel": "Ответ",
+    "wrong": "Попробуйте ещё раз!",
+    "level_complete": "Уровень пройден!",
+    "streakTitle": "{count} подряд!",
+    "streakDetail": "Вы хорошо знаете приставки.",
+    "noQuestion": "Нет доступных вопросов.",
+    "stepRead": "Прочитайте предложение",
+    "stepReadHelp": "В нём не хватает глагола движения.",
+    "stepChoose": "Выберите форму",
+    "stepChooseHelp": "Подходят приставка, время и лицо. Можно и напечатать.",
+    "stepGo": "Езжайте дальше",
+    "stepGoHelp": "После третьей ошибки ответ будет показан.",
+    "settings": "Настройки",
+    "howTo": "Как играть",
+    "points": "Очки",
+    "pointsHelp": "Правильный ответ даёт 10 очков, с третьего подряд — 20, с шестого — 30.",
+    "resume": "Продолжить"
   },
   "passiveLab": {
     "title": "Passive Voice Builder",

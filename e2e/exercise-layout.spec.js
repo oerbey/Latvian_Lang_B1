@@ -3,6 +3,11 @@ import { readFile } from 'node:fs/promises';
 import { closePanel, inPanel, openPanel, pressStart } from './exercise-screen.js';
 
 const readRound = (page) => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+/** Pick the cards with these keys, the Latvian word first. */
+async function pair(page, lv, tr = lv) {
+  await page.locator(`#list-lv [data-key="${lv}"]`).click();
+  await page.locator(`#list-tr [data-key="${tr}"]`).click();
+}
 const readData = async (path) =>
   JSON.parse(await readFile(new URL(`../data/${path}`, import.meta.url), 'utf8'));
 
@@ -10,6 +15,7 @@ const readData = async (path) =>
 const LAYOUT_PAGES = {
   'character-traits': null,
   'conjugation-sprint': null,
+  'darbibas-vards': null,
   'darbibas-vardi-v2': '#dv2-start',
   'decl6-detective': '#decl6-start',
   'duty-dispatcher': '#ddStart',
@@ -20,7 +26,11 @@ const LAYOUT_PAGES = {
   'maini-vai-mainies': null,
   'passive-lab': null,
   'prefixed-coming-verbs': null,
+  'rakstura-ipasibas-expansion': null,
+  'rakstura-ipasibas-match': '#traits-start',
   'similar-word-groups': null,
+  'travel-tracker': '#tt-start',
+  week1: null,
 };
 
 for (const [name, start] of Object.entries(LAYOUT_PAGES)) {
@@ -33,7 +43,7 @@ for (const [name, start] of Object.entries(LAYOUT_PAGES)) {
       await expect(page.locator(start)).toBeInViewport({ ratio: 1 });
       await pressStart(page, start);
     }
-    const answers = page.locator('.ex-choices .ex-choice:visible');
+    const answers = page.locator('.ex-card .ex-choice:visible');
     await expect(answers.first()).toBeVisible();
 
     await expect(page.locator('.ex-prompt:visible').first()).toBeInViewport({ ratio: 1 });
@@ -318,4 +328,205 @@ test('Word Quest keeps the last explanation until the learner moves on', async (
   await openPanel(page);
   await page.locator('#wq-btn-exit-battle').click();
   await expect(page.locator('#wq-world-screen')).toBeVisible();
+});
+
+test('a matching board marks both cards of a mistake and ends with the next board', async ({
+  page,
+}) => {
+  await page.goto('/darbibas-vards.html');
+  await inPanel(page, () => page.locator('#count-select').selectOption('6'));
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(6);
+  // A card must not show its key, which would give every pair away.
+  const badge = await page
+    .locator('#list-lv .word-card')
+    .first()
+    .evaluate((card) => getComputedStyle(card, '::before').content);
+  expect(badge).toBe('none');
+
+  await pair(page, 0, 1);
+  await expect(page.locator('.word-card.is-wrong')).toHaveCount(2);
+  await expect(page.locator('#mistakes')).toHaveText('1');
+  await expect(page.locator('#help')).toHaveAttribute('data-tone', 'wrong');
+  await page.locator('#list-lv [data-key="0"]').click();
+  await expect(page.locator('.word-card.is-wrong')).toHaveCount(0);
+  await page.locator('#list-tr [data-key="0"]').click();
+
+  const next = page.locator('#btn-next');
+  await expect(next).toBeHidden();
+  for (let key = 1; key < 6; key += 1) await pair(page, key);
+  await expect(page.locator('#score')).toHaveText('6/6');
+  await expect(next).toBeFocused();
+  await expect(next).toBeInViewport({ ratio: 1 });
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#score')).toHaveText('0/6');
+  await expect(page.locator('#match-prompt')).toBeFocused();
+});
+
+test('a long matching board keeps the explanation of a mistake on screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('/darbibas-vards.html');
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
+  await pair(page, 0, 1);
+  const help = page.locator('#help');
+  await expect(help).toBeInViewport({ ratio: 1 });
+  // It covers some cards, so a tap on it has to free them.
+  await help.click();
+  await expect(page.locator('.word-card.is-wrong')).toHaveCount(0);
+  await expect(help).toHaveCSS('position', 'relative');
+});
+
+test('a matching board can be played with the keyboard', async ({ page }) => {
+  await page.goto('/rakstura-ipasibas-expansion.html');
+  const word = page.locator('#list-lv .word-card').first();
+  await word.focus();
+  await page.keyboard.press('Enter');
+  await expect(word).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#list-tr .word-card').first()).toBeFocused();
+  for (let step = 0; step < 10; step += 1) {
+    if ((await page.locator('#list-tr .word-card:focus').getAttribute('data-key')) === '0') break;
+    await page.keyboard.press('ArrowDown');
+  }
+  await page.keyboard.press('Space');
+  await expect(word).toHaveAttribute('aria-disabled', 'true');
+  // The matched card is out of play, so the keyboard goes on from the next word.
+  await expect(page.locator('#list-lv [data-key="1"]')).toBeFocused();
+});
+
+test('words that share a translation accept either card', async ({ page }) => {
+  await page.route('**/data/personality/words.json', (route) =>
+    route.fulfill({
+      json: ['viens', 'otrs', 'trešs'].map((lv, index) => ({
+        id: lv,
+        lv,
+        en: index < 2 ? 'the same' : 'another',
+        group: 'optimists',
+      })),
+    }),
+  );
+  await page.goto('/rakstura-ipasibas-expansion.html');
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(3);
+  const same = page.locator('#list-tr .word-card').filter({ hasText: 'the same' });
+  for (const [index, lv] of ['viens', 'otrs'].entries()) {
+    await page.getByRole('button', { name: lv, exact: true }).click();
+    await same.nth(index).click();
+  }
+  await expect(page.locator('#score')).toHaveText('2/3');
+  await expect(page.locator('#mistakes')).toHaveText('0');
+  await page.getByRole('button', { name: 'trešs', exact: true }).click();
+  await page.getByRole('button', { name: 'another', exact: true }).click();
+  await expect(page.locator('#score')).toHaveText('3/3');
+});
+
+test('Rakstura īpašības sums up a board and leaves it only through the panel', async ({ page }) => {
+  await page.goto('/rakstura-ipasibas-match.html');
+  await openPanel(page);
+  await expect(page.locator('#traits-quit')).toBeHidden();
+  await page.locator('#count-select').selectOption('6');
+  await closePanel(page);
+  await page.locator('#traits-start').click();
+  await pair(page, 0, 1);
+  for (let key = 0; key < 6; key += 1) await pair(page, key);
+  await expect(page.locator('#traits-summary-title')).toBeFocused();
+  await expect(page.locator('#traits-summary-accuracy')).toHaveText('86%');
+  await expect(page.locator('#traits-review li')).toHaveCount(6);
+  await page.locator('#traits-replay').click();
+  await expect(page.locator('#score')).toHaveText('0/6');
+  await openPanel(page);
+  await page.locator('#traits-quit').click();
+  await expect(page.locator('#traits-start')).toBeVisible();
+});
+
+test('week 1 keeps a prefix answer on screen until Next', async ({ page }) => {
+  const { entries } = await readData('lv-en/forge.json');
+  await page.goto('/week1.html');
+  await page.locator('label[for="mode-forge"]').click();
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 1/53');
+  const options = page.locator('#forge-options button');
+  await expect(options).toHaveCount(5);
+  const { base, correct } = entries[0];
+  const wrong = await options.evaluateAll(
+    (buttons, right) => buttons.find((button) => button.dataset.prefix !== right).dataset.key,
+    correct,
+  );
+  await page.keyboard.press(wrong);
+  await expect(page.locator('#forge-prompt')).toHaveText(correct + base);
+  await expect(page.locator('#forge-feedback')).toHaveAttribute('data-tone', 'wrong');
+  await expect(page.locator('#forge-answer')).toContainText(correct + base);
+  await expect(page.locator('#forge-next')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 2/53');
+  await expect(page.locator('#forge-feedback')).toHaveText(/^\s*$/);
+  await page.locator('#forge-skip').click();
+  await expect(page.locator('#forge-round')).toHaveText('Uzdevums 3/53');
+  await expect(page.locator('#forge-score')).toHaveText('Pareizi: 0/1');
+});
+
+test('a week 1 challenge round ends after three mistakes', async ({ page }) => {
+  await page.goto('/week1.html');
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+  await expect(page.locator('#match-lives')).toBeHidden();
+  await inPanel(page, () => page.locator('label[for="btn-challenge"]').click());
+  for (const lives of ['2', '1', '0']) {
+    // Two words can mean the same, so take a pair whose translations differ.
+    const wrong = await page.locator('#list-tr').evaluate((list) => {
+      const text = (key) => list.querySelector(`[data-key="${key}"]`).textContent;
+      return [1, 2, 3].find((key) => text(key) !== text(0));
+    });
+    await pair(page, 0, wrong);
+    await expect(page.locator('#match-lives')).toHaveText(lives);
+  }
+  await expect(page.locator('#help')).toContainText('Dzīvības beidzās');
+  await expect(page.locator('#btn-next')).toBeFocused();
+  await expect(page.locator('.word-card[aria-disabled="false"]')).toHaveCount(0);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#match-lives')).toHaveText('3');
+});
+
+test('week 1 exports the answers of this visit', async ({ page }) => {
+  await page.goto('/week1.html');
+  await page.locator('label[for="mode-forge"]').click();
+  await page.locator('#forge-options button').first().click();
+  await openPanel(page);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#btn-export').click(),
+  ]);
+  const text = await readFile(await download.path(), 'utf8');
+  expect(text.split('\n')).toHaveLength(2);
+  expect(text).toMatch(/^mode,timestamp,correct,total,time_s,detail\nFORGE,/);
+});
+
+test('Travel Tracker answers with one tap and explains the third mistake', async ({ page }) => {
+  const { levels } = await readData('travel-tracker/routes.json');
+  const routes = levels.flatMap((level) => level.routes);
+  await page.goto('/travel-tracker.html');
+  await page.locator('#tt-start').click();
+  const gap = page.locator('#tt-gap');
+  const current = async () => {
+    const text = (await gap.textContent()).trim();
+    return routes.find((route) => route.gap === text);
+  };
+  const choice = (form) => page.locator(`#tt-choices [data-value="${form}"]`);
+
+  const first = await current();
+  await choice(first.distractors[0]).click();
+  await expect(choice(first.distractors[0])).toBeDisabled();
+  await expect(page.locator('#tt-hint')).toHaveText(first.hint);
+  await expect(page.locator('#tt-next')).toBeHidden();
+  await choice(first.answers[0]).click();
+  await expect(gap).toContainText(first.answers[0]);
+  await expect(page.locator('#tt-score strong')).toHaveText('10');
+  await expect(page.locator('#tt-next')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#tt-round')).toHaveText('Maršruts 2/30');
+
+  const second = await current();
+  for (const guess of ['viens', 'divi', 'trīs']) {
+    await page.locator('#tt-input').fill(guess);
+    await page.keyboard.press('Enter');
+  }
+  await expect(page.locator('#tt-feedback-message')).toHaveText(`Atbilde: ${second.answers[0]}`);
+  await expect(page.locator('#tt-next')).toBeFocused();
+  await expect(page.locator('#tt-streak strong')).toHaveText('0');
 });

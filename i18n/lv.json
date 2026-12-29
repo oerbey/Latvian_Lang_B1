@@ -66,60 +66,78 @@
       "bestStreak": "Labākā sērija"
     }
   },
-  "html": {
-    "title": "Pārvietošanās ar priedēkļiem — B līmenis"
-  },
-  "badge": "Pārvietošanās ar priedēkļiem",
-  "gameTitle": "Pārvietošanās ar priedēkļiem",
-  "buttons": {
-    "modeMatch": "▶ Match Rush",
-    "modeForge": "▶ Prefix Forge",
-    "practice": "Praktizēties",
-    "challenge": "Izaicinājums",
-    "prevAria": "Iepriekšējā kartīte",
-    "nextAria": "Nākamā kartīte",
-    "deckSizeAria": "Pārslēgt kavas izmēru",
-    "deckSizeTitle": "Pārslēgt kavas izmēru",
-    "export": "Eksportēt rezultātus (CSV)",
-    "exportAria": "Eksportēt rezultātus CSV formātā",
-    "help": "Palīdzība",
-    "helpAria": "Palīdzība"
-  },
-  "labels": {
-    "loading": "Ielādē...",
+  "week1": {
+    "title": "Pārvietošanās ar priedēkļiem — B līmenis",
+    "heading": "Pārvietošanās ar priedēkļiem",
+    "eyebrow": "Pāri un priedēkļi",
+    "settings": "Iestatījumi",
+    "closeSettings": "Aizvērt iestatījumus",
+    "resume": "Turpināt",
     "loadError": "Neizdevās ielādēt datus.",
-    "legend": "<b>Vadība:</b> Pelē klikšķi. — <span class=\"kbd\">H</span> palīdzība, <span class=\"kbd\">R</span> atsākt raundu, <span class=\"kbd\">1</span> Match, <span class=\"kbd\">2</span> Forge, <span class=\"kbd\">D</span> kavas izmērs. <br/>📏 = Pielāgot ekrānam (bez ritināšanas), 📜 = Pilna kava (ar ritināšanu). LV→EN only.",
-    "languageSelect": "Izvēlies valodu",
-    "controls": "Spēles vadības",
-    "gameState": "Spēles stāvoklis"
-  },
-  "status": {
-    "ready": "Gatavs. Izvēlies režīmu.",
-    "practice": "Practice režīms",
-    "challenge": "Challenge režīms (Match = ♥♥♥)",
-    "fit": "Fit to screen mode",
-    "full": "Full deck mode (scrollable)"
-  },
-  "deckSize": {
-    "titleAuto": "Switch to full deck (scrollable)",
-    "titleFull": "Switch to fit screen (no scroll)"
-  },
-  "help": {
-    "title": "Palīdzība",
-    "close": "Aizvērt",
-    "lines": [
-      "▶ MATCH RUSH — Klikšķini pāri: vispirms LV vārds, tad tā EN nozīme.",
-      "Kļūdas praksē rāda īsu skaidrojumu (piem., -ties = refleksīvs).",
-      "Challenge režīmā ir taimeris un sirdis.",
-      "",
-      "📏 Deck Size — Pārslēdz starp 'fit screen' (bez ritināšanas)",
-      "un 'full deck' (ar ritināšanu, vairāk vārdu).",
-      "",
-      "▶ PREFIX FORGE — Pievieno pareizo priedēkli pie verbu saknes",
-      "(piem., __mainīt → izmainīt) pēc dotās EN nozīmes.",
-      "",
-      "Īsceļi: [1] Match, [2] Forge, [H] help, [R] restart, [D] deck size."
-    ]
+    "modes": {
+      "label": "Režīms",
+      "match": "Vārdu pāri",
+      "forge": "Priedēkļi"
+    },
+    "match": {
+      "paired": "Savienoti",
+      "mistakes": "Kļūdas:",
+      "lives": "Dzīvības:",
+      "progress": "Savienotie pāri",
+      "prompt": "Savieno vārdu ar tulkojumu",
+      "latvian": "Latviešu",
+      "translation": "Tulkojums",
+      "correct": "Pareizi!",
+      "cleared": "Viss savienots! Pāri: {total}, kļūdas: {wrong}, laiks: {seconds} s.",
+      "clearedTitle": "Viss savienots!",
+      "clearedDetail": "Labs darbs.",
+      "lost": "Dzīvības beidzās. Savienoti {done} no {total} pāriem.",
+      "empty": "Šajā valodā nav vārdu, ko savienot.",
+      "next": "Jauns raunds"
+    },
+    "hints": {
+      "reflexive": "Padoms: -ties = refleksīvs (paša stāvoklis).",
+      "prefix": "Priedēklis: {note}",
+      "lookAtPrefix": "Skaties priedēkļa nozīmi.",
+      "tryAgain": "Nesakrīt. Pamēģini vēlreiz!"
+    },
+    "forge": {
+      "task": "Uzdevums {number}/{total}",
+      "score": "Pareizi: {correct}/{attempts}",
+      "progress": "Uzdevumu progress",
+      "prompt": "Pievieno pareizo priedēkli",
+      "options": "Priedēkļi",
+      "correct": "Pareizi!",
+      "wrong": "Vēl ne gluži.",
+      "answer": "{verb} — {clue}",
+      "empty": "Šajā valodā nav priedēkļu uzdevumu.",
+      "skip": "Izlaist",
+      "next": "Nākamais"
+    },
+    "panel": {
+      "language": "Valoda",
+      "difficulty": "Grūtība",
+      "practice": "Praktizēšanās",
+      "challenge": "Izaicinājums",
+      "difficultyHelp": "Izaicinājumā raundam ir trīs dzīvības: katra kļūda pārī atņem vienu.",
+      "deckSize": "Pāru skaits",
+      "auto": "Pēc ekrāna",
+      "full": "Līdz 15 pāriem",
+      "prefixes": "Priedēkļu nozīmes",
+      "results": "Rezultāti",
+      "resultsHelp": "Šī apmeklējuma atbildes tabulas failā.",
+      "export": "Lejupielādēt (CSV)",
+      "newRound": "Jauns raunds",
+      "shortcuts": "Taustiņi"
+    },
+    "shortcuts": {
+      "choose": "izvēlēties priedēkli",
+      "next": "nākamais uzdevums",
+      "mode": "mainīt režīmu",
+      "settings": "atvērt iestatījumus",
+      "restart": "jauns raunds",
+      "deckSize": "mainīt pāru skaitu"
+    }
   },
   "endingsBuilder": {
     "title": "Galotņu veidotājs",
@@ -177,32 +195,37 @@
   },
   "travelTracker": {
     "title": "Travel Tracker",
+    "eyebrow": "Priedēkļi ceļā",
+    "startTitle": "Aizved autobusu pa Latviju",
     "start": "Sākt",
     "restart": "Sākt no jauna",
-    "restartShort": "Restartēt",
+    "restartHelp": "Maršrutus sajauc jaunā secībā, un punkti sākas no nulles. Rekords paliek.",
     "check": "Pārbaudīt",
     "next": "Nākamais maršruts",
+    "route": "Maršruts",
     "score": "Punkti",
     "streak": "Sērija",
-    "level": "Līmenis",
-    "prompt": "Tava atbilde",
-    "enterAnswer": "Ieraksti atbildi vispirms.",
-    "hint": "Padoms",
-    "noHint": "Nav padoma.",
+    "prompt": "Vai ieraksti atbildi",
+    "question": "Kura forma der teikumā?",
     "correct": "Pareizi!",
+    "alsoRight": "Der arī",
+    "answerLabel": "Atbilde",
     "wrong": "Mēģini vēlreiz!",
     "level_complete": "Līmenis pabeigts!",
-    "progressLabel": {
-      "one": "Jautājums",
-      "few": "Jautājumi",
-      "many": "Jautājumi",
-      "other": "Jautājumi"
-    },
-    "progressOf": "no",
-    "progressIdle": "Gatavs",
+    "streakTitle": "{count} pēc kārtas!",
+    "streakDetail": "Priedēkļi tev padodas.",
     "noQuestion": "Nav pieejamu jautājumu.",
-    "noRoute": "Nav maršruta.",
-    "instructions": "Aizpildi teikumu ar pareizo darbības vārda formu (priedēklis + laiks/persona), lai autobuss dotos uz nākamo pilsētu."
+    "stepRead": "Izlasi teikumu",
+    "stepReadHelp": "Tajā trūkst kustības darbības vārda.",
+    "stepChoose": "Izvēlies formu",
+    "stepChooseHelp": "Der priedēklis, laiks un persona. Vari arī rakstīt.",
+    "stepGo": "Dodies tālāk",
+    "stepGoHelp": "Pēc trešās kļūdas atbilde tiek parādīta.",
+    "settings": "Iestatījumi",
+    "howTo": "Kā spēlēt",
+    "points": "Punkti",
+    "pointsHelp": "Pareiza atbilde dod 10 punktus, no trešās pēc kārtas — 20, no sestās — 30.",
+    "resume": "Turpināt"
   },
   "passiveLab": {
     "title": "Ciešamās Kārtas Laboratorija",

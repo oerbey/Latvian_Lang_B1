@@ -16,7 +16,7 @@ from September 2026 onward.
 - Latvian / English / Russian UI translations (`i18n/`)
 - Mobile-friendly responsive layouts with keyboard and screen-reader support
 - Home page that lists every exercise, filters them by skill and offers the ones played last
-- Canvas-based core modes (Match & Forge) in Pārvietošanās ar priedēkļiem
+- One screen layout for the exercises, with settings and instructions in a side panel
 - Data build pipeline for generated JSON artifacts
 - Comprehensive CI: lint, format, typecheck, unit tests, data/i18n
   validation, and Playwright E2E
@@ -43,24 +43,24 @@ updates from `main` for guest play only; it does not deploy the Azure API.
 
 ## Game Entry Points
 
-| Page                               | Focus                                                  |
-| ---------------------------------- | ------------------------------------------------------ |
-| `index.html`                       | Homepage — game-card grid + canvas Match & Forge modes |
-| `darbibas-vards.html`              | Verb matching (design-plan prototype)                  |
-| `conjugation-sprint.html`          | Conjugation speed rounds (timed / untimed)             |
-| `endings-builder.html`             | Morphology / endings drag-and-drop                     |
-| `passive-lab.html`                 | Passive voice building                                 |
-| `sentence-surgery-passive.html`    | Passive sentence repair                                |
-| `decl6-detective.html`             | 6th declension detective — search rooms, pick forms    |
-| `travel-tracker.html`              | Route / prefix practice on a Latvia map                |
-| `maini-vai-mainies.html`           | Reflexive vs non-reflexive verbs                       |
-| `duty-dispatcher.html`             | Debitive / dative role assignment (drag-and-drop)      |
-| `rakstura-ipasibas-match.html`     | Character-trait matching                               |
-| `rakstura-ipasibas-expansion.html` | Expanded character-trait matching                      |
-| `character-traits.html`            | Character-trait free practice                          |
-| `english-latvian-arcade.html`      | EN → LV Word Catcher arcade                            |
-| `word-quest.html`                  | RPG-style grammar adventure                            |
-| `week1.html`                       | Offline-friendly prefix movement vocabulary module     |
+| Page                               | Focus                                                      |
+| ---------------------------------- | ---------------------------------------------------------- |
+| `index.html`                       | Homepage — exercise cards filtered by skill                |
+| `darbibas-vards.html`              | Verb matching                                              |
+| `conjugation-sprint.html`          | Conjugation speed rounds (timed / untimed)                 |
+| `endings-builder.html`             | Morphology / endings drag-and-drop                         |
+| `passive-lab.html`                 | Passive voice building                                     |
+| `sentence-surgery-passive.html`    | Passive sentence repair                                    |
+| `decl6-detective.html`             | 6th declension detective — search rooms, pick forms        |
+| `travel-tracker.html`              | Route / prefix practice on a Latvia map                    |
+| `maini-vai-mainies.html`           | Reflexive vs non-reflexive verbs                           |
+| `duty-dispatcher.html`             | Debitive / dative role assignment (drag-and-drop)          |
+| `rakstura-ipasibas-match.html`     | Character-trait matching                                   |
+| `rakstura-ipasibas-expansion.html` | Expanded character-trait matching                          |
+| `character-traits.html`            | Character-trait free practice                              |
+| `english-latvian-arcade.html`      | EN → LV Word Catcher arcade                                |
+| `word-quest.html`                  | RPG-style grammar adventure                                |
+| `week1.html`                       | Movement verbs with prefixes: word pairs and prefix choice |
 
 ### Concept / Prototype Pages
 
@@ -177,7 +177,7 @@ are historical references. Their old deployment instructions are superseded.
 ## Stack
 
 - **Runtime**: Vanilla JavaScript ES modules — no bundler
-- **UI**: Bootstrap 5.3 (CDN), HTML5 Canvas for select games
+- **UI**: Bootstrap 5.3 (CDN), HTML5 Canvas in Word Catcher
 - **Node.js 20** (`.nvmrc`) — tooling, test runner, build scripts
 - **Testing**: Node built-in test runner + Playwright E2E
 - **Quality**: ESLint + Prettier (`printWidth: 100`) + TypeScript checks

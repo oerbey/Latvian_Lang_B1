@@ -25,135 +25,154 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
   </head>
-  <body class="dp-page game-theme theme-darbibas">
+  <body class="ex-page dp-page game-theme theme-darbibas">
     <a class="dp-skip" href="#main">Skip to main content</a>
 
     <nav data-site-nav></nav>
 
-    <main id="main">
-      <div class="dp-container">
-        <p id="dv-sync-status" role="status">Checking sign-in…</p>
-      </div>
-      <div class="dp-container dp-ex-shell" hidden inert>
-        <header class="dp-ex-hero">
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="dv-sync-status" role="status">Checking sign-in…</p>
+      <div id="dv-screen" hidden inert>
+        <header class="ex-header">
           <div>
-            <p class="dp-ex-eyebrow">B līmeņa verb lab</p>
-            <h1 class="dp-ex-title">Latviešu valoda — Darbības Vārdi</h1>
-            <p class="dp-ex-lead">
-              Sašauj latviešu vārdu ar tulkojumu un trenē atcerēšanos īsās, fokusētās sesijās.
-            </p>
-            <div class="dp-ex-badges">
-              <span class="dp-badge dp-badge--focus">Focus: verbs</span>
-              <span class="dp-badge">B līmenis</span>
-              <span class="dp-badge">4-8 min</span>
-            </div>
+            <p class="ex-eyebrow">Vārdu pāri</p>
+            <h1 id="match-title" class="ex-title">Darbības Vārdi</h1>
           </div>
-
-          <div class="dp-ex-hero__side">
-            <div class="dp-ex-controls">
-              <div class="dp-ex-control">
-                <label class="dp-ex-control__label" for="language-select">Valoda</label>
-                <select id="language-select" aria-label="Language selection">
-                  <option value="en">English</option>
-                  <option value="ru">Русский</option>
-                </select>
-              </div>
-              <div class="dp-ex-control">
-                <label class="dp-ex-control__label" for="count-select">Komplekts</label>
-                <select id="count-select" aria-label="Word count">
-                  <option value="6">6</option>
-                  <option value="8">8</option>
-                  <option value="10" selected>10</option>
-                  <option value="12">12</option>
-                </select>
-              </div>
-              <div class="dp-ex-control dp-ex-control--toggle">
-                <span class="dp-ex-control__label">Izruna</span>
-                <button id="btn-speak" class="dp-ex-speak-btn" type="button" aria-pressed="false">
-                  🔊 Ieslēgt izrunu
-                </button>
-              </div>
-            </div>
-
-            <div class="dp-ex-hero__visual" aria-hidden="true">
-              <div
-                class="dp-orb"
-                style="width: clamp(120px, 14vw, 160px); height: clamp(120px, 14vw, 160px)"
-              >
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__ring"></div>
-                <div class="dp-orb__core"></div>
-              </div>
-            </div>
-          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="dv-panel">
+            <span class="ex-open__label">Iestatījumi</span>
+          </button>
         </header>
-
-        <section class="dp-ex-panel" aria-labelledby="study-mode-heading">
-          <div class="dp-ex-panel__body">
-            <div class="dp-ex-panel__header">
-              <div>
-                <h2 id="study-mode-heading" class="dp-ex-panel__title">Study mode</h2>
-                <p class="dp-ex-panel__lead">
-                  Strādā ar visu sarakstu vai ieslēdz slēgto kopu mērķtiecīgai atkārtošanai.
-                </p>
-              </div>
-
-              <div class="dp-mode-group" role="group" aria-label="Study mode toggle">
-                <input type="radio" name="study-mode" id="mode-use-all" value="all" checked />
-                <label for="mode-use-all">Use all</label>
-                <input type="radio" name="study-mode" id="mode-locked-set" value="locked" />
-                <label for="mode-locked-set">Locked set</label>
-              </div>
-            </div>
+        <section aria-labelledby="match-title">
+          <div class="ex-hud">
+            <p class="ex-hud__round">Savienoti <span id="score">0/0</span></p>
+            <span class="ex-chip"
+              ><span>Kļūdas: <strong id="mistakes">0</strong></span></span
+            >
+            <progress
+              id="match-progress"
+              class="ex-progress"
+              value="0"
+              max="1"
+              aria-label="Savienotie pāri"
+            ></progress>
           </div>
-        </section>
-
-        <section class="dp-ex-board" aria-labelledby="status-heading">
-          <div class="dp-ex-board__header">
-            <div>
-              <h2 id="status-heading" class="dp-ex-board__title">Statuss</h2>
-              <div id="score" class="dp-ex-score" aria-live="polite">Pareizi: 0 | Nepareizi: 0</div>
-              <p id="dv-learning-summary"></p>
-              <p id="dv-coverage"></p>
-              <p class="dp-ex-board__hint">Izvēlies pa vienam vārdam no katras kolonnas.</p>
+          <article class="ex-card">
+            <div class="ex-question">
+              <h2 id="match-prompt" class="ex-prompt ex-prompt--task" tabindex="-1">
+                Savieno vārdu ar tulkojumu
+              </h2>
             </div>
-            <div>
-              <button id="btn-new" class="dp-btn dp-btn--primary dp-btn--sm">Jauna spēle</button>
+            <div class="ex-pairs">
+              <h3 id="lv-heading" class="ex-label">Latviešu</h3>
+              <h3 id="tr-heading" class="ex-label">Tulkojums</h3>
+              <div
+                id="list-lv"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="lv-heading"
+                lang="lv"
+              ></div>
+              <div
+                id="list-tr"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="tr-heading"
+              ></div>
             </div>
-          </div>
-
-          <div id="help" class="dp-ex-help" aria-live="polite"></div>
-
-          <div class="dp-ex-grid" aria-label="Vārdu saraksti">
-            <section class="dp-ex-column" aria-labelledby="lv-heading">
-              <h3 id="lv-heading" class="dp-ex-column__title">Latviešu vārdi</h3>
-              <div id="list-lv" class="dp-ex-list" role="listbox" aria-label="Latviešu vārdi"></div>
-            </section>
-            <section class="dp-ex-column" aria-labelledby="tr-heading">
-              <h3 id="tr-heading" class="dp-ex-column__title">Tulkojumi</h3>
-              <div id="list-tr" class="dp-ex-list" role="listbox" aria-label="Tulkojumi"></div>
-            </section>
-          </div>
+            <div
+              id="help"
+              class="ex-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <div class="ex-actions">
+              <button id="btn-next" class="ex-next" type="button" disabled>
+                Nākamais komplekts
+              </button>
+            </div>
+          </article>
         </section>
       </div>
     </main>
 
-    <dialog id="dv-sync-dialog" aria-labelledby="dv-conflict-title">
-      <div class="dp-ex-panel__body">
-        <h2 id="dv-conflict-title">Choose your progress</h2>
-        <p>Keeping one copy replaces the other.</p>
-        <p id="dv-conflict-local"></p>
-        <button class="dp-btn dp-btn--primary" data-progress-choice="local" type="button">
-          Keep this device
+    <dialog class="ex-panel" id="dv-panel" aria-labelledby="dv-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="dv-panel-title">Iestatījumi</h2>
+        <button class="ex-close" type="button" data-ex-close aria-label="Aizvērt iestatījumus">
+          <span aria-hidden="true">×</span>
         </button>
-        <p id="dv-conflict-cloud"></p>
-        <button class="dp-btn dp-btn--primary" data-progress-choice="cloud" type="button">
-          Use cloud progress
-        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section aria-labelledby="dv-panel-set">
+          <h3 id="dv-panel-set">Komplekts</h3>
+          <div class="ex-field">
+            <label for="language-select">Tulkojuma valoda</label>
+            <select id="language-select" class="form-select">
+              <option value="en">English</option>
+              <option value="ru">Русский</option>
+            </select>
+          </div>
+          <div class="ex-field">
+            <label for="count-select">Pāru skaits</label>
+            <select id="count-select" class="form-select">
+              <option value="6">6 pāri</option>
+              <option value="8">8 pāri</option>
+              <option value="10" selected>10 pāri</option>
+              <option value="12">12 pāri</option>
+            </select>
+          </div>
+          <button
+            class="ex-toggle"
+            id="btn-speak"
+            type="button"
+            aria-pressed="false"
+            aria-labelledby="speak-label"
+          >
+            <span id="speak-label">Latviešu vārdu izruna</span>
+            <span class="ex-toggle__state">Izslēgta</span>
+          </button>
+        </section>
+        <section aria-labelledby="dv-panel-mode">
+          <h3 id="dv-panel-mode">Mācību režīms</h3>
+          <div class="ex-segment" role="radiogroup" aria-labelledby="dv-panel-mode">
+            <input type="radio" name="study-mode" id="mode-use-all" value="all" checked />
+            <label for="mode-use-all">Viss saraksts</label>
+            <input type="radio" name="study-mode" id="mode-locked-set" value="locked" />
+            <label for="mode-locked-set">Slēgtā kopa</label>
+          </div>
+          <p>Slēgtā kopa atkārto vienus un tos pašus vārdus, līdz izvēlies jaunu kopu.</p>
+        </section>
+        <section aria-labelledby="dv-panel-stats">
+          <h3 id="dv-panel-stats">Tavs progress</h3>
+          <p id="dv-learning-summary"></p>
+          <p id="dv-coverage"></p>
+        </section>
+        <section aria-labelledby="dv-panel-how">
+          <h3 id="dv-panel-how">Kā spēlēt</h3>
+          <p>
+            Izvēlies pa vienam vārdam no katras kolonnas. Ar bulttaustiņiem var pārvietoties pa
+            kartītēm un starp kolonnām, ar Enter — izvēlēties.
+          </p>
+        </section>
       </div>
+      <footer class="ex-panel__footer">
+        <button id="btn-new" class="ex-secondary" type="button">Jauns komplekts</button>
+        <button class="ex-next" type="button" data-ex-close>Turpināt</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="dv-sync-dialog" aria-labelledby="dv-conflict-title">
+      <h2 id="dv-conflict-title">Choose your progress</h2>
+      <p>Keeping one copy replaces the other.</p>
+      <p id="dv-conflict-local"></p>
+      <button class="dp-btn" data-progress-choice="local" type="button">Keep this device</button>
+      <p id="dv-conflict-cloud"></p>
+      <button class="dp-btn dp-btn--outline" data-progress-choice="cloud" type="button">
+        Use cloud progress
+      </button>
     </dialog>
     <footer class="dp-footer" data-site-footer></footer>
 
@@ -163,7 +182,7 @@
       crossorigin="anonymous"
     ></script>
     <script src="data/words.offline.js" defer></script>
-    <script type="module" src="assets/app.js"></script>
+    <script type="module" src="src/games/darbibas-vards/index.js"></script>
     <script type="module" src="theme.js"></script>
     <script type="module" src="scripts/nav.js"></script>
     <script type="module" src="scripts/page-init.js"></script>

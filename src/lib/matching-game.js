@@ -8,8 +8,8 @@
  *   1. Receives DOM elements, a dataLoader, language options, and config.
  *   2. Loads vocabulary via dataLoader, optionally filtering by locked sets.
  *   3. Shuffles items and renders two columns (Latvian ↔ Translation).
- *   4. Tracks clicks; correct matches earn XP, wrong guesses flash red.
- *   5. After all pairs are matched, scores are persisted via storage.js.
+ *   4. Tracks clicks; matched pairs stay green, a wrong pair is marked until the next choice.
+ *   5. After all pairs are matched, the button for the next board appears.
  *
  * Key export:
  *   initMatchingGame(options) — Instantiate and wire up a matching game.
@@ -17,16 +17,22 @@
  * Options include: elements, dataLoader, languages, storageKeys, texts, etc.
  */
 import { shuffleInPlace } from './utils.js';
+import { revealInCard } from './exercise-screen.js';
 import { sanitizeText } from './sanitize.js';
 import { showFatalError } from './errors.js';
 import { hideLoading, showLoading } from './loading.js';
 import { DEFAULT_TEXTS, MODE_ALL, MODE_LOCKED } from './matching-game/constants.js';
 import {
-  announceStatus,
+  chooseCard,
   clearSelections,
   disablePair,
   getTranslation,
+  leaveMatchedCard,
+  markMismatch,
+  moveBetweenCards,
   renderRound,
+  showHelp,
+  showScore,
   speakLV,
 } from './matching-game/render.js';
 import { readState, writeState } from './matching-game/storage.js';
@@ -45,8 +51,8 @@ export function initMatchingGame(options) {
     priorityTurnsAhead = 3,
     maxPriorityChain = 2,
     onRoundRendered,
-    onScoreChange,
     onRoundComplete,
+    onNewBoard,
     onProgress,
     onReady,
     autoStart = true,
@@ -68,10 +74,6 @@ export function initMatchingGame(options) {
     ...texts,
     // Preserve nested defaults when callers override only part of locked-note strings.
     lockedNote: { ...DEFAULT_TEXTS.lockedNote, ...(texts.lockedNote || {}) },
-  };
-  const speakTexts = {
-    on: texts.speakOn || 'Izruna: ieslēgta',
-    off: texts.speakOff || 'Ieslēgt izrunu',
   };
 
   const state = {
@@ -98,6 +100,7 @@ export function initMatchingGame(options) {
   };
 
   const els = elements;
+  const updateScore = () => showScore(els, state.score, state.current.length);
 
   function snapshot() {
     return {
@@ -136,12 +139,11 @@ export function initMatchingGame(options) {
       elements: els,
       items: state.current,
       currentLang: state.currentLang,
-      focus: false,
     });
     state.current.forEach(({ id }, index) => {
       if (state.matchedIds.has(id)) disablePair(index);
     });
-    announceStatus(els, state.score);
+    updateScore();
     updateLockedUI({ items: state.current });
   }
 
@@ -169,7 +171,7 @@ export function initMatchingGame(options) {
     if (!currentBoard) {
       if (settings.mode === MODE_LOCKED && !state.lockedOrder.length)
         handleNewMix({ quiet: true, skipRender: true });
-      newGame({ focus: false });
+      newGame();
       return;
     }
     state.current = currentBoard.itemIds.map((id) => state.itemById.get(id));
@@ -177,7 +179,7 @@ export function initMatchingGame(options) {
     state.score = { right: state.matchedIds.size, wrong: currentBoard.wrong };
     state.selections = { lv: null, tr: null };
     state.roundRewarded = state.score.right === state.current.length;
-    els.help.textContent = '';
+    showHelp(els, '');
     renderSavedBoard();
   }
 
@@ -222,7 +224,8 @@ export function initMatchingGame(options) {
   function syncSpeakControls() {
     if (els.btnSpeak) {
       els.btnSpeak.setAttribute('aria-pressed', String(state.speakOn));
-      els.btnSpeak.textContent = state.speakOn ? speakTexts.on : speakTexts.off;
+      const label = els.btnSpeak.querySelector('.ex-toggle__state');
+      if (label) label.textContent = state.speakOn ? 'Ieslēgta' : 'Izslēgta';
     }
     if (els.speakToggle && typeof els.speakToggle === 'object' && 'checked' in els.speakToggle) {
       els.speakToggle.checked = state.speakOn;
@@ -268,132 +271,48 @@ export function initMatchingGame(options) {
     persistStats();
   }
 
-  function handleSelect(el) {
-    if (el.getAttribute('aria-disabled') === 'true') return;
+  function handleSelect(card) {
+    const attempt = chooseCard(state, els, card);
+    const spoken = attempt ? attempt.lv : state.selections.lv;
+    if (card.dataset.list === 'lv' && spoken !== null)
+      speakLV(state, speakLang, state.current[spoken].lv);
+    if (!attempt) return;
 
-    const list = el.dataset.list;
-    const key = Number(el.dataset.key);
-
-    if (list === 'lv') {
-      if (state.selections.lv === key) {
-        state.selections.lv = null;
-        el.setAttribute('aria-pressed', 'false');
-        el.classList.remove('selected');
-      } else {
-        els.lvList.querySelectorAll(".word-card[aria-pressed='true']").forEach((e) => {
-          e.setAttribute('aria-pressed', 'false');
-          e.classList.remove('selected');
-        });
-        state.selections.lv = key;
-        el.setAttribute('aria-pressed', 'true');
-        el.classList.add('selected');
-        speakLV(state, speakLang, state.current[key].lv);
+    const item = state.current[attempt.lv];
+    if (attempt.ok) {
+      state.matchedIds.add(item.id);
+      state.score.right += 1;
+      updateScore();
+      showHelp(els, mergedTexts.correct, 'right');
+      if (!state.roundRewarded && state.score.right === state.current.length) {
+        state.roundRewarded = true;
+        showHelp(els, mergedTexts.cleared(state.score), 'right');
+        els.btnNext?.focus({ preventScroll: true });
+        revealInCard(els.help);
+        showReward({ title: 'Viss savienots!', detail: 'Labs darbs.', tone: 'success' });
+        onRoundComplete?.({ items: [...state.current], score: { ...state.score } });
       }
     } else {
-      if (state.selections.tr === key) {
-        state.selections.tr = null;
-        el.setAttribute('aria-pressed', 'false');
-        el.classList.remove('selected');
-      } else {
-        els.trList.querySelectorAll(".word-card[aria-pressed='true']").forEach((e) => {
-          e.setAttribute('aria-pressed', 'false');
-          e.classList.remove('selected');
-        });
-        state.selections.tr = key;
-        el.setAttribute('aria-pressed', 'true');
-        el.classList.add('selected');
-      }
+      state.score.wrong += 1;
+      updateScore();
+      const { incorrect } = mergedTexts;
+      showHelp(
+        els,
+        typeof incorrect === 'function'
+          ? incorrect(item.lv, getTranslation(state.current[attempt.tr], state.currentLang))
+          : incorrect,
+        'wrong',
+      );
     }
-
-    if (state.selections.lv !== null && state.selections.tr !== null) {
-      if (state.selections.lv === state.selections.tr) {
-        if (onProgress) state.matchedIds.add(state.current[state.selections.lv].id);
-        state.score.right += 1;
-        announceStatus(els, state.score);
-        els.help.textContent = mergedTexts.correct;
-        disablePair(state.selections.lv);
-        if (!state.roundRewarded) {
-          const disabledLeft = els.lvList.querySelectorAll(
-            '.word-card[aria-disabled="true"]',
-          ).length;
-          const disabledRight = els.trList.querySelectorAll(
-            '.word-card[aria-disabled="true"]',
-          ).length;
-          if (
-            disabledLeft === state.current.length &&
-            disabledRight === state.current.length &&
-            state.current.length
-          ) {
-            state.roundRewarded = true;
-            showReward({
-              title: 'Board cleared',
-              detail: 'Nice match run.',
-              tone: 'success',
-            });
-            onRoundComplete?.({
-              items: [...state.current],
-              score: { ...state.score },
-            });
-          }
-        }
-        recordResult(state.current[state.selections.lv], true);
-        onScoreChange?.({
-          result: 'correct',
-          item: state.current[state.selections.lv],
-          items: [...state.current],
-          score: { ...state.score },
-        });
-      } else {
-        state.score.wrong += 1;
-        announceStatus(els, state.score);
-        const lvWord = state.current[state.selections.lv]?.lv || '';
-        const trCandidate = state.current[state.selections.tr]
-          ? getTranslation(state.current[state.selections.tr], state.currentLang)
-          : '';
-        const incorrectText =
-          typeof mergedTexts.incorrect === 'function'
-            ? mergedTexts.incorrect(lvWord, trCandidate)
-            : mergedTexts.incorrect;
-        els.help.textContent = incorrectText;
-        recordResult(state.current[state.selections.lv], false);
-        onScoreChange?.({
-          result: 'wrong',
-          item: state.current[state.selections.lv],
-          items: [...state.current],
-          score: { ...state.score },
-        });
-      }
-      clearSelections(state, els);
-      notifyProgress();
-    }
-  }
-
-  function onKeyNav(e) {
-    const target = e.target.closest('.word-card');
-    if (!target) return;
-
-    const list = target.dataset.list;
-    const container = list === 'lv' ? els.lvList : els.trList;
-    const options = Array.from(container.querySelectorAll('.word-card[aria-disabled="false"]'));
-    const idx = options.indexOf(target);
-
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-      e.preventDefault();
-      const next = options[idx + 1] || options[0];
-      next?.focus();
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      const prev = options[idx - 1] || options[options.length - 1];
-      prev?.focus();
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleSelect(target);
-    }
+    recordResult(item, attempt.ok);
+    notifyProgress();
   }
 
   function onClick(e) {
     const card = e.target.closest('.word-card');
-    if (card) handleSelect(card);
+    if (!card || card.getAttribute('aria-disabled') === 'true') return;
+    handleSelect(card);
+    leaveMatchedCard(e, els, card);
   }
 
   function getRequestedBoardSize() {
@@ -499,8 +418,8 @@ export function initMatchingGame(options) {
     const effectiveTarget = Math.max(minCustomSize, Math.min(desired, poolSize || desired));
     if (els.lockedIndicator) {
       els.lockedIndicator.textContent = state.lockedOrder.length
-        ? `Locked set: ${state.lockedOrder.length} items`
-        : `Locked set not initialized (target ${effectiveTarget})`;
+        ? `Slēgtajā kopā: ${state.lockedOrder.length} vārdi`
+        : `Slēgtā kopa vēl nav izveidota (mērķis: ${effectiveTarget})`;
     }
     if (els.lockedProgress) {
       if (state.lockedOrder.length) {
@@ -509,8 +428,8 @@ export function initMatchingGame(options) {
           state.lockedOrder.length;
         const showing = sliceInfo?.items?.length || 0;
         els.lockedProgress.textContent = showing
-          ? `Showing ${showing} / ${state.lockedOrder.length} • Next item ${nextIndex + 1} / ${state.lockedOrder.length}`
-          : `Next item ${nextIndex + 1} / ${state.lockedOrder.length} • Items loop automatically`;
+          ? `Uz dēļa ${showing} no ${state.lockedOrder.length} • Nākamais vārds: ${nextIndex + 1}`
+          : `Nākamais vārds: ${nextIndex + 1} no ${state.lockedOrder.length}`;
       } else {
         els.lockedProgress.textContent = '';
       }
@@ -636,12 +555,12 @@ export function initMatchingGame(options) {
 
   function handleNewMix(options = {}) {
     if (state.lockedConfig.mode !== MODE_LOCKED && !options.force) {
-      els.help.textContent = 'Switch to Locked set mode to draw a mix.';
+      showHelp(els, 'Vispirms izvēlies slēgto kopu.');
       return;
     }
     const pool = getCurrentPool();
     if (!pool.length) {
-      els.help.textContent = 'Dati nav pieejami šim komplektam.';
+      showHelp(els, 'Dati nav pieejami šim komplektam.');
       return;
     }
     const desired = Math.max(minCustomSize, state.lockedConfig.size || minCustomSize);
@@ -655,7 +574,7 @@ export function initMatchingGame(options) {
     persistSetState();
     updateLockedUI();
     if (!options.quiet) {
-      els.help.textContent = mergedTexts.lockedReady(newSet.length);
+      showHelp(els, mergedTexts.lockedReady(newSet.length));
     }
     if (!options.skipRender) {
       newGame({ initial: true });
@@ -666,7 +585,7 @@ export function initMatchingGame(options) {
     if (
       typeof window !== 'undefined' &&
       window.confirm &&
-      !window.confirm('Reset locked set and stats?')
+      !window.confirm('Notīrīt slēgto kopu un statistiku?')
     ) {
       return;
     }
@@ -680,7 +599,7 @@ export function initMatchingGame(options) {
     persistRecentSets();
     persistStats();
     updateLockedUI();
-    els.help.textContent = 'Locked set and stats cleared.';
+    showHelp(els, 'Slēgtā kopa un statistika notīrīta.');
     if (state.lockedConfig.mode === MODE_LOCKED) {
       newGame({ initial: true });
     }
@@ -690,13 +609,12 @@ export function initMatchingGame(options) {
     state.current = [];
     els.lvList.replaceChildren();
     els.trList.replaceChildren();
-    onScoreChange?.({ items: [], score: { ...state.score } });
+    updateScore();
   }
 
   function newGame(options = {}) {
-    els.help.textContent = '';
+    showHelp(els, '');
     state.score = { right: 0, wrong: 0 };
-    announceStatus(els, state.score);
     state.selections = { lv: null, tr: null };
     state.roundRewarded = false;
     state.matchedIds.clear();
@@ -705,7 +623,7 @@ export function initMatchingGame(options) {
       if (!state.lockedOrder.length) {
         // No set to show: drop the old cards so they cannot be saved or resumed.
         clearBoard();
-        els.help.textContent = mergedTexts.lockedMissing;
+        showHelp(els, mergedTexts.lockedMissing);
         updateLockedUI();
         return;
       }
@@ -718,7 +636,7 @@ export function initMatchingGame(options) {
       }
       const slice = getLockedChunk(boardSize, sliceOptions);
       if (!slice.items.length) {
-        els.help.textContent = 'Nav pietiekamu vārdu šim komplektam.';
+        showHelp(els, 'Nav pietiekamu vārdu šim komplektam.');
         return;
       }
       state.lastSliceStart = slice.start;
@@ -727,17 +645,16 @@ export function initMatchingGame(options) {
         elements: els,
         items: state.current,
         currentLang: state.currentLang,
-        focus: options.focus,
         onRoundRendered,
       });
-      onScoreChange?.({ items: [...state.current], score: { ...state.score } });
+      updateScore();
       updateLockedUI(slice);
       return;
     }
 
     const pool = getCurrentPool();
     if (!pool.length) {
-      els.help.textContent = mergedTexts.dataUnavailable;
+      showHelp(els, mergedTexts.dataUnavailable);
       return;
     }
     const sample = [];
@@ -755,10 +672,9 @@ export function initMatchingGame(options) {
       elements: els,
       items: state.current,
       currentLang: state.currentLang,
-      focus: options.focus,
       onRoundRendered,
     });
-    onScoreChange?.({ items: [...state.current], score: { ...state.score } });
+    updateScore();
     updateLockedUI();
   }
 
@@ -824,14 +740,19 @@ export function initMatchingGame(options) {
   }
 
   // Events -------------------------------------------------------
-  els.lvList.addEventListener('keydown', onKeyNav);
-  els.trList.addEventListener('keydown', onKeyNav);
+  els.lvList.addEventListener('keydown', (e) => moveBetweenCards(e, els));
+  els.trList.addEventListener('keydown', (e) => moveBetweenCards(e, els));
   els.lvList.addEventListener('click', onClick);
   els.trList.addEventListener('click', onClick);
+  // The explanation of a mistake can float over cards; a tap on it frees them.
+  els.help.addEventListener('click', () => markMismatch(els));
 
-  els.btnNew?.addEventListener('click', () => {
-    newGame();
-    notifyProgress();
+  [els.btnNew, els.btnNext].forEach((button) => {
+    button?.addEventListener('click', () => {
+      newGame();
+      notifyProgress();
+      onNewBoard?.();
+    });
   });
 
   els.btnSpeak?.addEventListener('click', () => {
@@ -909,8 +830,7 @@ export function initMatchingGame(options) {
 
   // Bootstrap ----------------------------------------------------
   (async () => {
-    announceStatus(els, state.score);
-    showLoading('Loading game data...');
+    showLoading('Ielādē vārdus…');
     try {
       await loadData();
       hydrateStoredState();
@@ -922,11 +842,11 @@ export function initMatchingGame(options) {
       }
       onReady?.({ itemCount: state.data.length, mode: state.lockedConfig.mode });
       if (state.usingFallback && mergedTexts.fallbackUsed) {
-        els.help.textContent = mergedTexts.fallbackUsed;
+        showHelp(els, mergedTexts.fallbackUsed);
       }
     } catch (e) {
       console.error(e);
-      els.help.textContent = mergedTexts.dataUnavailable;
+      showHelp(els, mergedTexts.dataUnavailable);
       const safeError = e instanceof Error ? e : new Error('Failed to load game data.');
       showFatalError(safeError);
     } finally {

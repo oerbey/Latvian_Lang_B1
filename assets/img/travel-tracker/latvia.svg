@@ -5,9 +5,9 @@
     <circle cx="420" cy="220" r="6" fill="#333" data-city="Rīga" id="city-riga"/>
     <text x="430" y="215">Rīga</text>
     <circle cx="460" cy="180" r="5" fill="#333" data-city="Sigulda" id="city-sigulda"/>
-    <text x="470" y="175">Sigulda</text>
+    <text x="450" y="178" text-anchor="end">Sigulda</text>
     <circle cx="500" cy="170" r="5" fill="#333" data-city="Cēsis" id="city-cesis"/>
-    <text x="510" y="165">Cēsis</text>
+    <text x="506" y="186">Cēsis</text>
     <circle cx="520" cy="160" r="5" fill="#333" data-city="Valmiera" id="city-valmiera"/>
     <text x="530" y="155">Valmiera</text>
     <circle cx="120" cy="250" r="5" fill="#333" data-city="Ventspils" id="city-ventspils"/>

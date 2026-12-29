@@ -60,25 +60,3 @@ export function formatDateTime(value, locale = getDefaultLocale(), options = {})
     : { dateStyle: 'short', timeStyle: 'short' };
   return new Intl.DateTimeFormat(locale, formatOptions).format(when);
 }
-
-/**
- * Pluralize string based on count using CLDR rules (e.g., "1 item" vs "2 items").
- * Uses Intl.PluralRules if available, otherwise assumes 'other' form only.
- * @param {string} locale - BCP 47 language tag
- * @param {number} count
- * @param {object} forms - Plural forms object (e.g., {one: '1 item', other: '%d items'})
- * @param {string} [fallback=''] - Fallback if forms unavailable
- * @returns {string}
- */
-export function formatPlural(locale, count, forms, fallback = '') {
-  if (!forms || typeof forms !== 'object') return fallback;
-  const number = Number(count);
-  const safeCount = Number.isFinite(number) ? number : 0;
-  const resolvedLocale = locale || getDefaultLocale();
-  const rule =
-    typeof Intl !== 'undefined' && Intl.PluralRules
-      ? new Intl.PluralRules(resolvedLocale)
-      : { select: () => 'other' };
-  const category = rule.select(safeCount);
-  return forms[category] ?? forms.other ?? fallback;
-}

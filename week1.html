@@ -1,7 +1,7 @@
 <!--
-  week1.html — Prefix-based movement review canvas game.
-  Practises prefixed movement verbs in match and forge modes.
-  Entry script: app.js (canvas-based)
+  week1.html — Prefixed movement verbs.
+  Two modes: match words with translations, or choose the prefix a verb needs.
+  Entry script: src/games/week1/index.js
 -->
 <!doctype html>
 <html lang="lv" data-bs-theme="auto">
@@ -17,7 +17,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="theme-color" content="#0e0f13" />
-    <title></title>
+    <title>Pārvietošanās ar priedēkļiem — B līmenis</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
@@ -29,125 +29,260 @@
       crossorigin="anonymous"
     />
     <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="src/games/week1/sync.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/week1/styles.css" />
   </head>
-  <body class="week1-page game-theme theme-week1">
+  <body class="ex-page week1-page game-theme theme-week1">
     <a class="skip-link" href="#main">Skip to main content</a>
     <nav data-site-nav></nav>
 
-    <main id="main" class="week1-main">
-      <div class="container week1-shell">
-        <section class="week1-hero">
-          <div class="week1-hero__content">
-            <div class="week1-hero__eyebrow">
-              <span class="week-badge"></span>
-              <span class="week1-hero__pill">Canvas drill</span>
-            </div>
-            <h1 id="title"></h1>
-            <p class="week1-hero__lede">
-              Train Latvian movement verbs with prefixes in two fast modes: match paired
-              translations or forge the right prefixed form from clues.
-            </p>
-            <div class="week1-hero__chips" aria-label="Exercise highlights">
-              <span class="week1-chip">Match + Forge</span>
-              <span class="week1-chip">Keyboard shortcuts</span>
-              <span class="week1-chip">Offline-friendly</span>
-            </div>
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="week1-sync-status" role="status">Ielādē progresu…</p>
+      <div id="week1-screen" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n-key="eyebrow">Pāri un priedēkļi</p>
+            <h1 id="week1-title" class="ex-title" data-i18n-key="heading">
+              Pārvietošanās ar priedēkļiem
+            </h1>
           </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="week1-panel">
+            <span class="ex-open__label" data-i18n-key="settings">Iestatījumi</span>
+          </button>
+        </header>
 
-          <aside class="week1-hero__aside" aria-label="Exercise summary">
-            <div class="week1-summary-card">
-              <span class="week1-summary-card__label">Focus</span>
-              <strong class="week1-summary-card__value">Movement + prefixes</strong>
+        <div
+          class="ex-segment ex-segment--modes"
+          role="radiogroup"
+          aria-label="Režīms"
+          data-i18n-key="modes.label"
+          data-i18n-attr="aria-label"
+        >
+          <input type="radio" name="week1-mode" id="mode-match" />
+          <label for="mode-match" data-i18n-key="modes.match">Vārdu pāri</label>
+          <input type="radio" name="week1-mode" id="mode-forge" />
+          <label for="mode-forge" data-i18n-key="modes.forge">Priedēkļi</label>
+        </div>
+
+        <section id="match-screen" aria-labelledby="week1-title" hidden>
+          <div class="ex-hud">
+            <p class="ex-hud__round">
+              <span data-i18n-key="match.paired">Savienoti</span> <span id="score">0/0</span>
+            </p>
+            <span class="ex-chip" hidden
+              ><span
+                ><span data-i18n-key="match.lives">Dzīvības:</span>
+                <strong id="match-lives">3</strong></span
+              ></span
+            >
+            <span class="ex-chip"
+              ><span
+                ><span data-i18n-key="match.mistakes">Kļūdas:</span>
+                <strong id="mistakes">0</strong></span
+              ></span
+            >
+            <progress
+              id="match-progress"
+              class="ex-progress"
+              value="0"
+              max="1"
+              aria-label="Savienotie pāri"
+              data-i18n-key="match.progress"
+              data-i18n-attr="aria-label"
+            ></progress>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <h2
+                id="match-prompt"
+                class="ex-prompt ex-prompt--task"
+                tabindex="-1"
+                data-i18n-key="match.prompt"
+              >
+                Savieno vārdu ar tulkojumu
+              </h2>
             </div>
-            <div class="week1-summary-card">
-              <span class="week1-summary-card__label">Flow</span>
-              <strong class="week1-summary-card__value">Review, test, export</strong>
-            </div>
-            <div class="week1-summary-card">
-              <span class="week1-summary-card__label">Languages</span>
-              <strong class="week1-summary-card__value">LV, EN, RU</strong>
-            </div>
-          </aside>
-        </section>
-
-        <p class="week1-sync-status" id="week1-sync-status" role="status">Ielādē progresu…</p>
-
-        <div id="wrap" class="week1-layout" hidden>
-          <section class="week1-panel week1-panel--board">
-            <div class="week1-toolbar-shell">
-              <div class="week1-toolbar-shell__header">
-                <div>
-                  <p class="week1-panel__eyebrow">Session controls</p>
-                  <h2 class="week1-panel__title">Choose mode, pace, and language</h2>
-                </div>
-                <label class="week1-language" for="language-select">
-                  <span class="week1-language__label">UI language</span>
-                  <select id="language-select" aria-label="Language selection">
-                    <option value="lv">Latviešu</option>
-                    <option value="en">English</option>
-                    <option value="ru">Русский</option>
-                  </select>
-                </label>
-              </div>
-
-              <div id="ui" class="week1-toolbar" role="toolbar" aria-label="Game controls">
-                <button id="mode-match" class="pill"></button>
-                <button id="mode-forge" class="pill"></button>
-                <button id="btn-practice" class="ghost"></button>
-                <button id="btn-challenge" class="ghost"></button>
-                <button id="btn-prev" class="outline small">⟨</button>
-                <button id="btn-next" class="outline small">⟩</button>
-                <button id="btn-deck-size" class="outline small">📏</button>
-                <button id="btn-export" class="ok"></button>
-                <button id="btn-help" class="ghost"></button>
-                <span id="status" role="status" aria-live="polite"></span>
-              </div>
-            </div>
-
-            <div class="week1-canvas-card">
-              <div class="week1-canvas-card__header">
-                <div>
-                  <p class="week1-panel__eyebrow">Active board</p>
-                  <h2 class="week1-panel__title">Interactive workspace</h2>
-                </div>
-                <span class="week1-canvas-card__hint">Tap cards, use 1/2, H, R, D</span>
-              </div>
-
-              <div class="canvas-container">
-                <canvas id="canvas" width="980" height="560" tabindex="0"></canvas>
-                <div class="loading-overlay" id="loading"></div>
-              </div>
+            <div class="ex-pairs">
+              <h3 id="lv-heading" class="ex-label" data-i18n-key="match.latvian">Latviešu</h3>
+              <h3 id="tr-heading" class="ex-label" data-i18n-key="match.translation">Tulkojums</h3>
               <div
-                id="sr-game-state"
-                class="sr-only"
-                aria-live="polite"
-                aria-label="Game state"
+                id="list-lv"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="lv-heading"
+                lang="lv"
+              ></div>
+              <div
+                id="list-tr"
+                class="ex-pairs__list"
+                role="group"
+                aria-labelledby="tr-heading"
               ></div>
             </div>
-          </section>
-
-          <aside class="week1-panel week1-panel--info">
-            <div class="week1-info-card">
-              <p class="week1-panel__eyebrow">How it works</p>
-              <h2 class="week1-panel__title">Play the full review loop</h2>
-              <ul class="week1-info-list">
-                <li>Use Match Rush to pair Latvian prefixed verbs with translations.</li>
-                <li>Switch to Prefix Forge to build the correct prefixed verb from clues.</li>
-                <li>Toggle deck size, review previous cards, and export results when needed.</li>
-              </ul>
+            <div
+              id="help"
+              class="ex-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+            <div class="ex-actions">
+              <button
+                id="btn-next"
+                class="ex-next"
+                type="button"
+                disabled
+                data-i18n-key="match.next"
+              >
+                Jauns raunds
+              </button>
             </div>
+          </article>
+        </section>
 
-            <div class="week1-info-card week1-info-card--legend">
-              <p class="week1-panel__eyebrow">Shortcuts</p>
-              <div id="legend"></div>
+        <section id="forge-screen" aria-labelledby="week1-title" hidden>
+          <div class="ex-hud">
+            <p class="ex-hud__round" id="forge-round">0/0</p>
+            <span class="ex-chip" id="forge-score">0/0</span>
+            <progress
+              id="forge-progress"
+              class="ex-progress"
+              value="0"
+              max="1"
+              aria-label="Uzdevumu progress"
+              data-i18n-key="forge.progress"
+              data-i18n-attr="aria-label"
+            ></progress>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p class="ex-label" data-i18n-key="forge.prompt">Pievieno pareizo priedēkli</p>
+              <h2 id="forge-prompt" class="ex-prompt" tabindex="-1" lang="lv">
+                <span id="forge-gap" class="ex-gap">…</span><span id="forge-base"></span>
+              </h2>
+              <p id="forge-clue" class="week1-clue"></p>
             </div>
-          </aside>
-        </div>
+            <div
+              id="forge-options"
+              class="ex-choices"
+              role="group"
+              lang="lv"
+              aria-label="Priedēkļi"
+              data-i18n-key="forge.options"
+              data-i18n-attr="aria-label"
+            ></div>
+            <div
+              id="forge-feedback"
+              class="ex-feedback"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              <strong id="forge-feedback-title" class="ex-feedback__title"></strong>
+              <p id="forge-answer"></p>
+              <p id="forge-note"></p>
+            </div>
+            <div class="ex-actions">
+              <button id="forge-skip" class="ex-secondary" type="button" data-i18n-key="forge.skip">
+                Izlaist
+              </button>
+              <button
+                id="forge-next"
+                class="ex-next"
+                type="button"
+                disabled
+                data-i18n-key="forge.next"
+              >
+                Nākamais
+              </button>
+            </div>
+          </article>
+        </section>
       </div>
     </main>
 
-    <dialog class="week1-sync-dialog" id="week1-sync-dialog" aria-labelledby="week1-sync-title">
+    <dialog class="ex-panel" id="week1-panel" aria-labelledby="week1-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="week1-panel-title" data-i18n-key="settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-key="closeSettings"
+          data-i18n-attr="aria-label"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body">
+        <section aria-labelledby="week1-language">
+          <h3 id="week1-language" data-i18n-key="panel.language">Valoda</h3>
+          <select id="language-select" class="form-select" aria-labelledby="week1-language">
+            <option value="lv" lang="lv">Latviešu</option>
+            <option value="en" lang="en">English</option>
+            <option value="ru" lang="ru">Русский</option>
+          </select>
+        </section>
+        <section aria-labelledby="week1-difficulty">
+          <h3 id="week1-difficulty" data-i18n-key="panel.difficulty">Grūtība</h3>
+          <div class="ex-segment" role="radiogroup" aria-labelledby="week1-difficulty">
+            <input type="radio" name="week1-difficulty" id="btn-practice" />
+            <label for="btn-practice" data-i18n-key="panel.practice">Praktizēšanās</label>
+            <input type="radio" name="week1-difficulty" id="btn-challenge" />
+            <label for="btn-challenge" data-i18n-key="panel.challenge">Izaicinājums</label>
+          </div>
+          <p data-i18n-key="panel.difficultyHelp">
+            Izaicinājumā raundam ir trīs dzīvības: katra kļūda pārī atņem vienu.
+          </p>
+        </section>
+        <section aria-labelledby="week1-deck">
+          <h3 id="week1-deck" data-i18n-key="panel.deckSize">Pāru skaits</h3>
+          <div class="ex-segment" role="radiogroup" aria-labelledby="week1-deck">
+            <input type="radio" name="week1-deck" id="deck-auto" />
+            <label for="deck-auto" data-i18n-key="panel.auto">Pēc ekrāna</label>
+            <input type="radio" name="week1-deck" id="deck-full" />
+            <label for="deck-full" data-i18n-key="panel.full">Līdz 15 pāriem</label>
+          </div>
+        </section>
+        <section aria-labelledby="week1-prefixes-heading">
+          <h3 id="week1-prefixes-heading" data-i18n-key="panel.prefixes">Priedēkļu nozīmes</h3>
+          <ul id="week1-prefixes" class="ex-list"></ul>
+        </section>
+        <section aria-labelledby="week1-results">
+          <h3 id="week1-results" data-i18n-key="panel.results">Rezultāti</h3>
+          <p data-i18n-key="panel.resultsHelp">Šī apmeklējuma atbildes tabulas failā.</p>
+          <button id="btn-export" class="ex-secondary" type="button" data-i18n-key="panel.export">
+            Lejupielādēt (CSV)
+          </button>
+        </section>
+        <section aria-labelledby="week1-shortcuts">
+          <h3 id="week1-shortcuts" data-i18n-key="panel.shortcuts">Taustiņi</h3>
+          <ul class="ex-list">
+            <li>
+              <kbd>1–5</kbd> — <span data-i18n-key="shortcuts.choose">izvēlēties priedēkli</span>
+            </li>
+            <li><kbd>N</kbd> — <span data-i18n-key="shortcuts.next">nākamais uzdevums</span></li>
+            <li><kbd>M</kbd> — <span data-i18n-key="shortcuts.mode">mainīt režīmu</span></li>
+            <li>
+              <kbd>H</kbd> — <span data-i18n-key="shortcuts.settings">atvērt iestatījumus</span>
+            </li>
+            <li><kbd>R</kbd> — <span data-i18n-key="shortcuts.restart">jauns raunds</span></li>
+            <li>
+              <kbd>D</kbd> — <span data-i18n-key="shortcuts.deckSize">mainīt pāru skaitu</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button id="btn-new" class="ex-secondary" type="button" data-i18n-key="panel.newRound">
+          Jauns raunds
+        </button>
+        <button class="ex-next" type="button" data-ex-close data-i18n-key="resume">Turpināt</button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="week1-sync-dialog" aria-labelledby="week1-sync-title">
       <h2 id="week1-sync-title">Kuru progresu saglabāt?</h2>
       <p id="week1-sync-compare"></p>
       <button class="dp-btn" type="button" data-progress-choice="local">Šajā pārlūkā</button>
@@ -166,7 +301,7 @@
     ></script>
     <script src="i18n/offline.js"></script>
     <script src="data/week1.offline.js"></script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="src/games/week1/index.js"></script>
     <script type="module" src="theme.js"></script>
     <script type="module" src="scripts/nav.js"></script>
     <script type="module" src="scripts/page-init.js"></script>

@@ -1,19 +1,18 @@
 /**
  * travel-tracker/index.js — Travel Tracker (prefix navigation game).
  * ====================================================================
- * Players "drive" a bus through Latvia by choosing the correct verb
- * prefix for each route segment. An SVG map shows the bus moving along
- * the route as correct answers are given.
+ * Players "drive" a bus through Latvia by choosing the verb form that fits each sentence.
+ * An SVG map shows the bus moving along the route as right answers are given.
  *
  * Architecture:
  *   state.js   — Game state (level, route, score, seed-based RNG).
- *   loaders.js — Fetch route data JSON and SVG map.
- *   events.js  — Bind keyboard and button event handlers.
- *   ui.js      — DOM rendering (choices, feedback, score display).
+ *   loaders.js — Fetch route data, texts and the SVG map.
+ *   ui.js      — DOM rendering (map, sentence, answers, feedback, score line).
  *   Score, seed and position follow the account.
  */
 import { mustId } from '../../lib/dom.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel } from '../../lib/exercise-screen.js';
 import { travelTrackerProgress } from '../../lib/progress/travel-tracker.js';
 import { readLegacyTravelTracker } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
@@ -28,72 +27,57 @@ import {
   readSessionSeed,
 } from './state.js';
 import { fetchJSON, loadMap, loadStrings } from './loaders.js';
-import { bindEvents } from './events.js';
-import { createUI, normalizeAnswer } from './ui.js';
+import { createUI, getMultiplier, normalizeAnswer } from './ui.js';
 import { showReward } from '../../lib/reward.js';
 
 const GAME_ID = 'travel-tracker';
 const MAP_PATH = 'assets/img/travel-tracker/latvia.svg';
 const DATA_PATH = 'data/travel-tracker/routes.json';
-const BUS_ANIMATION_MS = 1100;
+/** The last of these reveals the answer. */
+const ATTEMPTS_PER_ROUTE = 3;
 
 const selectors = {
-  map: mustId('tt-map'),
+  startScreen: mustId('tt-start-screen'),
+  playScreen: mustId('tt-play-screen'),
   mapInner: mustId('tt-map-inner'),
   bus: mustId('tt-bus'),
   routeLayer: mustId('tt-route'),
   gap: mustId('tt-gap'),
   hint: mustId('tt-hint'),
   feedback: mustId('tt-feedback'),
-  feedbackMessage: mustId('tt-feedback-message'),
-  input: mustId('tt-input'),
-  check: mustId('checkBtn'),
-  next: mustId('tt-next'),
+  feedbackTitle: mustId('tt-feedback-message'),
+  typing: /** @type {HTMLDetailsElement} */ (mustId('tt-typing')),
+  input: /** @type {HTMLInputElement} */ (mustId('tt-input')),
+  check: /** @type {HTMLButtonElement} */ (mustId('checkBtn')),
+  next: /** @type {HTMLButtonElement} */ (mustId('tt-next')),
   start: mustId('tt-start'),
-  restart: mustId('tt-restart'),
+  restart: /** @type {HTMLButtonElement} */ (mustId('tt-restart')),
   choices: mustId('tt-choices'),
+  round: mustId('tt-round'),
   score: mustId('tt-score'),
   streak: mustId('tt-streak'),
   multiplier: mustId('tt-multiplier'),
-  level: mustId('tt-level'),
   routeMeta: mustId('tt-route-meta'),
-  liveRegion: mustId('tt-live'),
-  progress: mustId('tt-progress'),
-  progressBar: mustId('tt-progress-bar'),
+  progress: /** @type {HTMLProgressElement} */ (mustId('tt-progress')),
 };
 
 const state = createState();
+const panel = createExercisePanel('tt-panel');
 
 let strings = {};
-let overlaySvg = null;
-let viewBox = { width: 800, height: 500 };
-let cityCoords = new Map();
-let animationId = null;
+let map = null;
 let progress = travelTrackerProgress.createDefault();
 let saveSnapshot = null;
 
 function setI18nLoading(isLoading) {
-  if (!document?.body) return;
   document.body.classList.toggle('i18n-loading', isLoading);
-}
-
-function getMultiplier(streak) {
-  if (streak >= 6) return 3;
-  if (streak >= 3) return 2;
-  return 1;
 }
 
 const ui = createUI({
   selectors,
   state,
   getStrings: () => strings,
-  getViewBox: () => viewBox,
-  getOverlaySvg: () => overlaySvg,
-  getAnimationId: () => animationId,
-  setAnimationId: (value) => {
-    animationId = value;
-  },
-  busAnimationMs: BUS_ANIMATION_MS,
+  getMap: () => map,
 });
 
 function dispatchTrack(event, meta = {}) {
@@ -125,7 +109,6 @@ function recordAnswer(correct, position) {
 function restore(saved) {
   progress = saved;
   const { checkpoint } = saved;
-  ui.cancelAnimation();
   applySeed(state, checkpoint?.seed ?? readSessionSeed());
   const levelIndex = Math.min(checkpoint?.levelIndex ?? 0, Math.max(0, state.levels.length - 1));
   const lastRoute = Math.max(0, (state.levels[levelIndex]?.routes.length ?? 1) - 1);
@@ -134,124 +117,58 @@ function restore(saved) {
   state.score = saved.score;
   state.streak = saved.streak;
   state.started = Boolean(checkpoint);
-  presentCurrentRoute();
+  presentRoute();
 }
 
-function resetState() {
-  state.levelIndex = 0;
-  state.routeIndex = 0;
-  state.score = 0;
-  state.streak = 0;
-  state.attempts = 0;
-  state.routeCompleted = false;
-  state.inputLocked = false;
-  state.started = true;
-  dispatchTrack('start', { levelId: getCurrentLevel(state)?.id ?? null, restart: true });
-  saveProgress();
-}
-
-function presentCurrentRoute() {
+/** @param {{ focus?: boolean }} [options] focus moves to the sentence after the learner's own step */
+function presentRoute({ focus = false } = {}) {
   const route = getCurrentRoute(state);
-  ui.clearFeedback();
-  ui.setHint();
-  ui.updateChoices(route);
-  if (selectors.input) {
-    selectors.input.value = '';
-    ui.syncChoiceSelection('');
-  }
   state.attempts = 0;
   state.routeCompleted = false;
-  state.inputLocked = !state.started;
-  ui.updateControls();
+  selectors.input.value = '';
+  ui.showFeedback({ title: '' });
+  ui.showSentence(route);
+  ui.showChoices(route, answer);
   ui.updateScoreboard();
-  ui.updateRouteMeta();
-  if (!route) {
-    selectors.gap.textContent = strings.noQuestion ?? '—';
-    ui.drawRouteLine(null, null);
-    return;
-  }
-  selectors.gap.textContent = route.gap;
-  const from = cityCoords.get(route.from);
-  const to = cityCoords.get(route.to);
-  if (from) {
-    ui.moveBusTo(from);
-  }
-  ui.drawRouteLine(from, to);
+  ui.updateControls();
+  ui.cancelAnimation();
+  ui.drawRoute(route);
+  const from = map.cityCoords.get(route?.from);
+  if (from) ui.moveBusTo(from);
+  ui.showScreen({ focus });
 }
 
-function showCorrect(route) {
-  ui.setFeedbackMessage(strings.correct, 'correct');
-  if (route?.explain) {
-    ui.setHint(route.explain);
-  }
+function answer(guess) {
+  const route = getCurrentRoute(state);
+  if (!state.started || state.routeCompleted || !route) return;
+  const right = route.answers.find((form) => normalizeAnswer(form) === normalizeAnswer(guess));
+  if (right) onCorrect(route, right);
+  else onWrong(route, guess);
 }
 
-function showHintProgression(route) {
-  const baseHint = route?.hint?.trim() ?? '';
-  if (state.attempts <= 1) {
-    const firstHint = baseHint || strings.wrong;
-    ui.setFeedbackMessage(firstHint, 'wrong');
-    ui.setHint();
-    return false;
-  }
-  if (state.attempts === 2) {
-    const hintLabel = strings.hint ?? 'Hint';
-    const strongerHint = baseHint
-      ? `${hintLabel}: ${baseHint} ${strings.wrong ?? 'Try again!'}`
-      : (strings.wrong ?? 'Try again!');
-    ui.setFeedbackMessage(strongerHint, 'wrong');
-    ui.setHint();
-    return false;
-  }
-  const revealedAnswer = route?.answers?.[0] ?? '';
-  const answerLabel = strings.answerLabel ?? 'Answer';
-  const answerMessage = `${answerLabel}: ${revealedAnswer || '—'}`;
-  ui.setFeedbackMessage(answerMessage, 'wrong');
-  if (route?.explain) {
-    ui.setHint(route.explain);
-  } else {
-    ui.setHint();
-  }
-  if (selectors.input) {
-    selectors.input.value = revealedAnswer;
-    ui.syncChoiceSelection(revealedAnswer);
-  }
-  state.routeCompleted = true;
-  state.inputLocked = true;
-  ui.setChoicesCompleted(true);
-  const from = cityCoords.get(route.from);
-  const to = cityCoords.get(route.to);
-  ui.drawRouteLine(from, to, { completed: true });
-  return true;
-}
-
-function onCorrect(route) {
-  const nextStreak = state.streak + 1;
-  const multiplier = getMultiplier(nextStreak);
+function onCorrect(route, form) {
+  state.streak += 1;
+  const multiplier = getMultiplier(state.streak);
   state.score += 10 * multiplier;
-  state.streak = nextStreak;
-  state.attempts = 0;
-  if (state.streak > 0 && state.streak % 5 === 0) {
+  if (state.streak % 5 === 0) {
     showReward({
-      title: `Streak ${state.streak}`,
-      detail: 'Prefixes on point.',
-      points: 10 * multiplier,
-      pointsLabel: 'xp',
+      title: strings.streakTitle.replace('{count}', String(state.streak)),
+      detail: strings.streakDetail,
       tone: 'success',
     });
   }
-  state.routeCompleted = true;
-  state.inputLocked = true;
-  ui.setChoicesCompleted(true);
-  ui.updateScoreboard();
-  showCorrect(route);
-  const from = cityCoords.get(route.from);
-  const to = cityCoords.get(route.to);
-  ui.drawRouteLine(from, to, { completed: true });
-  if (from && to) {
-    ui.animateBus(from, to, () => {});
-  }
-  ui.updateControls();
+  // In a sentence with one gap every listed form is right, so name the others too.
+  const others = route.gap.split('____').length > 2 ? [] : route.answers.filter((a) => a !== form);
+  finishRoute(route, form, {
+    title: strings.correct,
+    detail: [others.length ? `${strings.alsoRight}: ${others.join(', ')}.` : '', route.explain]
+      .filter(Boolean)
+      .join(' '),
+    tone: 'right',
+  });
+  const from = map.cityCoords.get(route.from);
+  const to = map.cityCoords.get(route.to);
+  if (from && to) ui.animateBus(from, to);
   recordAnswer(true, computeNextPosition(state));
   dispatchTrack('correct', {
     levelId: getCurrentLevel(state)?.id ?? null,
@@ -261,16 +178,23 @@ function onCorrect(route) {
   });
 }
 
-function onWrong(route) {
+function onWrong(route, guess) {
   state.attempts += 1;
   state.streak = 0;
-  const autoRevealed = showHintProgression(route);
-  if (!autoRevealed) {
-    state.routeCompleted = false;
-    state.inputLocked = false;
+  const autoRevealed = state.attempts >= ATTEMPTS_PER_ROUTE;
+  ui.rejectChoice(guess);
+  if (autoRevealed) {
+    const form = route.answers[0];
+    finishRoute(route, form, {
+      title: `${strings.answerLabel}: ${form}`,
+      detail: route.explain,
+      tone: 'wrong',
+    });
+  } else {
+    ui.showFeedback({ title: strings.wrong, detail: route.hint, tone: 'wrong' });
+    ui.updateScoreboard();
+    ui.updateControls();
   }
-  ui.updateScoreboard();
-  ui.updateControls();
   recordAnswer(false, autoRevealed ? computeNextPosition(state) : state);
   dispatchTrack('wrong', {
     levelId: getCurrentLevel(state)?.id ?? null,
@@ -281,92 +205,80 @@ function onWrong(route) {
   });
 }
 
-function handleCheck() {
-  if (!state.started || state.inputLocked) return;
-  const route = getCurrentRoute(state);
-  if (!route) return;
-  const guess = selectors.input.value?.trim() ?? '';
-  selectors.input.value = guess;
-  if (!guess || normalizeAnswer(guess) === '') {
-    ui.setFeedbackMessage(strings.enterAnswer);
-    ui.updateControls();
-    return;
-  }
-  const normalizedGuess = normalizeAnswer(guess);
-  const isCorrect = (route.answers || []).some((ans) => normalizeAnswer(ans) === normalizedGuess);
-  if (isCorrect) {
-    onCorrect(route);
-  } else {
-    onWrong(route);
-  }
+function finishRoute(route, form, feedback) {
+  state.routeCompleted = true;
+  ui.completeRoute(route, form);
+  ui.updateScoreboard();
+  ui.updateControls();
+  selectors.next.focus({ preventScroll: true });
+  ui.showFeedback(feedback);
 }
 
 function advanceRoute() {
-  if (!state.started) return;
+  if (!state.started || !state.routeCompleted) return;
   const level = getCurrentLevel(state);
-  if (!level) return;
-  const completedLevel = state.routeIndex + 1 >= level.routes.length;
-  if (completedLevel) {
-    dispatchTrack('levelComplete', {
-      levelId: level.id,
-      title: level.title,
-    });
-  }
-  if (completedLevel) {
-    state.levelIndex = (state.levelIndex + 1) % state.levels.length;
-    state.routeIndex = 0;
-  } else {
-    state.routeIndex += 1;
-  }
-  state.routeCompleted = false;
-  state.inputLocked = false;
-  presentCurrentRoute();
-  if (completedLevel && strings.level_complete) {
-    ui.setFeedbackMessage(strings.level_complete);
-    showReward({
-      title: strings.level_complete,
-      detail: level?.title || '',
-      tone: 'accent',
-    });
-  }
-  ui.updateControls();
+  const position = computeNextPosition(state);
+  const completedLevel = position.routeIndex === 0;
+  Object.assign(state, position);
+  presentRoute({ focus: true });
+  if (!completedLevel) return;
+  dispatchTrack('levelComplete', { levelId: level.id, title: level.title });
+  showReward({ title: strings.level_complete, detail: level.title || '', tone: 'accent' });
 }
 
 function handleStart() {
-  if (!state.started) {
-    state.started = true;
-    state.inputLocked = false;
-    ui.updateControls();
-    dispatchTrack('start', { levelId: getCurrentLevel(state)?.id ?? null });
-  } else {
-    resetState();
-  }
-  presentCurrentRoute();
-  ui.updateControls();
+  state.started = true;
+  presentRoute({ focus: true });
+  dispatchTrack('start', { levelId: getCurrentLevel(state)?.id ?? null });
 }
 
 function handleRestart() {
-  const wasStarted = state.started;
+  panel.close();
   clearSessionSeed();
   applySeed(state, null);
   state.levelIndex = 0;
   state.routeIndex = 0;
   state.score = 0;
   state.streak = 0;
-  state.attempts = 0;
-  state.routeCompleted = false;
-  state.inputLocked = !wasStarted;
-  state.started = wasStarted;
-  ui.clearFeedback();
-  ui.setHint();
-  if (selectors.input) {
-    selectors.input.value = '';
-  }
-  ui.updateScoreboard();
-  presentCurrentRoute();
-  ui.updateControls();
-  if (wasStarted) saveProgress();
-  dispatchTrack('reshuffle', { seed: state.seed, started: wasStarted });
+  presentRoute({ focus: true });
+  saveProgress();
+  dispatchTrack('reshuffle', { seed: state.seed, started: true });
+}
+
+function checkTyped() {
+  if (normalizeAnswer(selectors.input.value) !== '') answer(selectors.input.value);
+}
+
+function handleShortcut(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  if (!state.started || selectors.playScreen.closest('[hidden]') || panel.isOpen()) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || target.closest('input, dialog')) return;
+  if (/^[1-9]$/.test(event.key))
+    /** @type {HTMLButtonElement | null} */ (
+      selectors.choices.querySelector(`[data-key="${event.key}"]`)
+    )?.click();
+}
+
+function bindEvents() {
+  selectors.start.addEventListener('click', handleStart);
+  selectors.next.addEventListener('click', advanceRoute);
+  selectors.restart.addEventListener('click', handleRestart);
+  selectors.check.addEventListener('click', checkTyped);
+  selectors.input.addEventListener('input', ui.updateControls);
+  selectors.input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    checkTyped();
+  });
+  document.addEventListener('keydown', handleShortcut);
+}
+
+function applyStrings() {
+  document.querySelectorAll('[data-i18n-key]').forEach((node) => {
+    const element = /** @type {HTMLElement} */ (node);
+    const text = strings[element.dataset.i18nKey];
+    if (text) element.textContent = text;
+  });
 }
 
 /** Reveal the game without account progress when the data cannot be loaded. */
@@ -376,64 +288,22 @@ function showScreen() {
 }
 
 async function init() {
-  showLoading('Loading game data...');
+  showLoading('Ielādē maršrutus…');
   setI18nLoading(true);
+  // Typing needs a keyboard on screen, so a phone offers it one tap away.
+  selectors.typing.open = window.matchMedia('(min-width: 768px)').matches;
   try {
-    const lang = document.documentElement.lang || 'lv';
     const [{ data: loadedStrings }, routes] = await Promise.all([
-      loadStrings(lang),
+      loadStrings(document.documentElement.lang || 'lv'),
       fetchJSON(DATA_PATH),
     ]);
-    strings = {
-      check: 'Check',
-      next: 'Next',
-      start: 'Start',
-      restart: 'Restart',
-      restartShort: 'Restart',
-      level: 'Level',
-      enterAnswer: 'Type an answer first.',
-      progressLabel: 'Question',
-      progressOf: 'of',
-      progressIdle: '—',
-      noHint: '—',
-      answerLabel: 'Answer',
-      noQuestion: 'No questions available.',
-      noRoute: '—',
-      ...loadedStrings,
-    };
-    strings.restart = strings.restart ?? strings.start ?? 'Restart';
-    strings.restartShort = strings.restartShort ?? strings.restart;
-    strings.level = strings.level ?? 'Level';
-    strings.enterAnswer = strings.enterAnswer ?? 'Type an answer first.';
-    strings.progressLabel = strings.progressLabel ?? 'Question';
-    strings.progressOf = strings.progressOf ?? 'of';
-    strings.progressIdle = strings.progressIdle ?? '—';
-    strings.noHint = strings.noHint ?? '—';
-    strings.answerLabel = strings.answerLabel ?? 'Answer';
-    strings.noQuestion = strings.noQuestion ?? 'No questions available.';
-    strings.noRoute = strings.noRoute ?? '—';
-    ui.applyStrings();
+    strings = loadedStrings;
+    applyStrings();
     setI18nLoading(false);
 
-    state.originalLevels = (routes?.levels ?? []).map((level) => ({
-      ...level,
-      routes: [...(level.routes ?? [])],
-    }));
-    const mapData = await loadMap(selectors, MAP_PATH);
-    overlaySvg = mapData.overlaySvg;
-    viewBox = mapData.viewBox;
-    cityCoords = mapData.cityCoords;
-
-    bindEvents({
-      selectors,
-      state,
-      handleCheck,
-      handleStart,
-      handleRestart,
-      advanceRoute,
-      syncChoiceSelection: ui.syncChoiceSelection,
-      updateControls: ui.updateControls,
-    });
+    state.originalLevels = routes?.levels ?? [];
+    map = await loadMap(selectors, MAP_PATH);
+    bindEvents();
     if (!state.originalLevels.length) {
       restore(progress);
       showScreen();
@@ -444,6 +314,7 @@ async function init() {
       dialog: mustId('tt-sync-dialog'),
       compare: mustId('tt-sync-compare'),
       getScreen: () => mustId('ttScreen'),
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyTravelTracker,
       describeConflict: (local, cloud) =>
@@ -452,12 +323,7 @@ async function init() {
     });
   } catch (err) {
     console.error('Failed to boot Travel Tracker', err);
-    showScreen();
-    if (selectors.feedbackMessage) {
-      selectors.feedbackMessage.textContent = 'Failed to load Travel Tracker.';
-    }
-    const safeError = err instanceof Error ? err : new Error('Failed to load Travel Tracker.');
-    showFatalError(safeError);
+    showFatalError(new Error('Neizdevās ielādēt spēli. Pārlādē lapu un mēģini vēlreiz.'));
     setI18nLoading(false);
   } finally {
     hideLoading();

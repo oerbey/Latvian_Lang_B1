@@ -14,27 +14,23 @@ const similarWordTasks = similarWordGroups.groups.flatMap((group) =>
   })),
 );
 
-test('darbibas vardi page loads with prototype shell and mode toggle', async ({ page }) => {
+test('darbibas vardi page keeps its settings in the panel', async ({ page }) => {
   await page.goto('/darbibas-vards.html');
 
-  await expect(
-    page.getByRole('heading', { name: 'Latviešu valoda — Darbības Vārdi' }),
-  ).toBeVisible();
-  await expect(page.locator('.dp-ex-hero')).toBeVisible();
-  await expect(page.locator('.dp-ex-panel')).toBeVisible();
-  await expect(page.locator('.dp-ex-board')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Darbības Vārdi', exact: true })).toBeVisible();
+  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
+  await expect(page.locator('#list-tr .word-card').first()).toBeVisible();
+  await openPanel(page);
   await expect(page.locator('#btn-new')).toBeEnabled();
   const speakButton = page.locator('#btn-speak');
   await expect(speakButton).toBeVisible();
   await expect(speakButton).toHaveAttribute('aria-pressed', 'false');
-  await expect(speakButton).toContainText('Ieslēgt izrunu');
+  await expect(speakButton).toContainText('Izslēgta');
   await expect(page.locator('#mode-use-all')).toBeChecked();
-  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
-  await expect(page.locator('#list-tr .word-card').first()).toBeVisible();
 
   await speakButton.click();
   await expect(speakButton).toHaveAttribute('aria-pressed', 'true');
-  await expect(speakButton).toContainText('Izslēgt izrunu');
+  await expect(speakButton).toContainText('Ieslēgta');
 
   await page.locator('label[for="mode-locked-set"]').click();
   await expect(page.locator('#mode-locked-set')).toBeChecked();
@@ -130,7 +126,7 @@ test('week1 page applies its dark theme variables', async ({ page }) => {
   await page.goto('/week1.html');
 
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
-  await expect(page.locator('.week1-toolbar-shell')).toBeVisible();
+  await expect(page.locator('#match-screen .ex-card')).toBeVisible();
 
   const gameAccent = await page.locator('body.theme-week1').evaluate((element) => {
     return getComputedStyle(element).getPropertyValue('--game-accent').trim();

@@ -405,6 +405,101 @@ html[data-bs-theme='dark'] .ex-page {
   color: var(--ex-error);
 }
 
+/* ---------- Matching board: words on the left, translations on the right ---------- */
+
+/* A short instruction rather than a question, so the board gets the room. */
+.ex-prompt--task {
+  margin: 0;
+  font-size: clamp(1.1rem, 4.6vw, 1.4rem);
+}
+
+.ex-pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 0.35rem 0.5rem;
+}
+
+.ex-pairs > .ex-label {
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+.ex-pairs__list {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.ex-pairs .ex-choice {
+  position: relative;
+  /* Keyboard focus must not land under the floating explanation. */
+  scroll-margin-block: 5.5rem;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.93rem;
+  line-height: 1.2;
+}
+
+.ex-pairs .ex-choice[aria-pressed='true'] {
+  border-color: var(--ex-primary);
+  background: var(--ex-primary);
+  color: var(--ex-on-primary);
+}
+
+.ex-pairs .ex-choice.is-matched {
+  border-color: color-mix(in srgb, var(--ex-success) 45%, var(--border));
+  background: var(--ex-success-soft);
+  color: var(--ex-success);
+  cursor: default;
+}
+
+/* The base style prints a card's key as its shortcut; here it would give the pairs away. */
+.ex-pairs .ex-choice::before {
+  content: none;
+}
+
+/* Out of play without being found: a round that ran out of lives. */
+.ex-pairs .ex-choice[aria-disabled='true']:not(.is-matched, .is-wrong) {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The mark sits in the corner, so a result never changes the size of a card. */
+.ex-pairs .ex-choice:is(.is-matched, .is-wrong)::before {
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  min-width: 0;
+  height: auto;
+  background: none;
+  content: '✓';
+  content: '✓' / '';
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.ex-pairs .ex-choice.is-wrong:not(:disabled) {
+  border-color: var(--ex-error);
+  background: var(--ex-error-soft);
+}
+
+.ex-pairs .ex-choice.is-wrong::before {
+  content: '×';
+  content: '×' / '';
+}
+
+/*
+ * A long board pushes the explanation below the screen, so it floats over the board for as long
+ * as the two cards are marked. The next tap, on a card or on the message, puts it back.
+ */
+.ex-pairs:has(.is-wrong) ~ .ex-feedback[data-tone='wrong'] {
+  position: sticky;
+  z-index: 1;
+  bottom: 0.75rem;
+  box-shadow: 0 5px 16px var(--shadow-soft);
+}
+
 /* ---------- Start: what to practise ---------- */
 
 .ex-decks {
@@ -648,6 +743,11 @@ html[data-bs-theme='dark'] .ex-page {
   display: none;
 }
 
+/* With no button to show, the bar would only fade out the last row of the card. */
+.ex-actions:not(:has(> :enabled, > .ex-waits)) {
+  position: static;
+}
+
 .ex-actions > .ex-waits:disabled {
   display: inline-flex;
   opacity: 0.5;
@@ -872,6 +972,23 @@ html[data-bs-theme='dark'] .ex-page {
     var(--ex-primary);
 }
 
+/* The same switch around a checkbox, for settings a form control already keeps. */
+.ex-toggle:has(input:checked)::after {
+  border-color: var(--ex-primary);
+  background:
+    radial-gradient(circle at 29px 50%, var(--ex-on-primary) 7px, transparent 7.5px),
+    var(--ex-primary);
+}
+
+.ex-toggle:has(input:focus-visible) {
+  outline: 3px solid var(--ex-primary);
+  outline-offset: 2px;
+}
+
+.ex-toggle > input + span {
+  margin-inline-end: auto;
+}
+
 .ex-table {
   width: 100%;
   border-collapse: collapse;
@@ -984,6 +1101,15 @@ html[data-bs-theme='dark'] .ex-page {
     --ex-gap: 1rem;
     padding: clamp(1.25rem, 4vw, 1.9rem);
     border-radius: 26px;
+  }
+
+  .ex-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem 0.9rem;
+  }
+
+  .ex-pairs .ex-choice {
+    font-size: 1.02rem;
   }
 
   .ex-actions {

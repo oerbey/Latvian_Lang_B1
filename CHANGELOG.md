@@ -26,8 +26,11 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
-- Fifteen exercises share one screen: Kāds es esmu?, Conjugation Sprint, Form Factory (all three versions), Darbības Vārdi V2, Galotņu veidotājs, Kas jādara kam?, Kas ir manā mājā?, Word Catcher, the Word Quest battles, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
+- Every exercise has the same screen order. Twenty share its code: Darbības Vārdi, Pārvietošanās ar priedēkļiem, both Rakstura īpašības — pāri exercises, Travel Tracker, Kāds es esmu?, Conjugation Sprint, Form Factory (all three versions), Darbības Vārdi V2, Galotņu veidotājs, Kas jādara kam?, Kas ir manā mājā?, Word Catcher, the Word Quest battles, Maini vai mainies?, Passive Voice Builder, Nākt ar priedēkļiem and Līdzīgo formu treniņš. The question and every answer fit on a phone without scrolling. Score, feedback and Next are always in the same place, and settings, instructions, statistics and word maps open in a side panel.
 - Exercises with rounds are left with a button in the side panel. Escape now closes the panel instead of ending the round.
+- The matching boards (Darbības Vārdi, both Rakstura īpašības — pāri, Pārvietošanās ar priedēkļiem) use real buttons in two columns. They count found pairs and mistakes, mark both cards of a mistake, keep its explanation on screen, and offer the next board when every pair is found.
+- Pārvietošanās ar priedēkļiem is no longer drawn on a canvas, so it can be read by screen readers and used with the keyboard. A prefix answer stays with its explanation until Next. The keys are 1–5 for a prefix, N next, M mode, R new round, D number of pairs and H settings.
+- Travel Tracker answers with one tap on a form. Typing is a second way, the number keys work too, and the third mistake shows the answer. The map is cropped to the cities, and its Russian texts are now in Russian.
 - Kas ir manā mājā? shows its house as eleven room buttons instead of a drawn map with a walking detective. One tap searches a room. The arrow keys move between rooms, and the clock stops while the instructions are open.
 - Word Catcher shows the English prompt above the field instead of drawing it on the canvas, and has a field sized for phones. Each phrase falls in its own lane, feedback names the correct translation, and the game waits while the instructions are open.
 - Word Quest battles show the question first, without the animated opponent. After the last life the explanation stays until the learner moves on.
@@ -42,12 +45,14 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Removed
 
+- Pārvietošanās ar priedēkļiem no longer has a Previous button or a running clock. The time appears when a round ends and in the exported results.
 - Unused Passive Voice Builder pictures.
 - The full-screen and walking controls of Kas ir manā mājā?, which the room buttons replace.
 - The home page sections Skill Tracks and By the Numbers, whose counts were out of date.
 
 ### Fixed
 
+- The matching boards accept either card when two words have the same translation. One of them used to count as a mistake.
 - Form Factory no longer gives the answer away: its example sentence appears after answering instead of before.
 - Nākt ar priedēkļiem mixes the answers. The correct one was always first.
 - In Conjugation Sprint, pressing Enter on an answer or button no longer also skips the question.

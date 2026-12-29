@@ -32,19 +32,11 @@ Design goals:
 - `theme.js` manages Bootstrap 5.3 light/dark theme toggle with
   localStorage persistence.
 
-### 2.2 Core Canvas Modes
-
-- `app.js` initialises the canvas app and mode switching (Match / Forge).
-- `src/lib/match.js` and `src/lib/forge.js` implement primary gameplay
-  loops.
-- `src/lib/render.js` owns canvas rendering primitives.
-- `src/lib/state.js` stores app-level state and click-target metadata.
-
-### 2.3 Standalone Games
+### 2.2 Exercises
 
 Each game has a dedicated HTML entry and module under `src/games/<game>/`.
 
-Current standalone modules:
+Current modules:
 
 | Module folder                | Entry      | Extra modules                                                                                                                            |
 | ---------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,6 +44,7 @@ Current standalone modules:
 | `character-traits-expansion` | `index.js` | —                                                                                                                                        |
 | `character-traits-match`     | `index.js` | `matching.js`                                                                                                                            |
 | `conjugation-sprint`         | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `darbibas-vards`             | `index.js` | `account-progress.js`, `legacy-progress.js`                                                                                              |
 | `decl6-detective`            | `index.js` | `data.js`, `styles.css`                                                                                                                  |
 | `duty-dispatcher`            | `index.js` | `data.js`, `handlers.js`, `progress.js`, `ui.js`, `styles.css`                                                                           |
 | `endings-builder`            | `index.js` | `data.js`, `dnd.js`, `endings-resolver.js`, `game-shell.js`, `handlers.js`, `norm.js`, `progress.js`, `rounds.js`, `ui.js`, `styles.css` |
@@ -59,7 +52,8 @@ Current standalone modules:
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
 | `passive-lab`                | `index.js` | `data.js`, `i18n.js`, `progress.js`, `ui.js`, `styles.css`                                                                               |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
-| `travel-tracker`             | `index.js` | `events.js`, `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                 |
+| `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
+| `week1`                      | `index.js` | `data.js`, `logic.js`, `styles.css`                                                                                                      |
 | `word-quest`                 | `main.js`  | `styles.css`                                                                                                                             |
 
 #### Shared exercise screen
@@ -79,23 +73,21 @@ hidden unless it also has `.ex-waits`. Game stylesheets add only what is unique 
 
 More shared parts, for exercises that need them: `.ex-decks` (choose a deck on a start screen),
 `.ex-steps` (numbered instructions), `.ex-toggle` (on/off setting), `.ex-gap` (gap in a sentence),
-`.ex-review` (word list in a summary), `.ex-table`, `.ex-error` and `.ex-sync-dialog`.
+`.ex-review` (word list in a summary), `.ex-table`, `.ex-error`, `.ex-sync-dialog` and `.ex-pairs`
+(two columns of cards to match; `src/lib/matching-game/render.js` draws and marks them).
 
 An exercise with rounds puts its “leave the round” button in the panel footer and shows it only
 during a round. Timers stop while the panel is open. Keyboard handlers ignore keys pressed inside
 a dialog and leave Enter to the focused button.
 
-Using it so far: `character-traits`, `conjugation-sprint`, `darbibas-vardi-v2`,
-`decl6-detective`, `duty-dispatcher`, `endings-builder`, `english-latvian-arcade`,
-`form-factory`, `form-factory-v2`, `form-factory-v3`, `maini-vai-mainies`, `passive-lab`,
-`prefixed-coming-verbs`, `similar-word-groups` and the battles in `word-quest`.
+Every exercise uses it except `sentence-surgery-passive`, whose own screen was the model for it.
+In `word-quest` only the battles do.
 
-### 2.4 Shared Libraries (`src/lib/`)
+### 2.3 Shared Libraries (`src/lib/`)
 
-Reusable modules consumed by games and the core canvas:
+Reusable modules consumed by the exercises:
 
 - `aria.js` — ARIA live-region helpers
-- `clickables.js` — canvas click-target registration
 - `constants.js` — shared constants
 - `dom.js` — DOM query/manipulation helpers
 - `errors.js` — centralised error reporting
@@ -103,22 +95,17 @@ Reusable modules consumed by games and the core canvas:
 - `email-auth.js` — shared MSAL sign-in, verified owner session, token renewal and logout
 - `cloud-progress.js` — owner-bound authenticated progress requests
 - `auth-probe-errors.js` — safe callback error codes; the probe APIs are retired
-- `forge.js` — Forge mode logic
 - `game-base.js` — base class / helpers for standalone games
 - `i18n-format.js` — i18n string formatting
 - `icon.js` — icon rendering
 - `loading.js` — loading screen utilities
-- `match.js` — Match mode logic
 - `matching-game.js` — generic matching-game engine
 - `matching-game/` — sub-modules (`constants.js`, `render.js`, `storage.js`)
 - `paths.js` — URL / path utilities
 - `personality-data.js` — personality vocabulary data loader
-- `render.js` — canvas rendering primitives
 - `reward.js` — reward / celebration effects
 - `safeHtml.js` — safe HTML construction
 - `sanitize.js` — input sanitisation
-- `state.js` — app-level reactive state
-- `status.js` — status bar helpers
 - `storage.js` — localStorage abstraction
 - `utils.js` — general-purpose utility functions
 - `words-data.js` — word data loader (chunked JSON)
@@ -319,17 +306,15 @@ Workflow features:
 Unit tests mirror the source tree under `test/`:
 
 - `test/lib/` — shared helpers, authentication sessions and cloud transport
-- `test/games/` — tests for 5 game modules (conjugation-sprint,
-  endings-builder, english-latvian-arcade, sentence-surgery-passive,
-  travel-tracker)
+- `test/games/` — rules and progress of the exercises
 - `test/scripts/` — build script tests
-- `test/helpers/dom-stubs.js` — JSDOM stubs for Node environment
 - `api/test/` — signed-token validation, partition ownership, revisions and response serialization
 
 E2E tests in `e2e/`:
 
 - `smoke.spec.js` — per-game smoke tests
 - `game-pages.spec.js` — page-load validation
+- `exercise-layout.spec.js` — the shared exercise screen on a phone, and each exercise's flow
 - `email-auth-discovery.spec.js` — real SDK discovery and synthetic callback/logout flows
 - `word-quest-auth.spec.js` — cloud save/restore, account changes, conflicts and offline guest play
 

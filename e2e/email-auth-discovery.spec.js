@@ -421,11 +421,13 @@ test('Darbības Vārdi restores a partial board across devices and keeps legacy 
   await expect(page.locator('#dv-coverage')).toContainText('0 of');
   await signIn(page);
   await expect(page.locator('#dv-learning-summary')).toContainText('0 attempts');
-  await page.locator('#count-select').selectOption('6');
-  await page.locator('label[for="mode-locked-set"]').click();
+  await inPanel(page, async () => {
+    await page.locator('#count-select').selectOption('6');
+    await page.locator('label[for="mode-locked-set"]').click();
+  });
   await pair(page, 0, 1);
   await pair(page, 0, 0);
-  await page.locator('#language-select').selectOption('ru');
+  await inPanel(page, () => page.locator('#language-select').selectOption('ru'));
   await expect(page.locator('#dv-sync-status')).toHaveText('Saved to cloud.');
   await expect(page.locator('#dv-learning-summary')).toContainText(
     '2 attempts · 50% accuracy · 1 word practised',
@@ -443,7 +445,8 @@ test('Darbības Vārdi restores a partial board across devices and keeps legacy 
     await expect(second.locator('#mode-locked-set')).toBeChecked();
     await expect(second.locator('#language-select')).toHaveValue('ru');
     await expect(second.locator('#count-select')).toHaveValue('6');
-    await expect(second.locator('#score')).toHaveText('Pareizi: 1 | Nepareizi: 1');
+    await expect(second.locator('#score')).toHaveText('1/6');
+    await expect(second.locator('#mistakes')).toHaveText('1');
     await expect(second.locator('#list-tr [data-key="0"]')).toHaveAttribute(
       'aria-disabled',
       'true',
@@ -452,7 +455,8 @@ test('Darbības Vārdi restores a partial board across devices and keeps legacy 
     expect(current.currentBoard).toEqual(saved.currentBoard);
     expect(current.lockedSet).toEqual(saved.lockedSet);
     await second.reload();
-    await expect(second.locator('#score')).toHaveText('Pareizi: 1 | Nepareizi: 1');
+    await expect(second.locator('#score')).toHaveText('1/6');
+    await expect(second.locator('#mistakes')).toHaveText('1');
     expect(writes).toBe(savesBeforeRestore);
     await second.locator('#score').scrollIntoViewIfNeeded();
     await second.screenshot({ path: testInfo.outputPath('restored-matching-board.png') });
@@ -1713,6 +1717,7 @@ test('Travel Tracker resumes the next route and score in a second browser', asyn
     await expect(score(other)).toHaveText('20');
     await expect.poll(() => saves.at(-1).data.checkpoint.routeIndex).toBe(2);
     await other.screenshot({ path: testInfo.outputPath('restored-travel.png') });
+    await openPanel(other);
     await other.locator('#tt-restart').click();
     await expect.poll(() => saves.at(-1).data.score).toBe(0);
     expect(saves.at(-1).data.bestScore).toBe(20);
@@ -1755,7 +1760,7 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
   await expect(page.locator('#traits-sync-status')).toContainText('tavā kontā');
   expect(saves).toHaveLength(0);
 
-  await page.locator('#count-select').selectOption('6');
+  await inPanel(page, () => page.locator('#count-select').selectOption('6'));
   await page.locator('#traits-start').click();
   await pair(page, 0);
   await expect.poll(() => saves.at(-1)?.data.currentBoard.matchedIds.length).toBe(1);
@@ -1776,7 +1781,7 @@ test('Rakstura īpašības pairs resume the same board in a second browser', asy
     await summary.getByRole('link').click();
     await expect(other.locator('#traits-start')).toHaveText('Turpināt treniņu');
     await other.locator('#traits-start').click();
-    await expect(other.locator('#traits-progress-text')).toHaveText('1/6');
+    await expect(other.locator('#score')).toHaveText('1/6');
     await expect(other.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
     expect(saves).toHaveLength(writes);
     await other.screenshot({ path: testInfo.outputPath('restored-traits.png') });
@@ -1831,9 +1836,11 @@ test('extended trait pairs keep their own locked set across browsers', async ({
   await expect(page.locator('#traits-sync-status')).toContainText('tavā kontā');
   expect(saves).toHaveLength(0);
 
-  await page.locator('#count-select').selectOption('6');
-  await page.locator('label[for="mode-locked-set"]').click();
-  await page.locator('#btn-new-mix').click();
+  await inPanel(page, async () => {
+    await page.locator('#count-select').selectOption('6');
+    await page.locator('label[for="mode-locked-set"]').click();
+    await page.locator('#btn-new-mix').click();
+  });
   await page.locator('#list-lv [data-key="0"]').press('Enter');
   await page.locator('#list-tr [data-key="0"]').press('Enter');
   await expect.poll(() => saves.at(-1)?.data.currentBoard.matchedIds.length).toBe(1);
@@ -1850,7 +1857,8 @@ test('extended trait pairs keep their own locked set across browsers', async ({
     await other.locator('#site-sign-in').click();
     await expect(other.locator('#mode-locked-set')).toBeChecked();
     await expect(other.locator('#count-select')).toHaveValue('6');
-    await expect(other.locator('#score')).toHaveText('Pareizi: 1 | Nepareizi: 0');
+    await expect(other.locator('#score')).toHaveText('1/6');
+    await expect(other.locator('#mistakes')).toHaveText('0');
     await expect(other.locator('#list-lv [data-key="0"]')).toHaveAttribute('aria-disabled', 'true');
     expect(saves).toHaveLength(writes);
     await other.screenshot({ path: testInfo.outputPath('restored-extended.png') });
@@ -1861,7 +1869,7 @@ test('extended trait pairs keep their own locked set across browsers', async ({
     await expect(other.locator('#traits-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
     await other.locator('#site-sign-out').click();
     await expect(other.locator('#mode-use-all')).toBeChecked();
-    await expect(other.locator('#score')).toHaveText('Pareizi: 0 | Nepareizi: 0');
+    await expect(other.locator('#score')).toHaveText('0/10');
   } finally {
     await device.close();
   }
@@ -1943,16 +1951,18 @@ test('Pārvietošanās ar priedēkļiem keeps results and preferences across bro
   await page.goto('/week1.html');
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#week1-sync-status')).toContainText('tavā kontā');
-  await expect(page.locator('#sr-game-state button').first()).toBeAttached();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
   expect(saves).toHaveLength(0);
 
-  await page.locator('#btn-challenge').click();
-  await page.locator('#language-select').selectOption('ru');
+  await inPanel(page, async () => {
+    await page.locator('label[for="btn-challenge"]').click();
+    await page.locator('#language-select').selectOption('ru');
+  });
   await expect.poll(() => saves.at(-1)?.data.language).toBe('ru');
-  await page.locator('#mode-forge').click();
+  await page.locator('label[for="mode-forge"]').click();
   await expect.poll(() => saves.at(-1).data.mode).toBe('FORGE');
   expect(saves.at(-1).data.lastPlayedAt).toBeNull();
-  await page.locator('#sr-game-state button').first().dispatchEvent('click');
+  await page.locator('#forge-options button').first().click();
   await expect.poll(() => saves.at(-1).data.forge.attempts).toBe(1);
   await expect(page.locator('#week1-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
   const writes = saves.length;
@@ -1963,17 +1973,15 @@ test('Pārvietošanās ar priedēkļiem keeps results and preferences across bro
     const other = await device.newPage();
     await other.goto('/week1.html');
     await other.locator('#site-sign-in').click();
-    await expect(other.locator('#mode-forge')).toHaveAttribute('aria-pressed', 'true');
-    await expect(other.locator('#btn-challenge')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#mode-forge')).toBeChecked();
+    await expect(other.locator('#btn-challenge')).toBeChecked();
     await expect(other.locator('#language-select')).toHaveValue('ru');
-    await expect(other.locator('#canvas')).toBeVisible();
-    await expect
-      .poll(() => other.locator('#canvas').evaluate((canvas) => canvas.clientWidth))
-      .toBeGreaterThan(200);
+    await expect(other.locator('#forge-options button')).toHaveCount(5);
+    await expect(other.locator('#forge-clue')).toHaveText(/[а-я]/i);
     expect(saves).toHaveLength(writes);
     await other.screenshot({ path: testInfo.outputPath('restored-week1.png') });
     await other.locator('#site-sign-out').click();
-    await expect(other.locator('#mode-match')).toHaveAttribute('aria-pressed', 'true');
+    await expect(other.locator('#mode-match')).toBeChecked();
     await expect(other.locator('#language-select')).toHaveValue('lv');
   } finally {
     await device.close();
@@ -2168,11 +2176,13 @@ test('resetting a locked trait set clears the board so a new size can be saved',
   page.on('dialog', (dialog) => dialog.accept());
   await page.goto('/rakstura-ipasibas-match.html');
   await expect(page.locator('#list-lv .word-card')).toHaveCount(10);
-  await page.locator('label[for="mode-locked-set"]').click();
-  await page.locator('#btn-new-mix').click();
-  await page.locator('#btn-reset-locked').click();
-  await expect(page.locator('#list-lv .word-card')).toHaveCount(0);
-  await page.locator('#count-select').selectOption('6');
+  await inPanel(page, async () => {
+    await page.locator('label[for="mode-locked-set"]').click();
+    await page.locator('#btn-new-mix').click();
+    await page.locator('#btn-reset-locked').click();
+    await expect(page.locator('#list-lv .word-card')).toHaveCount(0);
+    await page.locator('#count-select').selectOption('6');
+  });
   await page.locator('#traits-start').click();
   await expect(page.locator('#list-lv .word-card')).toHaveCount(6);
   await page.reload();

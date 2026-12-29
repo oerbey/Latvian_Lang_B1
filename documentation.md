@@ -53,6 +53,7 @@ Current modules:
 | `duty-dispatcher`            | `index.js` | `data.js`, `handlers.js`, `progress.js`, `ui.js`, `styles.css`                                                                           |
 | `endings-builder`            | `index.js` | `data.js`, `dnd.js`, `endings-resolver.js`, `game-shell.js`, `handlers.js`, `norm.js`, `progress.js`, `rounds.js`, `ui.js`, `styles.css` |
 | `english-latvian-arcade`     | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `flash-cards`                | `index.js` | `data.js`, `logic.js`, `skipped-words.js`, `styles.css`                                                                                  |
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |

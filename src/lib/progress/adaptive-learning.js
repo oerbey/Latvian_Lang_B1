@@ -4,9 +4,9 @@ export const MAX_BOX = 4;
 export const ROUND_SIZE = 10;
 const roundLimit = ROUND_SIZE * 2;
 const recordFields = ['box', 'dueAt', 'seen', 'correct', 'wrong'];
-const validId = (id) =>
+export const validId = (id) =>
   typeof id === 'string' && id.length > 0 && id.length <= 160 && !(id in Object.prototype);
-function validDate(date) {
+export function validDate(date) {
   if (date === '') return true;
   if (typeof date !== 'string' || date.length > 27) return false;
   const time = Date.parse(date);
@@ -43,13 +43,11 @@ function validCheckpoint(checkpoint) {
   );
 }
 
-/** Validate the mastery records and safe prompt boundary shared by adaptive games. */
-export function validateAdaptiveLearning(data) {
-  if (!validDate(data.lastPlayedISO) || !validDate(data.lastAnswerISO))
-    return 'invalid activity date';
-  if (!isPlainObject(data.records)) return 'invalid mastery records';
+/** Validate the review schedule and answer counts kept for each item. */
+export function validateRecords(records) {
+  if (!isPlainObject(records)) return 'invalid mastery records';
   let attempts = 0;
-  for (const [id, record] of Object.entries(data.records)) {
+  for (const [id, record] of Object.entries(records)) {
     if (
       !validId(id) ||
       !isPlainObject(record) ||
@@ -60,14 +58,23 @@ export function validateAdaptiveLearning(data) {
     attempts += record.correct + record.wrong;
     if (!isCount(attempts)) return 'invalid attempt total';
   }
+  return null;
+}
+
+/** Validate the mastery records and safe prompt boundary shared by adaptive games. */
+export function validateAdaptiveLearning(data) {
+  if (!validDate(data.lastPlayedISO) || !validDate(data.lastAnswerISO))
+    return 'invalid activity date';
+  const recordsError = validateRecords(data.records);
+  if (recordsError) return recordsError;
   return validCheckpoint(data.checkpoint) ? null : 'invalid round checkpoint';
 }
 
 /** Count retired items in lifetime results and only current items in mastery. */
-export function summarizeAdaptiveLearning(data, { itemIds } = {}) {
+export function summarizeRecords(records, { itemIds } = {}) {
   let correct = 0;
   let wrong = 0;
-  for (const record of Object.values(data.records)) {
+  for (const record of Object.values(records)) {
     correct += record.correct;
     wrong += record.wrong;
   }
@@ -77,14 +84,20 @@ export function summarizeAdaptiveLearning(data, { itemIds } = {}) {
     attempts,
     correct,
     accuracy: accuracy(correct, attempts),
-    lastPlayedAt: data.lastAnswerISO || data.lastPlayedISO || null,
     mastery: ids && {
       mastered: [...ids].filter((id) => {
-        const record = data.records[id];
+        const record = records[id];
         return record?.seen > 0 && record.box === MAX_BOX;
       }).length,
       total: ids.size,
     },
+  };
+}
+
+export function summarizeAdaptiveLearning(data, { itemIds } = {}) {
+  return {
+    ...summarizeRecords(data.records, { itemIds }),
+    lastPlayedAt: data.lastAnswerISO || data.lastPlayedISO || null,
     xp: data.xp,
     bestStreak: data.bestStreak,
   };

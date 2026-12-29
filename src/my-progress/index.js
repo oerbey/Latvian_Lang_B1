@@ -22,6 +22,10 @@ import { sentenceSurgeryProgress } from '../lib/progress/sentence-surgery-passiv
 import { loadSentenceSurgeryDataset } from '../games/sentence-surgery-passive/data.js';
 import { readLegacySentenceSurgery } from '../games/sentence-surgery-passive/progress.js';
 
+import { flashCardsProgress } from '../lib/progress/flash-cards.js';
+import { loadDecks } from '../games/flash-cards/data.js';
+import { listCardIds } from '../games/flash-cards/logic.js';
+
 import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
 import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
 
@@ -79,6 +83,7 @@ let outdated = false;
 const metricLabels = {
   'character-traits': { completion: 'completionWords' },
   'prefixed-coming-verbs': { completion: 'completionTasks' },
+  'flash-cards': { mastery: 'masteryCards' },
   'form-factory-v3': { mastery: 'masteryForms' },
   'sentence-surgery-passive': { completion: 'completionSentences' },
   'similar-word-groups': { completion: 'completionTasks' },
@@ -90,6 +95,13 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  'flash-cards': {
+    adapter: flashCardsProgress,
+    async summaryContext() {
+      const decks = await loadDecks().catch(() => null);
+      return decks ? { itemIds: listCardIds(decks) } : {};
+    },
+  },
   'english-latvian-arcade': {
     adapter: englishLatvianArcadeProgress,
     summaryContext: () => ({}),

@@ -644,3 +644,34 @@ test('all progress endpoints reject anonymous, legacy-only and wrong-scope ident
     );
   }
 });
+
+test('flash cards save their schedule and report cards that are still in a deck', async () => {
+  const gameId = 'flash-cards';
+  const adapter = definitions.getAdapter(gameId);
+  const { itemIds } = definitions.contexts[gameId];
+  const deps = dependencies(createProgressContainer());
+  const [first, second] = itemIds;
+  const mastered = { box: 4, dueAt: 1000, seen: 4, correct: 4, wrong: 0 };
+  const data = {
+    ...adapter.createDefault(),
+    records: { [first]: mastered, 'retired-word': mastered },
+    lastAnswerISO: '2026-12-29T10:00:00.000Z',
+    checkpoint: { deck: 'verbs', queue: [second], known: [first], missed: [] },
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  assert.deepEqual(result.jsonBody.exercises.find((entry) => entry.gameId === gameId).summary, {
+    attempts: 8,
+    correct: 8,
+    accuracy: 100,
+    lastPlayedAt: data.lastAnswerISO,
+    mastery: { mastered: 1, total: itemIds.length },
+  });
+  const invalid = { ...data, checkpoint: { ...data.checkpoint, deck: 'other' } };
+  assert.equal(
+    (await saveProgressHandler(request({ gameId, data: invalid, expectedRevision: 1 }), deps))
+      .status,
+    400,
+  );
+});

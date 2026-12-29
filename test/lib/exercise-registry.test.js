@@ -54,6 +54,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'darbibas-vards',
       'darbibas-vardi-v2',
       'prefixed-coming-verbs',
+      'flash-cards',
       'similar-word-groups',
       'conjugation-sprint',
       'endings-builder',
@@ -82,6 +83,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('form-factory-v3'));
   assert.ok(getProgressAdapter('sentence-surgery-passive'));
   assert.ok(getProgressAdapter('similar-word-groups'));
+  assert.ok(getProgressAdapter('flash-cards'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
   assert.ok(getProgressAdapter('conjugation-sprint'));
   assert.ok(getProgressAdapter('form-factory'));

@@ -1,0 +1,327 @@
+<!--
+  flash-cards.html — Vārdu kartītes: flash cards with spaced reviews.
+  Entry script: src/games/flash-cards/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Vārdu kartītes — latviešu vārdi B līmenim ar tulkojumu, darbības vārdu formām un atkārtošanu pēc 1, 3, 7 un 21 dienas."
+    />
+    <title>Vārdu kartītes — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/flash-cards/styles.css" />
+  </head>
+  <body class="ex-page fc-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="fc-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="fc-root" hidden>
+        <p id="fc-live" class="visually-hidden" role="status" aria-live="polite"></p>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="flashCards.eyebrow">Vārdu krājuma treniņš</p>
+            <h1 lang="lv" id="fc-title" class="ex-title">Vārdu kartītes</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="fc-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="fc-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="fc-start-title">
+          <div class="ex-question">
+            <h2 id="fc-start-title" class="ex-prompt" tabindex="-1" data-i18n="flashCards.choose">
+              Izvēlies kartītes
+            </h2>
+            <p class="ex-meta" data-i18n="flashCards.intro">Apgriez kartīti un pārbaudi sevi.</p>
+          </div>
+          <div class="ex-decks">
+            <button class="ex-deck" type="button" data-deck="verbs" disabled>
+              <strong data-i18n="flashCards.verbs">Darbības vārdi</strong>
+              <span data-deck-info></span>
+              <em class="ex-deck__note" data-deck-due></em>
+            </button>
+            <button class="ex-deck" type="button" data-deck="prefixes" disabled>
+              <strong data-i18n="flashCards.prefixes">Kustības vārdi ar priedēkļiem</strong>
+              <span data-deck-info></span>
+              <em class="ex-deck__note" data-deck-due></em>
+            </button>
+            <button class="ex-deck" type="button" data-deck="traits" disabled>
+              <strong data-i18n="flashCards.traits">Rakstura īpašības</strong>
+              <span data-deck-info></span>
+              <em class="ex-deck__note" data-deck-due></em>
+            </button>
+          </div>
+          <div class="ex-actions">
+            <button
+              id="fc-resume"
+              class="ex-next"
+              type="button"
+              disabled
+              data-i18n="flashCards.resume"
+            >
+              Turpināt iesākto raundu
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="fc-known" class="ex-hud__round">Zināmas: 0 / 10</p>
+            <span id="fc-deck-name" class="ex-chip ex-chip--plain"></span>
+            <progress
+              id="fc-progress"
+              class="ex-progress"
+              value="0"
+              max="10"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+
+          <div class="ex-card">
+            <div class="ex-question fc-question">
+              <p id="fc-ask" class="ex-label"></p>
+              <button
+                id="fc-listen"
+                class="ex-open fc-listen"
+                type="button"
+                aria-label="Noklausīties izrunu"
+                hidden
+                data-i18n-attrs="aria-label:flashCards.listen"
+              ></button>
+            </div>
+            <button id="fc-card" class="fc-card" type="button" data-side="front">
+              <span class="fc-card__turn">
+                <span id="fc-front" class="fc-face">
+                  <span id="fc-front-word" class="ex-prompt fc-word"></span>
+                </span>
+                <span id="fc-back" class="fc-face fc-face--back" aria-hidden="true">
+                  <span id="fc-back-word" class="ex-prompt fc-word"></span>
+                  <span id="fc-details" class="fc-details"></span>
+                </span>
+              </span>
+            </button>
+            <div class="ex-actions fc-actions">
+              <button id="fc-flip" class="ex-next" type="button" data-i18n="flashCards.flip">
+                Parādīt atbildi
+              </button>
+              <button
+                id="fc-again"
+                class="ex-secondary"
+                type="button"
+                disabled
+                data-i18n="flashCards.again"
+              >
+                Vēl jāmācās
+              </button>
+              <button
+                id="fc-knew"
+                class="ex-next"
+                type="button"
+                disabled
+                data-i18n="flashCards.knew"
+              >
+                Zināju
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="fc-summary-title" hidden>
+          <div class="ex-question">
+            <h2
+              id="fc-summary-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="common.roundComplete"
+            >
+              Raunds pabeigts
+            </h2>
+            <p id="fc-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="flashCards.firstTry">Zināju uzreiz</dt>
+              <dd id="fc-summary-known">0/0</dd>
+            </div>
+            <div>
+              <dt data-i18n="flashCards.masteredTotal">Apgūtas šajā kopā</dt>
+              <dd id="fc-summary-mastered">0/0</dd>
+            </div>
+          </dl>
+          <section id="fc-missed" class="ex-stack" aria-labelledby="fc-missed-heading">
+            <h3 id="fc-missed-heading" class="ex-label" data-i18n="flashCards.toRepeat">
+              Šīs vēl jāatkārto
+            </h3>
+            <ul id="fc-missed-list" class="ex-list fc-missed"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="fc-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="fc-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="fc-panel" aria-labelledby="fc-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="fc-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="fc-panel-title">
+        <section aria-labelledby="fc-front-label">
+          <h3 id="fc-front-label" data-i18n="flashCards.side">Kartītes priekšpusē</h3>
+          <div class="ex-segment" role="group" aria-labelledby="fc-front-label">
+            <button type="button" data-front="lv" aria-pressed="true" data-i18n="common.latvian">
+              Latviešu
+            </button>
+            <button
+              type="button"
+              data-front="translation"
+              aria-pressed="false"
+              data-i18n="common.translation"
+            >
+              Tulkojums
+            </button>
+          </div>
+          <p data-i18n="flashCards.sideHelp">
+            Grūtāk ir sākt ar tulkojumu un atcerēties latviešu vārdu.
+          </p>
+        </section>
+        <section aria-labelledby="fc-language-label" data-translation-choice>
+          <h3 id="fc-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="fc-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="fc-how-heading">
+          <h3 id="fc-how-heading" data-i18n="flashCards.how">Kā tas darbojas</h3>
+          <p data-i18n="flashCards.howText">Raundā ir 10 kartītes.</p>
+          <p data-i18n="flashCards.swipe">Telefonā apgriezto kartīti var vilkt.</p>
+          <p data-i18n="flashCards.keys">Atstarpe apgriež kartīti.</p>
+        </section>
+        <section aria-labelledby="fc-stats-heading">
+          <h3 id="fc-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="flashCards.due">Jāatkārto</dt>
+              <dd id="fc-due-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.learning">Mācās</dt>
+              <dd id="fc-learning-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="flashCards.mastered">Apgūtas</dt>
+              <dd id="fc-mastered-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="flashCards.notStarted">Vēl nesāktas</dt>
+              <dd id="fc-fresh-count">0</dd>
+            </div>
+          </dl>
+          <button id="fc-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="fc-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="fc-sync-dialog" aria-labelledby="fc-sync-title">
+      <h2 id="fc-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="fc-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="data/words.offline.js"></script>
+    <script defer src="data/week1.offline.js"></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/flash-cards/index.js"></script>
+  </body>
+</html>

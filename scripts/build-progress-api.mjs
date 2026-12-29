@@ -5,6 +5,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { normalizePersonalityWords } from '../src/lib/personality-data.js';
 import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
+import {
+  buildPrefixCards,
+  buildTraitCards,
+  buildVerbCards,
+  listCardIds,
+} from '../src/games/flash-cards/logic.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
 
@@ -46,6 +52,12 @@ export async function buildProgressApi({ check = false } = {}) {
   const traits = JSON.parse(await readFile(resolve(root, 'data/personality/words.json'), 'utf8'));
   const traitWords = normalizePersonalityWords(traits);
   const traitIds = traitWords.map(({ lv, en }) => `${lv}|${en}`);
+  const { units } = JSON.parse(await readFile(resolve(root, 'data/lv-en/units.json'), 'utf8'));
+  const prefixUnits = await Promise.all(
+    units.map(async ({ file }) =>
+      JSON.parse(await readFile(resolve(root, 'data/lv-en', file), 'utf8')),
+    ),
+  );
   const contexts = {
     'character-traits': { itemIds: traitWords.map(({ id }) => id) },
     'character-traits-match': { itemIds: traitIds },
@@ -55,6 +67,13 @@ export async function buildProgressApi({ check = false } = {}) {
     },
     'darbibas-vards': { itemIds },
     'darbibas-vardi-v2': { itemIds: normalizeVerbs(words).map(({ id }) => id) },
+    'flash-cards': {
+      itemIds: listCardIds({
+        verbs: buildVerbCards(words),
+        prefixes: buildPrefixCards(prefixUnits),
+        traits: buildTraitCards(traitWords),
+      }),
+    },
     'form-factory-v3': { itemIds: normalizeItems(forms).map(({ id }) => id) },
     'similar-word-groups': {
       itemIds: buildTasks(normalizeSimilarWordData(similarWords)).map(({ id }) => id),

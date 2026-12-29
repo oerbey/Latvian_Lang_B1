@@ -38,6 +38,7 @@ export const EXERCISES = Object.freeze([
     ['completion'],
     'cloud',
   ),
+  exercise('flash-cards', 'Vārdu kartītes', 'flash-cards.html', 'checkpoint', ['mastery'], 'cloud'),
   exercise(
     'similar-word-groups',
     'Līdzīgo formu treniņš',

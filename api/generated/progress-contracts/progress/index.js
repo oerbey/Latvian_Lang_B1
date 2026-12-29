@@ -19,6 +19,7 @@ import { sentenceSurgeryProgress } from './sentence-surgery-passive.js';
 import { formFactoryV3Progress } from './form-factory-v3.js';
 import { darbibasVardiV2Progress } from './darbibas-vardi-v2.js';
 import { darbibasVardsProgress } from './darbibas-vards.js';
+import { flashCardsProgress } from './flash-cards.js';
 import { wordQuestProgress } from './word-quest.js';
 
 const adapters = new Map([
@@ -43,6 +44,7 @@ const adapters = new Map([
   ['character-traits', characterTraitsProgress],
   ['week1', week1Progress],
   ['english-latvian-arcade', englishLatvianArcadeProgress],
+  ['flash-cards', flashCardsProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

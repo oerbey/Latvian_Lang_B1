@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v64';
+const CACHE_VERSION = 'v65';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -36,7 +36,6 @@ const CORE_ASSETS = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/logo.svg',
-  './assets/img/passive-lab/lab.svg',
   './assets/img/travel-tracker/bus.svg',
   './assets/icons/duotone-light/book.svg',
   './assets/icons/duotone-light/bulb.svg',
@@ -152,6 +151,8 @@ const CORE_ASSETS = [
   './src/lib/progress/queue-progress.js',
   './src/lib/legacy-xp.js',
   './src/lib/exercise-progress-sync.js',
+  './src/lib/exercise-screen.css',
+  './src/lib/exercise-screen.js',
   './src/lib/progress-store.js',
   './src/lib/recent-exercises.js',
   './src/lib/progress-sync.js',

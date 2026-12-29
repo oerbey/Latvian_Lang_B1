@@ -21,6 +21,7 @@ import { readLegacyMainiVaiMainies } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 
 const DATA_PATH = 'data/maini-vai-mainies/items.json';
 const GAME_ID = 'maini-vai-mainies';
@@ -35,18 +36,19 @@ const selectors = {
   title: mustId('mvmTitle'),
   instructions: mustId('mvmInstructions'),
   sentence: mustId('mvmSentence'),
-  choiceA: mustId('mvmChoiceA'),
-  choiceB: mustId('mvmChoiceB'),
   buttons: Array.from(document.querySelectorAll('.mvm-choice')),
+  feedbackBox: mustId('mvmFeedbackBox'),
   feedback: mustId('mvmFeedback'),
   hint: mustId('mvmHint'),
   score: mustId('mvmScore'),
   streak: mustId('mvmStreak'),
-  start: mustId('mvmStart'),
+  round: mustId('mvmRound'),
+  roundProgress: mustId('mvmProgress'),
   next: mustId('mvmNext'),
-  live: mustId('mvmLive'),
   avatar: mustId('mvmAvatar'),
 };
+
+const panel = createExercisePanel('mvm-panel');
 
 const state = {
   items: [],
@@ -97,14 +99,9 @@ function setAvatar(mode) {
   }
 }
 
-function setFeedback(message = '') {
-  if (selectors.feedback) {
-    selectors.feedback.textContent = message;
-    if (!message) selectors.feedback.dataset.result = '';
-  }
-  if (selectors.live) {
-    selectors.live.textContent = message;
-  }
+function setFeedback(message = '', tone = '') {
+  selectors.feedback.textContent = message;
+  selectors.feedbackBox.dataset.tone = tone;
 }
 
 function setHint(message = '') {
@@ -128,6 +125,10 @@ function updateMetrics() {
   if (selectors.streak) {
     selectors.streak.textContent = formatStreak(state.progress.streak);
   }
+  const total = state.order.length;
+  selectors.round.textContent = `${Math.min(state.index + 1, total)} / ${total}`;
+  selectors.roundProgress.max = Math.max(1, total);
+  selectors.roundProgress.value = state.index + Number(state.readyForNext);
 }
 
 function setButtonsDisabled(disabled) {
@@ -138,12 +139,10 @@ function setButtonsDisabled(disabled) {
 
 function highlightSelection(button, correct) {
   selectors.buttons.forEach((btn) => {
-    btn.classList.remove('mvm-choice--correct', 'mvm-choice--wrong', 'mvm-choice--muted');
-    btn.classList.add('mvm-choice--muted');
+    btn.classList.remove('is-correct', 'is-wrong');
   });
   if (!button) return;
-  button.classList.remove('mvm-choice--muted');
-  button.classList.add(correct ? 'mvm-choice--correct' : 'mvm-choice--wrong');
+  button.classList.add(correct ? 'is-correct' : 'is-wrong');
 }
 
 function currentItem() {
@@ -163,18 +162,18 @@ function prepareNextItem() {
   state.attempts = 0;
   state.readyForNext = false;
   setButtonsDisabled(false);
-  selectors.buttons.forEach((btn) => {
-    btn.classList.remove('mvm-choice--correct', 'mvm-choice--wrong', 'mvm-choice--muted');
-  });
+  highlightSelection(null);
   if (selectors.next) {
     selectors.next.disabled = true;
   }
+  updateMetrics();
   setAvatar('neutral');
   setFeedback('');
   setHint('');
   window.requestAnimationFrame(() => {
     // The first sentence appears on load, when scrolling would skip the title.
     selectors.buttons[0]?.focus({ preventScroll: true });
+    revealInCard(selectors.sentence.closest('.ex-question'));
   });
 }
 
@@ -208,18 +207,15 @@ function handleCorrect(button) {
   setButtonsDisabled(true);
   state.readyForNext = true;
   const { earned, bonus } = awardScore();
-  const explainText = item.explain ? ` ${item.explain}` : '';
   const bonusText = bonus ? ` (+${bonus})` : '';
-  setFeedback(
-    `${state.strings.correct ?? 'Correct!'} +${earned}${bonusText}.${explainText}`.trim(),
-  );
-  selectors.feedback.dataset.result = 'correct';
-  setHint('');
+  setFeedback(`${state.strings.correct ?? 'Correct!'} +${earned}${bonusText}`, 'right');
+  setHint(item.explain ?? '');
   setAvatar('happy');
   if (selectors.next) {
     selectors.next.disabled = false;
-    selectors.next.focus();
+    selectors.next.focus({ preventScroll: true });
   }
+  revealInCard(selectors.feedbackBox);
   dispatchAnalytics('correct', { itemId: item.id });
 }
 
@@ -232,12 +228,12 @@ function handleWrong(button) {
   updateMetrics();
   highlightSelection(button, false);
   setAvatar('thinking');
-  setFeedback(state.strings.wrong ?? 'Try again!');
-  selectors.feedback.dataset.result = 'wrong';
+  setFeedback(state.strings.wrong ?? 'Try again!', 'wrong');
   const hintLabel = state.strings.hintLabel ?? 'Hint';
   setHint(item.hint ? `${hintLabel}: ${item.hint}` : '');
   window.requestAnimationFrame(() => {
-    button?.focus();
+    button?.focus({ preventScroll: true });
+    revealInCard(selectors.feedbackBox);
   });
   dispatchAnalytics('wrong', { itemId: item.id });
 }
@@ -256,10 +252,9 @@ function handleComplete() {
   setAvatar('happy');
   setFeedback(state.strings.complete ?? 'Level complete!');
   setHint('');
-  if (selectors.next) {
-    selectors.next.disabled = true;
-  }
   state.started = false;
+  selectors.next.disabled = false;
+  selectors.next.textContent = state.strings.restart ?? 'Play again';
   dispatchAnalytics('complete', {});
   showReward({
     title: state.strings.complete ?? 'Level complete!',
@@ -291,6 +286,7 @@ function startSession(order = shuffle(state.items)) {
   state.index = -1;
   state.started = true;
   state.readyForNext = false;
+  selectors.next.textContent = state.strings.next ?? 'Next';
   dispatchAnalytics('start', {});
   advance();
 }
@@ -319,7 +315,6 @@ function applyStrings(strings) {
   if (selectors.title && strings?.title) selectors.title.textContent = strings.title;
   if (selectors.instructions && strings?.instructions)
     selectors.instructions.textContent = strings.instructions;
-  if (selectors.start && strings?.start) selectors.start.textContent = strings.start;
   if (selectors.next && strings?.next) selectors.next.textContent = strings.next;
   updateMetrics();
 }
@@ -349,21 +344,14 @@ async function loadStrings() {
 async function bootstrap() {
   showLoading('Loading game data...');
   try {
-    selectors.start.disabled = true;
     setButtonsDisabled(true);
 
     selectors.buttons.forEach((btn) => btn.addEventListener('click', handleChoice));
 
     if (selectors.next) {
       selectors.next.addEventListener('click', () => {
-        if (!state.started || !state.readyForNext) return;
-        advance();
-      });
-    }
-
-    if (selectors.start) {
-      selectors.start.addEventListener('click', () => {
-        startSession();
+        if (!state.started) startSession();
+        else if (state.readyForNext) advance();
       });
     }
 
@@ -375,13 +363,12 @@ async function bootstrap() {
       throw new Error('Dataset malformed');
     }
     state.items = items;
-    selectors.start.disabled = false;
-    selectors.start.hidden = true;
     state.saveProgress = connectExerciseProgress(GAME_ID, {
       status: mustId('mvm-sync-status'),
       dialog: mustId('mvm-sync-dialog'),
       compare: mustId('mvm-sync-compare'),
       getScreen: () => document.querySelector('.mvm-app'),
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyMainiVaiMainies,
       describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,

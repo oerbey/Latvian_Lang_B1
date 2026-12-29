@@ -971,11 +971,6 @@ a {
     min-width: 48px;
   }
 
-  .small {
-    min-height: 48px;
-    min-width: 48px;
-  }
-
   .nav-link {
     padding-top: 0.75rem;
     padding-bottom: 0.75rem;

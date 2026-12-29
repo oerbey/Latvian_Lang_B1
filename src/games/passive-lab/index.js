@@ -18,6 +18,7 @@ import { createGameBase } from '../../lib/game-base.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { passiveLabProgress } from '../../lib/progress/passive-lab.js';
 import {
@@ -51,10 +52,6 @@ import {
     'm.pl': '-ti',
     'f.pl': '-tas',
   };
-  const iconNames = {
-    success: 'check',
-    error: 'close',
-  };
 
   const mustSelect = (selector) => {
     const el = document.querySelector(selector);
@@ -64,8 +61,7 @@ import {
 
   const nodes = {
     statusText: mustId('pl-status-text'),
-    statusIcon: mustId('pl-status-icon'),
-    feedback: mustSelect('.passive-lab-feedback'),
+    feedback: mustSelect('.ex-feedback'),
     activeSentence: mustId('pl-active-sentence'),
     targetLabel: mustId('pl-tense-target-label'),
     patientContainer: mustId('pl-builder-patients'),
@@ -75,7 +71,6 @@ import {
     typeCheck: mustId('pl-type-check'),
     typeInput: mustId('pl-type-input'),
     nextButton: mustId('pl-next'),
-    resultPanel: mustSelect('.passive-lab-result'),
     resultSentence: mustId('pl-result-sentence'),
     itemHint: mustId('pl-item-hint'),
     itemHintRow: mustId('pl-item-hint-row'),
@@ -83,9 +78,11 @@ import {
     scoreValue: mustId('pl-score-value'),
     streakValue: mustId('pl-streak-value'),
     lastPlayedValue: mustId('pl-last-played-value'),
-    modeButtons: Array.from(document.querySelectorAll('[data-mode]')),
+    modeButtons: Array.from(document.querySelectorAll('#pl-panel [data-mode]')),
     modePanels: Array.from(document.querySelectorAll('[data-mode-panel]')),
   };
+
+  const panel = createExercisePanel('pl-panel');
 
   let i18n = {};
   let currentLang = 'lv';
@@ -109,12 +106,13 @@ import {
     document.body.classList.toggle('i18n-loading', isLoading);
   }
 
-  function updateStatus(message, state) {
-    setStatus(nodes, iconNames, message, state);
+  function updateStatus(message, tone) {
+    setStatus(nodes, message, tone);
+    if (tone) revealInCard(nodes.feedback);
   }
 
   function renderResult() {
-    const value = currentItem?.expected?.[currentTense] ?? '—';
+    const value = currentItem?.expected?.[currentTense] ?? '';
     showResult(nodes, value);
   }
 
@@ -189,14 +187,14 @@ import {
     if (streakBonusTriggered) {
       message += ` ${fmt(t('status.streakBonus') || '', { count: streak })}`;
     }
-    updateStatus(message, 'success');
+    nodes.nextButton.focus({ preventScroll: true });
+    updateStatus(message, 'right');
   }
 
   function handleFailure(detail = {}) {
     progress.streak = 0;
     recordAnswer(false);
     syncHint();
-    updateStatus(t('wrong') || 'Try again!', 'error');
     if (detail.reason === 'ending' && nodes.endingHint) {
       const ending = getEndingForPatient(currentItem.patient);
       const genderLabel =
@@ -210,6 +208,7 @@ import {
       nodes.endingHint.textContent = '';
     }
     nodes.nextButton.disabled = true;
+    updateStatus(t('wrong') || 'Try again!', 'wrong');
   }
 
   function normalizeSentence(value) {
@@ -260,7 +259,7 @@ import {
       nodes.activeSentence.textContent = currentItem.active;
     }
     if (nodes.itemHint) {
-      nodes.itemHint.textContent = currentItem.hint || '—';
+      nodes.itemHint.textContent = currentItem.hint || '';
     }
     if (nodes.endingHint) {
       nodes.endingHint.textContent = '';
@@ -268,7 +267,7 @@ import {
     hideResult(nodes);
     syncHint();
     updateTargetLabelUi();
-    updateStatus(t('status.idle') || '', null);
+    updateStatus('');
   }
 
   function save() {
@@ -305,13 +304,11 @@ import {
   }
 
   function toggleMode(target) {
-    for (const panel of nodes.modePanels) {
-      const shouldShow = panel.dataset.modePanel === target;
-      panel.classList.toggle('is-visible', shouldShow);
+    for (const modePanel of nodes.modePanels) {
+      modePanel.hidden = modePanel.dataset.modePanel !== target;
     }
     nodes.modeButtons.forEach((button) => {
       const isActive = button.dataset.mode === target;
-      button.classList.toggle('active', isActive);
       button.setAttribute('aria-pressed', String(Boolean(isActive)));
     });
   }
@@ -323,7 +320,7 @@ import {
     const selectedEnding = nodes.endingSelect?.value;
     // An incomplete answer is not an attempt.
     if (!selectedTense || !selectedPatient || !selectedEnding) {
-      updateStatus(t('status.chooseAll') || 'Choose a tense, patient and ending first.', 'error');
+      updateStatus(t('status.chooseAll') || 'Choose a tense, patient and ending first.', 'wrong');
       return;
     }
     builderAttempts += 1;
@@ -348,7 +345,7 @@ import {
     if (solved || !currentItem || !nodes.typeInput) return;
     const value = nodes.typeInput.value.trim();
     if (!value) {
-      updateStatus(t('wrong') || 'Try again!', 'error');
+      updateStatus(t('wrong') || 'Try again!', 'wrong');
       return;
     }
     typeAttempts += 1;
@@ -367,7 +364,7 @@ import {
       patientBank = buildPatientBank(items);
     } catch (err) {
       console.error(err);
-      updateStatus(t('status.loadError') || 'Failed to load items', 'error');
+      updateStatus(t('status.loadError') || 'Failed to load items', 'wrong');
     }
   }
 
@@ -397,6 +394,8 @@ import {
       nodes.nextButton.addEventListener('click', () => {
         startRound();
         save();
+        nodes.activeSentence.focus({ preventScroll: true });
+        revealInCard(nodes.activeSentence.parentElement);
       });
     }
   }
@@ -413,7 +412,7 @@ import {
     if (!items.length) {
       status.hidden = true;
       screen.hidden = false;
-      updateStatus(t('status.loadError') || 'Failed to load items', 'error');
+      updateStatus(t('status.loadError') || 'Failed to load items', 'wrong');
       return;
     }
     setupListeners();
@@ -422,6 +421,7 @@ import {
       dialog: mustId('pl-sync-dialog'),
       compare: mustId('pl-sync-compare'),
       getScreen: () => screen,
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyPassiveLab,
       describeConflict: (local, cloud) => `Šajā pārlūkā ${local.xp} XP · Mākonī ${cloud.xp} XP`,

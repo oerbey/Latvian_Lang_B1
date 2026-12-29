@@ -1,0 +1,52 @@
+/**
+ * exercise-screen.js — Behaviour shared by exercises that use the `ex-` screen layout.
+ * =====================================================================================
+ * The layout itself lives in exercise-screen.css: a short header, a score line, one card
+ * with the question, answers, feedback and Next, and a side panel for everything else.
+ *
+ * Exports:
+ *   createExercisePanel(id, { onOpen }) — Wire the settings and instructions panel.
+ *   revealInCard(element)              — Scroll just enough to show a question or feedback.
+ */
+import { mustId } from './dom.js';
+
+/**
+ * Connect the panel to every button that names it in `aria-controls`. Buttons marked
+ * `data-ex-close` and a click on the backdrop close it; Escape and focus return are native.
+ * @param {string} id
+ * @param {{ onOpen?: () => void }} [options] onOpen runs first, to refresh the panel's figures.
+ */
+export function createExercisePanel(id, { onOpen = () => {} } = {}) {
+  const dialog = /** @type {HTMLDialogElement} */ (mustId(id));
+  const isOpen = () => dialog.hasAttribute('open');
+
+  function open() {
+    if (isOpen()) return;
+    onOpen();
+    dialog.showModal();
+  }
+
+  function close() {
+    if (isOpen()) dialog.close();
+  }
+
+  document.querySelectorAll(`[aria-controls="${id}"]`).forEach((button) => {
+    button.addEventListener('click', open);
+  });
+  dialog.addEventListener('click', (event) => {
+    const target = /** @type {Element} */ (event.target);
+    // The panel's content fills it, so a click on the dialog itself is on the backdrop.
+    if (target === dialog || target.closest('[data-ex-close]')) close();
+  });
+
+  return { open, close, isOpen };
+}
+
+/**
+ * Bring part of the card into view. Its CSS scroll margins keep it clear of the sticky header
+ * and the action bar, and nothing moves when it already fits.
+ * @param {Element} element
+ */
+export function revealInCard(element) {
+  element.scrollIntoView({ block: 'nearest' });
+}

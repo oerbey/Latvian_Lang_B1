@@ -62,6 +62,24 @@ Current standalone modules:
 | `travel-tracker`             | `index.js` | `events.js`, `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                 |
 | `word-quest`                 | `main.js`  | `styles.css`                                                                                                                             |
 
+#### Shared exercise screen
+
+Exercises share one screen layout, so the question and answers fit on a phone without
+scrolling and Next is always in the same place. `src/lib/exercise-screen.css` holds the
+`ex-` classes and `src/lib/exercise-screen.js` the behaviour. To use it, link the stylesheet,
+add `ex-page` to `<body>` and follow the order in `form-factory.html`:
+
+1. `.ex-sync` saving status, then `.ex-header` with the title and the `.ex-open` button.
+2. `.ex-hud` with the round, score chips and progress bar.
+3. One `.ex-card`: `.ex-question`, `.ex-choices`, `.ex-feedback` and `.ex-actions`.
+4. After `<main>`, a `<dialog class="ex-panel">` with settings, instructions and statistics.
+
+`.ex-feedback` shows only while `data-tone` is `right` or `wrong`, and a disabled `.ex-next`
+is hidden. Game stylesheets add only what is unique to the game.
+
+Using it so far: `character-traits`, `conjugation-sprint`, `form-factory`,
+`maini-vai-mainies`, `passive-lab`, `prefixed-coming-verbs` and `similar-word-groups`.
+
 ### 2.4 Shared Libraries (`src/lib/`)
 
 Reusable modules consumed by games and the core canvas:
@@ -71,6 +89,7 @@ Reusable modules consumed by games and the core canvas:
 - `constants.js` — shared constants
 - `dom.js` — DOM query/manipulation helpers
 - `errors.js` — centralised error reporting
+- `exercise-screen.js`, `exercise-screen.css` — shared exercise layout and side panel
 - `email-auth.js` — shared MSAL sign-in, verified owner session, token renewal and logout
 - `cloud-progress.js` — owner-bound authenticated progress requests
 - `auth-probe-errors.js` — safe callback error codes; the probe APIs are retired

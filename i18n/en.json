@@ -232,7 +232,6 @@
   "passiveLab": {
     "title": "Passive Voice Builder",
     "heroBadge": "B practice",
-    "heroAlt": "Illustration of a passive voice lab",
     "start": "Start",
     "builder": "Builder mode",
     "typein": "Type-in mode",
@@ -243,16 +242,21 @@
     "hint": "Hint",
     "correct": "Correct!",
     "wrong": "Try again!",
-    "level_complete": "Level complete!",
     "instructions_builder": "Choose tense, patient, and the correct participle ending.",
     "instructions_typein": "Type the passive sentence (tiek/tika/tiks + participle).",
     "patientLabel": "Patient (Nom.)",
+    "panel": {
+      "title": "Settings",
+      "close": "Close settings",
+      "done": "Continue",
+      "mode": "Practice mode",
+      "help": "How to play"
+    },
     "labels": {
       "choose": "Choose…",
       "tense": "Tense",
       "active": "Active sentence",
       "ending": "Participle ending",
-      "typeinPlaceholder": "Type the passive sentence (tiek/tika/tiks + participle).",
       "lastPlayed": "Last played"
     },
     "tenseOptions": {
@@ -272,7 +276,6 @@
     },
     "status": {
       "chooseAll": "Choose a tense, patient and ending first.",
-      "idle": "Pick a mode and build the sentence.",
       "builderEndingHint": "Correct ending: {ending} ({gender}).",
       "streakBonus": "Streak bonus! ({count}) +10 xp",
       "noTasks": "No tasks available.",
@@ -516,6 +519,7 @@
     "start": "Start",
     "check": "Check",
     "next": "Next item",
+    "restart": "Play again",
     "score": "Score",
     "streak": "Streak",
     "hint": "Hint",

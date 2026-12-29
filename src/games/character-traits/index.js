@@ -21,24 +21,23 @@ import { readLegacyCharacterTraits } from './legacy-progress.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 
 const QUESTIONS_PER_ROUND = 10;
-const AUTO_ADVANCE_MS = 1400;
 const MODE_GROUPS = 'groups';
 const MODE_TRANSLATE = 'translate';
 const GAME_ID = 'character-traits';
 
 const els = {
-  year: mustId('year'),
   modeButtons: {
     [MODE_GROUPS]: mustId('mode-groups'),
     [MODE_TRANSLATE]: mustId('mode-translate'),
   },
-  modeLabel: mustId('mode-label'),
   lastResult: mustId('last-result'),
   groupStats: mustId('group-stats'),
   liveRegion: mustId('live-region'),
   questionArea: mustId('question-area'),
+  questionLabel: mustId('question-label'),
   questionText: mustId('question-text'),
   questionProgress: mustId('question-progress'),
   choices: mustId('choices'),
@@ -50,7 +49,7 @@ const els = {
   summaryVerdict: mustId('summary-verdict'),
   mistakesList: mustId('mistakes-list'),
   scoreBadge: mustId('score'),
-  counterBadge: mustId('counter'),
+  roundProgress: mustId('round-progress'),
   nextBtn: mustId('next-btn'),
   restartBtn: mustId('restart-btn'),
 };
@@ -79,12 +78,12 @@ const state = {
     pesimists: { correct: 0, total: 0 },
     neutral: { correct: 0, total: 0 },
   },
-  autoAdvanceTimer: null,
   lastResult: null,
 };
 
 let progress = characterTraitsProgress.createDefault();
 let saveSnapshot = null;
+const panel = createExercisePanel('ct-panel');
 
 function announce(text) {
   if (!els.liveRegion) return;
@@ -98,10 +97,10 @@ function setActiveModeButton(mode) {
   Object.entries(els.modeButtons).forEach(([key, btn]) => {
     if (!btn) return;
     const isActive = key === mode;
-    btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
   });
-  els.modeLabel.textContent = mode === MODE_GROUPS ? 'Optimists vai pesimists' : 'Latviešu ➜ angļu';
+  els.questionLabel.textContent =
+    mode === MODE_GROUPS ? 'Optimists vai pesimists?' : 'Izvēlies tulkojumu angļu valodā';
 }
 
 function formatOption(enVariants) {
@@ -118,10 +117,13 @@ function renderGroupStats() {
     neutral: 'Neitrāli',
   };
   Object.entries(state.groupStats).forEach(([key, val]) => {
-    const badge = document.createElement('span');
-    badge.className = 'badge bg-secondary-subtle text-secondary-emphasis';
-    badge.textContent = `${labels[key]}: ${val.correct}/${val.total}`;
-    container.appendChild(badge);
+    const row = document.createElement('div');
+    const label = document.createElement('dt');
+    label.textContent = labels[key];
+    const value = document.createElement('dd');
+    value.textContent = `${val.correct}/${val.total}`;
+    row.append(label, value);
+    container.appendChild(row);
   });
 }
 
@@ -130,26 +132,22 @@ function renderLastResult() {
   const res = state.lastResult;
   if (!res) {
     els.lastResult.textContent = '';
-    els.lastResult.classList.add('d-none');
     return;
   }
-  els.lastResult.classList.remove('d-none');
   els.lastResult.textContent = `Pēdējais: ${res.correct}/${res.total} (${res.percent}%) ${res.mode === MODE_GROUPS ? 'optimists/pesimists' : 'LV→EN'}`;
 }
 
 function setFeedbackNeutral() {
-  els.feedback.className = 'ct-feedback';
-  els.feedback.dataset.result = '';
-  els.feedbackText.textContent = 'Izvēlies atbildi un saņem uzreiz skaidrojumu.';
+  els.feedback.dataset.tone = '';
+  els.feedbackText.textContent = '';
   els.translationLine.textContent = '';
-  els.feedback.classList.remove('d-none');
 }
 
 function updateScoreBadges() {
   const step = Math.min(state.questionIndex + 1, QUESTIONS_PER_ROUND);
   els.scoreBadge.textContent = `Punkti: ${state.correct} / ${state.asked}`;
-  els.counterBadge.textContent = `Jautājums ${step} / ${QUESTIONS_PER_ROUND}`;
   els.questionProgress.textContent = `Jautājums ${step} / ${QUESTIONS_PER_ROUND}`;
+  els.roundProgress.value = state.asked;
 }
 
 function resetGroupStats() {
@@ -258,7 +256,8 @@ function handleOptionClick(value) {
   els.nextBtn.disabled = false;
   els.nextBtn.textContent =
     state.questionIndex >= state.questionPool.length - 1 ? 'Kopsavilkums' : 'Nākamais jautājums';
-  scheduleAutoAdvance();
+  els.nextBtn.focus({ preventScroll: true });
+  revealInCard(els.feedback);
 }
 
 function renderChoices(question) {
@@ -272,7 +271,7 @@ function renderChoices(question) {
     options.forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'ct-option';
+      btn.className = 'ex-choice';
       btn.dataset.value = opt.value;
       btn.textContent = opt.label;
       btn.addEventListener('click', () => handleOptionClick(opt.value));
@@ -284,7 +283,7 @@ function renderChoices(question) {
     options.forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'ct-option';
+      btn.className = 'ex-choice';
       btn.dataset.value = opt;
       btn.textContent = opt;
       btn.addEventListener('click', () => handleOptionClick(opt));
@@ -301,8 +300,7 @@ function showFeedback(isCorrect, question, selectedValue, correctValue) {
         ? 'Šī īpašība parasti raksturo optimistu, jo tā meklē labo.'
         : 'Šī īpašība biežāk raksturo pesimistu, jo tā uzsver grūtības.'
       : 'Pārbaudi tulkojumu, lai nostiprinātu vārdu.';
-  els.feedback.className = 'ct-feedback';
-  els.feedback.dataset.result = isCorrect ? 'correct' : 'wrong';
+  els.feedback.dataset.tone = isCorrect ? 'right' : 'wrong';
   els.feedbackText.textContent = isCorrect ? 'Pareizi!' : 'Šoreiz nepareizi.';
   const translation = state.mode === MODE_GROUPS ? formatOption(question.enVariants) : correctValue;
   els.translationLine.textContent = `Tulkojums: ${translation}. ${rationale}`;
@@ -315,14 +313,11 @@ function showFeedback(isCorrect, question, selectedValue, correctValue) {
         : value.toLowerCase() === correctValue.toLowerCase();
     btn.disabled = true;
     if (isCorrectOption) {
-      btn.classList.add('ct-option--correct');
+      btn.classList.add('is-correct');
     } else if (value === selectedValue) {
-      btn.classList.add('ct-option--wrong');
-    } else {
-      btn.classList.add('ct-option--muted');
+      btn.classList.add('is-wrong');
     }
   });
-  els.feedback.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
 function formatGroupLabel(group) {
@@ -332,12 +327,9 @@ function formatGroupLabel(group) {
 }
 
 function showSummary() {
-  clearTimeout(state.autoAdvanceTimer);
-  state.autoAdvanceTimer = null;
-  els.questionArea.classList.add('d-none');
-  els.summaryArea.classList.remove('d-none');
+  els.questionArea.hidden = true;
   els.summaryArea.hidden = false;
-  els.feedback.classList.add('d-none');
+  els.restartBtn.hidden = false;
   const percent = state.asked ? Math.round((state.correct / state.asked) * 100) : 0;
   els.summaryScore.textContent = `Pareizi: ${state.correct} no ${state.asked} (${percent}%)`;
   const verdict =
@@ -403,25 +395,22 @@ function showSummary() {
       els.mistakesList.appendChild(row);
     });
   }
-  els.counterBadge.textContent = 'Kopsavilkums';
+  els.questionProgress.textContent = 'Kopsavilkums';
   els.nextBtn.disabled = true;
-  els.summaryArea.focus();
-  els.summaryArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  els.summaryArea.focus({ preventScroll: true });
+  window.scrollTo({ top: 0 });
 }
 
 function renderQuestion() {
-  clearTimeout(state.autoAdvanceTimer);
-  state.autoAdvanceTimer = null;
   if (!state.questionPool.length) {
     els.questionText.textContent = 'Nav pietiekamu datu. Pārbaudi CSV failu.';
-    els.counterBadge.textContent = 'Jautājums 0 / 0';
     els.questionProgress.textContent = 'Jautājums 0 / 0';
     return;
   }
   state.locked = false;
-  els.summaryArea.classList.add('d-none');
   els.summaryArea.hidden = true;
-  els.questionArea.classList.remove('d-none');
+  els.restartBtn.hidden = true;
+  els.questionArea.hidden = false;
   setFeedbackNeutral();
   const question = state.questionPool[state.questionIndex];
   els.questionText.textContent = question.lv;
@@ -430,11 +419,12 @@ function renderQuestion() {
   els.nextBtn.textContent = 'Nākamais jautājums';
   updateScoreBadges();
   renderGroupStats();
-  els.questionText.focus();
+  els.questionText.focus({ preventScroll: true });
+  revealInCard(els.questionText.parentElement);
 }
 
 function nextStep() {
-  if (!els.summaryArea.classList.contains('d-none')) return;
+  if (!els.summaryArea.hidden) return;
   if (state.questionIndex >= state.questionPool.length - 1) {
     showSummary();
   } else {
@@ -462,14 +452,6 @@ function startRound(mode) {
   );
   renderQuestion();
   announce('Jauns raunds sākts');
-}
-
-function scheduleAutoAdvance() {
-  clearTimeout(state.autoAdvanceTimer);
-  state.autoAdvanceTimer = setTimeout(() => {
-    if (!state.locked) return;
-    nextStep();
-  }, AUTO_ADVANCE_MS);
 }
 
 /** Choosing a mode or restarting abandons the saved round; it is not activity. */
@@ -516,7 +498,6 @@ async function loadData() {
       (item) => item.group === 'optimists' || item.group === 'pesimists',
     );
     Object.values(els.modeButtons).forEach((btn) => btn.removeAttribute('disabled'));
-    els.year.textContent = new Date().getFullYear();
     renderLastResult();
     announce('Dati ielādēti, vari sākt spēli.');
     saveSnapshot = connectExerciseProgress(GAME_ID, {
@@ -524,6 +505,7 @@ async function loadData() {
       dialog: mustId('ct-sync-dialog'),
       compare: mustId('ct-sync-compare'),
       getScreen: () => mustId('ctScreen'),
+      beforeCheck: panel.close,
       restore,
       readLegacy: readLegacyCharacterTraits,
       describeConflict: (local, cloud) =>
@@ -544,7 +526,6 @@ async function loadData() {
 }
 
 function init() {
-  els.year.textContent = new Date().getFullYear();
   setActiveModeButton(state.mode);
   renderGroupStats();
   renderLastResult();

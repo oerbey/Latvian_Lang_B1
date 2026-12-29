@@ -189,6 +189,9 @@ test('prefixed coming verbs exercise loads every item and gives feedback', async
   }
 
   await expect(page.locator('#pcvScore')).toHaveText(`Pareizi: ${prefixedVerbItems.length - 1}`);
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('#pcvTaskTitle')).toHaveText(prefixedVerbItems[0].prompt_lv);
+  await expect(page.locator('#pcvScore')).toHaveText('Pareizi: 0');
 });
 
 test('similar word groups exercise loads the supplied words and gives feedback', async ({
@@ -237,8 +240,9 @@ test('similar word groups exercise loads the supplied words and gives feedback',
   }
 
   await expect(page.locator('#swgScore')).toHaveText(`Pareizi: ${similarWordTasks.length}`);
-  await expect(page.locator('#swgNext')).toHaveText('Pabeigts');
-  await expect(page.locator('#swgNext')).toBeDisabled();
+  await page.getByRole('button', { name: 'Sākt no jauna' }).click();
+  await expect(page.locator('#swgSentence')).toHaveText(firstTask.sentence_lv);
+  await expect(page.locator('#swgScore')).toHaveText('Pareizi: 0');
 });
 
 test('similar word groups follows the shared dark theme palette', async ({ page }) => {
@@ -249,18 +253,17 @@ test('similar word groups follows the shared dark theme palette', async ({ page 
   await page.goto('/similar-word-groups.html');
   await expect(page.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
 
-  const palette = await page.locator('.swg-card--task').evaluate((card) => {
-    const score = document.getElementById('swgScore');
-    return {
-      bodyBg: getComputedStyle(document.body).backgroundColor,
-      cardBg: getComputedStyle(card).backgroundColor,
-      scoreBg: score ? getComputedStyle(score).backgroundColor : '',
-    };
-  });
+  const palette = await page.locator('.ex-card').evaluate((card) => ({
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    cardBg: getComputedStyle(card).backgroundColor,
+    accent: getComputedStyle(card).getPropertyValue('--ex-primary').trim(),
+  }));
 
-  expect(palette.bodyBg).toBe('rgb(12, 16, 33)');
-  expect(palette.cardBg).toBe('rgb(21, 27, 46)');
-  expect(palette.scoreBg).toBe('rgb(45, 212, 191)');
+  expect(palette).toEqual({
+    bodyBg: 'rgb(22, 17, 13)',
+    cardBg: 'rgb(33, 25, 19)',
+    accent: '#9eb8ff',
+  });
 });
 
 test('word quest map flow renders worlds and nodes', async ({ page }) => {

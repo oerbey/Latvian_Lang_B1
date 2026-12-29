@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
+import { inPanel, openPanel } from './exercise-screen.js';
 
 import { readFile } from 'node:fs/promises';
 import { getTranslation, normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
@@ -969,6 +970,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect.poll(() => saves.at(-1)?.data.checkpoint.outcome).toBe('revealed');
     await second.reload();
     await expect(second.locator('#swgFeedback')).toHaveText('Atbilde atklāta.');
+    await openPanel(second);
     await second.locator('#swgRestart').click();
     await expect(second.locator('#swgScore')).toHaveText('Pareizi: 0');
     await expect.poll(() => saves.at(-1)?.data.roundScore).toBe(0);
@@ -1058,6 +1060,7 @@ test('Nākt ar priedēkļiem restores a sentence-builder draft and keeps guest a
     await expect(second.locator('#pcvFeedback')).toHaveText('Pareizi!');
     await expect.poll(() => saves.at(-1)?.data.correct).toBe(builderIndex + 1);
     expect(saves.at(-1).data.attempts).toBe(builderIndex + 2);
+    await openPanel(second);
     await second.locator('#pcvRestart').click();
     await expect.poll(() => saves.at(-1)?.data.roundScore).toBe(0);
     expect(saves.at(-1).data.completedItemIds).toHaveLength(builderIndex + 1);
@@ -1102,20 +1105,23 @@ test('Conjugation Sprint syncs results and settings without resuming an old time
     );
   });
   await page.goto('/conjugation-sprint.html');
-  await expect(page.locator('#best')).toHaveText('best 42 · streak 8');
+  await expect(page.locator('#best')).toHaveText('Best 42 · streak 8');
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#cs-sync-status')).toContainText('to your account');
-  await expect(page.locator('#best')).toHaveText('best 0 · streak 0');
+  await expect(page.locator('#best')).toHaveText('Best 0 · streak 0');
   await expect(page.locator('#choices button').first()).toBeEnabled();
 
   const { prompt } = await readSprint(page);
   await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
-  await expect(page.locator('#score')).toHaveText('score 2');
-  await expect(page.locator('#round')).toHaveText('round 2/20');
+  await expect(page.locator('#score')).toHaveText('Score: 2');
+  await expect(page.locator('#round')).toHaveText('Round 2/20');
   await page.locator('#skip').click();
-  await expect(page.locator('#round')).toHaveText('round 3/20');
-  await page.locator('#tenseFilter').selectOption('past');
-  await page.locator('#paceMode').selectOption('timed');
+  await page.locator('#next').click();
+  await expect(page.locator('#round')).toHaveText('Round 3/20');
+  await inPanel(page, async () => {
+    await page.locator('#tenseFilter').selectOption('past');
+    await page.locator('#paceMode').selectOption('timed');
+  });
   await expect.poll(() => saves.at(-1)?.data.paceMode).toBe('timed');
   expect(saves.at(-1).data).toMatchObject({
     paceMode: 'timed',
@@ -1127,7 +1133,7 @@ test('Conjugation Sprint syncs results and settings without resuming an old time
   });
   const writes = saves.length;
   await page.locator('#startTimed').click();
-  await expect(page.locator('#timer')).toContainText('timer ');
+  await expect(page.locator('#timer')).toContainText('Time: ');
 
   const device = await browser.newContext({ baseURL, serviceWorkers: 'block' });
   try {
@@ -1139,12 +1145,12 @@ test('Conjugation Sprint syncs results and settings without resuming an old time
     await expect(card.getByText('Best score')).toBeVisible();
     await expect(card.getByText('100%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Conjugation Sprint' }).click();
-    await expect(second.locator('#timer')).toHaveText('timer ready 8.0s');
+    await expect(second.locator('#timer')).toHaveText('Ready: 8.0 s');
     await expect(second.locator('#paceMode')).toHaveValue('timed');
     await expect(second.locator('#tenseFilter')).toHaveValue('past');
-    await expect(second.locator('#round')).toHaveText('round 1/20');
-    await expect(second.locator('#score')).toHaveText('score 0');
-    await expect(second.locator('#best')).toHaveText('best 2 · streak 1');
+    await expect(second.locator('#round')).toHaveText('Round 1/20');
+    await expect(second.locator('#score')).toHaveText('Score: 0');
+    await expect(second.locator('#best')).toHaveText('Best 2 · streak 1');
     await expect(second.locator('#choices button').first()).toBeDisabled();
     expect((await readSprint(second)).prompt.tense).toBe('past');
     expect(saves).toHaveLength(writes);
@@ -1154,9 +1160,9 @@ test('Conjugation Sprint syncs results and settings without resuming an old time
     await device.close();
   }
   await page.locator('#site-sign-out').click();
-  await expect(page.locator('#best')).toHaveText('best 42 · streak 8');
-  await expect(page.locator('#timer')).toHaveText('timer off');
-  await expect(page.locator('#round')).toHaveText('round 1/20');
+  await expect(page.locator('#best')).toHaveText('Best 42 · streak 8');
+  await expect(page.locator('#timer')).toBeHidden();
+  await expect(page.locator('#round')).toHaveText('Round 1/20');
 });
 
 test('original Form Factory resumes the next form with the saved mode and round score', async ({
@@ -1185,7 +1191,7 @@ test('original Form Factory resumes the next form with the saved mode and round 
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#ff-sync-status')).toContainText('tavā kontā');
   await expect(page.locator('#ff-best')).toContainText('Labākais rezultāts: 0');
-  await page.locator('label[for="ff-mode-build"]').click();
+  await inPanel(page, () => page.locator('label[for="ff-mode-build"]').click());
   await expect.poll(() => saves.at(-1)?.data.mode).toBe('build');
   expect(saves.at(-1).data.lastPlayedAt).toBeNull();
   const { prompt } = await readGame(page);
@@ -1219,6 +1225,7 @@ test('original Form Factory resumes the next form with the saved mode and round 
     await second.locator('#ff-answer-input').fill('nepareiza atbilde');
     await second.locator('#ff-check-build').click();
     await expect.poll(() => saves.at(-1)?.data.attempts).toBe(2);
+    await openPanel(second);
     await second.locator('#ff-restart').click();
     await expect.poll(() => saves.at(-1)?.data.round.answered).toBe(0);
     expect(saves.at(-1).data).toMatchObject({ attempts: 2, correct: 1, bestScore: 1 });
@@ -1415,7 +1422,7 @@ test('Passive Voice Builder restores its prompt, mode and XP in a second browser
   await expect(page.locator('#pl-score-value')).toHaveText('0');
   expect(saves).toHaveLength(0);
 
-  await page.locator('[data-mode="typein"]').click();
+  await inPanel(page, () => page.locator('[data-mode="typein"]').click());
   await page.locator('#pl-type-input').fill('nepareizi');
   await page.locator('#pl-type-check').click();
   await expect.poll(() => saves.at(-1)?.data.attempts).toBe(1);
@@ -1910,7 +1917,7 @@ test('character traits resume the unfinished round across browsers', async ({
     );
     expect(saves).toHaveLength(writes);
     await other.screenshot({ path: testInfo.outputPath('restored-character-traits.png') });
-    await other.locator('#mode-translate').click();
+    await inPanel(other, () => other.locator('#mode-translate').click());
     await expect.poll(() => saves.at(-1).data.mode).toBe('translate');
     expect(saves.at(-1).data.checkpoint).toBeNull();
     expect(saves.at(-1).data.completedItemIds).toEqual([word.id]);
@@ -2093,16 +2100,16 @@ test('reconnecting keeps the active Conjugation Sprint round', async ({ page, co
   await connectDevice(context);
   for (const pace of ['untimed', 'timed']) {
     await page.goto('/conjugation-sprint.html');
-    await page.locator('#paceMode').selectOption(pace);
+    await inPanel(page, () => page.locator('#paceMode').selectOption(pace));
     if (pace === 'timed') await page.locator('#startTimed').click();
     const { prompt } = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
     await page.locator('#choices').getByText(prompt.answer, { exact: true }).click();
-    await expect(page.locator('#round')).toHaveText('round 2/20');
+    await expect(page.locator('#round')).toHaveText('Round 2/20');
     const score = await page.locator('#score').textContent();
     await context.setOffline(true);
     await context.setOffline(false);
     await expect(page.locator('#cs-sync-status')).toContainText('this browser');
-    await expect(page.locator('#round')).toHaveText('round 2/20');
+    await expect(page.locator('#round')).toHaveText('Round 2/20');
     await expect(page.locator('#score')).toHaveText(score);
   }
 });
@@ -2213,7 +2220,7 @@ test('double-clicking Start over waits for the account copy without a conflict',
   await expect(page.locator('#choices')).toBeHidden();
   release();
   await expect(page.locator('#cs-sync-status')).toHaveText('Progress saved to your account.');
-  await expect(page.locator('#best')).toHaveText('best 2 · streak 1');
+  await expect(page.locator('#best')).toHaveText('Best 2 · streak 1');
   await expect(page.locator('#cs-sync-dialog')).toBeHidden();
 });
 
@@ -2293,7 +2300,7 @@ test('full storage with old progress to convert still lets the learner play', as
   await page.goto('/conjugation-sprint.html');
   await page.getByRole('button', { name: 'Start over' }).click();
   await answerSprint(page);
-  await expect(page.locator('#score')).toHaveText('score 2');
+  await expect(page.locator('#score')).toHaveText('Score: 2');
   await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
 });
 
@@ -2355,22 +2362,22 @@ test('storage filling up mid-game keeps the round and saves again once there is 
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#cs-sync-status')).toContainText('to your account');
   await answerSprint(page);
-  await expect(page.locator('#round')).toHaveText('round 2/20');
+  await expect(page.locator('#round')).toHaveText('Round 2/20');
   await expect.poll(() => saves.length).toBe(1);
 
   await page.evaluate(() => (window.storageFull = true));
   await answerSprint(page);
   await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
-  await expect(page.locator('#round')).toHaveText('round 3/20');
+  await expect(page.locator('#round')).toHaveText('Round 3/20');
   // Reconnecting must not bring back the older stored copy.
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.locator('#choices button').first()).toBeEnabled();
   await expect(page.locator('#cs-sync-status')).toContainText('not being saved');
-  await expect(page.locator('#round')).toHaveText('round 3/20');
+  await expect(page.locator('#round')).toHaveText('Round 3/20');
 
   await page.evaluate(() => (window.storageFull = false));
   await answerSprint(page);
   await expect(page.locator('#cs-sync-status')).toHaveText('Progress saved to your account.');
-  await expect(page.locator('#round')).toHaveText('round 4/20');
+  await expect(page.locator('#round')).toHaveText('Round 4/20');
   expect(saves.at(-1).data.attempts).toBe(3);
 });

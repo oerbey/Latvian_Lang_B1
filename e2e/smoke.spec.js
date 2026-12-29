@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { inPanel } from './exercise-screen.js';
 import { readFile } from 'node:fs/promises';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 
@@ -72,18 +73,17 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
 
   const timer = page.locator('#timer');
   const startTimed = page.locator('#startTimed');
-  await expect(timer).toBeVisible();
-  await expect(timer).toContainText('timer off');
+  await expect(timer).toBeHidden();
   await expect(startTimed).toBeHidden();
 
-  await page.selectOption('#paceMode', 'timed');
-  await expect(timer).toContainText('timer ready');
+  await inPanel(page, () => page.selectOption('#paceMode', 'timed'));
+  await expect(timer).toContainText('Ready');
   await expect(startTimed).toBeVisible();
   await expect(startTimed).toBeEnabled();
 
   const timedQuestion = await question.innerText();
   expect(timedQuestion).toBeTruthy();
-  await expect(timer).toContainText('timer ready');
+  await expect(timer).toContainText('Ready');
 
   await startTimed.click();
   const timerBefore = await timer.innerText();
@@ -91,13 +91,13 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   const timerAfter = await timer.innerText();
   expect(timerBefore).not.toEqual(timerAfter);
 
-  await expect
-    .poll(async () => (await question.innerText()) !== timedQuestion, { timeout: 10000 })
-    .toBe(true);
-  await expect(page.locator('#feedback')).toBeVisible();
+  await expect(page.locator('#feedback')).toContainText('Time ran out', { timeout: 10000 });
+  await expect(question).toHaveText(timedQuestion);
+  await page.locator('#next').click();
+  await expect(question).not.toHaveText(timedQuestion);
 
-  await page.selectOption('#paceMode', 'untimed');
-  await expect(timer).toContainText('timer off');
+  await inPanel(page, () => page.selectOption('#paceMode', 'untimed'));
+  await expect(timer).toBeHidden();
   await expect(startTimed).toBeHidden();
   await expect(choices).toHaveCount(4);
 
@@ -105,7 +105,8 @@ test('conjugation sprint supports timed and untimed play modes', async ({ page }
   await page.waitForTimeout(8200);
   await expect(question).toHaveText(untimedQuestion);
 
-  await choices.first().click();
+  const answer = await page.evaluate(() => JSON.parse(window.render_game_to_text()).prompt.answer);
+  await choices.getByText(answer, { exact: true }).click();
   await expect(page.locator('#feedback')).toBeVisible();
   await expect
     .poll(async () => (await question.innerText()) !== untimedQuestion, { timeout: 3000 })
@@ -177,7 +178,7 @@ test('form factory loads data and checks choice and build modes', async ({ page 
   await expect(page.locator('#ff-score')).toHaveText('1');
 
   await page.locator('#ff-next').evaluate((button) => button.click());
-  await page.locator('label[for="ff-mode-build"]').click();
+  await inPanel(page, () => page.locator('label[for="ff-mode-build"]').click());
   const buildState = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   const ending = buildState.prompt.answer.match(/dam(?:ies|ās|as|a|i|s)$/)?.[0] || '';
   await page
@@ -628,11 +629,9 @@ test('sentence surgery fits mobile and desktop themes with reduced motion', asyn
       const correctIndex = mobileRound.round.choices.findIndex(
         (choice) => choice.token === mobileRound.round.targetToken,
       );
-      const correctToken = mobileRound.round.choices[correctIndex].token;
       await page
         .locator('#sspv-choices button')
-        .filter({ hasText: correctToken })
-        .first()
+        .nth(correctIndex)
         .evaluate((button) => button.click());
       await expect(page.locator('#sspv-next')).toBeVisible();
       await page
@@ -773,7 +772,7 @@ test('passive voice builder waits for every choice before scoring', async ({ pag
 
   await page.locator('#pl-builder-check').click();
   await expect(page.locator('#pl-score-value')).toHaveText('0');
-  await expect(page.locator('#pl-result-sentence')).toHaveText('—');
+  await expect(page.locator('#pl-result-sentence')).toBeEmpty();
   await expect(page.locator('#pl-item-hint-row')).toBeHidden();
 
   const active = await page.locator('#pl-active-sentence').textContent();

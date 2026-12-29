@@ -5,6 +5,7 @@
  * multiple choice recognition and stem + ending construction.
  */
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
 import { FORM_FACTORY_ROUND_SIZE, formFactoryProgress } from '../../lib/progress/form-factory.js';
@@ -236,19 +237,19 @@ function calculateAccuracy(state) {
 }
 
 function getElements(root) {
+  const panel = document.getElementById('ff-panel');
   return {
     root,
-    modeChoice: root.querySelector('#ff-mode-choice'),
-    modeBuild: root.querySelector('#ff-mode-build'),
-    modeChoiceLabel: root.querySelector('label[for="ff-mode-choice"]'),
-    modeBuildLabel: root.querySelector('label[for="ff-mode-build"]'),
+    modeChoice: panel.querySelector('#ff-mode-choice'),
+    modeBuild: panel.querySelector('#ff-mode-build'),
     score: root.querySelector('#ff-score'),
     streak: root.querySelector('#ff-streak'),
-    accuracy: root.querySelector('#ff-accuracy'),
+    accuracy: panel.querySelector('#ff-accuracy'),
     progress: root.querySelector('#ff-progress'),
-    best: root.querySelector('#ff-best'),
+    roundProgress: root.querySelector('#ff-round-progress'),
+    best: panel.querySelector('#ff-best'),
     error: root.querySelector('#ff-error'),
-    restart: root.querySelector('#ff-restart'),
+    restart: panel.querySelector('#ff-restart'),
     next: root.querySelector('#ff-next'),
     roundHint: root.querySelector('#ff-round-hint'),
     reflexiveBadge: root.querySelector('#ff-reflexive-badge'),
@@ -257,6 +258,7 @@ function getElements(root) {
     subject: root.querySelector('#ff-subject'),
     subjectMeta: root.querySelector('#ff-subject-meta'),
     choices: root.querySelector('#ff-choices'),
+    question: root.querySelector('.ex-question'),
     feedback: root.querySelector('#ff-feedback'),
     example: root.querySelector('#ff-example'),
     choicePanel: root.querySelector('[data-ff-mode-panel="choice"]'),
@@ -272,6 +274,7 @@ function getElements(root) {
 
 function initFormFactory(root) {
   const els = getElements(root);
+  const panel = createExercisePanel('ff-panel');
   const state = {
     items: [],
     deck: [],
@@ -290,7 +293,6 @@ function initFormFactory(root) {
   bindControls(els, state);
   syncModeControls(els, state);
   updateHud(els, state);
-  setFeedback(els, 'Dati tiek ielādēti...', 'info');
   showLoading('Loading Form Factory data...');
 
   loadFormFactoryData()
@@ -306,6 +308,7 @@ function initFormFactory(root) {
         dialog: document.getElementById('ff-sync-dialog'),
         compare: document.getElementById('ff-sync-compare'),
         getScreen: () => root,
+        beforeCheck: panel.close,
         restore: (progress) => restoreProgress(els, state, progress, itemsById),
         readLegacy: readLegacyFormFactory,
         describeConflict: (local, cloud) =>
@@ -331,12 +334,17 @@ function initFormFactory(root) {
 function bindControls(els, state) {
   els.modeChoice?.addEventListener('change', () => setMode(els, state, 'choice'));
   els.modeBuild?.addEventListener('change', () => setMode(els, state, 'build'));
-  els.restart?.addEventListener('click', () => {
+  const restart = () => {
     if (!canPlay(els, state)) return;
     startRound(els, state, { focus: true });
     persistProgress(state);
-  });
+  };
+  els.restart?.addEventListener('click', restart);
   els.next?.addEventListener('click', () => {
+    if (!state.current) {
+      restart();
+      return;
+    }
     if (!canPlay(els, state) || !state.submittedAnswer) return;
     if (state.index >= state.deck.length - 1) {
       finishRound(els, state);
@@ -383,10 +391,9 @@ function syncModeControls(els, state) {
   const choiceActive = state.progress.mode === 'choice';
   if (els.modeChoice) els.modeChoice.checked = choiceActive;
   if (els.modeBuild) els.modeBuild.checked = !choiceActive;
-  els.modeChoiceLabel?.classList.toggle('is-active', choiceActive);
-  els.modeBuildLabel?.classList.toggle('is-active', !choiceActive);
   if (els.choicePanel) els.choicePanel.hidden = !choiceActive;
   if (els.buildPanel) els.buildPanel.hidden = choiceActive;
+  if (els.checkBuild) els.checkBuild.hidden = choiceActive;
 }
 
 function canPlay(els, state) {
@@ -422,27 +429,27 @@ function renderCurrentRound(els, state, options) {
     return;
   }
 
-  setText(els.roundHint, `Izvēlies formu ${state.index + 1}. uzdevumam no ${state.deck.length}.`);
+  setText(els.roundHint, 'Izvēlies pareizo divdabja formu');
   setText(els.lemma, item.lemma);
-  setText(els.translation, item.translation ? `(${item.translation})` : '');
+  setText(els.translation, item.translation ? `${item.translation} ·` : '');
   setText(els.subject, item.subject);
   setText(els.subjectMeta, profileText(item.subject));
   setText(els.reflexiveBadge, item.reflexive ? 'atgriezenisks' : 'neatgriezenisks');
-  setText(els.example, item.example || '—');
-  setFeedback(els, 'Izvēlies atbildi, lai sāktu.', 'info');
+  setFeedback(els, '');
   if (els.next) {
     els.next.disabled = true;
     els.next.textContent =
       state.index >= state.deck.length - 1 ? 'Pabeigt raundu' : 'Nākamais uzdevums';
   }
   renderAnswerArea(els, state, options);
+  if (options?.focus) revealInCard(els.question);
 }
 
 function renderAnswerArea(els, state, { focus = false } = {}) {
   if (state.progress.mode === 'choice') {
     renderChoices(els, state, focus);
   } else {
-    renderBuildMode(els, state);
+    renderBuildMode(els, state, focus);
   }
   if (state.submittedAnswer) lockAnswerControls(els, state);
 }
@@ -453,20 +460,26 @@ function renderChoices(els, state, focus) {
   els.choices.replaceChildren();
   const item = state.current;
   if (!item) return;
-  buildChoices(item).forEach((choice) => {
+  buildChoices(item).forEach((choice, index) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'ff-choice';
+    button.className = 'ex-choice ff-choice';
+    button.dataset.key = String(index + 1);
     button.dataset.answer = choice;
     button.textContent = choice;
     button.setAttribute('aria-label', choice);
     button.addEventListener('click', () => submitAnswer(els, state, choice));
     els.choices.appendChild(button);
   });
-  if (focus) requestAnimationFrame(() => els.choices?.querySelector('button')?.focus());
+  if (focus) focusNextFrame(() => els.choices?.querySelector('button'));
 }
 
-function renderBuildMode(els, state) {
+/** Waits a frame, so a settings panel that is closing has given focus back first. */
+function focusNextFrame(find) {
+  requestAnimationFrame(() => find()?.focus({ preventScroll: true }));
+}
+
+function renderBuildMode(els, state, focus) {
   const item = state.current;
   if (!item) return;
   setText(els.stem, item.stemHint);
@@ -483,7 +496,7 @@ function renderBuildMode(els, state) {
   ENDINGS.forEach((ending) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'ff-ending-tile';
+    button.className = 'ex-choice';
     button.draggable = true;
     button.textContent = ending;
     button.dataset.ending = ending;
@@ -493,6 +506,7 @@ function renderBuildMode(els, state) {
     });
     els.endings.appendChild(button);
   });
+  if (focus) focusNextFrame(() => els.endings?.querySelector('button'));
 }
 
 function selectEnding(els, state, ending) {
@@ -500,8 +514,9 @@ function selectEnding(els, state, ending) {
   setText(els.selectedEnding, ending);
   if (els.input) {
     els.input.value = buildAnswerFromParts(state.current.stemHint, ending);
-    els.input.focus();
   }
+  // Focusing the text field would open a phone's keyboard over the exercise.
+  els.checkBuild?.focus({ preventScroll: true });
   els.endings?.querySelectorAll('button').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.ending === ending));
   });
@@ -544,9 +559,14 @@ function submitAnswer(els, state, answer) {
   };
   persistProgress(state);
   updateHud(els, state);
-  setFeedback(els, buildFeedback(item, correct), correct ? 'right' : 'wrong');
+  // The example contains the answer, so it is part of the feedback.
+  setFeedback(els, buildFeedback(item, correct), correct ? 'right' : 'wrong', item.example);
   lockAnswerControls(els, state);
-  if (els.next) els.next.disabled = false;
+  if (els.next) {
+    els.next.disabled = false;
+    els.next.focus({ preventScroll: true });
+  }
+  revealInCard(els.feedback.parentElement);
 }
 
 function lockAnswerControls(els, state) {
@@ -576,15 +596,17 @@ function finishRound(els, state) {
   state.locked = true;
   state.current = null;
   state.submittedAnswer = null;
-  setText(els.roundHint, 'Raunds pabeigts.');
+  setText(els.roundHint, 'Rezultāts');
   setText(els.lemma, 'Raunds pabeigts');
   setText(els.translation, '');
   setText(els.subject, `${state.score}/${state.deck.length}`);
   setText(els.subjectMeta, `Precizitāte: ${calculateAccuracy(state)}%`);
   setText(els.reflexiveBadge, '');
-  setText(els.example, 'Spied “Sākt no jauna”, lai sajauktu uzdevumus vēlreiz.');
-  setFeedback(els, `Raunds pabeigts: ${state.score} pareizi no ${state.deck.length}.`, 'info');
-  if (els.next) els.next.disabled = true;
+  setFeedback(els, `Raunds pabeigts: ${state.score} pareizi no ${state.deck.length}.`, 'right');
+  if (els.next) {
+    els.next.disabled = false;
+    els.next.textContent = 'Sākt no jauna';
+  }
   els.choices?.replaceChildren();
   if (els.input) {
     els.input.value = '';
@@ -603,14 +625,18 @@ function updateHud(els, state) {
   const total = state.deck.length || state.items.length || 0;
   const current = state.current ? Math.min(state.index + 1, total) : state.answered;
   setText(els.progress, `${current}/${total}`);
+  if (els.roundProgress) {
+    els.roundProgress.max = Math.max(1, total);
+    els.roundProgress.value = state.answered;
+  }
   const { bestScore, bestStreak } = state.progress;
   setText(els.best, `Labākais rezultāts: ${bestScore}; labākā sērija: ${bestStreak}`);
 }
 
-function setFeedback(els, message, tone) {
-  if (!els.feedback) return;
-  els.feedback.textContent = message;
-  els.feedback.dataset.tone = tone;
+function setFeedback(els, message, tone = '', example = '') {
+  setText(els.feedback, message);
+  setText(els.example, example);
+  if (els.feedback) els.feedback.parentElement.dataset.tone = tone;
 }
 
 function showError(els, message) {

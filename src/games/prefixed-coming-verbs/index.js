@@ -2,6 +2,8 @@ import { mustId } from '../../lib/dom.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
+import { shuffle } from '../../lib/utils.js';
+import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { prefixedComingVerbsProgress } from '../../lib/progress/prefixed-coming-verbs.js';
 import {
   fetchPrefixedVerbData,
@@ -34,6 +36,7 @@ const selectors = {
   level: mustId('pcvLevel'),
   verbList: mustId('pcvVerbList'),
   progress: mustId('pcvProgress'),
+  roundProgress: mustId('pcvRoundProgress'),
   type: mustId('pcvType'),
   score: mustId('pcvScore'),
   prompt: mustId('pcvTaskTitle'),
@@ -45,11 +48,14 @@ const selectors = {
   clear: mustId('pcvClear'),
   next: mustId('pcvNext'),
   restart: mustId('pcvRestart'),
+  feedbackPanel: mustId('pcvFeedbackPanel'),
   feedback: mustId('pcvFeedback'),
   explanation: mustId('pcvExplanation'),
   tags: mustId('pcvTags'),
   itemList: mustId('pcvItemList'),
 };
+
+const panel = createExercisePanel('pcvPanel');
 
 const state = {
   spec: null,
@@ -76,7 +82,7 @@ function setText(element, value = '') {
   }
 }
 
-function createButton(label, className = 'btn btn-outline-primary') {
+function createButton(label, className) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = className;
@@ -97,7 +103,7 @@ function renderTags(item) {
   const tags = Array.isArray(item?.tag) ? item.tag : [];
   tags.forEach((tag) => {
     const pill = document.createElement('span');
-    pill.className = 'pcv-tag';
+    pill.className = 'ex-tag pcv-tag';
     pill.textContent = tag;
     selectors.tags.appendChild(pill);
   });
@@ -107,21 +113,25 @@ function clearFeedback() {
   setText(selectors.feedback);
   setText(selectors.explanation);
   clearElement(selectors.tags);
+  selectors.feedbackPanel.dataset.tone = '';
 }
 
 function showCorrect(item) {
+  selectors.feedbackPanel.dataset.tone = 'right';
   setText(selectors.feedback, 'Pareizi!');
   setText(selectors.explanation, explanationFor(item));
   renderTags(item);
 }
 
 function showWrong(item) {
+  selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, 'Mēģini vēlreiz.');
   setText(selectors.explanation, `Padoms: ${explanationFor(item)}`);
   renderTags(item);
 }
 
 function showReveal(item) {
+  selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, 'Mēģini vēlreiz.');
   setText(selectors.explanation, `Pareizā atbilde: ${item.answer}. ${explanationFor(item)}`);
   renderTags(item);
@@ -145,12 +155,14 @@ function updateItemList() {
 
 function setAnswered(answered) {
   state.answered = answered;
-  selectors.next.disabled = !answered || state.index >= state.items.length - 1;
-  if (answered && state.index >= state.items.length - 1) {
-    selectors.next.textContent = 'Pabeigts';
-  } else {
-    selectors.next.textContent = 'Nākamais';
-  }
+  selectors.next.disabled = !answered;
+  selectors.next.textContent = isLastItem() ? 'Sākt no jauna' : 'Nākamais';
+  selectors.roundProgress.max = state.items.length;
+  selectors.roundProgress.value = state.index + Number(answered);
+}
+
+function isLastItem() {
+  return state.index >= state.items.length - 1;
 }
 
 function persist() {
@@ -191,7 +203,8 @@ function disableChoices() {
   selectors.chunkBank.querySelectorAll('button').forEach((button) => {
     button.disabled = true;
   });
-  selectors.check.disabled = true;
+  selectors.check.hidden = true;
+  selectors.clear.hidden = true;
 }
 
 function handleResult(isCorrect) {
@@ -204,8 +217,10 @@ function handleResult(isCorrect) {
     state.progress.correct++;
     showCorrect(item);
     completeItem(item, 'correct');
+    revealCorrectChoice(item);
     disableChoices();
     persist();
+    showNext();
     return;
   }
 
@@ -216,11 +231,19 @@ function handleResult(isCorrect) {
     revealCorrectChoice(item);
     disableChoices();
     persist();
+    showNext();
     return;
   }
 
   showWrong(item);
   persist();
+  revealInCard(selectors.feedbackPanel);
+}
+
+/** The answer button that had focus is disabled now, so focus moves on to Next. */
+function showNext() {
+  selectors.next.focus({ preventScroll: true });
+  revealInCard(selectors.feedbackPanel);
 }
 
 function revealCorrectChoice(item) {
@@ -251,8 +274,9 @@ function renderChoices(item) {
   selectors.check.hidden = true;
   selectors.clear.hidden = true;
 
-  item.choices.forEach((choice) => {
-    const button = createButton(choice, 'pcv-choice');
+  // The data lists the correct answer first.
+  shuffle(item.choices).forEach((choice) => {
+    const button = createButton(choice, 'ex-choice pcv-choice');
     button.dataset.answer = choice;
     button.addEventListener('click', () => handleChoice(button, item));
     selectors.choiceArea.appendChild(button);
@@ -272,7 +296,7 @@ function renderSelectedChunks() {
   }
 
   state.selectedChunks.forEach((entry) => {
-    const button = createButton(entry.chunk, 'pcv-selected__chunk');
+    const button = createButton(entry.chunk, 'ex-choice pcv-selected__chunk');
     button.addEventListener('click', () => removeSelectedChunk(entry.bankIndex));
     selectors.selectedChunks.appendChild(button);
   });
@@ -333,7 +357,7 @@ function renderBuilder(item) {
   state.usedChunkIndexes.clear();
 
   shuffleChunks(item.chunks, item.id).forEach((entry) => {
-    const button = createButton(entry.chunk, 'pcv-chunk');
+    const button = createButton(entry.chunk, 'ex-choice pcv-chunk');
     button.dataset.bankIndex = String(entry.index);
     button.addEventListener('click', () => selectChunk(entry, button));
     selectors.chunkBank.appendChild(button);
@@ -374,6 +398,7 @@ function renderSpec() {
     const card = document.createElement('article');
     card.className = 'pcv-verb-card';
     const lemma = document.createElement('h3');
+    lemma.lang = 'lv';
     lemma.textContent = entry.lemma;
     const meaning = document.createElement('p');
     meaning.textContent = entry.meaning_en;
@@ -427,11 +452,10 @@ function restoreProgress(snapshot) {
     if (state.selectedChoice !== item.answer) button.classList.add('is-wrong');
   }
   if (state.outcome === 'correct') showCorrect(item);
-  else if (state.outcome === 'revealed') {
-    showReveal(item);
-    revealCorrectChoice(item);
-  } else if (state.attempts) showWrong(item);
+  else if (state.outcome === 'revealed') showReveal(item);
+  else if (state.attempts) showWrong(item);
   if (state.outcome) {
+    revealCorrectChoice(item);
     setAnswered(true);
     disableChoices();
   }
@@ -446,10 +470,16 @@ function restart() {
 }
 
 function nextItem() {
-  if (!state.answered || state.index >= state.items.length - 1) return;
-  state.index += 1;
-  renderCurrentItem();
-  persist();
+  if (!state.answered || !canPlay()) return;
+  if (isLastItem()) {
+    restart();
+  } else {
+    state.index += 1;
+    renderCurrentItem();
+    persist();
+  }
+  selectors.prompt.focus({ preventScroll: true });
+  revealInCard(selectors.prompt.parentElement);
 }
 
 function renderGameToText() {
@@ -492,6 +522,7 @@ async function bootstrap() {
       dialog: mustId('pcvSyncDialog'),
       compare: mustId('pcvSyncComparison'),
       getScreen: () => selectors.workspace,
+      beforeCheck: panel.close,
       restore: restoreProgress,
       describeConflict: (local, cloud) =>
         `Pārlūkā · ${local.completedItemIds.length} pabeigti, ${local.attempts} mēģinājumi. Mākonī · ${cloud.completedItemIds.length} pabeigti, ${cloud.attempts} mēģinājumi.`,

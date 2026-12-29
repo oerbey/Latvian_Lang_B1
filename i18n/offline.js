@@ -243,7 +243,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     passiveLab: {
       title: 'Ciešamās Kārtas Laboratorija',
       heroBadge: 'B līmeņa prakse',
-      heroAlt: 'Laboratorijas ilustrācija',
       start: 'Sākt',
       builder: 'Būvēt teikumu',
       typein: 'Rakstīt pats',
@@ -254,16 +253,21 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       hint: 'Padoms',
       correct: 'Pareizi!',
       wrong: 'Mēģini vēlreiz!',
-      level_complete: 'Līmenis pabeigts!',
       instructions_builder: 'Izvēlies laiku, pacientu un pareizo divdabja galotni.',
       instructions_typein: 'Ieraksti teikumu ciešamajā kārtā (tiek/tika/tiks + divdabis).',
       patientLabel: 'Pacients (Nom.)',
+      panel: {
+        title: 'Iestatījumi',
+        close: 'Aizvērt iestatījumus',
+        done: 'Turpināt',
+        mode: 'Treniņa režīms',
+        help: 'Kā spēlēt',
+      },
       labels: {
         choose: 'Izvēlies…',
         tense: 'Laiks',
         active: 'Aktīvais teikums',
         ending: 'Divdabja galotne',
-        typeinPlaceholder: 'Ieraksti ciešamo teikumu (tiek/tika/tiks + divdabis).',
         lastPlayed: 'Pēdējā spēle',
       },
       tenseOptions: {
@@ -283,7 +287,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       status: {
         chooseAll: 'Vispirms izvēlies laiku, pacientu un galotni.',
-        idle: 'Izvēlies režīmu un pārbaudi formu.',
         builderEndingHint: 'Pareiza galotne: {ending} ({gender}).',
         streakBonus: 'Sērijas bonuss! ({count}) +10 xp',
         noTasks: 'Nav pieejamu uzdevumu.',
@@ -538,6 +541,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       start: 'Sākt',
       check: 'Pārbaudīt',
       next: 'Nākamā frāze',
+      restart: 'Sākt no jauna',
       score: 'Punkti',
       streak: 'Sērija',
       hint: 'Padoms',
@@ -545,7 +549,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wrong: 'Mēģini vēlreiz!',
       level_complete: 'Līmenis pabeigts!',
       instructions:
-        'Izvēlies pareizo darbības vārda formu (refleksīvs vai nerefekss) atbilstoši situācijai.',
+        'Izvēlies pareizo darbības vārda formu (refleksīvu vai nerefleksīvu) atbilstoši situācijai.',
     },
   },
   en: {
@@ -789,7 +793,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     passiveLab: {
       title: 'Passive Voice Builder',
       heroBadge: 'B practice',
-      heroAlt: 'Illustration of a passive voice lab',
       start: 'Start',
       builder: 'Builder mode',
       typein: 'Type-in mode',
@@ -800,16 +803,21 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       hint: 'Hint',
       correct: 'Correct!',
       wrong: 'Try again!',
-      level_complete: 'Level complete!',
       instructions_builder: 'Choose tense, patient, and the correct participle ending.',
       instructions_typein: 'Type the passive sentence (tiek/tika/tiks + participle).',
       patientLabel: 'Patient (Nom.)',
+      panel: {
+        title: 'Settings',
+        close: 'Close settings',
+        done: 'Continue',
+        mode: 'Practice mode',
+        help: 'How to play',
+      },
       labels: {
         choose: 'Choose…',
         tense: 'Tense',
         active: 'Active sentence',
         ending: 'Participle ending',
-        typeinPlaceholder: 'Type the passive sentence (tiek/tika/tiks + participle).',
         lastPlayed: 'Last played',
       },
       tenseOptions: {
@@ -829,7 +837,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       status: {
         chooseAll: 'Choose a tense, patient and ending first.',
-        idle: 'Pick a mode and build the sentence.',
         builderEndingHint: 'Correct ending: {ending} ({gender}).',
         streakBonus: 'Streak bonus! ({count}) +10 xp',
         noTasks: 'No tasks available.',
@@ -1084,6 +1091,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       start: 'Start',
       check: 'Check',
       next: 'Next item',
+      restart: 'Play again',
       score: 'Score',
       streak: 'Streak',
       hint: 'Hint',
@@ -1336,7 +1344,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
     passiveLab: {
       title: 'Passive Voice Builder',
       heroBadge: 'Практика уровня B',
-      heroAlt: 'Illustration of a passive voice lab',
       start: 'Start',
       builder: 'Builder mode',
       typein: 'Type-in mode',
@@ -1347,16 +1354,21 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       hint: 'Hint',
       correct: 'Correct!',
       wrong: 'Try again!',
-      level_complete: 'Level complete!',
       instructions_builder: 'Choose tense, patient, and the correct participle ending.',
       instructions_typein: 'Type the passive sentence (tiek/tika/tiks + participle).',
       patientLabel: 'Patient (Nom.)',
+      panel: {
+        title: 'Настройки',
+        close: 'Закрыть настройки',
+        done: 'Продолжить',
+        mode: 'Режим тренировки',
+        help: 'Как играть',
+      },
       labels: {
         choose: 'Выберите…',
         tense: 'Tense',
         active: 'Active sentence',
         ending: 'Participle ending',
-        typeinPlaceholder: 'Type the passive sentence (tiek/tika/tiks + participle).',
         lastPlayed: 'Last played',
       },
       tenseOptions: {
@@ -1376,7 +1388,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       status: {
         chooseAll: 'Сначала выберите время, пациента и окончание.',
-        idle: 'Pick a mode and build the sentence.',
         builderEndingHint: 'Correct ending: {ending} ({gender}).',
         streakBonus: 'Streak bonus! ({count}) +10 xp',
         noTasks: 'No tasks available.',
@@ -1633,6 +1644,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       start: 'Start',
       check: 'Check',
       next: 'Next item',
+      restart: 'Play again',
       score: 'Score',
       streak: 'Streak',
       hint: 'Hint',

@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v67';
+const CACHE_VERSION = 'v68';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -100,6 +100,7 @@ const CORE_ASSETS = [
   './src/lib/progress/form-factory-v3.js',
   './src/lib/progress/sentence-surgery-passive.js',
   './src/lib/progress/flash-cards.js',
+  './src/lib/progress/market-day.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -194,6 +195,7 @@ const CORE_ASSETS = [
   './prefixed-coming-verbs.html',
   './similar-word-groups.html',
   './flash-cards.html',
+  './market-day.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -246,6 +248,9 @@ const CORE_ASSETS = [
   './src/games/flash-cards/logic.js',
   './src/games/flash-cards/skipped-words.js',
   './src/games/flash-cards/styles.css',
+  './src/games/market-day/index.js',
+  './src/games/market-day/logic.js',
+  './src/games/market-day/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',
@@ -282,6 +287,7 @@ const CORE_ASSETS = [
   './data/latvian_prefixed_verb_exercise.spec.json',
   './data/latvian_prefixed_verb_exercise.items.json',
   './data/similar-word-groups.json',
+  './data/market-day/products.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
   './data/personality/words.json',

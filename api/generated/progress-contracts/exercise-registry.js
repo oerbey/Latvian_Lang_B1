@@ -112,6 +112,14 @@ export const EXERCISES = Object.freeze([
     'cloud',
   ),
   exercise(
+    'market-day',
+    'Tirgus diena',
+    'market-day.html',
+    'round',
+    ['bestScore', 'wordsPractised'],
+    'cloud',
+  ),
+  exercise(
     'travel-tracker',
     'Travel Tracker',
     'travel-tracker.html',

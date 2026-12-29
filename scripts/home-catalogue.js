@@ -107,6 +107,11 @@ export const HOME_CATALOGUE = {
     minutes: '3–6',
     image: 'flashcards',
   },
+  'market-day': {
+    category: 'cases',
+    minutes: '4–6',
+    image: 'market',
+  },
   'similar-word-groups': {
     category: 'vocabulary',
     minutes: '6–9',

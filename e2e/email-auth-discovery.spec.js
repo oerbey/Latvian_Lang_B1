@@ -509,7 +509,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   );
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
-  await expect(verbs.getByText('1 of 358')).toBeVisible();
+  await expect(verbs.getByText('1 of 307')).toBeVisible();
   await expect(page.locator('.progress-catalogue')).toBeHidden();
   expect(
     await page.evaluate(() => [
@@ -581,7 +581,7 @@ test('My Progress loads account summaries, retries partial results and clears th
                     attempts: 12,
                     correct: 9,
                     accuracy: 75,
-                    coverage: { practised: 6, total: 358 },
+                    coverage: { practised: 6, total: 307 },
                     wordsPractised: 6,
                   };
             return { gameId: id, tracking, status, summary: status === 'saved' ? summary : null };
@@ -610,7 +610,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   await expect(retry).toBeHidden();
   matchingStatus = 'saved';
   await dashboard.reload();
-  await expect(verbs.getByText('6 of 358')).toBeVisible();
+  await expect(verbs.getByText('6 of 307')).toBeVisible();
   await expect(verbs.getByText('75%', { exact: true })).toBeVisible();
   await dashboard.screenshot({ path: testInfo.outputPath('my-progress-account.png') });
 
@@ -638,7 +638,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   }
   await expect(page.locator('#continue')).toBeHidden();
   await expect(quest.getByText('83', { exact: true })).toHaveCount(0);
-  await expect(verbs.getByText('6 of 358')).toHaveCount(0);
+  await expect(verbs.getByText('6 of 307')).toHaveCount(0);
 });
 
 function exerciseProgressFixture(gameId, adapter, itemIds) {

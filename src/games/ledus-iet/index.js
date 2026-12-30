@@ -13,6 +13,7 @@ import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
 import { ledusIetProgress } from '../../lib/progress/ledus-iet.js';
+import { loadString, saveString } from '../../lib/storage.js';
 import {
   buildCrossing,
   DRY_BONUS,
@@ -22,10 +23,13 @@ import {
   SENTENCES_PATH,
   solve,
 } from './logic.js';
+import { createScene, drawIce } from './scene.js';
 
 const GAME_ID = 'ledus-iet';
 /** The middle of the bank, where a crossing starts. */
 const START_COLUMN = 1;
+/** Whether the river flows is a choice for this browser, not part of the synced progress. */
+const FLOW_KEY = 'llb1:ledus-iet:flow';
 
 const root = mustId('li-root');
 const screens = {
@@ -45,8 +49,6 @@ const els = {
   translation: mustId('li-translation'),
   distance: mustId('li-distance'),
   floes: mustId('li-floes'),
-  stand: mustId('li-stand'),
-  cat: mustId('li-cat'),
   feedback: mustId('li-feedback'),
   feedbackTitle: mustId('li-feedback-title'),
   feedbackText: mustId('li-feedback-text'),
@@ -66,12 +68,28 @@ const state = {
   settled: false,
 };
 let saveProgress;
+let endTimer = 0;
+
+const scene = createScene({
+  river: mustId('li-river'),
+  waves: mustId('li-waves'),
+  floes: els.floes,
+  near: mustId('li-near'),
+  stand: mustId('li-stand'),
+  walker: mustId('li-walker'),
+  hop: mustId('li-hop'),
+  cat: document.getElementById('li-cat'),
+  wake: mustId('li-wake'),
+  spray: mustId('li-spray'),
+  far: document.getElementById('li-far'),
+});
 
 const panel = createExercisePanel('li-panel', { onOpen: renderTotals });
 
 /* ---------- Screens ---------- */
 
 function showScreen(name) {
+  window.clearTimeout(endTimer);
   state.screen = name;
   els.quit.hidden = name !== 'play';
   for (const [key, screen] of Object.entries(screens)) screen.hidden = key !== name;
@@ -93,6 +111,15 @@ function renderSettings() {
     );
 }
 
+function setFlow(flow) {
+  root.dataset.flow = flow;
+  for (const node of document.querySelectorAll('#li-panel [data-flow]'))
+    node.setAttribute(
+      'aria-pressed',
+      String(/** @type {HTMLElement} */ (node).dataset.flow === flow),
+    );
+}
+
 function renderTotals() {
   const { bestScore, accuracy } = ledusIetProgress.summarize(state.progress);
   mustId('li-best').textContent = String(bestScore);
@@ -107,15 +134,14 @@ const pairOf = ({ sentence, gap }) => solve(sentence)[gap === 'noun' ? 'adjectiv
 const lemmaOf = ({ sentence, gap }) => (gap === 'noun' ? sentence.noun.id : sentence.adjective);
 
 function renderHud() {
-  const { jumps, index, points, lives } = state.crossing;
+  const { jumps, index, points, lives, crossed } = state.crossing;
   els.jump.textContent = t('ledusIet.jump', { current: index + 1, total: jumps.length });
   els.points.textContent = t('ledusIet.points', { points });
   els.lives.textContent = t('ledusIet.lives', { lives });
   els.progress.max = jumps.length;
-  els.progress.value = index + Number(state.settled);
-  els.distance.textContent = t('ledusIet.distance', {
-    count: jumps.length - index - Number(state.settled),
-  });
+  els.progress.value = crossed;
+  els.distance.textContent = t('ledusIet.distance', { count: jumps.length - crossed });
+  scene.setCrossed(crossed / jumps.length);
 }
 
 /** The sentence with its gap, or with the answer in it. */
@@ -140,29 +166,27 @@ const finishedSentence = ({ sentence }) => {
 function renderJump() {
   state.settled = false;
   const jump = currentJump();
-  const { column, stoodOn } = state.crossing;
+  const leftBehind = state.crossing.index ? scene.leaveBehind() : null;
   els.ask.textContent = t('ledusIet.ask', { word: lemmaOf(jump), pair: pairOf(jump) });
   renderSentence(jump, null);
   renderTranslation();
   showFeedback('', '', '');
   els.next.disabled = true;
-  els.stand.textContent = stoodOn;
-  els.stand.parentElement.dataset.place = stoodOn ? 'floe' : 'bank';
-  els.stand.parentElement.style.setProperty('--li-column', String(column + 1));
-  els.cat.classList.remove('is-jumping', 'is-startled');
+  scene.settleCat(state.crossing.raft);
   els.floes.replaceChildren(
     ...jump.floes.map((form, position) => {
       const floe = document.createElement('button');
       floe.type = 'button';
       floe.className = 'ex-choice li-floe';
-      floe.textContent = form;
       floe.dataset.key = String(position + 1);
       floe.dataset.correct = String(form === jump.answer);
-      floe.addEventListener('click', () => chooseFloe(floe, position));
+      floe.append(drawIce(form, state.crossing.index + position, floe.dataset.key));
+      floe.addEventListener('click', () => chooseFloe(floe, form, position));
       return floe;
     }),
   );
   renderHud();
+  scene.follow(leftBehind);
   els.sentence.focus({ preventScroll: true });
   revealInCard(els.sentence.parentElement);
 }
@@ -172,13 +196,13 @@ function renderTranslation() {
   els.translation.lang = state.progress.language;
 }
 
-function chooseFloe(floe, position) {
+function chooseFloe(floe, form, position) {
   if (state.settled || floe.disabled || root.inert) return;
   const jump = currentJump();
-  const correct = floe.textContent === jump.answer;
+  const correct = form === jump.answer;
   if (!jump.misses) countFirstTry(correct);
   if (correct) landOn(floe, position);
-  else crack(floe);
+  else crack(floe, form);
 }
 
 /** Accuracy counts first tries only; later ones have fewer floes to choose from. */
@@ -195,28 +219,24 @@ function landOn(floe, position) {
   const jump = currentJump();
   crossing.points += POINTS[jump.misses];
   crossing.crossed += 1;
-  crossing.stoodOn = jump.answer;
-  crossing.column = position;
-  moveCatTo(floe);
+  crossing.raft = { column: position, word: jump.answer, shape: crossing.index + position };
   floe.classList.add('is-correct');
+  scene.land(floe);
   settle();
   showFeedback('right', t('common.correct'), explain(jump));
 }
 
-function crack(floe) {
+function crack(floe, form) {
   const { crossing } = state;
   const jump = currentJump();
   jump.misses += 1;
   crossing.lives -= 1;
   floe.classList.add('is-wrong');
   floe.disabled = true;
-  els.cat.classList.remove('is-startled');
-  // Reading the size restarts the animation when a second floe cracks.
-  void els.cat.offsetWidth;
-  els.cat.classList.add('is-startled');
+  scene.crack(floe, !crossing.lives);
   if (crossing.lives) {
     renderHud();
-    const rule = explain(jump, floe.textContent);
+    const rule = explain(jump, form);
     showFeedback('wrong', t('ledusIet.cracked'), `${rule} ${t('ledusIet.tryAgain')}`);
     /** @type {HTMLElement} */ (els.floes.querySelector('button:enabled')).focus({
       preventScroll: true,
@@ -267,18 +287,6 @@ function showFeedback(tone, title, text) {
   if (text) revealInCard(els.feedback);
 }
 
-/** The way from the cat to the middle of a floe, for the jump in styles.css. */
-function moveCatTo(floe) {
-  const from = els.cat.getBoundingClientRect();
-  const to = floe.getBoundingClientRect();
-  const x = to.left + to.width / 2 - from.left - from.width / 2;
-  const y = to.top - from.top - from.height / 2;
-  els.cat.style.setProperty('--li-x', `${Math.round(x)}px`);
-  els.cat.style.setProperty('--li-y', `${Math.round(y)}px`);
-  els.cat.classList.remove('is-startled');
-  els.cat.classList.add('is-jumping');
-}
-
 /* ---------- The crossing ---------- */
 
 const isOver = () =>
@@ -295,14 +303,17 @@ function startCrossing(river) {
     crossed: 0,
     points: 0,
     lives: LIVES,
-    column: START_COLUMN,
-    stoodOn: '',
+    /** What the cat stands on: a floe with its word, or the near bank. */
+    raft: { column: START_COLUMN, word: '', shape: 0 },
   };
   showScreen('play');
+  scene.begin(river);
   renderJump();
 }
 
 function goOn() {
+  // Pressing Next once more skips the last jump.
+  if (state.screen === 'ending') return showSummary();
   if (state.screen !== 'play' || !state.settled || root.inert) return;
   if (isOver()) return finishCrossing();
   state.crossing.index += 1;
@@ -339,7 +350,14 @@ function finishCrossing() {
       return entry;
     }),
   );
+  state.screen = 'ending';
+  endTimer = window.setTimeout(showSummary, scene.end(Boolean(lives)));
+}
+
+function showSummary() {
+  scene.finish();
   showScreen('summary');
+  scene.drawPostcard(mustId('li-postcard'), Boolean(state.crossing.lives));
   focusTitle();
 }
 
@@ -412,6 +430,13 @@ function bindControls() {
     node.addEventListener('click', () =>
       setLanguage(/** @type {HTMLElement} */ (node).dataset.language),
     );
+  for (const node of document.querySelectorAll('#li-panel [data-flow]'))
+    node.addEventListener('click', () => {
+      const { flow } = /** @type {HTMLElement} */ (node).dataset;
+      setFlow(flow);
+      saveString(FLOW_KEY, flow);
+    });
+  setFlow(loadString(FLOW_KEY) === 'off' ? 'off' : 'on');
   document.addEventListener('keydown', handleKeydown);
   protectRound(() => state.screen === 'play');
 }

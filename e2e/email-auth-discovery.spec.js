@@ -974,7 +974,7 @@ test('Ledus iet! saves a crossing to the account and shows it on My Progress', a
   await page.locator('#site-sign-in').click();
   await expect(page.locator('#li-sync-status')).toContainText('to your account');
   await page.locator('[data-river="daugava"]').click();
-  while (await page.locator('#li-floes').isVisible()) {
+  for (let jump = 0; jump < 8; jump += 1) {
     await page.locator('#li-floes [data-correct="true"]').click();
     await page.locator('#li-next').click();
   }

@@ -35,7 +35,7 @@ test('the sentence, the floes and the rule fit on a phone', async ({ page }) => 
         expect(
           await choice.evaluate((element) => {
             const range = document.createRange();
-            range.selectNodeContents(element);
+            range.selectNodeContents(element.querySelector('.li-word'));
             return range.getClientRects().length;
           }),
         ).toBe(1);
@@ -43,6 +43,14 @@ test('the sentence, the floes and the rule fit on a phone', async ({ page }) => 
       if (!jump) await floe(page, false).click();
       await floe(page, true).click();
       await expect(page.locator('#li-feedback')).toBeInViewport({ ratio: 1 });
+      // Its last line must not end up behind the Next button.
+      await expect
+        .poll(async () => {
+          const text = await page.locator('#li-feedback-text').boundingBox();
+          const bar = await next(page).boundingBox();
+          return text.y + text.height <= bar.y;
+        })
+        .toBe(true);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
       ).toBeLessThanOrEqual(0);
@@ -172,6 +180,56 @@ test('the page says so when the sentences cannot be loaded', async ({ page }) =>
   await expect(page.locator('[data-river="gauja"]')).toBeDisabled();
 });
 
+test('the last jump takes the cat to the far bank and can be skipped', async ({ page }) => {
+  await start(page);
+  for (let jump = 0; jump < 8; jump += 1) {
+    await floe(page, true).click();
+    if (jump < 7) await next(page).click();
+  }
+  await expect(page.locator('#li-distance')).toContainText('0');
+  await next(page).click();
+  expect((await read(page)).screen).toBe('ending');
+  const bank = await page.locator('#li-far').boundingBox();
+  await expect
+    .poll(async () => {
+      const cat = await page.locator('#li-cat').boundingBox();
+      return cat && cat.y + cat.height < bank.y + bank.height;
+    })
+    .toBe(true);
+  await next(page).click();
+  await expect(page.locator('#li-postcard')).toHaveAttribute('data-end', 'across');
+  await expect(page.locator('#li-summary-points')).toHaveText('100');
+});
+
+test('answers given in the middle of a jump still count', async ({ page }) => {
+  await start(page);
+  await floe(page, false).click();
+  await floe(page, true).click();
+  await next(page).click();
+  await floe(page, true).click();
+  await next(page).click();
+  expect(await read(page)).toMatchObject({ jump: 3, lives: 2, points: 15 });
+});
+
+test('the river keeps its size and its choice between flowing and still', async ({ page }) => {
+  await start(page);
+  const height = () => page.locator('#li-river').evaluate((river) => river.clientHeight);
+  const before = await height();
+  await floe(page, true).click();
+  await next(page).click();
+  expect(await height()).toBe(before);
+  const motion = () =>
+    page
+      .locator('.li-drifting')
+      .first()
+      .evaluate((ice) => getComputedStyle(ice).animationPlayState);
+  expect(await motion()).toBe('running');
+  await inPanel(page, () => page.locator('[data-flow="off"]').click());
+  expect(await motion()).toBe('paused');
+  await start(page);
+  expect(await motion()).toBe('paused');
+});
+
 test.describe('without animations', () => {
   test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
@@ -183,6 +241,14 @@ test.describe('without animations', () => {
     const cat = await page.locator('#li-cat').boundingBox();
     expect(Math.abs(cat.x + cat.width / 2 - box.x - box.width / 2)).toBeLessThan(3);
     expect(cat.y).toBeLessThan(box.y + box.height);
+    expect(
+      await page
+        .locator('#li-river')
+        .evaluate((river) => river.getAnimations({ subtree: true }).length),
+    ).toBe(0);
+    await next(page).click();
+    await crossOver(page);
+    await expect(page.locator('#li-summary-points')).toHaveText('100');
   });
 });
 

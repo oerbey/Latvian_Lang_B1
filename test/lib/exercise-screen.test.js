@@ -52,8 +52,18 @@ test('the panel closes from a close button or the backdrop, not from its content
   assert.equal(panel.isOpen(), false);
 });
 
-test('revealing part of the card scrolls no further than needed', () => {
-  let options;
-  revealInCard({ scrollIntoView: (value) => (options = value) });
-  assert.deepEqual(options, { block: 'nearest' });
+test('revealing part of the card scrolls no further than needed', (t) => {
+  t.mock.method(window, 'getComputedStyle', () => ({ scrollMarginBottom: '96px' }));
+  const reveal = (bottom) => {
+    let options;
+    revealInCard({
+      getBoundingClientRect: () => ({ bottom }),
+      scrollIntoView: (value) => (options = value),
+    });
+    return options;
+  };
+  assert.deepEqual(reveal(window.innerHeight - 96), { block: 'nearest' });
+  // Within its margin the text is on the screen but behind the Next button.
+  assert.deepEqual(reveal(window.innerHeight - 20), { block: 'end' });
+  assert.deepEqual(reveal(window.innerHeight + 300), { block: 'nearest' });
 });

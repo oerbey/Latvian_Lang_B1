@@ -51,5 +51,10 @@ export function revealInCard(element) {
   // A smooth scroll to the last explanation may still be running. It would go on after this one
   // decides that nothing has to move, and leave a new question behind the site header.
   window.scrollTo({ top: window.scrollY, behavior: 'instant' });
-  element.scrollIntoView({ block: 'nearest' });
+  // Chromium takes an element that is only within its scroll margin for visible, so “nearest” would
+  // leave the last line of an explanation behind the Next button.
+  const { bottom } = element.getBoundingClientRect();
+  const margin = Number.parseFloat(window.getComputedStyle(element).scrollMarginBottom) || 0;
+  const isCovered = bottom <= window.innerHeight && bottom + margin > window.innerHeight;
+  element.scrollIntoView({ block: isCovered ? 'end' : 'nearest' });
 }

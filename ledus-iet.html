@@ -1,0 +1,267 @@
+<!--
+  ledus-iet.html — Ledus iet!: crossing a river on adjective and noun endings that agree.
+  Entry script: src/games/ledus-iet/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Ledus iet! — šķērso upi pa ledus gabaliem: īpašības vārdu un lietvārdu galotnes. Latviešu valoda B līmenim."
+    />
+    <title>Ledus iet! — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/ledus-iet/styles.css" />
+  </head>
+  <body class="ex-page li-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="li-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="li-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="ledusIet.eyebrow">
+              Īpašības vārdu un lietvārdu galotnes
+            </p>
+            <h1 lang="lv" id="li-title" class="ex-title">Ledus iet!</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="li-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="li-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="li-start-title">
+          <div class="ex-question">
+            <h2 id="li-start-title" class="ex-prompt" tabindex="-1" data-i18n="ledusIet.startTitle">
+              Izvēlies upi
+            </h2>
+            <p class="ex-meta" data-i18n="ledusIet.intro">
+              Lec tikai uz tā ledus gabala, kura galotne der teikumā. Tev ir trīs dzīvības.
+            </p>
+          </div>
+          <div class="ex-decks">
+            <button class="ex-deck" type="button" data-river="gauja" disabled>
+              <strong lang="lv">Gauja</strong>
+              <span data-i18n="ledusIet.gauja">Nenoteiktās galotnes: labs, laba</span>
+            </button>
+            <button class="ex-deck" type="button" data-river="lielupe" disabled>
+              <strong lang="lv">Lielupe</strong>
+              <span data-i18n="ledusIet.lielupe">Noteiktās galotnes: labais, labā</span>
+            </button>
+            <button class="ex-deck" type="button" data-river="daugava" disabled>
+              <strong lang="lv">Daugava</strong>
+              <span data-i18n="ledusIet.daugava">Abas kopā</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="li-jump" class="ex-hud__round"></p>
+            <span id="li-points" class="ex-chip ex-chip--plain"></span>
+            <span id="li-lives" class="ex-chip"></span>
+            <progress
+              id="li-progress"
+              class="ex-progress"
+              value="0"
+              max="8"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p id="li-ask" class="ex-label"></p>
+              <h2 id="li-sentence" class="ex-prompt" tabindex="-1" lang="lv"></h2>
+              <p id="li-translation" class="ex-meta"></p>
+            </div>
+            <div class="li-river">
+              <p class="li-bank" aria-hidden="true"><span id="li-distance"></span></p>
+              <div
+                id="li-floes"
+                class="li-floes"
+                role="group"
+                lang="lv"
+                aria-label="Atbilžu varianti"
+                data-i18n-attrs="aria-label:common.answers"
+              ></div>
+              <div class="li-near" aria-hidden="true">
+                <span id="li-stand" class="li-stand" lang="lv"></span>
+                <span id="li-cat" class="li-cat">🐈</span>
+              </div>
+            </div>
+            <div id="li-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <strong id="li-feedback-title" class="ex-feedback__title"></strong>
+              <span id="li-feedback-text"></span>
+            </div>
+            <div class="ex-actions">
+              <button id="li-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="li-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="li-summary-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="li-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.result">Rezultāts</dt>
+              <dd id="li-summary-points">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="li-summary-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="ledusIet.firstTry">Pirmajā reizē</dt>
+              <dd id="li-summary-dry"></dd>
+            </div>
+          </dl>
+          <section id="li-repeat" class="ex-stack" aria-labelledby="li-repeat-heading">
+            <h3 id="li-repeat-heading" class="ex-label" data-i18n="ledusIet.repeat">
+              Atkārto šos teikumus
+            </h3>
+            <ul id="li-repeat-list" class="ex-list"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="li-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="li-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="li-panel" aria-labelledby="li-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="li-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="li-panel-title">
+        <section aria-labelledby="li-language-label" data-translation-choice>
+          <h3 id="li-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="li-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="li-how-heading">
+          <h3 id="li-how-heading" data-i18n="ledusIet.how">Kā spēlēt</h3>
+          <p id="li-how-text"></p>
+          <p data-i18n="ledusIet.keys">Taustiņi 1–3 izvēlas ledus gabalu, Enter turpina.</p>
+        </section>
+        <section aria-labelledby="li-stats-heading">
+          <h3 id="li-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="li-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="li-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="li-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="li-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="li-sync-dialog" aria-labelledby="li-sync-title">
+      <h2 id="li-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="li-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/ledus-iet/index.js"></script>
+  </body>
+</html>

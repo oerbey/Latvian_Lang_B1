@@ -23,6 +23,7 @@ const LAYOUT_PAGES = {
   'form-factory': null,
   'form-factory-v2': '[data-deck="core"]',
   'form-factory-v3': '[data-deck="core"]',
+  'ledus-iet': '[data-river="gauja"]',
   'maini-vai-mainies': null,
   'market-day': '#md-start',
   'passive-lab': null,

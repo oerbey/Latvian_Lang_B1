@@ -4,6 +4,7 @@
  * Every thing on the list takes three steps: find the cheaper seller, order, pay. A trip is not
  * resumed after a reload, but each answer is saved for its product.
  */
+import { recordAnswer } from '../../lib/answer-stats.js';
 import { mustId } from '../../lib/dom.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
@@ -30,7 +31,6 @@ import {
   pricedThing,
   priceWords,
   PRODUCTS_PATH,
-  recordAnswer,
   STEPS,
 } from './logic.js';
 

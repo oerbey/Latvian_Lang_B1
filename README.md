@@ -10,7 +10,7 @@ from September 2026 onward.
 
 ## Highlights
 
-- **23 exercises** covering verbs, grammar, sentence repair, vocabulary,
+- **24 exercises** covering verbs, grammar, sentence repair, vocabulary,
   and character-trait practice
 - PWA support with service-worker caching and offline fallbacks
 - One Latvian / English / Russian language setting for the whole site (`i18n/`)
@@ -29,7 +29,7 @@ Azure Static Web Apps Free hosting. Guests play locally; signed-in progress is k
 separate per account and can restore across browsers. Microsoft social login,
 account linking and moving guest history into an account are not supported.
 
-One shared sign-in syncs all 23 exercises and shows them on My Progress.
+One shared sign-in syncs all 24 exercises and shows them on My Progress.
 
 **Release status, accepted 2026-12-28:** Production runs
 `5e7f50f60f64571eed74a47b1872dbde1f136456`, deployed through the approved Azure
@@ -60,6 +60,7 @@ updates from `main` for guest play only; it does not deploy the Azure API.
 | `rakstura-ipasibas-expansion.html` | Expanded character-trait matching                          |
 | `character-traits.html`            | Character-trait free practice                              |
 | `market-day.html`                  | Market shopping: amounts, cases and prices in words        |
+| `ledus-iet.html`                   | River crossing on adjective and noun endings that agree    |
 | `flash-cards.html`                 | Flash cards with spaced reviews: verbs, prefixes, traits   |
 | `english-latvian-arcade.html`      | EN → LV Word Catcher arcade                                |
 | `word-quest.html`                  | RPG-style grammar adventure                                |

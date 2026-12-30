@@ -51,6 +51,11 @@ const DATASETS = [
     schemaPath: 'schemas/market-day-products.schema.json',
   },
   {
+    name: 'ledus-iet sentences',
+    dataPath: 'data/ledus-iet/sentences.json',
+    schemaPath: 'schemas/ledus-iet-sentences.schema.json',
+  },
+  {
     name: 'travel-tracker routes',
     dataPath: 'data/travel-tracker/routes.json',
     schemaPath: 'schemas/travel-tracker-routes.schema.json',

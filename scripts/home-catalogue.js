@@ -112,6 +112,11 @@ export const HOME_CATALOGUE = {
     minutes: '4–6',
     image: 'market',
   },
+  'ledus-iet': {
+    category: 'cases',
+    minutes: '3–5',
+    image: 'ice',
+  },
   'similar-word-groups': {
     category: 'vocabulary',
     minutes: '6–9',

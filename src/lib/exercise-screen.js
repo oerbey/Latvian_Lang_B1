@@ -48,5 +48,8 @@ export function createExercisePanel(id, { onOpen = () => {} } = {}) {
  * @param {Element} element
  */
 export function revealInCard(element) {
+  // A smooth scroll to the last explanation may still be running. It would go on after this one
+  // decides that nothing has to move, and leave a new question behind the site header.
+  window.scrollTo({ top: window.scrollY, behavior: 'instant' });
   element.scrollIntoView({ block: 'nearest' });
 }

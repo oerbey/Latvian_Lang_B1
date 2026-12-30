@@ -22,6 +22,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 ### Added
 
 - Tirgus diena, a market game. The learner has a shopping list of five things and a budget, compares two sellers whose prices are given in words, orders with the right case forms, such as “divus kilogramus ābolu”, and pays the sum the seller says. Too many expensive choices leave no money for the rest of the list. It has 39 goods in `data/market-day/products.json`, follows the account, and brings back goods that went wrong.
+- Ledus iet!, a river crossing. A sentence has a gap, three ice floes carry forms of the missing adjective or noun, and only the one that agrees holds. A wrong floe cracks, costs one of three lives and explains the rule before the next try. The Gauja trains indefinite endings, the Lielupe definite ones after “šis” and “tas”, and the Daugava both. It has 49 sentences in `data/ledus-iet/sentences.json`, follows the account, and brings back sentences that went wrong.
 - Vārdu kartītes, a flash card exercise with three sets: verbs, movement verbs with prefixes, and character traits. The learner turns a card and says whether they knew it. Missed cards return in the same round, and known ones after 1, 3, 7 and 21 days. The back shows the present and past forms of a verb, or how a prefixed verb is built. Cards start with the Latvian word or with the translation, and can be swiped on a phone. Progress follows the account and feeds the daily review on the home page.
 - The flash cards leave out six rare reflexive verbs of `data/words.json`, listed in `src/games/flash-cards/skipped-words.js`. The other exercises still use them.
 - One language setting for the whole site. The LV, EN and RU buttons in the header (in the menu on phones) change every page, and the choice is remembered in the browser. A first visit follows the browser's language, or English when that is none of the three. Changing it during a round asks first.
@@ -65,6 +66,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- Pressing Next before the page has finished scrolling to an explanation no longer leaves the new question behind the site header.
 - Screen readers read Latvian words with Latvian pronunciation when the site is in English or Russian.
 - Word Quest shows during a battle and on its result screen when progress is not being saved, with a button to try again. The warning was only on the title screen.
 - Answers that could not be stored for a while are kept when browser storage works again. If another tab has stored different progress meanwhile, the learner chooses which to keep. The browser also asks before closing a tab that holds the only copy.

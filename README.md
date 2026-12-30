@@ -61,7 +61,7 @@ updates from `main` for guest play only; it does not deploy the Azure API.
 | `character-traits.html`            | Character-trait free practice                              |
 | `market-day.html`                  | Market shopping: amounts, cases and prices in words        |
 | `ledus-iet.html`                   | River crossing on adjective and noun endings that agree    |
-| `flash-cards.html`                 | Flash cards with spaced reviews: verbs, prefixes, traits   |
+| `flash-cards.html`                 | Flash cards with spaced reviews, in four sets              |
 | `english-latvian-arcade.html`      | EN → LV Word Catcher arcade                                |
 | `word-quest.html`                  | RPG-style grammar adventure                                |
 | `week1.html`                       | Movement verbs with prefixes: word pairs and prefix choice |
@@ -125,6 +125,7 @@ generated output.
 | `npm run build:data`         | Convert spreadsheet → `data/words.json`        |
 | `npm run build:words:chunks` | Split into `data/words/index.json` + chunks    |
 | `npm run build:personality`  | Rebuild `data/personality/words.json` from CSV |
+| `npm run build:topic-words`  | Rebuild the topic units from checked words     |
 | `npm run build:offline`      | Refresh offline bundles                        |
 | `npm run build:all`          | Run the full pipeline above                    |
 

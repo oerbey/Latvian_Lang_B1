@@ -1,0 +1,55 @@
+{
+  "name": "Satiksme",
+  "entries": [
+    {
+      "translations": { "lv": "biļete", "ru": "билет" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "krustojums", "ru": "перекрёсток" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "luksofors", "ru": "светофор" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sastrēgums", "ru": "пробка" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "satiksme", "ru": "движение" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "gājējs", "ru": "пешеход" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bagāža", "ru": "багаж" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "maršruts", "ru": "маршрут" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "brauciens", "ru": "поездка" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ātrums", "ru": "скорость" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    }
+  ]
+}

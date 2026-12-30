@@ -1,0 +1,55 @@
+{
+  "name": "Īpašības vārdi",
+  "entries": [
+    {
+      "translations": { "lv": "ērts", "ru": "удобный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "drošs", "ru": "безопасный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bīstams", "ru": "опасный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "svarīgs", "ru": "важный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "tukšs", "ru": "пустой" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "šaurs", "ru": "узкий" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kluss", "ru": "тихий" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "skaļš", "ru": "громкий" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "slapjš", "ru": "мокрый" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sauss", "ru": "сухой" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    }
+  ]
+}

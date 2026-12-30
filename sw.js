@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v71';
+const CACHE_VERSION = 'v72';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -89,6 +89,7 @@ const CORE_ASSETS = [
   './src/lib/safeHtml.js',
   './src/lib/sanitize.js',
   './src/lib/storage.js',
+  './src/lib/topic-words.js',
   './src/lib/cloud-progress.js',
   './src/lib/email-auth.js',
   './src/lib/auth-sdk.js',
@@ -312,6 +313,12 @@ const CORE_ASSETS = [
   './data/lv-en/units/refleksivie-un-dzives-notikumi.json',
   './data/lv-en/units/b1-paligdarbibas-vardi.json',
   './data/lv-en/units/week1-movements.json',
+  './data/lv-en/units/majoklis.json',
+  './data/lv-en/units/veseliba.json',
+  './data/lv-en/units/satiksme.json',
+  './data/lv-en/units/pakalpojumi-un-nauda.json',
+  './data/lv-en/units/darbs-un-izglitiba.json',
+  './data/lv-en/units/ipasibas-vardi.json',
   './data/lv-ru/units.json',
   './data/lv-ru/forge.json',
   './data/lv-ru/units/mainit-mainities-gimene.json',
@@ -323,6 +330,12 @@ const CORE_ASSETS = [
   './data/lv-ru/units/nest-ar-priedekliem.json',
   './data/lv-ru/units/refleksivie-un-dzives-notikumi.json',
   './data/lv-ru/units/b1-paligdarbibas-vardi.json',
+  './data/lv-ru/units/majoklis.json',
+  './data/lv-ru/units/veseliba.json',
+  './data/lv-ru/units/satiksme.json',
+  './data/lv-ru/units/pakalpojumi-un-nauda.json',
+  './data/lv-ru/units/darbs-un-izglitiba.json',
+  './data/lv-ru/units/ipasibas-vardi.json',
   './i18n/lv.json',
   './i18n/en.json',
   './i18n/ru.json',

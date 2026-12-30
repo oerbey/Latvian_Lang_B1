@@ -6,6 +6,7 @@ import {
   applyAnswer,
   buildPrefixCards,
   buildRound,
+  buildTopicCards,
   buildTraitCards,
   buildVerbCards,
   describeCards,
@@ -30,9 +31,11 @@ const midnight = (day) => new Date(2026, 11, 29 + day).getTime();
 
 test('every deck gives complete cards and leaves out the rare verbs', async () => {
   const words = await read('words.json');
+  const units = [await readUnits('lv-en'), await readUnits('lv-ru')];
   const decks = {
+    topics: buildTopicCards(...units),
     verbs: buildVerbCards(words),
-    prefixes: buildPrefixCards(await readUnits('lv-en'), await readUnits('lv-ru')),
+    prefixes: buildPrefixCards(...units),
     traits: buildTraitCards(await read('personality/words.json')),
   };
   for (const cards of Object.values(decks)) {
@@ -40,7 +43,7 @@ test('every deck gives complete cards and leaves out the rare verbs', async () =
     assert.equal(new Set(cards.map(({ id }) => id)).size, cards.length);
     assert.ok(cards.every(({ lv, en }) => lv && en));
   }
-  assert.ok([...decks.verbs, ...decks.prefixes].every(({ ru }) => ru));
+  assert.ok([...decks.topics, ...decks.verbs, ...decks.prefixes].every(({ ru }) => ru));
   assert.ok(!decks.verbs.some(({ id }) => SKIPPED_VERBS.has(id)));
   // A word that has left the shared list no longer needs skipping.
   const known = new Set(words.map(({ lv }) => lv.toLocaleLowerCase('lv')));

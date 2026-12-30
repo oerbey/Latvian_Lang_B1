@@ -17,6 +17,8 @@ import {
 } from '../../lib/matching-game/render.js';
 import { week1Progress } from '../../lib/progress/week1.js';
 import { showReward } from '../../lib/reward.js';
+import { loadString, saveString } from '../../lib/storage.js';
+import { TOPICS } from '../../lib/topic-words.js';
 import { loadVocabulary } from './data.js';
 import {
   ALL_PREFIXES,
@@ -32,9 +34,12 @@ import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 installGlobalErrorHandlers();
 
+const TOPIC_KEY = 'week1:topic';
+
 const els = {
   screen: mustId('week1-screen'),
   language: /** @type {HTMLSelectElement} */ (mustId('language-select')),
+  topic: /** @type {HTMLSelectElement} */ (mustId('topic-select')),
   prefixes: mustId('week1-prefixes'),
   export: mustId('btn-export'),
 };
@@ -77,6 +82,8 @@ const strings = await loadLanguage();
 
 /** The language that words are paired with. */
 let targetLang = getTranslationLanguage();
+/** The words to pair: '' for the verbs, or a topic. It stays in this browser. */
+let topic = readTopic();
 let data = null;
 let board = null;
 let task = null;
@@ -87,6 +94,11 @@ let progress = week1Progress.createDefault();
 let saveSnapshot = null;
 let restoreToken = 0;
 let restoring = Promise.resolve();
+
+function readTopic() {
+  const saved = loadString(TOPIC_KEY, '');
+  return TOPICS.some(({ id }) => id === saved) ? saved : '';
+}
 
 const seconds = (start) => Math.round((performance.now() - start) / 100) / 10;
 
@@ -106,6 +118,7 @@ function startMatch() {
   const items = dealMatch(data, {
     lang: targetLang,
     deckSizeMode: progress.deckSizeMode,
+    topic,
     shortScreen: window.innerHeight < 720,
   });
   board = {
@@ -319,6 +332,13 @@ function setDifficulty(difficulty) {
   save();
 }
 
+/** Choosing words means wanting pairs, so the prefix mode gives way. */
+function setTopic(value) {
+  topic = value;
+  saveString(TOPIC_KEY, topic);
+  setMode(MODES.MATCH);
+}
+
 function syncControls() {
   const checked = {
     'mode-match': progress.mode === MODES.MATCH,
@@ -332,6 +352,7 @@ function syncControls() {
     /** @type {HTMLInputElement} */ (mustId(id)).checked = value;
   }
   els.language.value = targetLang;
+  els.topic.value = topic;
 }
 
 function renderPrefixes() {
@@ -427,6 +448,7 @@ function setupEventListeners() {
   onChoice('deck-auto', () => setDeckSize('auto'));
   onChoice('deck-full', () => setDeckSize('full'));
   onChoice('language-select', changeTranslationLanguage);
+  onChoice('topic-select', () => setTopic(els.topic.value));
 
   [match.lvList, match.trList].forEach((list) => {
     list.addEventListener('keydown', (event) => moveBetweenCards(event, match));

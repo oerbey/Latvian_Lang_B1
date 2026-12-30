@@ -117,6 +117,7 @@
     },
     "panel": {
       "language": "Tulkojuma valoda",
+      "words": "Vārdi pāriem",
       "difficulty": "Grūtība",
       "practice": "Praktizēšanās",
       "challenge": "Izaicinājums",
@@ -139,6 +140,15 @@
       "restart": "jauns raunds",
       "deckSize": "mainīt pāru skaitu"
     }
+  },
+  "topics": {
+    "verbs": "Darbības vārdi",
+    "home": "Mājoklis",
+    "health": "Veselība",
+    "transport": "Satiksme",
+    "services": "Pakalpojumi un nauda",
+    "work": "Darbs un izglītība",
+    "adjectives": "Īpašības vārdi"
   },
   "endingsBuilder": {
     "title": "Galotņu veidotājs",
@@ -757,7 +767,8 @@
     "loadingDots": "Ielādē...",
     "fatalTitle": "Kaut kas nogāja greizi.",
     "fatalText": "Pārlādē lapu un mēģini vēlreiz.",
-    "home": "Sākums"
+    "home": "Sākums",
+    "wordSources": "Ikdienas vārdu avoti:"
   },
   "conjugationSprint": {
     "eyebrow": "Darbības vārdu galotnes",
@@ -814,6 +825,7 @@
     "eyebrow": "Vārdu krājuma treniņš",
     "choose": "Izvēlies kartītes",
     "intro": "Apskati vārdu, atceries nozīmi un apgriez kartīti. Kartītes, ko zini, atgriežas pēc 1, 3, 7 un 21 dienas.",
+    "topics": "Ikdienas vārdi",
     "verbs": "Darbības vārdi",
     "prefixes": "Kustības vārdi ar priedēkļiem",
     "traits": "Rakstura īpašības",

@@ -1,0 +1,55 @@
+{
+  "name": "Mājoklis",
+  "entries": [
+    {
+      "translations": { "lv": "apkure", "ru": "отопление" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "remonts", "ru": "ремонт" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "griesti", "ru": "потолок" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "grīda", "ru": "пол" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kāpnes", "ru": "лестница" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pagrabs", "ru": "подвал" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "atslēga", "ru": "ключ" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ledusskapis", "ru": "холодильник" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "atkritumi", "ru": "мусор" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pagalms", "ru": "двор" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Veselība",
+  "entries": [
+    {
+      "translations": { "lv": "slimnīca", "en": "hospital" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "aptieka", "en": "pharmacy" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "recepte", "en": "prescription, recipe" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "zāles", "en": "medicine" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "klepus", "en": "cough" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iesnas", "en": "common cold" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sāpes", "en": "pain" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "slimība", "en": "illness, disease" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "alerģija", "en": "allergy" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "apdrošināšana", "en": "insurance" },
+      "tags": ["topic:health"],
+      "games": ["match"]
+    }
+  ]
+}

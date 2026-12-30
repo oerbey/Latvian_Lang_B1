@@ -35,6 +35,30 @@
     {
       "name": "B līmeņa darbības vārdi",
       "file": "units/b1-paligdarbibas-vardi.json"
+    },
+    {
+      "name": "Mājoklis",
+      "file": "units/majoklis.json"
+    },
+    {
+      "name": "Veselība",
+      "file": "units/veseliba.json"
+    },
+    {
+      "name": "Satiksme",
+      "file": "units/satiksme.json"
+    },
+    {
+      "name": "Pakalpojumi un nauda",
+      "file": "units/pakalpojumi-un-nauda.json"
+    },
+    {
+      "name": "Darbs un izglītība",
+      "file": "units/darbs-un-izglitiba.json"
+    },
+    {
+      "name": "Īpašības vārdi",
+      "file": "units/ipasibas-vardi.json"
     }
   ]
 }

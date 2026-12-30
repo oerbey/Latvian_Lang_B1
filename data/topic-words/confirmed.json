@@ -1,0 +1,2082 @@
+[
+  {
+    "group": "home",
+    "lv": "apkure",
+    "en": "heating",
+    "ru": "отопление",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "apkure",
+        "gen": "apkures",
+        "dat": "apkurei",
+        "acc": "apkuri",
+        "loc": "apkurē"
+      },
+      "pl": {
+        "nom": "apkures",
+        "gen": "apkuru",
+        "dat": "apkurēm",
+        "acc": "apkures",
+        "loc": "apkurēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "heating: Latvian entry; translation table “heating: system”; wordnet set 03509025-n"
+      ],
+      "russian": [
+        "translation table “heating: system”",
+        "wordnet set 03509025-n (heating system, heating plant, heating)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "remonts",
+    "en": "renovation, repair",
+    "ru": "ремонт",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "remonts",
+        "gen": "remonta",
+        "dat": "remontam",
+        "acc": "remontu",
+        "loc": "remontā"
+      },
+      "pl": {
+        "nom": "remonti",
+        "gen": "remontu",
+        "dat": "remontiem",
+        "acc": "remontus",
+        "loc": "remontos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["renovation: Latvian entry", "repair: Latvian entry"],
+      "russian": ["through English “renovation: act or process of renovating”"],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "griesti",
+    "en": "ceiling",
+    "ru": "потолок",
+    "forms": {
+      "type": "1st, masculine",
+      "pl": {
+        "nom": "griesti",
+        "gen": "griestu",
+        "dat": "griestiem",
+        "acc": "griestus",
+        "loc": "griestos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["ceiling: Latvian entry; wordnet set 02990373-n"],
+      "russian": ["wordnet set 02990373-n (ceiling)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "grīda",
+    "en": "floor",
+    "ru": "пол",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "grīda",
+        "gen": "grīdas",
+        "dat": "grīdai",
+        "acc": "grīdu",
+        "loc": "grīdā"
+      },
+      "pl": {
+        "nom": "grīdas",
+        "gen": "grīdu",
+        "dat": "grīdām",
+        "acc": "grīdas",
+        "loc": "grīdās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": [
+        "floor: translation table “floor: bottom part of a room”; wordnet set 03365592-n"
+      ],
+      "russian": [
+        "translation table “floor: bottom part of a room”",
+        "wordnet set 03365592-n (floor, flooring)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "kāpnes",
+    "en": "stairs, staircase",
+    "ru": "лестница",
+    "forms": {
+      "type": "5th, feminine",
+      "pl": {
+        "nom": "kāpnes",
+        "gen": "kāpņu",
+        "dat": "kāpnēm",
+        "acc": "kāpnes",
+        "loc": "kāpnēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": [
+        "stairs: translation table “stairs: contiguous set of steps”",
+        "staircase: translation table “staircase: stairway”"
+      ],
+      "russian": [
+        "translation table “ladder: climbing tool”",
+        "translation table “stair: series of steps”",
+        "translation table “staircase: stairway”",
+        "translation table “stairs: contiguous set of steps”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "pagrabs",
+    "en": "basement, cellar",
+    "ru": "подвал",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "pagrabs",
+        "gen": "pagraba",
+        "dat": "pagrabam",
+        "acc": "pagrabu",
+        "loc": "pagrabā"
+      },
+      "pl": {
+        "nom": "pagrabi",
+        "gen": "pagrabu",
+        "dat": "pagrabiem",
+        "acc": "pagrabus",
+        "loc": "pagrabos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "basement: Latvian entry; translation table “basement: floor below ground level”; wordnet set 02800497-n",
+        "cellar: Latvian entry; wordnet set 02800497-n"
+      ],
+      "russian": [
+        "translation table “basement: floor below ground level”",
+        "wordnet set 02800497-n (basement, cellar)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "atslēga",
+    "en": "key",
+    "ru": "ключ",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "atslēga",
+        "gen": "atslēgas",
+        "dat": "atslēgai",
+        "acc": "atslēgu",
+        "loc": "atslēgā"
+      },
+      "pl": {
+        "nom": "atslēgas",
+        "gen": "atslēgu",
+        "dat": "atslēgām",
+        "acc": "atslēgas",
+        "loc": "atslēgās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["key: Latvian entry; wordnet set 03613294-n"],
+      "russian": ["translation table “clef: musical symbol”", "wordnet set 03613294-n (key)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "ledusskapis",
+    "en": "refrigerator",
+    "ru": "холодильник",
+    "forms": {
+      "type": "2nd, masculine",
+      "sg": {
+        "nom": "ledusskapis",
+        "gen": "ledusskapja",
+        "dat": "ledusskapim",
+        "acc": "ledusskapi",
+        "loc": "ledusskapī"
+      },
+      "pl": {
+        "nom": "ledusskapji",
+        "gen": "ledusskapju",
+        "dat": "ledusskapjiem",
+        "acc": "ledusskapjus",
+        "loc": "ledusskapjos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 3",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "refrigerator: Latvian entry; translation table “refrigerator: appliance”; wordnet set 04070727-n"
+      ],
+      "russian": [
+        "translation table “refrigerator: appliance”",
+        "wordnet set 04070727-n (refrigerator, icebox)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "atkritumi",
+    "en": "garbage",
+    "ru": "мусор",
+    "forms": {
+      "type": "1st, masculine",
+      "pl": {
+        "nom": "atkritumi",
+        "gen": "atkritumu",
+        "dat": "atkritumiem",
+        "acc": "atkritumus",
+        "loc": "atkritumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["spelling dictionary"],
+      "english": ["garbage: translation table “garbage: waste material”"],
+      "russian": ["translation table “garbage: waste material”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "home",
+    "lv": "pagalms",
+    "en": "yard, courtyard",
+    "ru": "двор",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "pagalms",
+        "gen": "pagalma",
+        "dat": "pagalmam",
+        "acc": "pagalmu",
+        "loc": "pagalmā"
+      },
+      "pl": {
+        "nom": "pagalmi",
+        "gen": "pagalmu",
+        "dat": "pagalmiem",
+        "acc": "pagalmus",
+        "loc": "pagalmos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "yard: Latvian entry; wordnet set 04610879-n",
+        "courtyard: Latvian entry; translation table “courtyard: unroofed walled area”"
+      ],
+      "russian": [
+        "translation table “courtyard: unroofed walled area”",
+        "wordnet set 04610879-n (yard, grounds, curtilage)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "slimnīca",
+    "en": "hospital",
+    "ru": "больница",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "slimnīca",
+        "gen": "slimnīcas",
+        "dat": "slimnīcai",
+        "acc": "slimnīcu",
+        "loc": "slimnīcā"
+      },
+      "pl": {
+        "nom": "slimnīcas",
+        "gen": "slimnīcu",
+        "dat": "slimnīcām",
+        "acc": "slimnīcas",
+        "loc": "slimnīcās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "hospital: Latvian entry; translation table “hospital: large medical facility”; wordnet set 03540595-n"
+      ],
+      "russian": [
+        "translation table “hospital: large medical facility”",
+        "wordnet set 03540595-n (hospital, infirmary)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "aptieka",
+    "en": "pharmacy",
+    "ru": "аптека",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "aptieka",
+        "gen": "aptiekas",
+        "dat": "aptiekai",
+        "acc": "aptieku",
+        "loc": "aptiekā"
+      },
+      "pl": {
+        "nom": "aptiekas",
+        "gen": "aptieku",
+        "dat": "aptiekām",
+        "acc": "aptiekas",
+        "loc": "aptiekās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["spelling dictionary"],
+      "english": [
+        "pharmacy: translation table “pharmacy: a place where prescription drugs are dispensed”; wordnet set 03249342-n"
+      ],
+      "russian": [
+        "translation table “pharmacy: a place where prescription drugs are dispensed”",
+        "wordnet set 03249342-n (drugstore, apothecary's shop, chemist's)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "recepte",
+    "en": "prescription, recipe",
+    "ru": "рецепт",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "recepte",
+        "gen": "receptes",
+        "dat": "receptei",
+        "acc": "recepti",
+        "loc": "receptē"
+      },
+      "pl": {
+        "nom": "receptes",
+        "gen": "recepšu",
+        "dat": "receptēm",
+        "acc": "receptes",
+        "loc": "receptēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "prescription: Latvian entry",
+        "recipe: Latvian entry; translation table “recipe: instructions for making or preparing food dishes”; wordnet set 06788785-n"
+      ],
+      "russian": [
+        "translation table “recipe: instructions for making or preparing food dishes”",
+        "wordnet set 06788785-n (recipe, formula)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "zāles",
+    "en": "medicine",
+    "ru": "лекарство",
+    "forms": {
+      "type": "5th, feminine",
+      "pl": {
+        "nom": "zāles",
+        "gen": "zāļu",
+        "dat": "zālēm",
+        "acc": "zāles",
+        "loc": "zālēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": ["medicine: translation table “medicine: substance which promotes healing”"],
+      "russian": ["translation table “medicine: substance which promotes healing”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "klepus",
+    "en": "cough",
+    "ru": "кашель",
+    "forms": {
+      "type": "3rd, masculine",
+      "sg": {
+        "nom": "klepus",
+        "gen": "klepus",
+        "dat": "klepum",
+        "acc": "klepu",
+        "loc": "klepū"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 6",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["cough: Latvian entry; wordnet set 14359174-n"],
+      "russian": ["wordnet set 14359174-n (cough, coughing)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "iesnas",
+    "en": "common cold",
+    "ru": "насморк",
+    "forms": {
+      "type": "4th, feminine",
+      "pl": {
+        "nom": "iesnas",
+        "gen": "iesnu",
+        "dat": "iesnām",
+        "acc": "iesnas",
+        "loc": "iesnās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["common cold: Latvian entry"],
+      "russian": ["through English “common cold: mild infection”"],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "sāpes",
+    "en": "pain",
+    "ru": "боль",
+    "forms": {
+      "type": "5th, feminine",
+      "pl": {
+        "nom": "sāpes",
+        "gen": "sāpju",
+        "dat": "sāpēm",
+        "acc": "sāpes",
+        "loc": "sāpēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": ["pain: wordnet set 14322699-n"],
+      "russian": ["wordnet set 14322699-n (pain, hurting)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "slimība",
+    "en": "illness, disease",
+    "ru": "болезнь",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "slimība",
+        "gen": "slimības",
+        "dat": "slimībai",
+        "acc": "slimību",
+        "loc": "slimībā"
+      },
+      "pl": {
+        "nom": "slimības",
+        "gen": "slimību",
+        "dat": "slimībām",
+        "acc": "slimības",
+        "loc": "slimībās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "illness: Latvian entry; translation table “illness: an instance of a disease or poor health”",
+        "disease: Latvian entry; translation table “disease: an abnormal condition of the body causing discomfort or dysfunction”; wordnet set 14070360-n"
+      ],
+      "russian": [
+        "translation table “disease: an abnormal condition of the body causing discomfort or dysfunction”",
+        "translation table “illness: an instance of a disease or poor health”",
+        "wordnet set 14070360-n (disease)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "alerģija",
+    "en": "allergy",
+    "ru": "аллергия",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "alerģija",
+        "gen": "alerģijas",
+        "dat": "alerģijai",
+        "acc": "alerģiju",
+        "loc": "alerģijā"
+      },
+      "pl": {
+        "nom": "alerģijas",
+        "gen": "alerģiju",
+        "dat": "alerģijām",
+        "acc": "alerģijas",
+        "loc": "alerģijās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "allergy: Latvian entry; translation table “allergy: disorder of the immune system”"
+      ],
+      "russian": ["translation table “allergy: disorder of the immune system”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "health",
+    "lv": "apdrošināšana",
+    "en": "insurance",
+    "ru": "страхование",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "apdrošināšana",
+        "gen": "apdrošināšanas",
+        "dat": "apdrošināšanai",
+        "acc": "apdrošināšanu",
+        "loc": "apdrošināšanā"
+      },
+      "pl": {
+        "nom": "apdrošināšanas",
+        "gen": "apdrošināšanu",
+        "dat": "apdrošināšanām",
+        "acc": "apdrošināšanas",
+        "loc": "apdrošināšanās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table"],
+      "english": [
+        "insurance: Latvian entry; translation table “insurance: business”; wordnet set 14539826-n"
+      ],
+      "russian": ["translation table “insurance: business”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "biļete",
+    "en": "ticket",
+    "ru": "билет",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "biļete",
+        "gen": "biļetes",
+        "dat": "biļetei",
+        "acc": "biļeti",
+        "loc": "biļetē"
+      },
+      "pl": {
+        "nom": "biļetes",
+        "gen": "biļešu",
+        "dat": "biļetēm",
+        "acc": "biļetes",
+        "loc": "biļetēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": ["ticket: Latvian entry; translation table “ticket: admission to entertainment”"],
+      "russian": [
+        "translation table “ticket: admission to entertainment”",
+        "translation table “ticket: pass for transportation”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "krustojums",
+    "en": "crossroads, intersection",
+    "ru": "перекрёсток",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "krustojums",
+        "gen": "krustojuma",
+        "dat": "krustojumam",
+        "acc": "krustojumu",
+        "loc": "krustojumā"
+      },
+      "pl": {
+        "nom": "krustojumi",
+        "gen": "krustojumu",
+        "dat": "krustojumiem",
+        "acc": "krustojumus",
+        "loc": "krustojumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": [
+        "crossroads: translation table “crossroads: intersection”",
+        "intersection: translation table “crossroads: intersection”"
+      ],
+      "russian": ["translation table “crossroads: intersection”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "luksofors",
+    "en": "traffic light",
+    "ru": "светофор",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "luksofors",
+        "gen": "luksofora",
+        "dat": "luksoforam",
+        "acc": "luksoforu",
+        "loc": "luksoforā"
+      },
+      "pl": {
+        "nom": "luksofori",
+        "gen": "luksoforu",
+        "dat": "luksoforiem",
+        "acc": "luksoforus",
+        "loc": "luksoforos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "spelling dictionary"],
+      "english": [
+        "traffic light: Latvian entry; translation table “traffic light: signalling device”; wordnet set 06874185-n"
+      ],
+      "russian": [
+        "translation table “traffic light: signalling device”",
+        "wordnet set 06874185-n (traffic light, traffic signal, stoplight)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "sastrēgums",
+    "en": "traffic jam",
+    "ru": "пробка",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "sastrēgums",
+        "gen": "sastrēguma",
+        "dat": "sastrēgumam",
+        "acc": "sastrēgumu",
+        "loc": "sastrēgumā"
+      },
+      "pl": {
+        "nom": "sastrēgumi",
+        "gen": "sastrēgumu",
+        "dat": "sastrēgumiem",
+        "acc": "sastrēgumus",
+        "loc": "sastrēgumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["spelling dictionary"],
+      "english": [
+        "traffic jam: translation table “traffic jam: situation in which all road traffic is stationary or very slow”"
+      ],
+      "russian": [
+        "translation table “traffic jam: situation in which all road traffic is stationary or very slow”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "satiksme",
+    "en": "traffic",
+    "ru": "движение",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "satiksme",
+        "gen": "satiksmes",
+        "dat": "satiksmei",
+        "acc": "satiksmi",
+        "loc": "satiksmē"
+      },
+      "pl": {
+        "nom": "satiksmes",
+        "gen": "satiksmju",
+        "dat": "satiksmēm",
+        "acc": "satiksmes",
+        "loc": "satiksmēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["spelling dictionary"],
+      "english": [
+        "traffic: translation table “traffic: pedestrians or vehicles on roads or on the air”"
+      ],
+      "russian": ["translation table “traffic: pedestrians or vehicles on roads or on the air”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "gājējs",
+    "en": "pedestrian",
+    "ru": "пешеход",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "gājējs",
+        "gen": "gājēja",
+        "dat": "gājējam",
+        "acc": "gājēju",
+        "loc": "gājējā"
+      },
+      "pl": {
+        "nom": "gājēji",
+        "gen": "gājēju",
+        "dat": "gājējiem",
+        "acc": "gājējus",
+        "loc": "gājējos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "pedestrian: Latvian entry; translation table “pedestrian: somebody walking rather than using a vehicle”"
+      ],
+      "russian": ["translation table “pedestrian: somebody walking rather than using a vehicle”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "bagāža",
+    "en": "luggage, baggage",
+    "ru": "багаж",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "bagāža",
+        "gen": "bagāžas",
+        "dat": "bagāžai",
+        "acc": "bagāžu",
+        "loc": "bagāžā"
+      },
+      "pl": {
+        "nom": "bagāžas",
+        "gen": "bagāžu",
+        "dat": "bagāžām",
+        "acc": "bagāžas",
+        "loc": "bagāžās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "luggage: Latvian entry; translation table “luggage: traveller’s containers”",
+        "baggage: Latvian entry"
+      ],
+      "russian": ["translation table “luggage: traveller’s containers”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "maršruts",
+    "en": "route, itinerary",
+    "ru": "маршрут",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "maršruts",
+        "gen": "maršruta",
+        "dat": "maršrutam",
+        "acc": "maršrutu",
+        "loc": "maršrutā"
+      },
+      "pl": {
+        "nom": "maršruti",
+        "gen": "maršrutu",
+        "dat": "maršrutiem",
+        "acc": "maršrutus",
+        "loc": "maršrutos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["route: Latvian entry", "itinerary: Latvian entry"],
+      "russian": ["through English “itinerary: route or proposed route of a journey”"],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "brauciens",
+    "en": "trip, journey",
+    "ru": "поездка",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "brauciens",
+        "gen": "brauciena",
+        "dat": "braucienam",
+        "acc": "braucienu",
+        "loc": "braucienā"
+      },
+      "pl": {
+        "nom": "braucieni",
+        "gen": "braucienu",
+        "dat": "braucieniem",
+        "acc": "braucienus",
+        "loc": "braucienos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "trip: Latvian entry",
+        "journey: Latvian entry; translation table “journey: trip, a voyage”"
+      ],
+      "russian": [
+        "translation table “journey: trip, a voyage”",
+        "translation table “ride: instance of riding”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "transport",
+    "lv": "ātrums",
+    "en": "speed, velocity",
+    "ru": "скорость",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "ātrums",
+        "gen": "ātruma",
+        "dat": "ātrumam",
+        "acc": "ātrumu",
+        "loc": "ātrumā"
+      },
+      "pl": {
+        "nom": "ātrumi",
+        "gen": "ātrumu",
+        "dat": "ātrumiem",
+        "acc": "ātrumus",
+        "loc": "ātrumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "speed: Latvian entry",
+        "velocity: Latvian entry; translation table “velocity: rapidity of motion”"
+      ],
+      "russian": [
+        "translation table “velocity: rapidity of motion”",
+        "translation table “velocity: vector quantity”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "rēķins",
+    "en": "bill, invoice",
+    "ru": "счёт",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "rēķins",
+        "gen": "rēķina",
+        "dat": "rēķinam",
+        "acc": "rēķinu",
+        "loc": "rēķinā"
+      },
+      "pl": {
+        "nom": "rēķini",
+        "gen": "rēķinu",
+        "dat": "rēķiniem",
+        "acc": "rēķinus",
+        "loc": "rēķinos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "bill: Latvian entry; translation table “invoice: bill”",
+        "invoice: Latvian entry; translation table “invoice: bill”"
+      ],
+      "russian": ["translation table “invoice: bill”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "maksājums",
+    "en": "payment",
+    "ru": "платёж",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "maksājums",
+        "gen": "maksājuma",
+        "dat": "maksājumam",
+        "acc": "maksājumu",
+        "loc": "maksājumā"
+      },
+      "pl": {
+        "nom": "maksājumi",
+        "gen": "maksājumu",
+        "dat": "maksājumiem",
+        "acc": "maksājumus",
+        "loc": "maksājumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["payment: Latvian entry"],
+      "russian": ["through English “payment: the act of paying”"],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "atlaide",
+    "en": "discount",
+    "ru": "скидка",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "atlaide",
+        "gen": "atlaides",
+        "dat": "atlaidei",
+        "acc": "atlaidi",
+        "loc": "atlaidē"
+      },
+      "pl": {
+        "nom": "atlaides",
+        "gen": "atlaižu",
+        "dat": "atlaidēm",
+        "acc": "atlaides",
+        "loc": "atlaidēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["spelling dictionary"],
+      "english": ["discount: Latvian entry; wordnet set 13282275-n"],
+      "russian": ["wordnet set 13282275-n (rebate, discount)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "parāds",
+    "en": "debt",
+    "ru": "долг",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "parāds",
+        "gen": "parāda",
+        "dat": "parādam",
+        "acc": "parādu",
+        "loc": "parādā"
+      },
+      "pl": {
+        "nom": "parādi",
+        "gen": "parādu",
+        "dat": "parādiem",
+        "acc": "parādus",
+        "loc": "parādos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "debt: Latvian entry; translation table “debt: action, state of mind, or object one has an obligation to perform for another”; wordnet set 13397174-n"
+      ],
+      "russian": [
+        "translation table “debt: action, state of mind, or object one has an obligation to perform for another”",
+        "wordnet set 13397174-n (debt)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "rinda",
+    "en": "queue",
+    "ru": "очередь",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "rinda",
+        "gen": "rindas",
+        "dat": "rindai",
+        "acc": "rindu",
+        "loc": "rindā"
+      },
+      "pl": {
+        "nom": "rindas",
+        "gen": "rindu",
+        "dat": "rindām",
+        "acc": "rindas",
+        "loc": "rindās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["queue: Latvian entry; translation table “queue: line of people”"],
+      "russian": ["translation table “queue: line of people”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "pasts",
+    "en": "post, mail",
+    "ru": "почта",
+    "forms": {
+      "type": "1st, masculine, singular only",
+      "sg": {
+        "nom": "pasts",
+        "gen": "pasta",
+        "dat": "pastam",
+        "acc": "pastu",
+        "loc": "pastā"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "post: Latvian entry; wordnet set 06264398-n",
+        "mail: Latvian entry; wordnet set 06264398-n"
+      ],
+      "russian": ["wordnet set 06264398-n (mail, mail service, postal service)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "frizieris",
+    "en": "hairdresser",
+    "ru": "парикмахер",
+    "forms": {
+      "type": "2nd, masculine",
+      "sg": {
+        "nom": "frizieris",
+        "gen": "friziera",
+        "dat": "frizierim",
+        "acc": "frizieri",
+        "loc": "frizierī"
+      },
+      "pl": {
+        "nom": "frizieri",
+        "gen": "frizieru",
+        "dat": "frizieriem",
+        "acc": "frizierus",
+        "loc": "frizieros"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 3",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "hairdresser: Latvian entry; translation table “hairdresser: professional for haircutting or hairstyling”; wordnet set 10155849-n"
+      ],
+      "russian": [
+        "translation table “hairdresser: professional for haircutting or hairstyling”",
+        "wordnet set 10155849-n (hairdresser, hairstylist, stylist)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "kvalitāte",
+    "en": "quality",
+    "ru": "качество",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "kvalitāte",
+        "gen": "kvalitātes",
+        "dat": "kvalitātei",
+        "acc": "kvalitāti",
+        "loc": "kvalitātē"
+      },
+      "pl": {
+        "nom": "kvalitātes",
+        "gen": "kvalitāšu",
+        "dat": "kvalitātēm",
+        "acc": "kvalitātes",
+        "loc": "kvalitātēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["quality: Latvian entry; translation table “quality: level of excellence”"],
+      "russian": ["translation table “quality: level of excellence”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "maks",
+    "en": "wallet, purse",
+    "ru": "кошелёк",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "maks",
+        "gen": "maka",
+        "dat": "makam",
+        "acc": "maku",
+        "loc": "makā"
+      },
+      "pl": {
+        "nom": "maki",
+        "gen": "maku",
+        "dat": "makiem",
+        "acc": "makus",
+        "loc": "makos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "wallet: Latvian entry; translation table “wallet: case for keeping money”; wordnet set 04548362-n",
+        "purse: Latvian entry; translation table “purse: small bag for carrying money”"
+      ],
+      "russian": [
+        "translation table “purse: small bag for carrying money”",
+        "translation table “wallet: case for keeping money”",
+        "wordnet set 04548362-n (wallet, billfold, notecase)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "services",
+    "lv": "pārdevējs",
+    "en": "shop assistant",
+    "ru": "продавец",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "pārdevējs",
+        "gen": "pārdevēja",
+        "dat": "pārdevējam",
+        "acc": "pārdevēju",
+        "loc": "pārdevējā"
+      },
+      "pl": {
+        "nom": "pārdevēji",
+        "gen": "pārdevēju",
+        "dat": "pārdevējiem",
+        "acc": "pārdevējus",
+        "loc": "pārdevējos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "shop assistant: Latvian entry; translation table “shop assistant: shop employee”"
+      ],
+      "russian": ["translation table “shop assistant: shop employee”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "alga",
+    "en": "salary",
+    "ru": "зарплата",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "alga",
+        "gen": "algas",
+        "dat": "algai",
+        "acc": "algu",
+        "loc": "algā"
+      },
+      "pl": {
+        "nom": "algas",
+        "gen": "algu",
+        "dat": "algām",
+        "acc": "algas",
+        "loc": "algās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "salary: Latvian entry; translation table “salary: fixed amount of money paid on monthly or annual basis”"
+      ],
+      "russian": [
+        "translation table “salary: fixed amount of money paid on monthly or annual basis”"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "pieredze",
+    "en": "experience",
+    "ru": "опыт",
+    "forms": {
+      "type": "5th, feminine",
+      "sg": {
+        "nom": "pieredze",
+        "gen": "pieredzes",
+        "dat": "pieredzei",
+        "acc": "pieredzi",
+        "loc": "pieredzē"
+      },
+      "pl": {
+        "nom": "pieredzes",
+        "gen": "pieredžu",
+        "dat": "pieredzēm",
+        "acc": "pieredzes",
+        "loc": "pieredzēs"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 9",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "experience: Latvian entry; translation table “experience: event(s) of which one is cognizant”; wordnet set 05984584-n"
+      ],
+      "russian": [
+        "translation table “experience: event(s) of which one is cognizant”",
+        "wordnet set 05984584-n (experience)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "paraksts",
+    "en": "signature",
+    "ru": "подпись",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "paraksts",
+        "gen": "paraksta",
+        "dat": "parakstam",
+        "acc": "parakstu",
+        "loc": "parakstā"
+      },
+      "pl": {
+        "nom": "paraksti",
+        "gen": "parakstu",
+        "dat": "parakstiem",
+        "acc": "parakstus",
+        "loc": "parakstos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["spelling dictionary"],
+      "english": ["signature: translation table “signature: person’s autograph name”"],
+      "russian": ["translation table “signature: person’s autograph name”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "kolēģis",
+    "en": "colleague",
+    "ru": "коллега",
+    "forms": {
+      "type": "2nd, masculine",
+      "sg": {
+        "nom": "kolēģis",
+        "gen": "kolēģa",
+        "dat": "kolēģim",
+        "acc": "kolēģi",
+        "loc": "kolēģī"
+      },
+      "pl": {
+        "nom": "kolēģi",
+        "gen": "kolēģu",
+        "dat": "kolēģiem",
+        "acc": "kolēģus",
+        "loc": "kolēģos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 3",
+      "forms": ["spelling dictionary"],
+      "english": ["colleague: translation table “colleague: fellow member of a profession”"],
+      "russian": ["translation table “colleague: fellow member of a profession”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "mērķis",
+    "en": "goal",
+    "ru": "цель",
+    "forms": {
+      "type": "2nd, masculine",
+      "sg": {
+        "nom": "mērķis",
+        "gen": "mērķa",
+        "dat": "mērķim",
+        "acc": "mērķi",
+        "loc": "mērķī"
+      },
+      "pl": {
+        "nom": "mērķi",
+        "gen": "mērķu",
+        "dat": "mērķiem",
+        "acc": "mērķus",
+        "loc": "mērķos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 3",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "goal: Latvian entry; translation table “goal: result one is attempting to achieve”; wordnet set 05980875-n"
+      ],
+      "russian": [
+        "translation table “goal: result one is attempting to achieve”",
+        "translation table “target: goal or objective”",
+        "wordnet set 05980875-n (goal, end)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "darbinieks",
+    "en": "employee",
+    "ru": "работник",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "darbinieks",
+        "gen": "darbinieka",
+        "dat": "darbiniekam",
+        "acc": "darbinieku",
+        "loc": "darbiniekā"
+      },
+      "pl": {
+        "nom": "darbinieki",
+        "gen": "darbinieku",
+        "dat": "darbiniekiem",
+        "acc": "darbiniekus",
+        "loc": "darbiniekos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["employee: Latvian entry"],
+      "russian": [
+        "through English “employee: individual who provides labor to a company or another person”"
+      ],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "apliecība",
+    "en": "certificate",
+    "ru": "удостоверение",
+    "forms": {
+      "type": "4th, feminine",
+      "sg": {
+        "nom": "apliecība",
+        "gen": "apliecības",
+        "dat": "apliecībai",
+        "acc": "apliecību",
+        "loc": "apliecībā"
+      },
+      "pl": {
+        "nom": "apliecības",
+        "gen": "apliecību",
+        "dat": "apliecībām",
+        "acc": "apliecības",
+        "loc": "apliecībās"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["certificate: Latvian entry"],
+      "russian": ["through English “certificate: a document containing a certified statement”"],
+      "russianLink": "through English"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "izglītība",
+    "en": "education",
+    "ru": "образование",
+    "forms": {
+      "type": "4th, feminine, singular only",
+      "sg": {
+        "nom": "izglītība",
+        "gen": "izglītības",
+        "dat": "izglītībai",
+        "acc": "izglītību",
+        "loc": "izglītībā"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 7",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "education: Latvian entry; translation table “education: (unclassified translations)”; wordnet set 04921900-n; wordnet set 05753564-n"
+      ],
+      "russian": [
+        "translation table “education: (unclassified translations)”",
+        "translation table “education: facts, skills and ideas that have been learned, either formally or informally”",
+        "translation table “education: process or art of imparting knowledge, skill and judgment”",
+        "translation table “formation: (unclassified translations)”",
+        "translation table “formation: process of influencing or guiding a person to a deeper understanding of a particular vocation”",
+        "wordnet set 04921900-n (education, training, breeding)",
+        "wordnet set 05753564-n (education)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "uzņēmums",
+    "en": "enterprise",
+    "ru": "предприятие",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "uzņēmums",
+        "gen": "uzņēmuma",
+        "dat": "uzņēmumam",
+        "acc": "uzņēmumu",
+        "loc": "uzņēmumā"
+      },
+      "pl": {
+        "nom": "uzņēmumi",
+        "gen": "uzņēmumu",
+        "dat": "uzņēmumiem",
+        "acc": "uzņēmumus",
+        "loc": "uzņēmumos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "enterprise: Latvian entry; translation table “enterprise: company, business, organization, or endeavor”; wordnet set 08056231-n"
+      ],
+      "russian": [
+        "translation table “business: commercial enterprise or establishment”",
+        "translation table “enterprise: company, business, organization, or endeavor”",
+        "wordnet set 08056231-n (enterprise)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "work",
+    "lv": "eksāmens",
+    "en": "examination, exam",
+    "ru": "экзамен",
+    "forms": {
+      "type": "1st, masculine",
+      "sg": {
+        "nom": "eksāmens",
+        "gen": "eksāmena",
+        "dat": "eksāmenam",
+        "acc": "eksāmenu",
+        "loc": "eksāmenā"
+      },
+      "pl": {
+        "nom": "eksāmeni",
+        "gen": "eksāmenu",
+        "dat": "eksāmeniem",
+        "acc": "eksāmenus",
+        "loc": "eksāmenos"
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 1",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": [
+        "examination: Latvian entry; translation table “examination: formal test”",
+        "exam: Latvian entry"
+      ],
+      "russian": ["translation table “examination: formal test”"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "ērts",
+    "en": "comfortable, convenient",
+    "ru": "удобный",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "ērts",
+          "gen": "ērta",
+          "dat": "ērtam",
+          "acc": "ērtu",
+          "loc": "ērtā"
+        },
+        "pl": {
+          "nom": "ērti",
+          "gen": "ērtu",
+          "dat": "ērtiem",
+          "acc": "ērtus",
+          "loc": "ērtos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "ērta",
+          "gen": "ērtas",
+          "dat": "ērtai",
+          "acc": "ērtu",
+          "loc": "ērtā"
+        },
+        "pl": {
+          "nom": "ērtas",
+          "gen": "ērtu",
+          "dat": "ērtām",
+          "acc": "ērtas",
+          "loc": "ērtās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["tezaurs.lv table", "Wiktionary table", "spelling dictionary"],
+      "english": [
+        "comfortable: Latvian entry; wordnet set 02336338-a",
+        "convenient: Latvian entry"
+      ],
+      "russian": ["wordnet set 02336338-a (comfortable)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "drošs",
+    "en": "safe",
+    "ru": "безопасный",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "drošs",
+          "gen": "droša",
+          "dat": "drošam",
+          "acc": "drošu",
+          "loc": "drošā"
+        },
+        "pl": {
+          "nom": "droši",
+          "gen": "drošu",
+          "dat": "drošiem",
+          "acc": "drošus",
+          "loc": "drošos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "droša",
+          "gen": "drošas",
+          "dat": "drošai",
+          "acc": "drošu",
+          "loc": "drošā"
+        },
+        "pl": {
+          "nom": "drošas",
+          "gen": "drošu",
+          "dat": "drošām",
+          "acc": "drošas",
+          "loc": "drošās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["safe: Latvian entry; wordnet set 02057829-a; wordnet set 02273643-a"],
+      "russian": ["wordnet set 02273643-a (dependable, good, safe)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "bīstams",
+    "en": "dangerous",
+    "ru": "опасный",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "bīstams",
+          "gen": "bīstama",
+          "dat": "bīstamam",
+          "acc": "bīstamu",
+          "loc": "bīstamā"
+        },
+        "pl": {
+          "nom": "bīstami",
+          "gen": "bīstamu",
+          "dat": "bīstamiem",
+          "acc": "bīstamus",
+          "loc": "bīstamos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "bīstama",
+          "gen": "bīstamas",
+          "dat": "bīstamai",
+          "acc": "bīstamu",
+          "loc": "bīstamā"
+        },
+        "pl": {
+          "nom": "bīstamas",
+          "gen": "bīstamu",
+          "dat": "bīstamām",
+          "acc": "bīstamas",
+          "loc": "bīstamās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["dangerous: Latvian entry; wordnet set 02058794-a"],
+      "russian": ["wordnet set 02058794-a (dangerous, unsafe)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "svarīgs",
+    "en": "important",
+    "ru": "важный",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "svarīgs",
+          "gen": "svarīga",
+          "dat": "svarīgam",
+          "acc": "svarīgu",
+          "loc": "svarīgā"
+        },
+        "pl": {
+          "nom": "svarīgi",
+          "gen": "svarīgu",
+          "dat": "svarīgiem",
+          "acc": "svarīgus",
+          "loc": "svarīgos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "svarīga",
+          "gen": "svarīgas",
+          "dat": "svarīgai",
+          "acc": "svarīgu",
+          "loc": "svarīgā"
+        },
+        "pl": {
+          "nom": "svarīgas",
+          "gen": "svarīgu",
+          "dat": "svarīgām",
+          "acc": "svarīgas",
+          "loc": "svarīgās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["important: Latvian entry; wordnet set 02161432-a"],
+      "russian": ["wordnet set 02161432-a (significant, important)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "tukšs",
+    "en": "empty",
+    "ru": "пустой",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "tukšs",
+          "gen": "tukša",
+          "dat": "tukšam",
+          "acc": "tukšu",
+          "loc": "tukšā"
+        },
+        "pl": {
+          "nom": "tukši",
+          "gen": "tukšu",
+          "dat": "tukšiem",
+          "acc": "tukšus",
+          "loc": "tukšos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "tukša",
+          "gen": "tukšas",
+          "dat": "tukšai",
+          "acc": "tukšu",
+          "loc": "tukšā"
+        },
+        "pl": {
+          "nom": "tukšas",
+          "gen": "tukšu",
+          "dat": "tukšām",
+          "acc": "tukšas",
+          "loc": "tukšās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["empty: Latvian entry; wordnet set 01086545-a"],
+      "russian": ["wordnet set 01086545-a (empty)", "wordnet set 02263982-a (hollow)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "šaurs",
+    "en": "narrow",
+    "ru": "узкий",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "šaurs",
+          "gen": "šaura",
+          "dat": "šauram",
+          "acc": "šauru",
+          "loc": "šaurā"
+        },
+        "pl": {
+          "nom": "šauri",
+          "gen": "šauru",
+          "dat": "šauriem",
+          "acc": "šaurus",
+          "loc": "šauros"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "šaura",
+          "gen": "šauras",
+          "dat": "šaurai",
+          "acc": "šauru",
+          "loc": "šaurā"
+        },
+        "pl": {
+          "nom": "šauras",
+          "gen": "šauru",
+          "dat": "šaurām",
+          "acc": "šauras",
+          "loc": "šaurās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["narrow: Latvian entry; wordnet set 02561888-a"],
+      "russian": ["wordnet set 02561888-a (narrow)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "kluss",
+    "en": "quiet",
+    "ru": "тихий",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "kluss",
+          "gen": "klusa",
+          "dat": "klusam",
+          "acc": "klusu",
+          "loc": "klusā"
+        },
+        "pl": {
+          "nom": "klusi",
+          "gen": "klusu",
+          "dat": "klusiem",
+          "acc": "klusus",
+          "loc": "klusos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "klusa",
+          "gen": "klusas",
+          "dat": "klusai",
+          "acc": "klusu",
+          "loc": "klusā"
+        },
+        "pl": {
+          "nom": "klusas",
+          "gen": "klusu",
+          "dat": "klusām",
+          "acc": "klusas",
+          "loc": "klusās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["quiet: Latvian entry; wordnet set 01918984-a"],
+      "russian": [
+        "wordnet set 01918984-a (quiet)",
+        "wordnet set 01919428-a (silent, soundless, still)"
+      ],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "skaļš",
+    "en": "loud",
+    "ru": "громкий",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "skaļš",
+          "gen": "skaļa",
+          "dat": "skaļam",
+          "acc": "skaļu",
+          "loc": "skaļā"
+        },
+        "pl": {
+          "nom": "skaļi",
+          "gen": "skaļu",
+          "dat": "skaļiem",
+          "acc": "skaļus",
+          "loc": "skaļos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "skaļa",
+          "gen": "skaļas",
+          "dat": "skaļai",
+          "acc": "skaļu",
+          "loc": "skaļā"
+        },
+        "pl": {
+          "nom": "skaļas",
+          "gen": "skaļu",
+          "dat": "skaļām",
+          "acc": "skaļas",
+          "loc": "skaļās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 14",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["loud: Latvian entry; wordnet set 01452593-a"],
+      "russian": ["wordnet set 01452593-a (loud)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "slapjš",
+    "en": "wet",
+    "ru": "мокрый",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "slapjš",
+          "gen": "slapja",
+          "dat": "slapjam",
+          "acc": "slapju",
+          "loc": "slapjā"
+        },
+        "pl": {
+          "nom": "slapji",
+          "gen": "slapju",
+          "dat": "slapjiem",
+          "acc": "slapjus",
+          "loc": "slapjos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "slapja",
+          "gen": "slapjas",
+          "dat": "slapjai",
+          "acc": "slapju",
+          "loc": "slapjā"
+        },
+        "pl": {
+          "nom": "slapjas",
+          "gen": "slapju",
+          "dat": "slapjām",
+          "acc": "slapjas",
+          "loc": "slapjās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 14",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["wet: Latvian entry; wordnet set 02547317-a; wordnet set 02555126-a"],
+      "russian": ["wordnet set 02547317-a (wet)"],
+      "russianLink": "direct"
+    }
+  },
+  {
+    "group": "adjectives",
+    "lv": "sauss",
+    "en": "dry",
+    "ru": "сухой",
+    "forms": {
+      "type": "indefinite",
+      "m": {
+        "sg": {
+          "nom": "sauss",
+          "gen": "sausa",
+          "dat": "sausam",
+          "acc": "sausu",
+          "loc": "sausā"
+        },
+        "pl": {
+          "nom": "sausi",
+          "gen": "sausu",
+          "dat": "sausiem",
+          "acc": "sausus",
+          "loc": "sausos"
+        }
+      },
+      "f": {
+        "sg": {
+          "nom": "sausa",
+          "gen": "sausas",
+          "dat": "sausai",
+          "acc": "sausu",
+          "loc": "sausā"
+        },
+        "pl": {
+          "nom": "sausas",
+          "gen": "sausu",
+          "dat": "sausām",
+          "acc": "sausas",
+          "loc": "sausās"
+        }
+      }
+    },
+    "sources": {
+      "word": "Tēzaurs, paradigm 13",
+      "forms": ["Wiktionary table", "spelling dictionary"],
+      "english": ["dry: Latvian entry; wordnet set 02551380-a"],
+      "russian": ["wordnet set 02551380-a (dry)"],
+      "russianLink": "direct"
+    }
+  }
+]

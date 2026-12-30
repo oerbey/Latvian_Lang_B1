@@ -5,6 +5,7 @@
  * when it is not. The boxes set how many days it rests.
  */
 import { normalizeVerbs } from '../darbibas-vardi-v2/logic.js';
+import { getTopic } from '../../lib/topic-words.js';
 import { DECK_IDS, MAX_BOX, ROUND_SIZE } from '../../lib/progress/flash-cards.js';
 import { clamp, shuffle } from '../../lib/utils.js';
 import { SKIPPED_VERBS } from './skipped-words.js';
@@ -51,14 +52,27 @@ export function buildVerbCards(words) {
     }));
 }
 
+const mapRussian = (units) =>
+  new Map(units.flatMap(({ entries }) => entries.map(({ translations: { lv, ru } }) => [lv, ru])));
+
+/**
+ * Everyday words from every topic.
+ * @returns {Card[]}
+ */
+export function buildTopicCards(enUnits, ruUnits = []) {
+  const russian = mapRussian(ruUnits);
+  return enUnits
+    .flatMap(({ entries }) => entries)
+    .filter((entry) => getTopic(entry))
+    .map(({ translations: { lv, en } }) => ({ id: lv, lv, en, ru: russian.get(lv) ?? '' }));
+}
+
 /**
  * Units of one movement verb with its prefixes, such as iet, ieiet and iziet.
  * @returns {Card[]}
  */
 export function buildPrefixCards(enUnits, ruUnits = []) {
-  const russian = new Map(
-    ruUnits.flatMap(({ entries }) => entries.map(({ translations: { lv, ru } }) => [lv, ru])),
-  );
+  const russian = mapRussian(ruUnits);
   return enUnits.flatMap(({ entries }) => {
     const base = entries.find(({ tags }) => tags.includes('base'))?.translations.lv;
     if (!MOVEMENT_VERBS.includes(base)) return [];

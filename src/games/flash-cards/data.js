@@ -1,8 +1,8 @@
-/** Vārdu kartītes — loads the three decks from word lists that other exercises already use. */
+/** Vārdu kartītes — loads the four decks from word lists that other exercises already use. */
 import { loadPersonalityWords } from '../../lib/personality-data.js';
 import { loadWords } from '../../lib/words-data.js';
 import { loadVocabulary } from '../week1/data.js';
-import { buildPrefixCards, buildTraitCards, buildVerbCards } from './logic.js';
+import { buildPrefixCards, buildTopicCards, buildTraitCards, buildVerbCards } from './logic.js';
 
 /** @returns {Promise<Record<string, import('./logic.js').Card[]>>} */
 export async function loadDecks() {
@@ -13,6 +13,7 @@ export async function loadDecks() {
     loadPersonalityWords(),
   ]);
   return {
+    topics: buildTopicCards(english.units, russian.units),
     verbs: buildVerbCards(words.items),
     prefixes: buildPrefixCards(english.units, russian.units),
     traits: buildTraitCards(traits),

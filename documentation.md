@@ -290,6 +290,7 @@ Schemas in `schemas/` validate key datasets:
 npm run build:data             # XLSX → words.json
 npm run build:words:chunks     # Split words into chunks
 npm run build:personality      # CSV → personality/words.json
+npm run build:topic-words      # topic-words/confirmed.json → units, Endings Builder items
 npm run build:offline          # Generate offline JS bundles
 npm run build:all              # Run entire pipeline
 npm run build:auth-client      # Stage pinned public MSAL SDK/license (not a data build)

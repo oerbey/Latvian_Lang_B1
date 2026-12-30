@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v70';
+const CACHE_VERSION = 'v71';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -257,6 +257,7 @@ const CORE_ASSETS = [
   './src/games/market-day/styles.css',
   './src/games/ledus-iet/index.js',
   './src/games/ledus-iet/logic.js',
+  './src/games/ledus-iet/scene.js',
   './src/games/ledus-iet/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',

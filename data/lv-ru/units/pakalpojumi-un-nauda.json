@@ -1,0 +1,55 @@
+{
+  "name": "Pakalpojumi un nauda",
+  "entries": [
+    {
+      "translations": { "lv": "rēķins", "ru": "счёт" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "maksājums", "ru": "платёж" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "atlaide", "ru": "скидка" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "parāds", "ru": "долг" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "rinda", "ru": "очередь" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pasts", "ru": "почта" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "frizieris", "ru": "парикмахер" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kvalitāte", "ru": "качество" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "maks", "ru": "кошелёк" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pārdevējs", "ru": "продавец" },
+      "tags": ["topic:services"],
+      "games": ["match"]
+    }
+  ]
+}

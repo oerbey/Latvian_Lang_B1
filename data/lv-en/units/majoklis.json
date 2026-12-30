@@ -1,0 +1,55 @@
+{
+  "name": "Mājoklis",
+  "entries": [
+    {
+      "translations": { "lv": "apkure", "en": "heating" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "remonts", "en": "renovation, repair" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "griesti", "en": "ceiling" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "grīda", "en": "floor" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kāpnes", "en": "stairs, staircase" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pagrabs", "en": "basement, cellar" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "atslēga", "en": "key" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ledusskapis", "en": "refrigerator" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "atkritumi", "en": "garbage" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pagalms", "en": "yard, courtyard" },
+      "tags": ["topic:home"],
+      "games": ["match"]
+    }
+  ]
+}

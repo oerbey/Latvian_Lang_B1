@@ -12,6 +12,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import Ajv from 'ajv';
+import { getTopic } from '../src/lib/topic-words.js';
 import {
   createPreserveTokenSet,
   tokenizeSentence,
@@ -206,6 +207,41 @@ async function validateSentenceSurgerySemantics() {
   return true;
 }
 
+/** A topic word typed in by hand, or changed after its check, has no dictionary behind it. */
+async function validateTopicWords() {
+  const confirmed = new Map(
+    (await readJson(path.resolve(ROOT, 'data/topic-words/confirmed.json'))).map((word) => [
+      word.lv,
+      word,
+    ]),
+  );
+  const errors = [];
+  for (const lang of ['en', 'ru']) {
+    const base = path.resolve(ROOT, `data/lv-${lang}`);
+    const { units } = await readJson(path.join(base, 'units.json'));
+    const seen = new Set();
+    for (const { file } of units) {
+      const { entries } = await readJson(path.join(base, file));
+      for (const { translations, tags } of entries) {
+        const topic = getTopic({ tags });
+        if (!topic) continue;
+        const word = confirmed.get(translations.lv);
+        if (!word) errors.push(`${lang}: “${translations.lv}” was never confirmed`);
+        else if (word[lang] !== translations[lang] || word.group !== topic)
+          errors.push(`${lang}: “${translations.lv}” differs from its confirmed entry`);
+        if (seen.has(translations.lv)) errors.push(`${lang}: “${translations.lv}” is listed twice`);
+        seen.add(translations.lv);
+      }
+    }
+    for (const lv of confirmed.keys())
+      if (!seen.has(lv)) errors.push(`${lang}: “${lv}” is confirmed but in no unit`);
+  }
+  if (!errors.length) return true;
+  console.error('\nTopic words do not match data/topic-words/confirmed.json');
+  errors.forEach((error) => console.error(`  - ${error}`));
+  return false;
+}
+
 async function main() {
   let ok = true;
   for (const entry of DATASETS) {
@@ -235,6 +271,14 @@ async function main() {
   } catch (err) {
     ok = false;
     console.error('\nFailed to validate sentence-surgery semantics');
+    console.error(err instanceof Error ? err.message : String(err));
+  }
+
+  try {
+    if (!(await validateTopicWords())) ok = false;
+  } catch (err) {
+    ok = false;
+    console.error('\nFailed to validate topic words');
     console.error(err instanceof Error ? err.message : String(err));
   }
 

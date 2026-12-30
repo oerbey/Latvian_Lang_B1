@@ -1,0 +1,55 @@
+{
+  "name": "Darbs un izglītība",
+  "entries": [
+    {
+      "translations": { "lv": "alga", "en": "salary" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pieredze", "en": "experience" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "paraksts", "en": "signature" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kolēģis", "en": "colleague" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mērķis", "en": "goal" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "darbinieks", "en": "employee" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "apliecība", "en": "certificate" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "izglītība", "en": "education" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "uzņēmums", "en": "enterprise" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "eksāmens", "en": "examination, exam" },
+      "tags": ["topic:work"],
+      "games": ["match"]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Satiksme",
+  "entries": [
+    {
+      "translations": { "lv": "biļete", "en": "ticket" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "krustojums", "en": "crossroads, intersection" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "luksofors", "en": "traffic light" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sastrēgums", "en": "traffic jam" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "satiksme", "en": "traffic" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "gājējs", "en": "pedestrian" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bagāža", "en": "luggage, baggage" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "maršruts", "en": "route, itinerary" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "brauciens", "en": "trip, journey" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ātrums", "en": "speed, velocity" },
+      "tags": ["topic:transport"],
+      "games": ["match"]
+    }
+  ]
+}

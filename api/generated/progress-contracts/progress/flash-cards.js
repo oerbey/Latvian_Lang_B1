@@ -11,7 +11,7 @@ export { MAX_BOX, ROUND_SIZE } from './adaptive-learning.js';
 
 const maxBytes = 64 * 1024;
 
-export const DECK_IDS = Object.freeze(['verbs', 'prefixes', 'traits']);
+export const DECK_IDS = Object.freeze(['topics', 'verbs', 'prefixes', 'traits']);
 export const FRONTS = Object.freeze(['lv', 'translation']);
 
 function createDefault() {

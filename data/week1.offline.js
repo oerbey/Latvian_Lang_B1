@@ -43,6 +43,30 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           name: 'Pārvietošanās ar priedēkļiem',
           file: 'units/week1-movements.json',
         },
+        {
+          name: 'Mājoklis',
+          file: 'units/majoklis.json',
+        },
+        {
+          name: 'Veselība',
+          file: 'units/veseliba.json',
+        },
+        {
+          name: 'Satiksme',
+          file: 'units/satiksme.json',
+        },
+        {
+          name: 'Pakalpojumi un nauda',
+          file: 'units/pakalpojumi-un-nauda.json',
+        },
+        {
+          name: 'Darbs un izglītība',
+          file: 'units/darbs-un-izglitiba.json',
+        },
+        {
+          name: 'Īpašības vārdi',
+          file: 'units/ipasibas-vardi.json',
+        },
       ],
     },
     forge: {
@@ -1241,6 +1265,516 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
         ],
       },
+      'units/majoklis.json': {
+        name: 'Mājoklis',
+        entries: [
+          {
+            translations: {
+              lv: 'apkure',
+              en: 'heating',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'remonts',
+              en: 'renovation, repair',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'griesti',
+              en: 'ceiling',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'grīda',
+              en: 'floor',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kāpnes',
+              en: 'stairs, staircase',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pagrabs',
+              en: 'basement, cellar',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atslēga',
+              en: 'key',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ledusskapis',
+              en: 'refrigerator',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atkritumi',
+              en: 'garbage',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pagalms',
+              en: 'yard, courtyard',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/veseliba.json': {
+        name: 'Veselība',
+        entries: [
+          {
+            translations: {
+              lv: 'slimnīca',
+              en: 'hospital',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aptieka',
+              en: 'pharmacy',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'recepte',
+              en: 'prescription, recipe',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zāles',
+              en: 'medicine',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'klepus',
+              en: 'cough',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iesnas',
+              en: 'common cold',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sāpes',
+              en: 'pain',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'slimība',
+              en: 'illness, disease',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'alerģija',
+              en: 'allergy',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'apdrošināšana',
+              en: 'insurance',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/satiksme.json': {
+        name: 'Satiksme',
+        entries: [
+          {
+            translations: {
+              lv: 'biļete',
+              en: 'ticket',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'krustojums',
+              en: 'crossroads, intersection',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'luksofors',
+              en: 'traffic light',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sastrēgums',
+              en: 'traffic jam',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'satiksme',
+              en: 'traffic',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gājējs',
+              en: 'pedestrian',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bagāža',
+              en: 'luggage, baggage',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maršruts',
+              en: 'route, itinerary',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brauciens',
+              en: 'trip, journey',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ātrums',
+              en: 'speed, velocity',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/pakalpojumi-un-nauda.json': {
+        name: 'Pakalpojumi un nauda',
+        entries: [
+          {
+            translations: {
+              lv: 'rēķins',
+              en: 'bill, invoice',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maksājums',
+              en: 'payment',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atlaide',
+              en: 'discount',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'parāds',
+              en: 'debt',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rinda',
+              en: 'queue',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasts',
+              en: 'post, mail',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'frizieris',
+              en: 'hairdresser',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kvalitāte',
+              en: 'quality',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maks',
+              en: 'wallet, purse',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pārdevējs',
+              en: 'shop assistant',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/darbs-un-izglitiba.json': {
+        name: 'Darbs un izglītība',
+        entries: [
+          {
+            translations: {
+              lv: 'alga',
+              en: 'salary',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pieredze',
+              en: 'experience',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'paraksts',
+              en: 'signature',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kolēģis',
+              en: 'colleague',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mērķis',
+              en: 'goal',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'darbinieks',
+              en: 'employee',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'apliecība',
+              en: 'certificate',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'izglītība',
+              en: 'education',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzņēmums',
+              en: 'enterprise',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'eksāmens',
+              en: 'examination, exam',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/ipasibas-vardi.json': {
+        name: 'Īpašības vārdi',
+        entries: [
+          {
+            translations: {
+              lv: 'ērts',
+              en: 'comfortable, convenient',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'drošs',
+              en: 'safe',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bīstams',
+              en: 'dangerous',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svarīgs',
+              en: 'important',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tukšs',
+              en: 'empty',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'šaurs',
+              en: 'narrow',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kluss',
+              en: 'quiet',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaļš',
+              en: 'loud',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'slapjš',
+              en: 'wet',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sauss',
+              en: 'dry',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+        ],
+      },
     },
   },
   'lv-ru': {
@@ -1281,6 +1815,30 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         {
           name: 'B līmeņa darbības vārdi',
           file: 'units/b1-paligdarbibas-vardi.json',
+        },
+        {
+          name: 'Mājoklis',
+          file: 'units/majoklis.json',
+        },
+        {
+          name: 'Veselība',
+          file: 'units/veseliba.json',
+        },
+        {
+          name: 'Satiksme',
+          file: 'units/satiksme.json',
+        },
+        {
+          name: 'Pakalpojumi un nauda',
+          file: 'units/pakalpojumi-un-nauda.json',
+        },
+        {
+          name: 'Darbs un izglītība',
+          file: 'units/darbs-un-izglitiba.json',
+        },
+        {
+          name: 'Īpašības vārdi',
+          file: 'units/ipasibas-vardi.json',
         },
       ],
     },
@@ -2399,6 +2957,516 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
               ru: 'закончить',
             },
             tags: [],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/majoklis.json': {
+        name: 'Mājoklis',
+        entries: [
+          {
+            translations: {
+              lv: 'apkure',
+              ru: 'отопление',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'remonts',
+              ru: 'ремонт',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'griesti',
+              ru: 'потолок',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'grīda',
+              ru: 'пол',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kāpnes',
+              ru: 'лестница',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pagrabs',
+              ru: 'подвал',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atslēga',
+              ru: 'ключ',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ledusskapis',
+              ru: 'холодильник',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atkritumi',
+              ru: 'мусор',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pagalms',
+              ru: 'двор',
+            },
+            tags: ['topic:home'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/veseliba.json': {
+        name: 'Veselība',
+        entries: [
+          {
+            translations: {
+              lv: 'slimnīca',
+              ru: 'больница',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aptieka',
+              ru: 'аптека',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'recepte',
+              ru: 'рецепт',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zāles',
+              ru: 'лекарство',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'klepus',
+              ru: 'кашель',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iesnas',
+              ru: 'насморк',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sāpes',
+              ru: 'боль',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'slimība',
+              ru: 'болезнь',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'alerģija',
+              ru: 'аллергия',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'apdrošināšana',
+              ru: 'страхование',
+            },
+            tags: ['topic:health'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/satiksme.json': {
+        name: 'Satiksme',
+        entries: [
+          {
+            translations: {
+              lv: 'biļete',
+              ru: 'билет',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'krustojums',
+              ru: 'перекрёсток',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'luksofors',
+              ru: 'светофор',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sastrēgums',
+              ru: 'пробка',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'satiksme',
+              ru: 'движение',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gājējs',
+              ru: 'пешеход',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bagāža',
+              ru: 'багаж',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maršruts',
+              ru: 'маршрут',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brauciens',
+              ru: 'поездка',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ātrums',
+              ru: 'скорость',
+            },
+            tags: ['topic:transport'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/pakalpojumi-un-nauda.json': {
+        name: 'Pakalpojumi un nauda',
+        entries: [
+          {
+            translations: {
+              lv: 'rēķins',
+              ru: 'счёт',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maksājums',
+              ru: 'платёж',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'atlaide',
+              ru: 'скидка',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'parāds',
+              ru: 'долг',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rinda',
+              ru: 'очередь',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasts',
+              ru: 'почта',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'frizieris',
+              ru: 'парикмахер',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kvalitāte',
+              ru: 'качество',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'maks',
+              ru: 'кошелёк',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pārdevējs',
+              ru: 'продавец',
+            },
+            tags: ['topic:services'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/darbs-un-izglitiba.json': {
+        name: 'Darbs un izglītība',
+        entries: [
+          {
+            translations: {
+              lv: 'alga',
+              ru: 'зарплата',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pieredze',
+              ru: 'опыт',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'paraksts',
+              ru: 'подпись',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kolēģis',
+              ru: 'коллега',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mērķis',
+              ru: 'цель',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'darbinieks',
+              ru: 'работник',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'apliecība',
+              ru: 'удостоверение',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'izglītība',
+              ru: 'образование',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzņēmums',
+              ru: 'предприятие',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'eksāmens',
+              ru: 'экзамен',
+            },
+            tags: ['topic:work'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/ipasibas-vardi.json': {
+        name: 'Īpašības vārdi',
+        entries: [
+          {
+            translations: {
+              lv: 'ērts',
+              ru: 'удобный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'drošs',
+              ru: 'безопасный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bīstams',
+              ru: 'опасный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svarīgs',
+              ru: 'важный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tukšs',
+              ru: 'пустой',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'šaurs',
+              ru: 'узкий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kluss',
+              ru: 'тихий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaļš',
+              ru: 'громкий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'slapjš',
+              ru: 'мокрый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sauss',
+              ru: 'сухой',
+            },
+            tags: ['topic:adjectives'],
             games: ['match'],
           },
         ],

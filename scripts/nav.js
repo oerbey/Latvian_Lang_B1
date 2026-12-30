@@ -139,6 +139,13 @@ function renderFooter() {
       <span class="text-secondary">© <span id="year"></span> Latvian B Games</span>
       ${links && `<nav class="small" aria-label="Latvian B">${links}</nav>`}
     </div>
+    <p class="container small text-secondary mt-3 mb-0">
+      <span data-i18n="common.wordSources">Ikdienas vārdu avoti:</span>
+      <a class="link-secondary" href="https://tezaurs.lv">Tēzaurs.lv</a>,
+      <a class="link-secondary" href="https://en.wiktionary.org">Wiktionary</a>,
+      <a class="link-secondary" href="https://github.com/omwn/omw-data">Open Multilingual Wordnet</a>
+      (<a class="link-secondary" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)
+    </p>
   `;
 }
 

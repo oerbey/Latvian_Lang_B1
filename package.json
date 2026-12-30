@@ -19,11 +19,12 @@
     "validate:data": "node scripts/validate-data.mjs",
     "validate:i18n": "node scripts/validate-i18n.mjs",
     "validate:progress-api": "node scripts/build-progress-api.mjs --check",
-    "build:all": "npm run build:data && npm run build:words:chunks && npm run build:personality && npm run build:offline && npm run build:progress-api",
+    "build:all": "npm run build:data && npm run build:words:chunks && npm run build:personality && npm run build:topic-words && npm run build:offline && npm run build:progress-api",
     "build:progress-api": "node scripts/build-progress-api.mjs",
     "build:data": "node scripts/xlsx_to_json.mjs",
     "build:words:chunks": "node scripts/split-words-json.mjs",
     "build:personality": "node scripts/personality_csv_to_json.mjs",
+    "build:topic-words": "node scripts/topic-words/build.mjs",
     "build:offline": "node scripts/build_week1_offline.mjs",
     "lint": "eslint . --ext .js",
     "build:auth-client": "node scripts/build-auth-client.mjs"

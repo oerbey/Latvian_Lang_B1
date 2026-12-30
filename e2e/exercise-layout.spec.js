@@ -464,6 +464,24 @@ test('week 1 keeps a prefix answer on screen until Next', async ({ page }) => {
   await expect(page.locator('#forge-score')).toHaveText('Pareizi: 0/1');
 });
 
+test('week 1 pairs the words of a chosen topic and remembers it', async ({ page }) => {
+  const { entries } = await readData('lv-en/units/veseliba.json');
+  const words = entries.map(({ translations }) => translations.lv);
+  await page.goto('/week1.html');
+  await page.locator('label[for="mode-forge"]').click();
+  const shown = () => page.locator('#list-lv .word-card').allTextContents();
+  const allFromTopic = async () => (await shown()).every((word) => words.includes(word.trim()));
+  await inPanel(page, () => page.locator('#topic-select').selectOption('health'));
+  await expect(page.locator('#match-screen')).toBeVisible();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+  expect(await allFromTopic()).toBe(true);
+  await page.reload();
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+  expect(await allFromTopic()).toBe(true);
+  await inPanel(page, () => page.locator('#topic-select').selectOption(''));
+  expect((await shown()).some((word) => words.includes(word.trim()))).toBe(false);
+});
+
 test('a week 1 challenge round ends after three mistakes', async ({ page }) => {
   await page.goto('/week1.html');
   await expect(page.locator('#list-lv .word-card')).toHaveCount(8);

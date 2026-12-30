@@ -54,6 +54,22 @@ test('a flash card and its buttons fit on a phone, before and after it turns', a
   }
 });
 
+test('everyday words are a set of their own, also in Russian', async ({ page }) => {
+  await page.goto('/flash-cards.html');
+  await expect(page.locator('[data-deck="topics"] [data-deck-info]')).toHaveText(
+    'Kartītes: 60 · apgūtas: 0',
+  );
+  await page.evaluate(() => localStorage.clear());
+  await start(page, 'topics');
+  await inPanel(page, () => page.locator('[data-language="ru"]').click());
+  await card(page).click();
+  await expect(page.locator('#fc-back-word')).toHaveAttribute('lang', 'ru');
+  await expect(page.locator('#fc-back-word')).toHaveText(/^[а-яё -]+$/i);
+  await page.locator('#fc-knew').click();
+  await page.reload();
+  await expect(page.locator('#fc-resume')).toBeEnabled();
+});
+
 test('a missed card comes back until it is known, and is listed at the end', async ({ page }) => {
   await start(page);
   const missed = (await read(page)).card;

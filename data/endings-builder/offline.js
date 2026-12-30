@@ -230,4 +230,2934 @@ window.__ENDINGS_ITEMS__ = window.__ENDINGS_ITEMS__ || [
       },
     ],
   },
+  {
+    id: 'remonts',
+    stem: 'remont',
+    display: 'remont-',
+    translation: {
+      en: 'renovation, repair',
+      ru: 'ремонт',
+      lv: 'remonts',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'griesti',
+    stem: 'griest',
+    display: 'griest-',
+    translation: {
+      en: 'ceiling',
+      ru: 'потолок',
+      lv: 'griesti',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'grida',
+    stem: 'grīd',
+    display: 'grīd-',
+    translation: {
+      en: 'floor',
+      ru: 'пол',
+      lv: 'grīda',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'pagrabs',
+    stem: 'pagrab',
+    display: 'pagrab-',
+    translation: {
+      en: 'basement, cellar',
+      ru: 'подвал',
+      lv: 'pagrabs',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'atslega',
+    stem: 'atslēg',
+    display: 'atslēg-',
+    translation: {
+      en: 'key',
+      ru: 'ключ',
+      lv: 'atslēga',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'atkritumi',
+    stem: 'atkritum',
+    display: 'atkritum-',
+    translation: {
+      en: 'garbage',
+      ru: 'мусор',
+      lv: 'atkritumi',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'pagalms',
+    stem: 'pagalm',
+    display: 'pagalm-',
+    translation: {
+      en: 'yard, courtyard',
+      ru: 'двор',
+      lv: 'pagalms',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'slimnica',
+    stem: 'slimnīc',
+    display: 'slimnīc-',
+    translation: {
+      en: 'hospital',
+      ru: 'больница',
+      lv: 'slimnīca',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'aptieka',
+    stem: 'aptiek',
+    display: 'aptiek-',
+    translation: {
+      en: 'pharmacy',
+      ru: 'аптека',
+      lv: 'aptieka',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'iesnas',
+    stem: 'iesn',
+    display: 'iesn-',
+    translation: {
+      en: 'common cold',
+      ru: 'насморк',
+      lv: 'iesnas',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'slimiba',
+    stem: 'slimīb',
+    display: 'slimīb-',
+    translation: {
+      en: 'illness, disease',
+      ru: 'болезнь',
+      lv: 'slimība',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'alergija',
+    stem: 'alerģij',
+    display: 'alerģij-',
+    translation: {
+      en: 'allergy',
+      ru: 'аллергия',
+      lv: 'alerģija',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'apdrosinasana',
+    stem: 'apdrošināšan',
+    display: 'apdrošināšan-',
+    translation: {
+      en: 'insurance',
+      ru: 'страхование',
+      lv: 'apdrošināšana',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'krustojums',
+    stem: 'krustojum',
+    display: 'krustojum-',
+    translation: {
+      en: 'crossroads, intersection',
+      ru: 'перекрёсток',
+      lv: 'krustojums',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'luksofors',
+    stem: 'luksofor',
+    display: 'luksofor-',
+    translation: {
+      en: 'traffic light',
+      ru: 'светофор',
+      lv: 'luksofors',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'sastregums',
+    stem: 'sastrēgum',
+    display: 'sastrēgum-',
+    translation: {
+      en: 'traffic jam',
+      ru: 'пробка',
+      lv: 'sastrēgums',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'gajejs',
+    stem: 'gājēj',
+    display: 'gājēj-',
+    translation: {
+      en: 'pedestrian',
+      ru: 'пешеход',
+      lv: 'gājējs',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'bagaza',
+    stem: 'bagāž',
+    display: 'bagāž-',
+    translation: {
+      en: 'luggage, baggage',
+      ru: 'багаж',
+      lv: 'bagāža',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'marsruts',
+    stem: 'maršrut',
+    display: 'maršrut-',
+    translation: {
+      en: 'route, itinerary',
+      ru: 'маршрут',
+      lv: 'maršruts',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'brauciens',
+    stem: 'braucien',
+    display: 'braucien-',
+    translation: {
+      en: 'trip, journey',
+      ru: 'поездка',
+      lv: 'brauciens',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'atrums',
+    stem: 'ātrum',
+    display: 'ātrum-',
+    translation: {
+      en: 'speed, velocity',
+      ru: 'скорость',
+      lv: 'ātrums',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'rekins',
+    stem: 'rēķin',
+    display: 'rēķin-',
+    translation: {
+      en: 'bill, invoice',
+      ru: 'счёт',
+      lv: 'rēķins',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'maksajums',
+    stem: 'maksājum',
+    display: 'maksājum-',
+    translation: {
+      en: 'payment',
+      ru: 'платёж',
+      lv: 'maksājums',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'parads',
+    stem: 'parād',
+    display: 'parād-',
+    translation: {
+      en: 'debt',
+      ru: 'долг',
+      lv: 'parāds',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'rinda',
+    stem: 'rind',
+    display: 'rind-',
+    translation: {
+      en: 'queue',
+      ru: 'очередь',
+      lv: 'rinda',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'pasts',
+    stem: 'past',
+    display: 'past-',
+    translation: {
+      en: 'post, mail',
+      ru: 'почта',
+      lv: 'pasts',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+    ],
+  },
+  {
+    id: 'maks',
+    stem: 'mak',
+    display: 'mak-',
+    translation: {
+      en: 'wallet, purse',
+      ru: 'кошелёк',
+      lv: 'maks',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'pardevejs',
+    stem: 'pārdevēj',
+    display: 'pārdevēj-',
+    translation: {
+      en: 'shop assistant',
+      ru: 'продавец',
+      lv: 'pārdevējs',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'alga',
+    stem: 'alg',
+    display: 'alg-',
+    translation: {
+      en: 'salary',
+      ru: 'зарплата',
+      lv: 'alga',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'paraksts',
+    stem: 'parakst',
+    display: 'parakst-',
+    translation: {
+      en: 'signature',
+      ru: 'подпись',
+      lv: 'paraksts',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'darbinieks',
+    stem: 'darbiniek',
+    display: 'darbiniek-',
+    translation: {
+      en: 'employee',
+      ru: 'работник',
+      lv: 'darbinieks',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'aplieciba',
+    stem: 'apliecīb',
+    display: 'apliecīb-',
+    translation: {
+      en: 'certificate',
+      ru: 'удостоверение',
+      lv: 'apliecība',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'izglitiba',
+    stem: 'izglītīb',
+    display: 'izglītīb-',
+    translation: {
+      en: 'education',
+      ru: 'образование',
+      lv: 'izglītība',
+    },
+    pos: 'nouns',
+    schema: 'decl4_fem',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+    ],
+  },
+  {
+    id: 'uznemums',
+    stem: 'uzņēmum',
+    display: 'uzņēmum-',
+    translation: {
+      en: 'enterprise',
+      ru: 'предприятие',
+      lv: 'uzņēmums',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'eksamens',
+    stem: 'eksāmen',
+    display: 'eksāmen-',
+    translation: {
+      en: 'examination, exam',
+      ru: 'экзамен',
+      lv: 'eksāmens',
+    },
+    pos: 'nouns',
+    schema: 'decl1_masc',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+      },
+    ],
+  },
+  {
+    id: 'erts',
+    stem: 'ērt',
+    display: 'ērt-',
+    translation: {
+      en: 'comfortable, convenient',
+      ru: 'удобный',
+      lv: 'ērts',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'dross',
+    stem: 'droš',
+    display: 'droš-',
+    translation: {
+      en: 'safe',
+      ru: 'безопасный',
+      lv: 'drošs',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'bistams',
+    stem: 'bīstam',
+    display: 'bīstam-',
+    translation: {
+      en: 'dangerous',
+      ru: 'опасный',
+      lv: 'bīstams',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'svarigs',
+    stem: 'svarīg',
+    display: 'svarīg-',
+    translation: {
+      en: 'important',
+      ru: 'важный',
+      lv: 'svarīgs',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'tukss',
+    stem: 'tukš',
+    display: 'tukš-',
+    translation: {
+      en: 'empty',
+      ru: 'пустой',
+      lv: 'tukšs',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'saurs',
+    stem: 'šaur',
+    display: 'šaur-',
+    translation: {
+      en: 'narrow',
+      ru: 'узкий',
+      lv: 'šaurs',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'kluss',
+    stem: 'klus',
+    display: 'klus-',
+    translation: {
+      en: 'quiet',
+      ru: 'тихий',
+      lv: 'kluss',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'skals',
+    stem: 'skaļ',
+    display: 'skaļ-',
+    translation: {
+      en: 'loud',
+      ru: 'громкий',
+      lv: 'skaļš',
+    },
+    pos: 'adjectives',
+    schema: 'soft',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'slapjs',
+    stem: 'slapj',
+    display: 'slapj-',
+    translation: {
+      en: 'wet',
+      ru: 'мокрый',
+      lv: 'slapjš',
+    },
+    pos: 'adjectives',
+    schema: 'soft',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
+  {
+    id: 'sauss',
+    stem: 'saus',
+    display: 'saus-',
+    translation: {
+      en: 'dry',
+      ru: 'сухой',
+      lv: 'sauss',
+    },
+    pos: 'adjectives',
+    schema: 'hard',
+    grams: [
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'SG',
+        gender: 'F',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'NOM',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'GEN',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'DAT',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'ACC',
+        number: 'PL',
+        gender: 'F',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'M',
+      },
+      {
+        case: 'LOC',
+        number: 'PL',
+        gender: 'F',
+      },
+    ],
+  },
 ];

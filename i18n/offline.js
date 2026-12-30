@@ -124,6 +124,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       panel: {
         language: 'Tulkojuma valoda',
+        words: 'Vārdi pāriem',
         difficulty: 'Grūtība',
         practice: 'Praktizēšanās',
         challenge: 'Izaicinājums',
@@ -146,6 +147,15 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         restart: 'jauns raunds',
         deckSize: 'mainīt pāru skaitu',
       },
+    },
+    topics: {
+      verbs: 'Darbības vārdi',
+      home: 'Mājoklis',
+      health: 'Veselība',
+      transport: 'Satiksme',
+      services: 'Pakalpojumi un nauda',
+      work: 'Darbs un izglītība',
+      adjectives: 'Īpašības vārdi',
     },
     endingsBuilder: {
       title: 'Galotņu veidotājs',
@@ -783,6 +793,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       fatalTitle: 'Kaut kas nogāja greizi.',
       fatalText: 'Pārlādē lapu un mēģini vēlreiz.',
       home: 'Sākums',
+      wordSources: 'Ikdienas vārdu avoti:',
     },
     conjugationSprint: {
       eyebrow: 'Darbības vārdu galotnes',
@@ -841,6 +852,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       choose: 'Izvēlies kartītes',
       intro:
         'Apskati vārdu, atceries nozīmi un apgriez kartīti. Kartītes, ko zini, atgriežas pēc 1, 3, 7 un 21 dienas.',
+      topics: 'Ikdienas vārdi',
       verbs: 'Darbības vārdi',
       prefixes: 'Kustības vārdi ar priedēkļiem',
       traits: 'Rakstura īpašības',
@@ -1061,6 +1073,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       endMessage: 'Lēcieni: {count} no {total}.',
       firstTry: 'Pirmajā reizē',
       repeat: 'Atkārto šos teikumus',
+      flow: 'Upe',
+      flowOn: 'Plūst',
+      flowOff: 'Stāv mierā',
       how: 'Kā spēlēt',
       howText:
         'Par pareizu lēcienu pirmajā reizē ir {first} punkti, otrajā {second}. Ja neviens ledus gabals neielūst, saņem vēl {bonus} punktus.',
@@ -1476,6 +1491,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       panel: {
         language: 'Translation language',
+        words: 'Words to pair',
         difficulty: 'Difficulty',
         practice: 'Practice',
         challenge: 'Challenge',
@@ -1498,6 +1514,15 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         restart: 'new round',
         deckSize: 'change the number of pairs',
       },
+    },
+    topics: {
+      verbs: 'Verbs',
+      home: 'Home',
+      health: 'Health',
+      transport: 'Getting around',
+      services: 'Services and money',
+      work: 'Work and education',
+      adjectives: 'Adjectives',
     },
     endingsBuilder: {
       title: 'Endings Builder',
@@ -2134,6 +2159,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       fatalTitle: 'Something went wrong.',
       fatalText: 'Please try reloading the page.',
       home: 'Home',
+      wordSources: 'Everyday words from',
     },
     conjugationSprint: {
       eyebrow: 'Verb endings',
@@ -2192,6 +2218,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       choose: 'Choose your cards',
       intro:
         'Look at the word, recall its meaning and turn the card. Cards you know come back after 1, 3, 7 and 21 days.',
+      topics: 'Everyday words',
       verbs: 'Verbs',
       prefixes: 'Movement verbs with prefixes',
       traits: 'Character traits',
@@ -2413,6 +2440,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       endMessage: 'Jumps: {count} of {total}.',
       firstTry: 'First try',
       repeat: 'Practise these sentences again',
+      flow: 'River',
+      flowOn: 'Flowing',
+      flowOff: 'Still',
       how: 'How to play',
       howText:
         'The right floe gives {first} points at the first try and {second} at the second. If no floe cracks, you get {bonus} more.',
@@ -2830,6 +2860,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       },
       panel: {
         language: 'Язык перевода',
+        words: 'Слова для пар',
         difficulty: 'Сложность',
         practice: 'Практика',
         challenge: 'Испытание',
@@ -2852,6 +2883,15 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
         restart: 'новый раунд',
         deckSize: 'изменить количество пар',
       },
+    },
+    topics: {
+      verbs: 'Глаголы',
+      home: 'Жильё',
+      health: 'Здоровье',
+      transport: 'Транспорт',
+      services: 'Услуги и деньги',
+      work: 'Работа и образование',
+      adjectives: 'Прилагательные',
     },
     endingsBuilder: {
       title: 'Конструктор окончаний',
@@ -3491,6 +3531,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       fatalTitle: 'Что-то пошло не так.',
       fatalText: 'Обновите страницу и попробуйте снова.',
       home: 'Главная',
+      wordSources: 'Источники повседневных слов:',
     },
     conjugationSprint: {
       eyebrow: 'Окончания глаголов',
@@ -3549,6 +3590,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       choose: 'Выберите карточки',
       intro:
         'Посмотрите на слово, вспомните значение и переверните карточку. Знакомые карточки вернутся через 1, 3, 7 и 21 день.',
+      topics: 'Повседневные слова',
       verbs: 'Глаголы',
       prefixes: 'Глаголы движения с приставками',
       traits: 'Черты характера',
@@ -3771,6 +3813,9 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       endMessage: 'Прыжки: {count} из {total}.',
       firstTry: 'С первого раза',
       repeat: 'Повторите эти предложения',
+      flow: 'Река',
+      flowOn: 'Течёт',
+      flowOff: 'Стоит',
       how: 'Как играть',
       howText:
         'За правильную льдину с первого раза вы получаете {first} очков, со второго — {second}. Если ни одна льдина не треснет, вы получите ещё {bonus}.',

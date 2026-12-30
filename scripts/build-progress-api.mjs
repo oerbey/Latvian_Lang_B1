@@ -7,6 +7,7 @@ import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
 import {
   buildPrefixCards,
+  buildTopicCards,
   buildTraitCards,
   buildVerbCards,
   listCardIds,
@@ -53,7 +54,7 @@ export async function buildProgressApi({ check = false } = {}) {
   const traitWords = normalizePersonalityWords(traits);
   const traitIds = traitWords.map(({ lv, en }) => `${lv}|${en}`);
   const { units } = JSON.parse(await readFile(resolve(root, 'data/lv-en/units.json'), 'utf8'));
-  const prefixUnits = await Promise.all(
+  const vocabularyUnits = await Promise.all(
     units.map(async ({ file }) =>
       JSON.parse(await readFile(resolve(root, 'data/lv-en', file), 'utf8')),
     ),
@@ -69,8 +70,9 @@ export async function buildProgressApi({ check = false } = {}) {
     'darbibas-vardi-v2': { itemIds: normalizeVerbs(words).map(({ id }) => id) },
     'flash-cards': {
       itemIds: listCardIds({
+        topics: buildTopicCards(vocabularyUnits),
         verbs: buildVerbCards(words),
-        prefixes: buildPrefixCards(prefixUnits),
+        prefixes: buildPrefixCards(vocabularyUnits),
         traits: buildTraitCards(traitWords),
       }),
     },

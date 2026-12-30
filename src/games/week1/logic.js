@@ -2,6 +2,7 @@
  * week1/logic.js — Rounds, hints and results for the prefixed movement verbs.
  * Nothing here touches the page, so every rule can be tested on its own.
  */
+import { getTopic } from '../../lib/topic-words.js';
 import { pickRandom, shuffle } from '../../lib/utils.js';
 
 export const MODES = Object.freeze({ MATCH: 'MATCH', FORGE: 'FORGE' });
@@ -12,14 +13,20 @@ const FULL_DECK = 15;
 const OPTION_COUNT = 5;
 
 /**
- * Pick the words of one matching round.
+ * Pick the words of one matching round: the verbs, or the words of one topic.
  * @param {{ units: Array<{ entries: Array<any> }> }} data
- * @param {{ lang: string, deckSizeMode: string, shortScreen?: boolean, rng?: () => number }} options
+ * @param {{ lang: string, deckSizeMode: string, topic?: string, shortScreen?: boolean, rng?: () => number }} options
  */
-export function dealMatch(data, { lang, deckSizeMode, shortScreen = false, rng = Math.random }) {
+export function dealMatch(
+  data,
+  { lang, deckSizeMode, topic = '', shortScreen = false, rng = Math.random },
+) {
   const deck = data.units
     .flatMap((unit) => unit.entries)
-    .filter((entry) => entry.games?.includes('match') && entry.translations[lang])
+    .filter(
+      (entry) =>
+        entry.games?.includes('match') && entry.translations[lang] && getTopic(entry) === topic,
+    )
     .map((entry) => ({
       lv: entry.translations.lv,
       [lang]: entry.translations[lang],

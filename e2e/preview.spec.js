@@ -46,7 +46,9 @@ for (const [label, size] of [
       await route.fulfill({ json: items });
     });
     await page.goto('/endings-builder.html');
-    await page.locator('.eb-stem').waitFor();
+    await page.locator('[data-eb-start]').click();
+    await shot(page, `${label}-stem`);
+    await page.locator('[data-eb-typing] summary').click();
     const word = await page.locator('.eb-stem').textContent();
     const kase = await page.locator('.eb-stem').getAttribute('data-case');
     const ending = 'a';

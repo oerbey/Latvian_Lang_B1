@@ -69,6 +69,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- In Darbības Vārdi, “Jauns komplekts” replaces the words of a fixed set. It used to deal the same words again, and nothing else on the page could change them. Results and statistics stay.
 - On phones, an explanation that was partly behind the Next button is moved above it.
 - Pressing Next before the page has finished scrolling to an explanation no longer leaves the new question behind the site header.
 - Screen readers read Latvian words with Latvian pronunciation when the site is in English or Russian.

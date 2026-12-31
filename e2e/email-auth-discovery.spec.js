@@ -469,6 +469,17 @@ test.describe('with the site in Latvian', () => {
       await pair(second, 1, 1);
       await expect(second.locator('#dv-sync-status')).toHaveText('Progress saglabāts tavā kontā.');
       expect(record.data.currentBoard.matchedIds).toHaveLength(2);
+
+      // Other fixed words reach the account without touching its results.
+      const { stats } = structuredClone(record.data);
+      await openPanel(second);
+      await second.locator('#btn-new').click();
+      await expect(second.locator('#score')).toHaveText('0/6');
+      await expect
+        .poll(() => record.data.lockedSet.order.filter((id) => saved.lockedSet.order.includes(id)))
+        .toEqual([]);
+      expect(record.data.lockedSet.order).toHaveLength(10);
+      expect(record.data.stats).toEqual(stats);
     } finally {
       await device.close();
     }

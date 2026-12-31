@@ -1138,6 +1138,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wholeList: 'Viss saraksts',
       lockedSet: 'Slēgtā kopa',
       lockedHelp: 'Slēgtā kopa atkārto vienus un tos pašus vārdus, līdz izvēlies jaunu kopu.',
+      lockedHelpNewSet:
+        'Slēgtā kopa atkārto vienus un tos pašus vārdus. Ar pogu “Jauns komplekts” tos var nomainīt pret citiem.',
       how: 'Izvēlies pa vienam vārdam no katras kolonnas. Ar bulttaustiņiem var pārvietoties pa kartītēm un starp kolonnām, ar Enter — izvēlēties.',
       inStock: 'Vārdi krājumā:',
       latvianToEnglish: 'Latviešu → angļu',
@@ -2506,6 +2508,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wholeList: 'Whole list',
       lockedSet: 'Fixed set',
       lockedHelp: 'A fixed set repeats the same words until you choose a new set.',
+      lockedHelpNewSet:
+        'A fixed set repeats the same words. “New set” replaces them with other words.',
       how: 'Choose one word from each column. The arrow keys move between cards and columns, Enter selects.',
       inStock: 'Words in total:',
       latvianToEnglish: 'Latvian → English',
@@ -3878,6 +3882,8 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       wholeList: 'Весь список',
       lockedSet: 'Закреплённый набор',
       lockedHelp: 'Закреплённый набор повторяет одни и те же слова, пока вы не выберете новый.',
+      lockedHelpNewSet:
+        'Закреплённый набор повторяет одни и те же слова. Кнопка «Новый набор» заменяет их другими.',
       how: 'Выберите по одному слову из каждой колонки. Стрелки перемещают по карточкам и колонкам, Enter выбирает.',
       inStock: 'Всего слов:',
       latvianToEnglish: 'Латышский → английский',

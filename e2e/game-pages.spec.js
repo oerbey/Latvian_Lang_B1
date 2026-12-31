@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 import fs from 'node:fs/promises';
-import { openPanel } from './exercise-screen.js';
+import { closePanel, openPanel } from './exercise-screen.js';
 
 const prefixedVerbItems = JSON.parse(
   await fs.readFile('data/latvian_prefixed_verb_exercise.items.json', 'utf8'),
@@ -52,6 +52,50 @@ test('darbibas vardi keeps columns parallel on mobile', async ({ page }) => {
   expect(lvBox).not.toBeNull();
   expect(trBox).not.toBeNull();
   expect(Math.abs((trBox?.x || 0) - (lvBox?.x || 0))).toBeGreaterThan(20);
+});
+
+test('darbibas vardi changes the fixed words with New set and keeps the results', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/darbibas-vards.html');
+  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
+  const words = async () => (await page.locator('#list-lv .word-card').allTextContents()).sort();
+  const progress = () => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+
+  await openPanel(page);
+  await page.locator('label[for="mode-locked-set"]').click();
+  await closePanel(page);
+  const fixed = await words();
+  expect(fixed).toHaveLength(10);
+
+  // Finishing the board repeats the fixed words.
+  for (let key = 0; key < fixed.length; key++) {
+    await page.locator(`#list-lv [data-key="${key}"]`).click();
+    await page.locator(`#list-tr [data-key="${key}"]`).click();
+  }
+  await page.locator('#btn-next').click();
+  await expect(page.locator('#score')).toHaveText('0/10');
+  expect(await words()).toEqual(fixed);
+
+  const before = await progress();
+  await openPanel(page);
+  await expect(page.locator('#dv-panel')).toContainText('Ar pogu “Jauns komplekts”');
+  await page.locator('#btn-new').click();
+  await expect(page.locator('#dv-panel')).toBeHidden();
+  const replaced = await words();
+  expect(replaced).toHaveLength(10);
+  // Compared by ID, because a few verbs are listed twice with different translations.
+  const { order } = (await progress()).lockedSet;
+  expect(order.filter((id) => before.lockedSet.order.includes(id))).toEqual([]);
+
+  await page.reload();
+  await expect(page.locator('#list-lv .word-card').first()).toBeVisible();
+  expect(await words()).toEqual(replaced);
+  await expect(page.locator('#mode-locked-set')).toBeChecked();
+  const after = await progress();
+  expect(before.metrics.attempts).toBe(10);
+  expect(after.metrics).toEqual(before.metrics);
 });
 
 test('darbibas vardi v2 plays an adaptive round', async ({ page }) => {

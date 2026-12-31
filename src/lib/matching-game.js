@@ -736,6 +736,12 @@ export function initMatchingGame(options) {
     updateLockedUI();
   }
 
+  function openNextBoard() {
+    newGame();
+    notifyProgress();
+    onNewBoard?.();
+  }
+
   // Events -------------------------------------------------------
   els.lvList.addEventListener('keydown', (e) => moveBetweenCards(e, els));
   els.trList.addEventListener('keydown', (e) => moveBetweenCards(e, els));
@@ -744,12 +750,12 @@ export function initMatchingGame(options) {
   // The explanation of a mistake can float over cards; a tap on it frees them.
   els.help.addEventListener('click', () => markMismatch(els));
 
-  [els.btnNew, els.btnNext].forEach((button) => {
-    button?.addEventListener('click', () => {
-      newGame();
-      notifyProgress();
-      onNewBoard?.();
-    });
+  els.btnNext?.addEventListener('click', () => openNextBoard());
+  els.btnNew?.addEventListener('click', () => {
+    // Without a separate control for it, this button is the only way to other fixed words.
+    const replacesLocked = state.lockedConfig.mode === MODE_LOCKED && !els.btnNewMix;
+    if (replacesLocked) handleNewMix({ quiet: true, skipRender: true });
+    openNextBoard();
   });
 
   els.btnSpeak?.addEventListener('click', () => {

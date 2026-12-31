@@ -722,3 +722,21 @@ test('Ledus iet! saves answers per sentence and reports the best crossing', asyn
   assert.equal(summary.bestScore, 85);
   assert.equal(summary.accuracy, 50);
 });
+
+test('Zvans par sludinājumu saves first tries per question and reports the best round', async () => {
+  const gameId = 'phone-call';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    stats: { 'kurss-cena': { correct: 3, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 120,
+    lastPlayedAt: '2026-12-31T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  const { summary } = result.jsonBody.exercises.find((entry) => entry.gameId === gameId);
+  assert.equal(summary.bestScore, 120);
+  assert.equal(summary.accuracy, 75);
+});

@@ -1,0 +1,124 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Zvans par sludinājumu ads",
+  "description": "`also` lists other word orders of the question. A trap is a wrong word, the rule it breaks and the right words.",
+  "type": "array",
+  "minItems": 10,
+  "items": {
+    "type": "object",
+    "required": ["id", "emoji", "title", "text", "en", "ru", "questions"],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "emoji": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "en": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ru": {
+        "type": "string",
+        "minLength": 1
+      },
+      "questions": {
+        "type": "array",
+        "minItems": 4,
+        "maxItems": 4,
+        "items": {
+          "type": "object",
+          "required": ["id", "label", "value", "question", "also", "reply", "en", "ru", "traps"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z]+$"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "question": {
+              "type": "string",
+              "pattern": "^[A-ZĀČĒĢĪĶĻŅŠŪŽ].*\\?$"
+            },
+            "also": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\?$"
+              }
+            },
+            "reply": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "ru": {
+              "type": "string",
+              "minLength": 1
+            },
+            "traps": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["word", "rule", "right"],
+                "additionalProperties": false,
+                "properties": {
+                  "word": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rule": {
+                    "enum": [
+                      "question",
+                      "subject",
+                      "object",
+                      "dative",
+                      "genitive",
+                      "locative",
+                      "preposition",
+                      "agree",
+                      "person",
+                      "infinitive",
+                      "must",
+                      "debitive",
+                      "reflexive",
+                      "adverb",
+                      "amount"
+                    ]
+                  },
+                  "right": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

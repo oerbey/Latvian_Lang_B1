@@ -57,6 +57,11 @@ const DATASETS = [
     schemaPath: 'schemas/ledus-iet-sentences.schema.json',
   },
   {
+    name: 'phone-call ads',
+    dataPath: 'data/phone-call/ads.json',
+    schemaPath: 'schemas/phone-call-ads.schema.json',
+  },
+  {
     name: 'travel-tracker routes',
     dataPath: 'data/travel-tracker/routes.json',
     schemaPath: 'schemas/travel-tracker-routes.schema.json',

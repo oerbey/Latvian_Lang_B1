@@ -66,6 +66,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'decl6-detective',
       'market-day',
       'ledus-iet',
+      'phone-call',
       'travel-tracker',
       'maini-vai-mainies',
       'duty-dispatcher',
@@ -88,6 +89,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('flash-cards'));
   assert.ok(getProgressAdapter('market-day'));
   assert.ok(getProgressAdapter('ledus-iet'));
+  assert.ok(getProgressAdapter('phone-call'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
   assert.ok(getProgressAdapter('conjugation-sprint'));
   assert.ok(getProgressAdapter('form-factory'));

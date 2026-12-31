@@ -5,7 +5,16 @@
  *
  * `hue` turns a shared picture, so versions of one exercise are easier to tell apart.
  */
-export const CATEGORIES = ['verbs', 'prefixes', 'forms', 'passive', 'cases', 'vocabulary', 'mixed'];
+export const CATEGORIES = [
+  'verbs',
+  'prefixes',
+  'forms',
+  'passive',
+  'cases',
+  'vocabulary',
+  'speaking',
+  'mixed',
+];
 
 /**
  * Versions of one exercise share a card. The first one gives the picture; a version's own card
@@ -116,6 +125,11 @@ export const HOME_CATALOGUE = {
     category: 'cases',
     minutes: '3–5',
     image: 'ice',
+  },
+  'phone-call': {
+    category: 'speaking',
+    minutes: '4–6',
+    image: 'phone',
   },
   'similar-word-groups': {
     category: 'vocabulary',

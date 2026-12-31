@@ -53,10 +53,7 @@ for (const [label, size] of [
     const kase = await page.locator('.eb-stem').getAttribute('data-case');
     const ending = 'a';
     console.log('EB', word, kase);
-    await page
-      .locator('input[type="text"]')
-      .first()
-      .fill(word.replace('-', '') + ending);
+    await page.locator('.eb-answer').fill(word.replace('-', '') + ending);
     await page.keyboard.press('Enter');
     await page.waitForTimeout(800);
     await shot(page, `${label}-endings`);

@@ -13,8 +13,8 @@ const measure = () => {
   };
 };
 
-for (const mode of ['normal', 'slow', 'none'])
-  for (let run = 0; run < 12; run += 1)
+for (const mode of ['normal'])
+  for (let run = 0; run < 32; run += 1)
     test(`${mode} ${run}`, async ({ page }) => {
       test.setTimeout(60000);
       if (mode !== 'normal')
@@ -23,13 +23,13 @@ for (const mode of ['normal', 'slow', 'none'])
           await new Promise((r) => setTimeout(r, 1500));
           return route.continue();
         });
-      for (const size of [{ width: 390, height: 844 }, { width: 360, height: 640 }]) {
+      for (const size of [{ width: 360, height: 640 }]) {
         await page.setViewportSize(size);
         await page.goto('/phone-call.html');
         await page.locator('[data-level="exam"]').click();
         for (let n = 0; n < 4; n += 1) {
           const now = await page.evaluate(measure);
-          await page.waitForTimeout(n ? 100 : 2500);
+          await page.waitForTimeout(700);
           const later = await page.evaluate(measure);
           const { question, answer } = await read(page);
           const bad = later.tiles > later.ih ? 'BAD' : 'ok';

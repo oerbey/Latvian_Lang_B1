@@ -50,6 +50,81 @@
       "translations": { "lv": "sauss", "en": "dry" },
       "tags": ["topic:adjectives"],
       "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dārgs", "en": "expensive" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "lēns", "en": "slow" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vienkāršs", "en": "simple" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bagāts", "en": "rich" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "nabadzīgs", "en": "poor" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vietējs", "en": "local" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mīksts", "en": "soft" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ciets", "en": "hard" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "plats", "en": "wide" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dziļš", "en": "deep" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "zems", "en": "low" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "rūgts", "en": "bitter" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sāļš", "en": "salty" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "īpašs", "en": "special" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vesels", "en": "healthy" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
     }
   ]
 }

@@ -8,6 +8,22 @@
       "LOC": { "SG": "-ā", "PL": "-os" },
       "VOC": { "SG": "-!", "PL": "-i" }
     },
+    "decl1_soft": {
+      "NOM": { "SG": "-š", "PL": "-i" },
+      "GEN": { "SG": "-a", "PL": "-u" },
+      "DAT": { "SG": "-am", "PL": "-iem" },
+      "ACC": { "SG": "-u", "PL": "-us" },
+      "LOC": { "SG": "-ā", "PL": "-os" },
+      "VOC": { "SG": "-!", "PL": "-i" }
+    },
+    "decl2_masc": {
+      "NOM": { "SG": "-is", "PL": "-i" },
+      "GEN": { "SG": "-a", "PL": "-u" },
+      "DAT": { "SG": "-im", "PL": "-iem" },
+      "ACC": { "SG": "-i", "PL": "-us" },
+      "LOC": { "SG": "-ī", "PL": "-os" },
+      "VOC": { "SG": "-i", "PL": "-i" }
+    },
     "decl4_fem": {
       "NOM": { "SG": "-a", "PL": "-as" },
       "GEN": { "SG": "-as", "PL": "-u" },
@@ -15,6 +31,14 @@
       "ACC": { "SG": "-u", "PL": "-as" },
       "LOC": { "SG": "-ā", "PL": "-ās" },
       "VOC": { "SG": "-a", "PL": "-as" }
+    },
+    "decl5_fem": {
+      "NOM": { "SG": "-e", "PL": "-es" },
+      "GEN": { "SG": "-es", "PL": "-u" },
+      "DAT": { "SG": "-ei", "PL": "-ēm" },
+      "ACC": { "SG": "-i", "PL": "-es" },
+      "LOC": { "SG": "-ē", "PL": "-ēs" },
+      "VOC": { "SG": "-e", "PL": "-es" }
     }
   },
   "adjectives": {
@@ -32,5 +56,9 @@
       "ACC": { "SG_M": "-u", "SG_F": "-u", "PL_M": "-us", "PL_F": "-as" },
       "LOC": { "SG_M": "-ā", "SG_F": "-ā", "PL_M": "-os", "PL_F": "-ās" }
     }
+  },
+  "softened": {
+    "decl2_masc": ["GEN_SG", "NOM_PL", "GEN_PL", "DAT_PL", "ACC_PL", "LOC_PL"],
+    "decl5_fem": ["GEN_PL"]
   }
 }

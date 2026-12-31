@@ -99,7 +99,7 @@ export function renderRound({ round, state, elements, strings, buildOptions, onD
   stemEl.dataset.case = round.gram.case;
   stemEl.dataset.number = round.gram.number;
   if (round.gram.gender) stemEl.dataset.gender = round.gram.gender;
-  stemEl.textContent = round.item.display || `${round.item.stem}-`;
+  stemEl.textContent = `${round.stem}-`;
 
   const slot = document.createElement('div');
   slot.className = 'eb-slot';
@@ -145,7 +145,10 @@ export function renderExplanation({ round, strings, explainEl, shell }) {
 
 function explain(round, strings) {
   const gram = formatGramLabel(round.gram, strings);
-  return `${strings.explain.prefix} ${round.item.stem}- + ${round.ending} → ${round.fullForm} (${gram})`;
+  const built = `${strings.explain.prefix} ${round.stem}- + ${round.ending} → ${round.fullForm} (${gram})`;
+  if (round.stem === round.item.stem) return built;
+  const change = { hard: round.item.stem, soft: round.stem };
+  return `${built}. ${interpolate(strings.explain.softened, change)}`;
 }
 
 function buildRuleTable(round, strings) {

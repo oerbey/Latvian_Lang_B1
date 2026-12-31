@@ -27,6 +27,8 @@ const PREFIX_TAG = /^prefix:(.+)$/;
  * @property {string} ru empty when the source has no Russian translation
  * @property {{ present: string[], past: string[] }} [forms] first and third person
  * @property {{ prefix: string, base: string }} [parts]
+ * @property {Record<string, string>} [cases] main forms of an everyday word, by i18n key
+ * @property {{ lv: string, en: string, ru: string }} [sentence] its word stands in [brackets]
  */
 
 const FORM_PRONOUNS = { '1s': 'es', '3s': 'viņš / viņa' };
@@ -56,15 +58,32 @@ const mapRussian = (units) =>
   new Map(units.flatMap(({ entries }) => entries.map(({ translations: { lv, ru } }) => [lv, ru])));
 
 /**
- * Everyday words from every topic.
+ * Everyday words from every topic, with the forms and sentences of data/topic-words/cards.json.
  * @returns {Card[]}
  */
-export function buildTopicCards(enUnits, ruUnits = []) {
+export function buildTopicCards(enUnits, ruUnits = [], details = {}) {
   const russian = mapRussian(ruUnits);
   return enUnits
     .flatMap(({ entries }) => entries)
     .filter((entry) => getTopic(entry))
-    .map(({ translations: { lv, en } }) => ({ id: lv, lv, en, ru: russian.get(lv) ?? '' }));
+    .map(({ translations: { lv, en } }) => ({
+      id: lv,
+      lv,
+      en,
+      ru: russian.get(lv) ?? '',
+      ...(details[lv] ? { cases: details[lv].forms, sentence: details[lv].sentence } : {}),
+    }));
+}
+
+/** @returns {{ before: string, word: string, after: string }} a sentence around its word */
+export function splitSentence(text) {
+  const [before, word, after] = text.split(/[[\]]/);
+  return { before, word, after };
+}
+
+/** Only everyday words have a sentence; the other cards then ask for the Latvian word. */
+export function getFront(card, front) {
+  return front === 'sentence' && !card.sentence ? 'translation' : front;
 }
 
 /**

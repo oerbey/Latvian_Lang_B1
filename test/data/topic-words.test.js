@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { buildRounds } from '../../src/games/endings-builder/rounds.js';
+import { splitSentence } from '../../src/games/flash-cards/logic.js';
 import { normalizeLvEnUnits } from '../../src/games/english-latvian-arcade/logic.js';
 import { dealMatch } from '../../src/games/week1/logic.js';
 import { TOPICS } from '../../src/lib/topic-words.js';
@@ -59,5 +60,48 @@ test('Endings Builder builds exactly the confirmed forms', async () => {
     assert.equal(fullForm, table[gram.number.toLowerCase()][gram.case.toLowerCase()]);
     checked += 1;
   }
-  assert.ok(checked > 500);
+  assert.ok(checked > 1000);
+});
+
+const listForms = ({ m, f, sg, pl }) =>
+  [m?.sg, m?.pl, f?.sg, f?.pl, sg, pl].flatMap((table) => Object.values(table ?? {}));
+
+test('every topic word has one sentence that uses a confirmed form of it', async () => {
+  const sentences = await read('topic-words/sentences.json');
+  assert.deepEqual(
+    sentences.map(({ word }) => word),
+    words.map(({ lv }) => lv),
+  );
+  for (const [index, { word, lv, en, ru }] of sentences.entries()) {
+    assert.match(lv, /^[^[\]]*\[[^[\]]+\][^[\]]*[.!?]$/, word);
+    assert.ok(listForms(words[index].forms).includes(splitSentence(lv).word), word);
+    assert.match(en, /[.!?]$/, word);
+    assert.match(ru, /[а-яё].*[.!?]$/i, word);
+  }
+});
+
+test('the flash cards show confirmed forms and the current sentences', async () => {
+  const cards = await read('topic-words/cards.json');
+  const sentences = await read('topic-words/sentences.json');
+  assert.deepEqual(
+    Object.keys(cards),
+    words.map(({ lv }) => lv),
+  );
+  for (const { lv, forms } of words) {
+    const known = listForms(forms);
+    assert.ok(Object.values(cards[lv].forms).every((form) => known.includes(form)));
+  }
+  for (const { word, ...sentence } of sentences) assert.deepEqual(cards[word].sentence, sentence);
+});
+
+test('Ledus iet! declines topic words as they were confirmed', async () => {
+  const { nouns } = await read('ledus-iet/sentences.json');
+  const byLemma = new Map(words.map((word) => [word.lv, word.forms]));
+  const shared = nouns.filter(({ id }) => byLemma.has(id));
+  assert.ok(shared.length >= 15);
+  for (const { id, gender, sg, pl } of shared) {
+    const forms = byLemma.get(id);
+    assert.deepEqual([sg, pl], [Object.values(forms.sg), Object.values(forms.pl)], id);
+    assert.equal(gender, forms.type.includes('feminine') ? 'f' : 'm');
+  }
 });

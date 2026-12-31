@@ -61,6 +61,26 @@
       "file": "units/darbs-un-izglitiba.json"
     },
     {
+      "name": "Ģimene un cilvēki",
+      "file": "units/gimene-un-cilveki.json"
+    },
+    {
+      "name": "Daba un laikapstākļi",
+      "file": "units/daba-un-laikapstakli.json"
+    },
+    {
+      "name": "Brīvais laiks un kultūra",
+      "file": "units/brivais-laiks-un-kultura.json"
+    },
+    {
+      "name": "Valsts un sabiedrība",
+      "file": "units/valsts-un-sabiedriba.json"
+    },
+    {
+      "name": "Saziņa un mediji",
+      "file": "units/sazina-un-mediji.json"
+    },
+    {
       "name": "Īpašības vārdi",
       "file": "units/ipasibas-vardi.json"
     }

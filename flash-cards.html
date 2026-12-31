@@ -131,6 +131,7 @@
               <span class="fc-card__turn">
                 <span id="fc-front" class="fc-face">
                   <span id="fc-front-word" class="ex-prompt fc-word"></span>
+                  <span id="fc-front-note" class="fc-details"></span>
                 </span>
                 <span id="fc-back" class="fc-face fc-face--back" aria-hidden="true">
                   <span id="fc-back-word" class="ex-prompt fc-word"></span>
@@ -232,9 +233,17 @@
             >
               Tulkojums
             </button>
+            <button
+              type="button"
+              data-front="sentence"
+              aria-pressed="false"
+              data-i18n="flashCards.sentence"
+            >
+              Teikums
+            </button>
           </div>
           <p data-i18n="flashCards.sideHelp">
-            Grūtāk ir sākt ar tulkojumu un atcerēties latviešu vārdu.
+            Grūtāk ir sākt ar tulkojumu vai ar teikumu, kurā trūkst vārda.
           </p>
         </section>
         <section aria-labelledby="fc-language-label" data-translation-choice>

@@ -7,7 +7,8 @@ import {
   validateJsonObject,
 } from './common.js';
 
-const maxBytes = 32 * 1024;
+/** One number for each form of about 150 words takes some 35 KB. */
+const maxBytes = 64 * 1024;
 const checkpointCounts = ['roundNumber', 'attempts', 'correct', 'streak'];
 
 function createDefault() {

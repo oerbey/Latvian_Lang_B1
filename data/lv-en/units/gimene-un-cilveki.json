@@ -1,0 +1,80 @@
+{
+  "name": "Ģimene un cilvēki",
+  "entries": [
+    {
+      "translations": { "lv": "radinieks", "en": "relative" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kaimiņš", "en": "neighbour" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "svešinieks", "en": "stranger" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pusaudzis", "en": "teenager" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "brālēns", "en": "cousin" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "paaudze", "en": "generation" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "uzvārds", "en": "surname" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bērnība", "en": "childhood" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "draudzība", "en": "friendship" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "laulība", "en": "marriage" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kāzas", "en": "wedding" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dāvana", "en": "gift, present" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "svētki", "en": "holiday" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "raksturs", "en": "character" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "strīds", "en": "dispute" },
+      "tags": ["topic:people"],
+      "games": ["match"]
+    }
+  ]
+}

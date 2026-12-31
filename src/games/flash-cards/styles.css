@@ -85,6 +85,17 @@
   line-height: 1.4;
 }
 
+.fc-example {
+  margin-top: 0.5rem;
+  color: var(--text);
+}
+
+/* A sentence is longer than a word, so it takes smaller letters. */
+.fc-card[data-sentence] #fc-front-word {
+  font-size: clamp(1.15rem, 5vw, 1.6rem);
+  line-height: 1.35;
+}
+
 .fc-details:empty {
   display: none;
 }

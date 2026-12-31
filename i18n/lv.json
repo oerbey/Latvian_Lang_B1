@@ -148,6 +148,11 @@
     "transport": "Satiksme",
     "services": "Pakalpojumi un nauda",
     "work": "Darbs un izglītība",
+    "people": "Ģimene un cilvēki",
+    "nature": "Daba un laikapstākļi",
+    "leisure": "Brīvais laiks un kultūra",
+    "society": "Valsts un sabiedrība",
+    "media": "Saziņa un mediji",
     "adjectives": "Īpašības vārdi"
   },
   "endingsBuilder": {
@@ -192,7 +197,8 @@
       "fallback": "Pieņēmu formu bez diakritiskajām zīmēm. Ieslēdz stingro režīmu, lai tās vingrinātu."
     },
     "explain": {
-      "prefix": "⇒"
+      "prefix": "⇒",
+      "softened": "Mainās celma beigas: {hard}- → {soft}-."
     },
     "reportTemplate": "### Kas notika?\n\nApraksti kļūdaino galotni vai noteikumu.\n\n### Konteksts\n- Celms: (ieraksti)\n- Locījums/skaitlis: (ieraksti)\n- Ierīce/pārlūks: \n",
     "cases": {
@@ -835,14 +841,20 @@
     "known": "Zināmas: {known} / {total}",
     "askMeaning": "Ko nozīmē šis vārds?",
     "askLatvian": "Kā to saka latviski?",
+    "askMissing": "Kura vārda trūkst?",
     "flip": "Parādīt atbildi",
     "again": "Vēl jāmācās",
     "knew": "Zināju",
     "listen": "Noklausīties izrunu",
     "present": "Tagadne",
     "past": "Pagātne",
+    "genitive": "Ģenitīvs",
+    "plural": "Daudzskaitlis",
+    "pluralGenitive": "Daudzskaitļa ģenitīvs",
+    "feminine": "Sieviešu dzimte",
     "side": "Kartītes priekšpusē",
-    "sideHelp": "Grūtāk ir sākt ar tulkojumu un atcerēties latviešu vārdu.",
+    "sentence": "Teikums",
+    "sideHelp": "Grūtāk ir sākt ar tulkojumu un atcerēties latviešu vārdu. Ar teikumu jāatceras arī vārda forma. Teikumi ir ikdienas vārdiem; pārējās kartītes tad sākas ar tulkojumu.",
     "how": "Kā tas darbojas",
     "howText": "Raundā ir 10 kartītes. Tās, kuras vēl jāmācās, tajā pašā raundā atgriežas, līdz tās zini.",
     "keys": "Atstarpe apgriež kartīti. Bultiņa pa kreisi vai 1: vēl jāmācās. Bultiņa pa labi vai 2: zināju.",

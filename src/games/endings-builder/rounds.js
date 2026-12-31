@@ -8,7 +8,7 @@
  */
 
 import { shuffle } from '../../lib/utils.js';
-import { getEnding, getTable } from './endings-resolver.js';
+import { getEnding, getTable, isSoftened } from './endings-resolver.js';
 
 export function buildFullForm(stem, ending) {
   if (ending === '-!') return stem;
@@ -24,12 +24,14 @@ export function buildRounds(items) {
       if (!ending) continue;
       // ID encodes lemma + grammatical slot so progress/results remain deterministic.
       const id = `${item.id}|${gram.case}|${gram.number}${gram.gender ? '|' + gram.gender : ''}`;
+      const stem = (isSoftened({ schema: item.schema, gram }) && item.softStem) || item.stem;
       rounds.push({
         id,
         item,
         gram,
+        stem,
         ending,
-        fullForm: buildFullForm(item.stem, ending),
+        fullForm: buildFullForm(stem, ending),
       });
     }
   }

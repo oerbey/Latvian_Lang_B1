@@ -57,7 +57,7 @@ test('a flash card and its buttons fit on a phone, before and after it turns', a
 test('everyday words are a set of their own, also in Russian', async ({ page }) => {
   await page.goto('/flash-cards.html');
   await expect(page.locator('[data-deck="topics"] [data-deck-info]')).toHaveText(
-    'Kartītes: 60 · apgūtas: 0',
+    'Kartītes: 150 · apgūtas: 0',
   );
   await page.evaluate(() => localStorage.clear());
   await start(page, 'topics');
@@ -68,6 +68,37 @@ test('everyday words are a set of their own, also in Russian', async ({ page }) 
   await page.locator('#fc-knew').click();
   await page.reload();
   await expect(page.locator('#fc-resume')).toBeEnabled();
+});
+
+test('a card can start with a sentence that lacks its word', async ({ page }) => {
+  for (const size of [
+    { width: 390, height: 700 },
+    { width: 1280, height: 800 },
+  ]) {
+    await page.setViewportSize(size);
+    await page.goto('/flash-cards.html');
+    await inPanel(page, () => page.locator('[data-front="sentence"]').click());
+    await page.locator('[data-deck="topics"]').click();
+    await expect(page.locator('#fc-ask')).toHaveText('Kura vārda trūkst?');
+    await expect(page.locator('#fc-front-word')).toContainText('_____');
+    await expect(page.locator('#fc-front-note')).toHaveAttribute('lang', 'en');
+    const sentence = await page.locator('#fc-front-word').textContent();
+    await page.locator('#fc-flip').click();
+    const word = await page.locator('#fc-back-word').textContent();
+    await expect(page.locator('.fc-example')).toHaveText(sentence.replace('_____', word));
+    await expect(page.locator('#fc-details')).toContainText((await read(page)).card);
+    await expect(page.locator('#fc-knew')).toBeInViewport({ ratio: 1 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+
+    // The verbs have no sentences, so their cards start with the translation.
+    await page.locator('#fc-knew').click();
+    await inPanel(page, () => page.locator('#fc-quit').click());
+    await page.locator('[data-deck="verbs"]').click();
+    await expect(page.locator('#fc-ask')).toHaveText('Kā to saka latviski?');
+    await page.evaluate(() => localStorage.clear());
+  }
 });
 
 test('a missed card comes back until it is known, and is listed at the end', async ({ page }) => {

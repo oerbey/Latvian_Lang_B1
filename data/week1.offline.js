@@ -64,6 +64,26 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           file: 'units/darbs-un-izglitiba.json',
         },
         {
+          name: 'Ģimene un cilvēki',
+          file: 'units/gimene-un-cilveki.json',
+        },
+        {
+          name: 'Daba un laikapstākļi',
+          file: 'units/daba-un-laikapstakli.json',
+        },
+        {
+          name: 'Brīvais laiks un kultūra',
+          file: 'units/brivais-laiks-un-kultura.json',
+        },
+        {
+          name: 'Valsts un sabiedrība',
+          file: 'units/valsts-un-sabiedriba.json',
+        },
+        {
+          name: 'Saziņa un mediji',
+          file: 'units/sazina-un-mediji.json',
+        },
+        {
           name: 'Īpašības vārdi',
           file: 'units/ipasibas-vardi.json',
         },
@@ -1690,6 +1710,631 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
         ],
       },
+      'units/gimene-un-cilveki.json': {
+        name: 'Ģimene un cilvēki',
+        entries: [
+          {
+            translations: {
+              lv: 'radinieks',
+              en: 'relative',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kaimiņš',
+              en: 'neighbour',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svešinieks',
+              en: 'stranger',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pusaudzis',
+              en: 'teenager',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brālēns',
+              en: 'cousin',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'paaudze',
+              en: 'generation',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzvārds',
+              en: 'surname',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bērnība',
+              en: 'childhood',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'draudzība',
+              en: 'friendship',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laulība',
+              en: 'marriage',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kāzas',
+              en: 'wedding',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dāvana',
+              en: 'gift, present',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svētki',
+              en: 'holiday',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'raksturs',
+              en: 'character',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'strīds',
+              en: 'dispute',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/daba-un-laikapstakli.json': {
+        name: 'Daba un laikapstākļi',
+        entries: [
+          {
+            translations: {
+              lv: 'vētra',
+              en: 'storm',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'migla',
+              en: 'fog',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mākonis',
+              en: 'cloud',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pērkons',
+              en: 'thunder',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sals',
+              en: 'frost',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'varavīksne',
+              en: 'rainbow',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sala',
+              en: 'island',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pludmale',
+              en: 'beach',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pļava',
+              en: 'meadow',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kukainis',
+              en: 'insect',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzīvnieks',
+              en: 'animal',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vide',
+              en: 'environment',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gadalaiks',
+              en: 'season',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plūdi',
+              en: 'flood',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ugunsgrēks',
+              en: 'fire',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/brivais-laiks-un-kultura.json': {
+        name: 'Brīvais laiks un kultūra',
+        entries: [
+          {
+            translations: {
+              lv: 'izrāde',
+              en: 'show',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'koris',
+              en: 'choir',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'deja',
+              en: 'dance',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'glezna',
+              en: 'painting',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mākslinieks',
+              en: 'artist',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rakstnieks',
+              en: 'writer',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzejnieks',
+              en: 'poet',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aktieris',
+              en: 'actor',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bibliotēka',
+              en: 'library',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzvara',
+              en: 'victory',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ceļotājs',
+              en: 'traveller',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'viesnīca',
+              en: 'hotel',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tradīcija',
+              en: 'tradition',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasaka',
+              en: 'fairy tale',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mīkla',
+              en: 'riddle, puzzle',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/valsts-un-sabiedriba.json': {
+        name: 'Valsts un sabiedrība',
+        entries: [
+          {
+            translations: {
+              lv: 'valdība',
+              en: 'government',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'likums',
+              en: 'law',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vēlēšanas',
+              en: 'election',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsonis',
+              en: 'citizen',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsonība',
+              en: 'citizenship',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sabiedrība',
+              en: 'society',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tiesa',
+              en: 'court',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noziegums',
+              en: 'crime',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sods',
+              en: 'punishment',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pienākums',
+              en: 'duty',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'neatkarība',
+              en: 'independence',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'galvaspilsēta',
+              en: 'capital',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lēmums',
+              en: 'decision',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'drošība',
+              en: 'safety, security',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'liecinieks',
+              en: 'witness',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/sazina-un-mediji.json': {
+        name: 'Saziņa un mediji',
+        entries: [
+          {
+            translations: {
+              lv: 'ziņa',
+              en: 'message',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laikraksts',
+              en: 'newspaper',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'raksts',
+              en: 'article',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'reklāma',
+              en: 'advertisement',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'parole',
+              en: 'password',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'saruna',
+              en: 'conversation',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'padoms',
+              en: 'advice',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'viedoklis',
+              en: 'point of view',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaidrojums',
+              en: 'explanation',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vārdnīca',
+              en: 'dictionary',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kļūda',
+              en: 'mistake, error',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'izruna',
+              en: 'pronunciation',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'patiesība',
+              en: 'truth',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noslēpums',
+              en: 'secret',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sūdzība',
+              en: 'complaint',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+        ],
+      },
       'units/ipasibas-vardi.json': {
         name: 'Īpašības vārdi',
         entries: [
@@ -1773,6 +2418,126 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
             tags: ['topic:adjectives'],
             games: ['match'],
           },
+          {
+            translations: {
+              lv: 'dārgs',
+              en: 'expensive',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lēns',
+              en: 'slow',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vienkāršs',
+              en: 'simple',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bagāts',
+              en: 'rich',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nabadzīgs',
+              en: 'poor',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vietējs',
+              en: 'local',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mīksts',
+              en: 'soft',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ciets',
+              en: 'hard',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plats',
+              en: 'wide',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dziļš',
+              en: 'deep',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zems',
+              en: 'low',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rūgts',
+              en: 'bitter',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sāļš',
+              en: 'salty',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'īpašs',
+              en: 'special',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vesels',
+              en: 'healthy',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
         ],
       },
     },
@@ -1835,6 +2600,26 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         {
           name: 'Darbs un izglītība',
           file: 'units/darbs-un-izglitiba.json',
+        },
+        {
+          name: 'Ģimene un cilvēki',
+          file: 'units/gimene-un-cilveki.json',
+        },
+        {
+          name: 'Daba un laikapstākļi',
+          file: 'units/daba-un-laikapstakli.json',
+        },
+        {
+          name: 'Brīvais laiks un kultūra',
+          file: 'units/brivais-laiks-un-kultura.json',
+        },
+        {
+          name: 'Valsts un sabiedrība',
+          file: 'units/valsts-un-sabiedriba.json',
+        },
+        {
+          name: 'Saziņa un mediji',
+          file: 'units/sazina-un-mediji.json',
         },
         {
           name: 'Īpašības vārdi',
@@ -3386,6 +4171,631 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
         ],
       },
+      'units/gimene-un-cilveki.json': {
+        name: 'Ģimene un cilvēki',
+        entries: [
+          {
+            translations: {
+              lv: 'radinieks',
+              ru: 'родственник',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kaimiņš',
+              ru: 'сосед',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svešinieks',
+              ru: 'незнакомец',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pusaudzis',
+              ru: 'подросток',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brālēns',
+              ru: 'двоюродный брат',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'paaudze',
+              ru: 'поколение',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzvārds',
+              ru: 'фамилия',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bērnība',
+              ru: 'детство',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'draudzība',
+              ru: 'дружба',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laulība',
+              ru: 'брак',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kāzas',
+              ru: 'свадьба',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dāvana',
+              ru: 'подарок',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'svētki',
+              ru: 'праздник',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'raksturs',
+              ru: 'характер',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'strīds',
+              ru: 'спор',
+            },
+            tags: ['topic:people'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/daba-un-laikapstakli.json': {
+        name: 'Daba un laikapstākļi',
+        entries: [
+          {
+            translations: {
+              lv: 'vētra',
+              ru: 'буря',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'migla',
+              ru: 'туман',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mākonis',
+              ru: 'облако',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pērkons',
+              ru: 'гром',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sals',
+              ru: 'мороз',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'varavīksne',
+              ru: 'радуга',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sala',
+              ru: 'остров',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pludmale',
+              ru: 'пляж',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pļava',
+              ru: 'луг',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kukainis',
+              ru: 'насекомое',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzīvnieks',
+              ru: 'животное',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vide',
+              ru: 'окружающая среда',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gadalaiks',
+              ru: 'время года',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plūdi',
+              ru: 'наводнение',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ugunsgrēks',
+              ru: 'пожар',
+            },
+            tags: ['topic:nature'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/brivais-laiks-un-kultura.json': {
+        name: 'Brīvais laiks un kultūra',
+        entries: [
+          {
+            translations: {
+              lv: 'izrāde',
+              ru: 'представление',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'koris',
+              ru: 'хор',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'deja',
+              ru: 'танец',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'glezna',
+              ru: 'картина',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mākslinieks',
+              ru: 'художник',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rakstnieks',
+              ru: 'писатель',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzejnieks',
+              ru: 'поэт',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aktieris',
+              ru: 'актёр',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bibliotēka',
+              ru: 'библиотека',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'uzvara',
+              ru: 'победа',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ceļotājs',
+              ru: 'путешественник',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'viesnīca',
+              ru: 'гостиница',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tradīcija',
+              ru: 'традиция',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasaka',
+              ru: 'сказка',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mīkla',
+              ru: 'загадка',
+            },
+            tags: ['topic:leisure'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/valsts-un-sabiedriba.json': {
+        name: 'Valsts un sabiedrība',
+        entries: [
+          {
+            translations: {
+              lv: 'valdība',
+              ru: 'правительство',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'likums',
+              ru: 'закон',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vēlēšanas',
+              ru: 'выборы',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsonis',
+              ru: 'гражданин',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsonība',
+              ru: 'гражданство',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sabiedrība',
+              ru: 'общество',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tiesa',
+              ru: 'суд',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noziegums',
+              ru: 'преступление',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sods',
+              ru: 'наказание',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pienākums',
+              ru: 'обязанность',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'neatkarība',
+              ru: 'независимость',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'galvaspilsēta',
+              ru: 'столица',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lēmums',
+              ru: 'решение',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'drošība',
+              ru: 'безопасность',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'liecinieks',
+              ru: 'свидетель',
+            },
+            tags: ['topic:society'],
+            games: ['match'],
+          },
+        ],
+      },
+      'units/sazina-un-mediji.json': {
+        name: 'Saziņa un mediji',
+        entries: [
+          {
+            translations: {
+              lv: 'ziņa',
+              ru: 'сообщение',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laikraksts',
+              ru: 'газета',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'raksts',
+              ru: 'статья',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'reklāma',
+              ru: 'реклама',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'parole',
+              ru: 'пароль',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'saruna',
+              ru: 'разговор',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'padoms',
+              ru: 'совет',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'viedoklis',
+              ru: 'точка зрения',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaidrojums',
+              ru: 'объяснение',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vārdnīca',
+              ru: 'словарь',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kļūda',
+              ru: 'ошибка',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'izruna',
+              ru: 'произношение',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'patiesība',
+              ru: 'правда',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noslēpums',
+              ru: 'тайна',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sūdzība',
+              ru: 'жалоба',
+            },
+            tags: ['topic:media'],
+            games: ['match'],
+          },
+        ],
+      },
       'units/ipasibas-vardi.json': {
         name: 'Īpašības vārdi',
         entries: [
@@ -3465,6 +4875,126 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
             translations: {
               lv: 'sauss',
               ru: 'сухой',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dārgs',
+              ru: 'дорогой',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lēns',
+              ru: 'медленный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vienkāršs',
+              ru: 'простой',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bagāts',
+              ru: 'богатый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nabadzīgs',
+              ru: 'бедный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vietējs',
+              ru: 'местный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mīksts',
+              ru: 'мягкий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ciets',
+              ru: 'твёрдый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plats',
+              ru: 'широкий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dziļš',
+              ru: 'глубокий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zems',
+              ru: 'низкий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rūgts',
+              ru: 'горький',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sāļš',
+              ru: 'солёный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'īpašs',
+              ru: 'особый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vesels',
+              ru: 'здоровый',
             },
             tags: ['topic:adjectives'],
             games: ['match'],

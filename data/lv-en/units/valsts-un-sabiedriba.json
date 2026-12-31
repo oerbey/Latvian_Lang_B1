@@ -1,0 +1,80 @@
+{
+  "name": "Valsts un sabiedrība",
+  "entries": [
+    {
+      "translations": { "lv": "valdība", "en": "government" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "likums", "en": "law" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vēlēšanas", "en": "election" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pilsonis", "en": "citizen" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pilsonība", "en": "citizenship" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sabiedrība", "en": "society" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "tiesa", "en": "court" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "noziegums", "en": "crime" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sods", "en": "punishment" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pienākums", "en": "duty" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "neatkarība", "en": "independence" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "galvaspilsēta", "en": "capital" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "lēmums", "en": "decision" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "drošība", "en": "safety, security" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "liecinieks", "en": "witness" },
+      "tags": ["topic:society"],
+      "games": ["match"]
+    }
+  ]
+}

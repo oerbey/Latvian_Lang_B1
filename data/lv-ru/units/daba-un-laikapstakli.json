@@ -1,0 +1,80 @@
+{
+  "name": "Daba un laikapstākļi",
+  "entries": [
+    {
+      "translations": { "lv": "vētra", "ru": "буря" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "migla", "ru": "туман" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mākonis", "ru": "облако" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pērkons", "ru": "гром" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sals", "ru": "мороз" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "varavīksne", "ru": "радуга" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sala", "ru": "остров" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pludmale", "ru": "пляж" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pļava", "ru": "луг" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kukainis", "ru": "насекомое" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dzīvnieks", "ru": "животное" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vide", "ru": "окружающая среда" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "gadalaiks", "ru": "время года" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "plūdi", "ru": "наводнение" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ugunsgrēks", "ru": "пожар" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    }
+  ]
+}

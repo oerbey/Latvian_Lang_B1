@@ -4,7 +4,8 @@
  *
  * Loads tables.json (or embedded fallback) and exposes getEnding()
  * and getTable() to look up the correct suffix for any
- * part-of-speech + schema + grammatical slot combination.
+ * part-of-speech + schema + grammatical slot combination, and
+ * isSoftened() for the slots where the end of the stem changes.
  */
 
 import { assetUrl } from '../../lib/paths.js';
@@ -73,6 +74,11 @@ export function getEnding({ pos, schema, gram }) {
 
   const key = `${gram.number}_${gram.gender}`;
   return table[gram.case]?.[key] ?? null;
+}
+
+/** In these slots a consonant before the ending softens: ledusskapis, but ledusskapja. */
+export function isSoftened({ schema, gram }) {
+  return Boolean(ENDINGS.softened?.[schema]?.includes(`${gram.case}_${gram.number}`));
 }
 
 export function getTable(pos, schema) {

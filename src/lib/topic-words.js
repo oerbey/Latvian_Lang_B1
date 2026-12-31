@@ -10,6 +10,11 @@ export const TOPICS = Object.freeze([
   { id: 'transport', name: 'Satiksme', file: 'units/satiksme.json' },
   { id: 'services', name: 'Pakalpojumi un nauda', file: 'units/pakalpojumi-un-nauda.json' },
   { id: 'work', name: 'Darbs un izglītība', file: 'units/darbs-un-izglitiba.json' },
+  { id: 'people', name: 'Ģimene un cilvēki', file: 'units/gimene-un-cilveki.json' },
+  { id: 'nature', name: 'Daba un laikapstākļi', file: 'units/daba-un-laikapstakli.json' },
+  { id: 'leisure', name: 'Brīvais laiks un kultūra', file: 'units/brivais-laiks-un-kultura.json' },
+  { id: 'society', name: 'Valsts un sabiedrība', file: 'units/valsts-un-sabiedriba.json' },
+  { id: 'media', name: 'Saziņa un mediji', file: 'units/sazina-un-mediji.json' },
   { id: 'adjectives', name: 'Īpašības vārdi', file: 'units/ipasibas-vardi.json' },
 ]);
 

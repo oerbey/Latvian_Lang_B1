@@ -17,9 +17,11 @@ import {
   applyAnswer,
   buildRound,
   describeCards,
+  getFront,
   getTranslation,
   listCardIds,
   restoreRound,
+  splitSentence,
 } from './logic.js';
 
 const GAME_ID = 'flash-cards';
@@ -48,6 +50,7 @@ const els = {
   turn: /** @type {HTMLElement} */ (root.querySelector('.fc-card__turn')),
   front: mustId('fc-front'),
   frontWord: mustId('fc-front-word'),
+  frontNote: mustId('fc-front-note'),
   back: mustId('fc-back'),
   backWord: mustId('fc-back-word'),
   details: mustId('fc-details'),
@@ -140,6 +143,13 @@ function renderTotals() {
 
 /* ---------- The card ---------- */
 
+/** What a card asks, by what its front shows. */
+const ASK = {
+  lv: 'flashCards.askMeaning',
+  translation: 'flashCards.askLatvian',
+  sentence: 'flashCards.askMissing',
+};
+
 function currentCard() {
   return state.decks[state.round.deck].find(({ id }) => id === state.round.queue[0]);
 }
@@ -149,18 +159,34 @@ function fillWord(node, { text, lang }) {
   node.lang = lang;
 }
 
-function detailLine(label, text) {
+function detailLine(label, text, lang = 'lv') {
   const line = document.createElement('span');
   const value = document.createElement('strong');
   value.textContent = text;
-  value.lang = 'lv';
+  value.lang = lang;
   line.append(...(label ? [`${label}: `] : []), value);
   return line;
 }
 
+/** The example sentence with its word in bold, and what it means. */
+function sentenceLines(card) {
+  const { before, word, after } = splitSentence(card.sentence.lv);
+  const sentence = document.createElement('span');
+  sentence.className = 'fc-example';
+  sentence.lang = 'lv';
+  const strong = document.createElement('strong');
+  strong.textContent = word;
+  sentence.append(before, strong, after);
+  const meaning = document.createElement('span');
+  fillWord(meaning, getTranslation(card.sentence, state.progress.language));
+  return [sentence, meaning];
+}
+
 /** What else is worth knowing about the word: its main forms, or how it is built. */
-function buildDetails({ forms, parts }) {
-  const lines = [];
+function buildDetails({ forms, parts, cases }) {
+  const lines = Object.entries(cases ?? {}).map(([name, form]) =>
+    detailLine(t(`flashCards.${name}`), form),
+  );
   for (const tense of ['present', 'past'])
     if (forms?.[tense].length)
       lines.push(detailLine(t(`flashCards.${tense}`), forms[tense].join(', ')));
@@ -172,13 +198,25 @@ function renderCard() {
   const card = currentCard();
   const latvian = { text: card.lv, lang: 'lv' };
   const translation = getTranslation(card, state.progress.language);
-  const latvianFirst = state.progress.front === 'lv';
+  const front = getFront(card, state.progress.front);
   turnTo('front', { instant: true });
   setRevealed(false);
-  fillWord(els.frontWord, latvianFirst ? latvian : translation);
-  fillWord(els.backWord, latvianFirst ? translation : latvian);
-  els.details.replaceChildren(...buildDetails(card));
-  els.ask.textContent = t(latvianFirst ? 'flashCards.askMeaning' : 'flashCards.askLatvian');
+  const details = buildDetails(card);
+  els.frontNote.textContent = '';
+  if (front === 'sentence') {
+    const { before, word, after } = splitSentence(card.sentence.lv);
+    fillWord(els.frontWord, { text: `${before}_____${after}`, lang: 'lv' });
+    fillWord(els.frontNote, getTranslation(card.sentence, state.progress.language));
+    fillWord(els.backWord, { text: word, lang: 'lv' });
+    details.unshift(detailLine(card.lv, translation.text, translation.lang));
+  } else {
+    fillWord(els.frontWord, front === 'lv' ? latvian : translation);
+    fillWord(els.backWord, front === 'lv' ? translation : latvian);
+  }
+  if (card.sentence) details.push(...sentenceLines(card));
+  els.card.toggleAttribute('data-sentence', front === 'sentence');
+  els.details.replaceChildren(...details);
+  els.ask.textContent = t(ASK[front]);
 
   const { deck, known, queue } = state.round;
   const total = known.length + queue.length;
@@ -186,7 +224,13 @@ function renderCard() {
   els.deckName.textContent = t(`flashCards.${deck}`);
   els.progress.max = total;
   els.progress.value = known.length;
-  announceLive(els.live, `${els.known.textContent}. ${els.frontWord.textContent}`);
+  announceLive(
+    els.live,
+    [els.known, els.frontWord, els.frontNote]
+      .map((node) => node.textContent)
+      .filter(Boolean)
+      .join('. '),
+  );
 }
 
 /** The next word must not show its answer while the card turns back, so that turn is instant. */

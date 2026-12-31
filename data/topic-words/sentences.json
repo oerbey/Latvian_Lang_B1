@@ -1,0 +1,902 @@
+[
+  {
+    "word": "apkure",
+    "lv": "Ziemā dzīvoklī ir silti, jo [apkure] strādā labi.",
+    "en": "In winter the flat is warm because the heating works well.",
+    "ru": "Зимой в квартире тепло, потому что отопление работает хорошо."
+  },
+  {
+    "word": "remonts",
+    "lv": "Pēc [remonta] mūsu virtuve izskatās kā jauna.",
+    "en": "After the renovation our kitchen looks like new.",
+    "ru": "После ремонта наша кухня выглядит как новая."
+  },
+  {
+    "word": "griesti",
+    "lv": "Istabā ir augsti [griesti] un lieli logi.",
+    "en": "The room has high ceilings and big windows.",
+    "ru": "В комнате высокие потолки и большие окна."
+  },
+  {
+    "word": "grīda",
+    "lv": "Bērni sēž uz [grīdas] un spēlējas.",
+    "en": "The children are sitting on the floor and playing.",
+    "ru": "Дети сидят на полу и играют."
+  },
+  {
+    "word": "kāpnes",
+    "lv": "Lifts nestrādā, tāpēc jāiet pa [kāpnēm].",
+    "en": "The lift is out of order, so we have to take the stairs.",
+    "ru": "Лифт не работает, поэтому надо идти по лестнице."
+  },
+  {
+    "word": "pagrabs",
+    "lv": "Velosipēdus mēs glabājam [pagrabā].",
+    "en": "We keep the bicycles in the basement.",
+    "ru": "Велосипеды мы храним в подвале."
+  },
+  {
+    "word": "atslēga",
+    "lv": "Es nevaru atrast dzīvokļa [atslēgu].",
+    "en": "I can't find the key to the flat.",
+    "ru": "Я не могу найти ключ от квартиры."
+  },
+  {
+    "word": "ledusskapis",
+    "lv": "Ieliec pienu [ledusskapī]!",
+    "en": "Put the milk in the refrigerator!",
+    "ru": "Поставь молоко в холодильник!"
+  },
+  {
+    "word": "atkritumi",
+    "lv": "Lūdzu, iznes [atkritumus]!",
+    "en": "Please take out the garbage!",
+    "ru": "Пожалуйста, вынеси мусор!"
+  },
+  {
+    "word": "pagalms",
+    "lv": "Bērni spēlē bumbu [pagalmā].",
+    "en": "The children are playing ball in the yard.",
+    "ru": "Дети играют в мяч во дворе."
+  },
+  {
+    "word": "slimnīca",
+    "lv": "Pēc operācijas viņš nedēļu gulēja [slimnīcā].",
+    "en": "After the operation he spent a week in hospital.",
+    "ru": "После операции он неделю лежал в больнице."
+  },
+  {
+    "word": "aptieka",
+    "lv": "Tuvākā [aptieka] ir pretī stacijai.",
+    "en": "The nearest pharmacy is opposite the station.",
+    "ru": "Ближайшая аптека находится напротив вокзала."
+  },
+  {
+    "word": "recepte",
+    "lv": "Šīs zāles nevar nopirkt bez [receptes].",
+    "en": "You can't buy this medicine without a prescription.",
+    "ru": "Это лекарство нельзя купить без рецепта."
+  },
+  {
+    "word": "zāles",
+    "lv": "Ārsts man izrakstīja [zāles].",
+    "en": "The doctor prescribed medicine for me.",
+    "ru": "Врач выписал мне лекарство."
+  },
+  {
+    "word": "klepus",
+    "lv": "Viņai jau nedēļu ir stiprs [klepus].",
+    "en": "She has had a bad cough for a week.",
+    "ru": "У неё уже неделю сильный кашель."
+  },
+  {
+    "word": "iesnas",
+    "lv": "Man ir [iesnas], bet temperatūras nav.",
+    "en": "I have a cold, but no temperature.",
+    "ru": "У меня насморк, но температуры нет."
+  },
+  {
+    "word": "sāpes",
+    "lv": "Šīs tabletes palīdz pret [sāpēm].",
+    "en": "These tablets help against pain.",
+    "ru": "Эти таблетки помогают от боли."
+  },
+  {
+    "word": "slimība",
+    "lv": "Gripa ir lipīga [slimība].",
+    "en": "Flu is a contagious disease.",
+    "ru": "Грипп — заразная болезнь."
+  },
+  {
+    "word": "alerģija",
+    "lv": "Man ir [alerģija] pret riekstiem.",
+    "en": "I have an allergy to nuts.",
+    "ru": "У меня аллергия на орехи."
+  },
+  {
+    "word": "apdrošināšana",
+    "lv": "Pirms ceļojuma nopērc [apdrošināšanu]!",
+    "en": "Buy insurance before the trip!",
+    "ru": "Перед поездкой купи страховку!"
+  },
+  {
+    "word": "biļete",
+    "lv": "Vienu [biļeti] uz Liepāju, lūdzu!",
+    "en": "One ticket to Liepāja, please!",
+    "ru": "Один билет до Лиепаи, пожалуйста!"
+  },
+  {
+    "word": "krustojums",
+    "lv": "Pie nākamā [krustojuma] griezies pa labi!",
+    "en": "Turn right at the next intersection!",
+    "ru": "На следующем перекрёстке поверни направо!"
+  },
+  {
+    "word": "luksofors",
+    "lv": "Apstājies, [luksoforā] deg sarkanā gaisma!",
+    "en": "Stop, the traffic light is red!",
+    "ru": "Остановись, на светофоре горит красный свет!"
+  },
+  {
+    "word": "sastrēgums",
+    "lv": "Mēs nokavējām lidmašīnu [sastrēguma] dēļ.",
+    "en": "We missed the plane because of a traffic jam.",
+    "ru": "Мы опоздали на самолёт из-за пробки."
+  },
+  {
+    "word": "satiksme",
+    "lv": "Vakaros centrā ir intensīva [satiksme].",
+    "en": "In the evenings there is heavy traffic in the centre.",
+    "ru": "По вечерам в центре интенсивное движение."
+  },
+  {
+    "word": "gājējs",
+    "lv": "Autovadītājs apstājās un palaida [gājēju].",
+    "en": "The driver stopped and let the pedestrian cross.",
+    "ru": "Водитель остановился и пропустил пешехода."
+  },
+  {
+    "word": "bagāža",
+    "lv": "Mūsu [bagāža] palika Frankfurtē.",
+    "en": "Our luggage was left in Frankfurt.",
+    "ru": "Наш багаж остался во Франкфурте."
+  },
+  {
+    "word": "maršruts",
+    "lv": "Šodien autobuss brauc pa citu [maršrutu].",
+    "en": "Today the bus is taking a different route.",
+    "ru": "Сегодня автобус едет по другому маршруту."
+  },
+  {
+    "word": "brauciens",
+    "lv": "Garš [brauciens] ar autobusu mani nogurdina.",
+    "en": "A long bus trip tires me.",
+    "ru": "Долгая поездка на автобусе меня утомляет."
+  },
+  {
+    "word": "ātrums",
+    "lv": "Pilsētā atļautais [ātrums] ir 50 kilometri stundā.",
+    "en": "The speed limit in the city is 50 kilometres per hour.",
+    "ru": "Разрешённая скорость в городе — 50 километров в час."
+  },
+  {
+    "word": "rēķins",
+    "lv": "Man jāsamaksā elektrības [rēķins].",
+    "en": "I have to pay the electricity bill.",
+    "ru": "Мне нужно оплатить счёт за электричество."
+  },
+  {
+    "word": "maksājums",
+    "lv": "Pirmais [maksājums] jāveic līdz piektdienai.",
+    "en": "The first payment must be made by Friday.",
+    "ru": "Первый платёж нужно сделать до пятницы."
+  },
+  {
+    "word": "atlaide",
+    "lv": "Studentiem ir desmit procentu [atlaide].",
+    "en": "Students get a ten per cent discount.",
+    "ru": "Для студентов скидка десять процентов."
+  },
+  {
+    "word": "parāds",
+    "lv": "Viņš beidzot atdeva [parādu].",
+    "en": "He finally paid back the debt.",
+    "ru": "Он наконец отдал долг."
+  },
+  {
+    "word": "rinda",
+    "lv": "Pie kases ir gara [rinda].",
+    "en": "There is a long queue at the checkout.",
+    "ru": "У кассы длинная очередь."
+  },
+  {
+    "word": "pasts",
+    "lv": "Mēs aizsūtījām grāmatas pa [pastu].",
+    "en": "We sent the books by post.",
+    "ru": "Мы отправили книги по почте."
+  },
+  {
+    "word": "frizieris",
+    "lv": "Rīt pulksten trijos man jābūt pie [friziera].",
+    "en": "Tomorrow at three I have to be at the hairdresser's.",
+    "ru": "Завтра в три мне нужно быть у парикмахера."
+  },
+  {
+    "word": "kvalitāte",
+    "lv": "Šie apavi ir labas [kvalitātes].",
+    "en": "These shoes are of good quality.",
+    "ru": "Эта обувь хорошего качества."
+  },
+  {
+    "word": "maks",
+    "lv": "Kāds man autobusā nozaga [maku].",
+    "en": "Someone stole my wallet on the bus.",
+    "ru": "В автобусе у меня украли кошелёк."
+  },
+  {
+    "word": "pārdevējs",
+    "lv": "Pajautā [pārdevējam], cik tas maksā!",
+    "en": "Ask the shop assistant how much it costs!",
+    "ru": "Спроси у продавца, сколько это стоит!"
+  },
+  {
+    "word": "alga",
+    "lv": "Viņi saņem [algu] mēneša beigās.",
+    "en": "They receive their salary at the end of the month.",
+    "ru": "Они получают зарплату в конце месяца."
+  },
+  {
+    "word": "pieredze",
+    "lv": "Vai jums ir darba [pieredze]?",
+    "en": "Do you have work experience?",
+    "ru": "У вас есть опыт работы?"
+  },
+  {
+    "word": "paraksts",
+    "lv": "Uz līguma trūkst jūsu [paraksta].",
+    "en": "Your signature is missing on the contract.",
+    "ru": "На договоре не хватает вашей подписи."
+  },
+  {
+    "word": "kolēģis",
+    "lv": "Pusdienās mēs ejam kopā ar [kolēģiem].",
+    "en": "We go to lunch together with colleagues.",
+    "ru": "На обед мы ходим вместе с коллегами."
+  },
+  {
+    "word": "mērķis",
+    "lv": "Mans [mērķis] ir nokārtot B1 eksāmenu.",
+    "en": "My goal is to pass the B1 exam.",
+    "ru": "Моя цель — сдать экзамен B1."
+  },
+  {
+    "word": "darbinieks",
+    "lv": "Uzņēmums meklē jaunus [darbiniekus].",
+    "en": "The company is looking for new employees.",
+    "ru": "Компания ищет новых работников."
+  },
+  {
+    "word": "apliecība",
+    "lv": "Uzrādiet, lūdzu, vadītāja [apliecību]!",
+    "en": "Please show your driving licence!",
+    "ru": "Предъявите, пожалуйста, водительское удостоверение!"
+  },
+  {
+    "word": "izglītība",
+    "lv": "Viņai ir augstākā [izglītība].",
+    "en": "She has a university education.",
+    "ru": "У неё высшее образование."
+  },
+  {
+    "word": "uzņēmums",
+    "lv": "Viņš strādā starptautiskā [uzņēmumā].",
+    "en": "He works for an international enterprise.",
+    "ru": "Он работает на международном предприятии."
+  },
+  {
+    "word": "eksāmens",
+    "lv": "Es gatavojos latviešu valodas [eksāmenam].",
+    "en": "I am preparing for the Latvian language exam.",
+    "ru": "Я готовлюсь к экзамену по латышскому языку."
+  },
+  {
+    "word": "ērts",
+    "lv": "Šis krēsls ir ļoti [ērts].",
+    "en": "This chair is very comfortable.",
+    "ru": "Этот стул очень удобный."
+  },
+  {
+    "word": "drošs",
+    "lv": "Šis rajons ir [drošs] arī naktī.",
+    "en": "This neighbourhood is safe at night too.",
+    "ru": "Этот район безопасный даже ночью."
+  },
+  {
+    "word": "bīstams",
+    "lv": "Šis krustojums ir ļoti [bīstams].",
+    "en": "This intersection is very dangerous.",
+    "ru": "Этот перекрёсток очень опасный."
+  },
+  {
+    "word": "svarīgs",
+    "lv": "Man rīt ir [svarīga] tikšanās.",
+    "en": "I have an important meeting tomorrow.",
+    "ru": "У меня завтра важная встреча."
+  },
+  {
+    "word": "tukšs",
+    "lv": "Ledusskapis ir [tukšs], jāiet uz veikalu.",
+    "en": "The refrigerator is empty, we have to go to the shop.",
+    "ru": "Холодильник пустой, надо идти в магазин."
+  },
+  {
+    "word": "šaurs",
+    "lv": "Vecrīgā ir daudz [šauru] ielu.",
+    "en": "There are many narrow streets in Old Riga.",
+    "ru": "В Старой Риге много узких улиц."
+  },
+  {
+    "word": "kluss",
+    "lv": "Mēs meklējam dzīvokli [klusā] ielā.",
+    "en": "We are looking for a flat in a quiet street.",
+    "ru": "Мы ищем квартиру на тихой улице."
+  },
+  {
+    "word": "skaļš",
+    "lv": "Kaimiņi klausās [skaļu] mūziku.",
+    "en": "The neighbours are listening to loud music.",
+    "ru": "Соседи слушают громкую музыку."
+  },
+  {
+    "word": "slapjš",
+    "lv": "Pēc lietus zāle ir [slapja].",
+    "en": "After the rain the grass is wet.",
+    "ru": "После дождя трава мокрая."
+  },
+  {
+    "word": "sauss",
+    "lv": "Dvielis jau ir [sauss].",
+    "en": "The towel is already dry.",
+    "ru": "Полотенце уже сухое."
+  },
+  {
+    "word": "radinieks",
+    "lv": "Vasarā pie mums brauc [radinieki] no Igaunijas.",
+    "en": "In summer our relatives from Estonia come to see us.",
+    "ru": "Летом к нам приезжают родственники из Эстонии."
+  },
+  {
+    "word": "kaimiņš",
+    "lv": "Mūsu [kaimiņam] ir divi suņi.",
+    "en": "Our neighbour has two dogs.",
+    "ru": "У нашего соседа две собаки."
+  },
+  {
+    "word": "svešinieks",
+    "lv": "Neatver durvis [svešiniekiem]!",
+    "en": "Don't open the door to strangers!",
+    "ru": "Не открывай дверь незнакомцам!"
+  },
+  {
+    "word": "pusaudzis",
+    "lv": "Šī grāmata patīk gan bērniem, gan [pusaudžiem].",
+    "en": "Both children and teenagers like this book.",
+    "ru": "Эта книга нравится и детям, и подросткам."
+  },
+  {
+    "word": "brālēns",
+    "lv": "Mans [brālēns] dzīvo Valmierā.",
+    "en": "My cousin lives in Valmiera.",
+    "ru": "Мой двоюродный брат живёт в Валмиере."
+  },
+  {
+    "word": "paaudze",
+    "lv": "Šajā mājā dzīvo trīs [paaudzes].",
+    "en": "Three generations live in this house.",
+    "ru": "В этом доме живут три поколения."
+  },
+  {
+    "word": "uzvārds",
+    "lv": "Kā raksta jūsu [uzvārdu]?",
+    "en": "How do you spell your surname?",
+    "ru": "Как пишется ваша фамилия?"
+  },
+  {
+    "word": "bērnība",
+    "lv": "Viņa savu [bērnību] pavadīja laukos.",
+    "en": "She spent her childhood in the countryside.",
+    "ru": "Она провела детство в деревне."
+  },
+  {
+    "word": "draudzība",
+    "lv": "Mūsu [draudzība] sākās skolā.",
+    "en": "Our friendship began at school.",
+    "ru": "Наша дружба началась в школе."
+  },
+  {
+    "word": "laulība",
+    "lv": "Viņu [laulība] ilga četrdesmit gadus.",
+    "en": "Their marriage lasted forty years.",
+    "ru": "Их брак длился сорок лет."
+  },
+  {
+    "word": "kāzas",
+    "lv": "Jūlijā mēs esam ielūgti uz [kāzām].",
+    "en": "In July we are invited to a wedding.",
+    "ru": "В июле мы приглашены на свадьбу."
+  },
+  {
+    "word": "dāvana",
+    "lv": "Man vēl jānopērk [dāvana] māsai.",
+    "en": "I still have to buy a present for my sister.",
+    "ru": "Мне ещё нужно купить подарок сестре."
+  },
+  {
+    "word": "svētki",
+    "lv": "Jāņi ir mani mīļākie [svētki].",
+    "en": "Midsummer is my favourite holiday.",
+    "ru": "Янов день — мой любимый праздник."
+  },
+  {
+    "word": "raksturs",
+    "lv": "Viņam ir mierīgs [raksturs].",
+    "en": "He has a calm character.",
+    "ru": "У него спокойный характер."
+  },
+  {
+    "word": "strīds",
+    "lv": "Pēc [strīda] viņi divas dienas nesarunājās.",
+    "en": "After the dispute they did not speak to each other for two days.",
+    "ru": "После спора они два дня не разговаривали."
+  },
+  {
+    "word": "vētra",
+    "lv": "Naktī [vētra] nogāza vairākus kokus.",
+    "en": "In the night the storm knocked down several trees.",
+    "ru": "Ночью буря повалила несколько деревьев."
+  },
+  {
+    "word": "migla",
+    "lv": "No rīta bija bieza [migla], un tiltu nevarēja redzēt.",
+    "en": "In the morning there was thick fog, and you couldn't see the bridge.",
+    "ru": "Утром был густой туман, и моста не было видно."
+  },
+  {
+    "word": "mākonis",
+    "lv": "Debesīs nav neviena [mākoņa].",
+    "en": "There isn't a single cloud in the sky.",
+    "ru": "На небе нет ни одного облака."
+  },
+  {
+    "word": "pērkons",
+    "lv": "Mūsu suns baidās no [pērkona].",
+    "en": "Our dog is afraid of thunder.",
+    "ru": "Наша собака боится грома."
+  },
+  {
+    "word": "sals",
+    "lv": "Janvārī gaidāms stiprs [sals].",
+    "en": "A hard frost is expected in January.",
+    "ru": "В январе ожидается сильный мороз."
+  },
+  {
+    "word": "varavīksne",
+    "lv": "Pēc lietus virs jūras parādījās [varavīksne].",
+    "en": "After the rain a rainbow appeared over the sea.",
+    "ru": "После дождя над морем появилась радуга."
+  },
+  {
+    "word": "sala",
+    "lv": "Uz šo [salu] var tikt tikai ar prāmi.",
+    "en": "You can only get to this island by ferry.",
+    "ru": "На этот остров можно попасть только на пароме."
+  },
+  {
+    "word": "pludmale",
+    "lv": "Vakarā mēs pastaigājāmies pa [pludmali].",
+    "en": "In the evening we walked along the beach.",
+    "ru": "Вечером мы гуляли по пляжу."
+  },
+  {
+    "word": "pļava",
+    "lv": "Govis ganās [pļavā].",
+    "en": "The cows are grazing in the meadow.",
+    "ru": "Коровы пасутся на лугу."
+  },
+  {
+    "word": "kukainis",
+    "lv": "Bite ir noderīgs [kukainis].",
+    "en": "The bee is a useful insect.",
+    "ru": "Пчела — полезное насекомое."
+  },
+  {
+    "word": "dzīvnieks",
+    "lv": "Zoodārzā var redzēt [dzīvniekus] no visas pasaules.",
+    "en": "At the zoo you can see animals from all over the world.",
+    "ru": "В зоопарке можно увидеть животных со всего мира."
+  },
+  {
+    "word": "vide",
+    "lv": "Šķirojot atkritumus, mēs saudzējam [vidi].",
+    "en": "By sorting waste we protect the environment.",
+    "ru": "Сортируя мусор, мы бережём окружающую среду."
+  },
+  {
+    "word": "gadalaiks",
+    "lv": "Kurš ir tavs mīļākais [gadalaiks]?",
+    "en": "What is your favourite season?",
+    "ru": "Какое твоё любимое время года?"
+  },
+  {
+    "word": "plūdi",
+    "lv": "Pavasarī pie upes bieži ir [plūdi].",
+    "en": "In spring there are often floods by the river.",
+    "ru": "Весной у реки часто бывают наводнения."
+  },
+  {
+    "word": "ugunsgrēks",
+    "lv": "Glābēji ātri nodzēsa [ugunsgrēku].",
+    "en": "The rescuers quickly put out the fire.",
+    "ru": "Спасатели быстро потушили пожар."
+  },
+  {
+    "word": "izrāde",
+    "lv": "Vakar mēs teātrī skatījāmies jaunu [izrādi].",
+    "en": "Yesterday we saw a new show at the theatre.",
+    "ru": "Вчера мы смотрели в театре новое представление."
+  },
+  {
+    "word": "koris",
+    "lv": "Viņa dzied [korī] jau desmit gadus.",
+    "en": "She has been singing in a choir for ten years.",
+    "ru": "Она уже десять лет поёт в хоре."
+  },
+  {
+    "word": "deja",
+    "lv": "Mēs mācāmies latviešu tautas [dejas].",
+    "en": "We are learning Latvian folk dances.",
+    "ru": "Мы учим латышские народные танцы."
+  },
+  {
+    "word": "glezna",
+    "lv": "Virs dīvāna karājas liela [glezna].",
+    "en": "A big painting hangs above the sofa.",
+    "ru": "Над диваном висит большая картина."
+  },
+  {
+    "word": "mākslinieks",
+    "lv": "Izstādē būs arī pats [mākslinieks].",
+    "en": "The artist himself will also be at the exhibition.",
+    "ru": "На выставке будет и сам художник."
+  },
+  {
+    "word": "rakstnieks",
+    "lv": "Šo romānu uzrakstīja jauns [rakstnieks].",
+    "en": "This novel was written by a young writer.",
+    "ru": "Этот роман написал молодой писатель."
+  },
+  {
+    "word": "dzejnieks",
+    "lv": "Rainis ir slavens latviešu [dzejnieks].",
+    "en": "Rainis is a famous Latvian poet.",
+    "ru": "Райнис — известный латышский поэт."
+  },
+  {
+    "word": "aktieris",
+    "lv": "Pēc izrādes [aktieri] saņēma ziedus.",
+    "en": "After the show the actors received flowers.",
+    "ru": "После представления актёры получили цветы."
+  },
+  {
+    "word": "bibliotēka",
+    "lv": "Šīs grāmatas ir no [bibliotēkas].",
+    "en": "These books are from the library.",
+    "ru": "Эти книги из библиотеки."
+  },
+  {
+    "word": "uzvara",
+    "lv": "Līdzjutēji svinēja komandas [uzvaru].",
+    "en": "The fans celebrated the team's victory.",
+    "ru": "Болельщики праздновали победу команды."
+  },
+  {
+    "word": "ceļotājs",
+    "lv": "Pieredzējis [ceļotājs] neņem līdzi daudz mantu.",
+    "en": "An experienced traveller does not take many things along.",
+    "ru": "Опытный путешественник не берёт с собой много вещей."
+  },
+  {
+    "word": "viesnīca",
+    "lv": "Mēs nakšņojām [viesnīcā] pie jūras.",
+    "en": "We stayed the night in a hotel by the sea.",
+    "ru": "Мы ночевали в гостинице у моря."
+  },
+  {
+    "word": "tradīcija",
+    "lv": "Olu krāsošana ir sena Lieldienu [tradīcija].",
+    "en": "Colouring eggs is an old Easter tradition.",
+    "ru": "Красить яйца — старинная пасхальная традиция."
+  },
+  {
+    "word": "pasaka",
+    "lv": "Vecmāmiņa vakaros lasa bērniem [pasakas].",
+    "en": "In the evenings grandmother reads fairy tales to the children.",
+    "ru": "По вечерам бабушка читает детям сказки."
+  },
+  {
+    "word": "mīkla",
+    "lv": "Vai tu vari atminēt šo [mīklu]?",
+    "en": "Can you solve this riddle?",
+    "ru": "Ты можешь отгадать эту загадку?"
+  },
+  {
+    "word": "valdība",
+    "lv": "Jaunā [valdība] sāks darbu pirmdien.",
+    "en": "The new government will start work on Monday.",
+    "ru": "Новое правительство начнёт работу в понедельник."
+  },
+  {
+    "word": "likums",
+    "lv": "Saeima pieņēma jaunu [likumu].",
+    "en": "The Saeima passed a new law.",
+    "ru": "Сейм принял новый закон."
+  },
+  {
+    "word": "vēlēšanas",
+    "lv": "Oktobrī notiks Saeimas [vēlēšanas].",
+    "en": "The Saeima election will take place in October.",
+    "ru": "В октябре пройдут выборы в Сейм."
+  },
+  {
+    "word": "pilsonis",
+    "lv": "Eiropas Savienības [pilsoņiem] vīza nav vajadzīga.",
+    "en": "Citizens of the European Union do not need a visa.",
+    "ru": "Гражданам Европейского союза виза не нужна."
+  },
+  {
+    "word": "pilsonība",
+    "lv": "Viņa ir ieguvusi Latvijas [pilsonību].",
+    "en": "She has obtained Latvian citizenship.",
+    "ru": "Она получила гражданство Латвии."
+  },
+  {
+    "word": "sabiedrība",
+    "lv": "Mediji ietekmē visu [sabiedrību].",
+    "en": "The media influence the whole of society.",
+    "ru": "СМИ влияют на всё общество."
+  },
+  {
+    "word": "tiesa",
+    "lv": "Par šo lietu lems [tiesa].",
+    "en": "The court will decide this case.",
+    "ru": "Это дело будет решать суд."
+  },
+  {
+    "word": "noziegums",
+    "lv": "Policija izmeklē smagu [noziegumu].",
+    "en": "The police are investigating a serious crime.",
+    "ru": "Полиция расследует тяжкое преступление."
+  },
+  {
+    "word": "sods",
+    "lv": "Tik bargs [sods] nav taisnīgs.",
+    "en": "Such a severe punishment is not fair.",
+    "ru": "Такое суровое наказание несправедливо."
+  },
+  {
+    "word": "pienākums",
+    "lv": "Vecāku [pienākums] ir rūpēties par bērniem.",
+    "en": "It is parents' duty to take care of their children.",
+    "ru": "Обязанность родителей — заботиться о детях."
+  },
+  {
+    "word": "neatkarība",
+    "lv": "18. novembrī Latvija svin savu [neatkarību].",
+    "en": "On 18 November Latvia celebrates its independence.",
+    "ru": "18 ноября Латвия празднует свою независимость."
+  },
+  {
+    "word": "galvaspilsēta",
+    "lv": "Viļņa ir Lietuvas [galvaspilsēta].",
+    "en": "Vilnius is the capital of Lithuania.",
+    "ru": "Вильнюс — столица Литвы."
+  },
+  {
+    "word": "lēmums",
+    "lv": "Tas bija grūts [lēmums].",
+    "en": "It was a difficult decision.",
+    "ru": "Это было трудное решение."
+  },
+  {
+    "word": "drošība",
+    "lv": "Lidostā rūpējas par pasažieru [drošību].",
+    "en": "The airport takes care of passengers' safety.",
+    "ru": "В аэропорту заботятся о безопасности пассажиров."
+  },
+  {
+    "word": "liecinieks",
+    "lv": "Policija meklē avārijas [lieciniekus].",
+    "en": "The police are looking for witnesses to the crash.",
+    "ru": "Полиция ищет свидетелей аварии."
+  },
+  {
+    "word": "ziņa",
+    "lv": "Viņš man atsūtīja īsu [ziņu].",
+    "en": "He sent me a short message.",
+    "ru": "Он прислал мне короткое сообщение."
+  },
+  {
+    "word": "laikraksts",
+    "lv": "Vectēvs katru rītu lasa [laikrakstu].",
+    "en": "Grandfather reads the newspaper every morning.",
+    "ru": "Дедушка каждое утро читает газету."
+  },
+  {
+    "word": "raksts",
+    "lv": "Žurnālā bija interesants [raksts] par Latgali.",
+    "en": "There was an interesting article about Latgale in the magazine.",
+    "ru": "В журнале была интересная статья о Латгалии."
+  },
+  {
+    "word": "reklāma",
+    "lv": "Filmas laikā bija pārāk daudz [reklāmu].",
+    "en": "There were too many advertisements during the film.",
+    "ru": "Во время фильма было слишком много рекламы."
+  },
+  {
+    "word": "parole",
+    "lv": "Nevienam nesaki savu [paroli]!",
+    "en": "Don't tell anyone your password!",
+    "ru": "Никому не говори свой пароль!"
+  },
+  {
+    "word": "saruna",
+    "lv": "Mums bija gara [saruna] par nākotni.",
+    "en": "We had a long conversation about the future.",
+    "ru": "У нас был долгий разговор о будущем."
+  },
+  {
+    "word": "padoms",
+    "lv": "Paldies par labo [padomu]!",
+    "en": "Thank you for the good advice!",
+    "ru": "Спасибо за хороший совет!"
+  },
+  {
+    "word": "viedoklis",
+    "lv": "Man ir cits [viedoklis].",
+    "en": "I have a different point of view.",
+    "ru": "У меня другая точка зрения."
+  },
+  {
+    "word": "skaidrojums",
+    "lv": "Skolotājas [skaidrojums] bija ļoti vienkāršs.",
+    "en": "The teacher's explanation was very simple.",
+    "ru": "Объяснение учительницы было очень простым."
+  },
+  {
+    "word": "vārdnīca",
+    "lv": "Nezināmos vārdus es meklēju [vārdnīcā].",
+    "en": "I look up unknown words in the dictionary.",
+    "ru": "Незнакомые слова я ищу в словаре."
+  },
+  {
+    "word": "kļūda",
+    "lv": "Šajā teikumā ir viena [kļūda].",
+    "en": "There is one mistake in this sentence.",
+    "ru": "В этом предложении одна ошибка."
+  },
+  {
+    "word": "izruna",
+    "lv": "Viņai ir ļoti laba [izruna].",
+    "en": "She has very good pronunciation.",
+    "ru": "У неё очень хорошее произношение."
+  },
+  {
+    "word": "patiesība",
+    "lv": "Lūdzu, saki man [patiesību]!",
+    "en": "Please tell me the truth!",
+    "ru": "Пожалуйста, скажи мне правду!"
+  },
+  {
+    "word": "noslēpums",
+    "lv": "Tas ir [noslēpums], nevienam nestāsti!",
+    "en": "It's a secret, don't tell anyone!",
+    "ru": "Это тайна, никому не рассказывай!"
+  },
+  {
+    "word": "sūdzība",
+    "lv": "Klients iesniedza rakstisku [sūdzību].",
+    "en": "The customer submitted a written complaint.",
+    "ru": "Клиент подал письменную жалобу."
+  },
+  {
+    "word": "dārgs",
+    "lv": "Šis restorāns ir pārāk [dārgs].",
+    "en": "This restaurant is too expensive.",
+    "ru": "Этот ресторан слишком дорогой."
+  },
+  {
+    "word": "lēns",
+    "lv": "Internets šodien ir ļoti [lēns].",
+    "en": "The internet is very slow today.",
+    "ru": "Интернет сегодня очень медленный."
+  },
+  {
+    "word": "vienkāršs",
+    "lv": "Tas ir [vienkāršs] jautājums.",
+    "en": "It is a simple question.",
+    "ru": "Это простой вопрос."
+  },
+  {
+    "word": "bagāts",
+    "lv": "Viņš ir [bagāts], bet nav laimīgs.",
+    "en": "He is rich but not happy.",
+    "ru": "Он богатый, но не счастливый."
+  },
+  {
+    "word": "nabadzīgs",
+    "lv": "Viņa uzauga [nabadzīgā] ģimenē.",
+    "en": "She grew up in a poor family.",
+    "ru": "Она выросла в бедной семье."
+  },
+  {
+    "word": "vietējs",
+    "lv": "Tie ir [vietēji] āboli, nevis no Polijas.",
+    "en": "These are local apples, not ones from Poland.",
+    "ru": "Это местные яблоки, а не из Польши."
+  },
+  {
+    "word": "mīksts",
+    "lv": "Kaķis guļ uz [mīksta] spilvena.",
+    "en": "The cat is sleeping on a soft pillow.",
+    "ru": "Кошка спит на мягкой подушке."
+  },
+  {
+    "word": "ciets",
+    "lv": "Maize jau ir [cieta].",
+    "en": "The bread is already hard.",
+    "ru": "Хлеб уже твёрдый."
+  },
+  {
+    "word": "plats",
+    "lv": "Upe šeit ir [plata] un mierīga.",
+    "en": "The river is wide and calm here.",
+    "ru": "Река здесь широкая и спокойная."
+  },
+  {
+    "word": "dziļš",
+    "lv": "Uzmanies, šeit ezers ir [dziļš]!",
+    "en": "Be careful, the lake is deep here!",
+    "ru": "Осторожно, озеро здесь глубокое!"
+  },
+  {
+    "word": "zems",
+    "lv": "Ap māju ir [zems] žogs.",
+    "en": "There is a low fence around the house.",
+    "ru": "Вокруг дома низкий забор."
+  },
+  {
+    "word": "rūgts",
+    "lv": "Kafija bez cukura ir [rūgta].",
+    "en": "Coffee without sugar is bitter.",
+    "ru": "Кофе без сахара горький."
+  },
+  {
+    "word": "sāļš",
+    "lv": "Zupa ir pārāk [sāļa].",
+    "en": "The soup is too salty.",
+    "ru": "Суп слишком солёный."
+  },
+  {
+    "word": "īpašs",
+    "lv": "Šī diena mums ir [īpaša].",
+    "en": "This day is special for us.",
+    "ru": "Этот день для нас особый."
+  },
+  {
+    "word": "vesels",
+    "lv": "Pēc nedēļas viņš atkal bija [vesels].",
+    "en": "After a week he was healthy again.",
+    "ru": "Через неделю он снова был здоров."
+  }
+]

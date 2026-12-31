@@ -1,0 +1,80 @@
+{
+  "name": "Saziņa un mediji",
+  "entries": [
+    {
+      "translations": { "lv": "ziņa", "ru": "сообщение" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "laikraksts", "ru": "газета" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "raksts", "ru": "статья" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "reklāma", "ru": "реклама" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "parole", "ru": "пароль" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "saruna", "ru": "разговор" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "padoms", "ru": "совет" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "viedoklis", "ru": "точка зрения" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "skaidrojums", "ru": "объяснение" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vārdnīca", "ru": "словарь" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kļūda", "ru": "ошибка" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "izruna", "ru": "произношение" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "patiesība", "ru": "правда" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "noslēpums", "ru": "тайна" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sūdzība", "ru": "жалоба" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    }
+  ]
+}

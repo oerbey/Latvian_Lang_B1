@@ -1,0 +1,80 @@
+{
+  "name": "Brīvais laiks un kultūra",
+  "entries": [
+    {
+      "translations": { "lv": "izrāde", "en": "show" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "koris", "en": "choir" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "deja", "en": "dance" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "glezna", "en": "painting" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mākslinieks", "en": "artist" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "rakstnieks", "en": "writer" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dzejnieks", "en": "poet" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "aktieris", "en": "actor" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bibliotēka", "en": "library" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "uzvara", "en": "victory" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ceļotājs", "en": "traveller" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "viesnīca", "en": "hotel" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "tradīcija", "en": "tradition" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pasaka", "en": "fairy tale" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mīkla", "en": "riddle, puzzle" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    }
+  ]
+}

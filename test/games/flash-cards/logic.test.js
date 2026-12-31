@@ -10,12 +10,14 @@ import {
   buildTraitCards,
   buildVerbCards,
   describeCards,
+  getFront,
   getTranslation,
   listCardIds,
   MAX_BOX,
   REST_DAYS,
   restoreRound,
   ROUND_SIZE,
+  splitSentence,
 } from '../../../src/games/flash-cards/logic.js';
 import { SKIPPED_VERBS } from '../../../src/games/flash-cards/skipped-words.js';
 
@@ -33,7 +35,7 @@ test('every deck gives complete cards and leaves out the rare verbs', async () =
   const words = await read('words.json');
   const units = [await readUnits('lv-en'), await readUnits('lv-ru')];
   const decks = {
-    topics: buildTopicCards(...units),
+    topics: buildTopicCards(...units, await read('topic-words/cards.json')),
     verbs: buildVerbCards(words),
     prefixes: buildPrefixCards(...units),
     traits: buildTraitCards(await read('personality/words.json')),
@@ -54,6 +56,23 @@ test('every deck gives complete cards and leaves out the rare verbs', async () =
   // “iziet” is both a verb and a prefix card, and has one schedule.
   const ids = listCardIds(decks);
   assert.equal(ids.filter((id) => id === 'iziet').length, 1);
+});
+
+test('only everyday words can start with a sentence', () => {
+  const units = [
+    { entries: [{ translations: { lv: 'pļava', en: 'meadow' }, tags: ['topic:nature'] }] },
+  ];
+  const sentence = { lv: 'Govis ganās [pļavā].', en: 'The cows graze.', ru: 'Коровы пасутся.' };
+  const [card] = buildTopicCards(units, [], { pļava: { forms: { plural: 'pļavas' }, sentence } });
+  assert.deepEqual(card.cases, { plural: 'pļavas' });
+  assert.equal(getFront(card, 'sentence'), 'sentence');
+  assert.equal(getFront(card, 'lv'), 'lv');
+  assert.equal(getFront({ id: 'iet', lv: 'iet' }, 'sentence'), 'translation');
+  assert.deepEqual(splitSentence(sentence.lv), {
+    before: 'Govis ganās ',
+    word: 'pļavā',
+    after: '.',
+  });
 });
 
 test('verb cards show the forms a verb has, without a subject for third-person verbs', async () => {

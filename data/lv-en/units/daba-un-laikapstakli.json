@@ -1,0 +1,80 @@
+{
+  "name": "Daba un laikapstākļi",
+  "entries": [
+    {
+      "translations": { "lv": "vētra", "en": "storm" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "migla", "en": "fog" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mākonis", "en": "cloud" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pērkons", "en": "thunder" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sals", "en": "frost" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "varavīksne", "en": "rainbow" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sala", "en": "island" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pludmale", "en": "beach" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pļava", "en": "meadow" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kukainis", "en": "insect" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dzīvnieks", "en": "animal" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vide", "en": "environment" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "gadalaiks", "en": "season" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "plūdi", "en": "flood" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ugunsgrēks", "en": "fire" },
+      "tags": ["topic:nature"],
+      "games": ["match"]
+    }
+  ]
+}

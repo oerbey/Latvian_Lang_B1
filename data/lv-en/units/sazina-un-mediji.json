@@ -1,0 +1,80 @@
+{
+  "name": "Saziņa un mediji",
+  "entries": [
+    {
+      "translations": { "lv": "ziņa", "en": "message" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "laikraksts", "en": "newspaper" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "raksts", "en": "article" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "reklāma", "en": "advertisement" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "parole", "en": "password" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "saruna", "en": "conversation" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "padoms", "en": "advice" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "viedoklis", "en": "point of view" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "skaidrojums", "en": "explanation" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vārdnīca", "en": "dictionary" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kļūda", "en": "mistake, error" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "izruna", "en": "pronunciation" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "patiesība", "en": "truth" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "noslēpums", "en": "secret" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sūdzība", "en": "complaint" },
+      "tags": ["topic:media"],
+      "games": ["match"]
+    }
+  ]
+}

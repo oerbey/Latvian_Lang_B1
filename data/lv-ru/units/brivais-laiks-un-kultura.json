@@ -1,0 +1,80 @@
+{
+  "name": "Brīvais laiks un kultūra",
+  "entries": [
+    {
+      "translations": { "lv": "izrāde", "ru": "представление" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "koris", "ru": "хор" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "deja", "ru": "танец" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "glezna", "ru": "картина" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mākslinieks", "ru": "художник" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "rakstnieks", "ru": "писатель" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dzejnieks", "ru": "поэт" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "aktieris", "ru": "актёр" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bibliotēka", "ru": "библиотека" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "uzvara", "ru": "победа" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ceļotājs", "ru": "путешественник" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "viesnīca", "ru": "гостиница" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "tradīcija", "ru": "традиция" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pasaka", "ru": "сказка" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mīkla", "ru": "загадка" },
+      "tags": ["topic:leisure"],
+      "games": ["match"]
+    }
+  ]
+}

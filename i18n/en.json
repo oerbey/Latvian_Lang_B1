@@ -148,6 +148,11 @@
     "transport": "Getting around",
     "services": "Services and money",
     "work": "Work and education",
+    "people": "Family and people",
+    "nature": "Nature and weather",
+    "leisure": "Free time and culture",
+    "society": "State and society",
+    "media": "Communication and media",
     "adjectives": "Adjectives"
   },
   "endingsBuilder": {
@@ -192,7 +197,8 @@
       "fallback": "Accepted without diacritics. Enable strict mode to practise marks."
     },
     "explain": {
-      "prefix": "⇒"
+      "prefix": "⇒",
+      "softened": "The end of the stem changes: {hard}- → {soft}-."
     },
     "reportTemplate": "### What happened?\n\nDescribe the incorrect ending or rule.\n\n### Context\n- Stem: (fill in)\n- Case/number: (fill in)\n- Device/browser: \n",
     "cases": {
@@ -835,14 +841,20 @@
     "known": "Known: {known} / {total}",
     "askMeaning": "What does this word mean?",
     "askLatvian": "How do you say it in Latvian?",
+    "askMissing": "Which word is missing?",
     "flip": "Show the answer",
     "again": "Still learning",
     "knew": "I knew it",
     "listen": "Listen to the pronunciation",
     "present": "Present",
     "past": "Past",
+    "genitive": "Genitive",
+    "plural": "Plural",
+    "pluralGenitive": "Genitive plural",
+    "feminine": "Feminine",
     "side": "Front of the card",
-    "sideHelp": "Starting from the translation and recalling the Latvian word is harder.",
+    "sentence": "Sentence",
+    "sideHelp": "Starting from the translation and recalling the Latvian word is harder. With a sentence you also recall the form of the word. Everyday words have sentences; other cards then start from the translation.",
     "how": "How it works",
     "howText": "A round has 10 cards. The ones you are still learning come back in the same round until you know them.",
     "keys": "Space turns the card. Left arrow or 1: still learning. Right arrow or 2: I knew it.",

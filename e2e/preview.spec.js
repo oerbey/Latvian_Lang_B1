@@ -38,17 +38,18 @@ for (const [label, size] of [
         return `${r.bottom} of ${innerHeight}, width ${document.documentElement.scrollWidth}`;
       })}`,
     );
+    await page.route('**/data/endings-builder/items.json', async (route) => {
+      const all = await (await route.fetch()).json();
+      const items = all
+        .filter(({ translation }) => translation.lv === 'ledusskapis')
+        .map((item) => ({ ...item, grams: [{ case: 'GEN', number: 'SG' }] }));
+      await route.fulfill({ json: items });
+    });
     await page.goto('/endings-builder.html');
-    for (let i = 0; i < 60; i += 1) {
-      const soft = await page.evaluate(() => document.querySelector('.eb-stem')?.dataset.schema);
-      const number = await page.evaluate(() => document.querySelector('.eb-stem')?.dataset.number);
-      if (soft === 'decl2_masc' && number === 'PL') break;
-      await page.reload();
-      await page.locator('.eb-stem').waitFor();
-    }
+    await page.locator('.eb-stem').waitFor();
     const word = await page.locator('.eb-stem').textContent();
     const kase = await page.locator('.eb-stem').getAttribute('data-case');
-    const ending = { NOM: 'i', GEN: 'u', DAT: 'iem', ACC: 'us', LOC: 'os' }[kase];
+    const ending = 'a';
     console.log('EB', word, kase);
     await page
       .locator('input[type="text"]')

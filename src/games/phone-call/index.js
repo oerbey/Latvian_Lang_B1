@@ -185,8 +185,9 @@ function renderQuestion() {
   renderTiles();
   els.next.disabled = true;
   els.prompt.focus({ preventScroll: true });
-  // A short phone has no room for the ad and all the words, so the words go first.
-  revealInCard(els.tiles);
+  // A short phone has no room for the ad and all the words, so the words go first. This jumps,
+  // because the reveal below would stop a smooth scroll before the words are in view.
+  els.tiles.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   revealInCard(els.prompt.parentElement);
 }
 

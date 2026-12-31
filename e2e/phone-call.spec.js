@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import { inPanel, openPanel } from './exercise-screen.js';
 import { askRight, askWrong, build, read } from './phone-call-steps.js';
@@ -15,6 +16,11 @@ async function finish(page) {
 }
 
 test('the ad, the tiles and the feedback fit on a phone', async ({ page }) => {
+  // The ads with the longest questions, so that a short screen always has to scroll to the words.
+  const ads = JSON.parse(await fs.readFile('data/phone-call/ads.json', 'utf8'));
+  await page.route('**/data/phone-call/ads.json', (route) =>
+    route.fulfill({ json: ads.filter(({ id }) => ['dejas', 'ekskursija'].includes(id)) }),
+  );
   for (const size of [
     { width: 390, height: 844 },
     { width: 360, height: 640 },

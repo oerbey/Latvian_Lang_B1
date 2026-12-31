@@ -1104,6 +1104,7 @@
     "wholeList": "Whole list",
     "lockedSet": "Fixed set",
     "lockedHelp": "A fixed set repeats the same words until you choose a new set.",
+    "lockedHelpNewSet": "A fixed set repeats the same words. “New set” replaces them with other words.",
     "how": "Choose one word from each column. The arrow keys move between cards and columns, Enter selects.",
     "inStock": "Words in total:",
     "latvianToEnglish": "Latvian → English",

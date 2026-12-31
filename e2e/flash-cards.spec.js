@@ -94,7 +94,8 @@ test('a card can start with a sentence that lacks its word', async ({ page }) =>
 
     // The verbs have no sentences, so their cards start with the translation.
     await page.locator('#fc-knew').click();
-    await inPanel(page, () => page.locator('#fc-quit').click());
+    await openPanel(page);
+    await page.locator('#fc-quit').click();
     await page.locator('[data-deck="verbs"]').click();
     await expect(page.locator('#fc-ask')).toHaveText('Kā to saka latviski?');
     await page.evaluate(() => localStorage.clear());

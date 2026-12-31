@@ -6,9 +6,9 @@
 - `data/` stores game data in JSON plus offline fallbacks; treat generated files like `words.offline.js` as build artifacts.
 - `data/personality/` uses a CSV source (`words.csv`) plus generated runtime JSON (`words.json`); regenerate via scripts instead of hand-editing output.
 - `data/lv-en/` and `data/lv-ru/` hold Latvian-English and Latvian-Russian prefix (forge) and word-pair (unit) data for `week1.html`.
-- `schemas/` contains JSON validation schemas for datasets (`words`, `duty-dispatcher`, `ledus-iet`, `maini-vai-mainies`, `market-day`, `travel-tracker`).
+- `schemas/` contains JSON validation schemas for datasets (`words`, `duty-dispatcher`, `ledus-iet`, `maini-vai-mainies`, `market-day`, `phone-call`, `travel-tracker`).
 - `scripts/` contains Node build and validation utilities; favor these over editing JSON by hand.
-- `assets/` holds static assets (icons, game images, preview images). `styles.css` and the top-level `.html` files (one per page, 24 exercises) drive the static UI served by GitHub Pages.
+- `assets/` holds static assets (icons, game images, preview images). `styles.css` and the top-level `.html` files (one per page, 25 exercises) drive the static UI served by GitHub Pages.
 - `test/` mirrors `src/` structure for Node's built-in test runner (`.test.js` suffix).
 - `e2e/` contains Playwright smoke tests (`smoke.spec.js`, `game-pages.spec.js`), configured by `playwright.config.js`.
 

@@ -121,6 +121,14 @@ export const EXERCISES = Object.freeze([
   ),
   exercise('ledus-iet', 'Ledus iet!', 'ledus-iet.html', 'round', ['bestScore'], 'cloud'),
   exercise(
+    'phone-call',
+    'Zvans par sludinājumu',
+    'phone-call.html',
+    'round',
+    ['bestScore'],
+    'cloud',
+  ),
+  exercise(
     'travel-tracker',
     'Travel Tracker',
     'travel-tracker.html',

@@ -57,6 +57,7 @@ Current modules:
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
 | `market-day`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `ledus-iet`                  | `index.js` | `logic.js`, `scene.js`, `styles.css`                                                                                                     |
+| `phone-call`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
 | `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |

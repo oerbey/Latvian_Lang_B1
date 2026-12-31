@@ -1,0 +1,1488 @@
+[
+  {
+    "id": "kurss",
+    "emoji": "📚",
+    "title": "Latviešu valodas kurss",
+    "text": "B1 līmenis. Runāšana, klausīšanās un gramatika.",
+    "en": "Latvian language course",
+    "ru": "Курс латышского языка",
+    "questions": [
+      {
+        "id": "ilgums",
+        "label": "Ilgums",
+        "value": "trīs mēneši",
+        "question": "Cik ilgs ir kurss?",
+        "also": [],
+        "reply": "Kurss ir trīs mēnešus ilgs.",
+        "en": "how long the course is",
+        "ru": "сколько длится курс",
+        "traps": [
+          {
+            "word": "ilga",
+            "rule": "agree",
+            "right": "ilgs kurss"
+          },
+          {
+            "word": "kursu",
+            "rule": "subject",
+            "right": "kurss"
+          }
+        ]
+      },
+      {
+        "id": "cena",
+        "label": "Cena",
+        "value": "120 eiro",
+        "question": "Cik maksā kurss?",
+        "also": ["Cik kurss maksā?"],
+        "reply": "Kurss maksā simt divdesmit eiro.",
+        "en": "how much the course costs",
+        "ru": "сколько стоит курс",
+        "traps": [
+          {
+            "word": "kad",
+            "rule": "question",
+            "right": "cik"
+          },
+          {
+            "word": "kursu",
+            "rule": "subject",
+            "right": "kurss"
+          }
+        ]
+      },
+      {
+        "id": "laiks",
+        "label": "Nodarbības",
+        "value": "otrdienu vakaros",
+        "question": "Kad notiek nodarbības?",
+        "also": ["Kad nodarbības notiek?"],
+        "reply": "Nodarbības notiek otrdienu vakaros.",
+        "en": "when the classes take place",
+        "ru": "когда проходят занятия",
+        "traps": [
+          {
+            "word": "kas",
+            "rule": "question",
+            "right": "kad"
+          },
+          {
+            "word": "nodarbībām",
+            "rule": "subject",
+            "right": "nodarbības"
+          }
+        ]
+      },
+      {
+        "id": "pieteiksanas",
+        "label": "Pieteikšanās",
+        "value": "pa e-pastu",
+        "question": "Kā var pieteikties kursam?",
+        "also": ["Kā kursam var pieteikties?", "Kā var kursam pieteikties?"],
+        "reply": "Kursam var pieteikties pa e-pastu.",
+        "en": "how to sign up for the course",
+        "ru": "как записаться на курс",
+        "traps": [
+          {
+            "word": "piesakās",
+            "rule": "infinitive",
+            "right": "var pieteikties"
+          },
+          {
+            "word": "kurss",
+            "rule": "dative",
+            "right": "kursam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dzivoklis",
+    "emoji": "🏠",
+    "title": "Izīrē dzīvokli",
+    "text": "Divas istabas Rīgas centrā. Ir balkons un lifts.",
+    "en": "Flat to rent",
+    "ru": "Сдаётся квартира",
+    "questions": [
+      {
+        "id": "ire",
+        "label": "Īre",
+        "value": "450 eiro mēnesī",
+        "question": "Cik maksā īre mēnesī?",
+        "also": ["Cik īre maksā mēnesī?", "Cik mēnesī maksā īre?"],
+        "reply": "Īre maksā četrsimt piecdesmit eiro mēnesī.",
+        "en": "how much the rent is per month",
+        "ru": "сколько стоит аренда в месяц",
+        "traps": [
+          {
+            "word": "īri",
+            "rule": "subject",
+            "right": "īre"
+          },
+          {
+            "word": "mēnesi",
+            "rule": "locative",
+            "right": "mēnesī"
+          }
+        ]
+      },
+      {
+        "id": "stavs",
+        "label": "Stāvs",
+        "value": "trešais",
+        "question": "Kurā stāvā ir dzīvoklis?",
+        "also": ["Kurā stāvā dzīvoklis ir?"],
+        "reply": "Dzīvoklis ir trešajā stāvā.",
+        "en": "which floor the flat is on",
+        "ru": "на каком этаже квартира",
+        "traps": [
+          {
+            "word": "stāvs",
+            "rule": "locative",
+            "right": "kurā stāvā"
+          },
+          {
+            "word": "dzīvokli",
+            "rule": "subject",
+            "right": "dzīvoklis"
+          }
+        ]
+      },
+      {
+        "id": "platiba",
+        "label": "Platība",
+        "value": "48 m²",
+        "question": "Cik liels ir dzīvoklis?",
+        "also": [],
+        "reply": "Dzīvoklis ir četrdesmit astoņus kvadrātmetrus liels.",
+        "en": "how big the flat is",
+        "ru": "какой площади квартира",
+        "traps": [
+          {
+            "word": "liela",
+            "rule": "agree",
+            "right": "liels dzīvoklis"
+          },
+          {
+            "word": "dzīvokli",
+            "rule": "subject",
+            "right": "dzīvoklis"
+          }
+        ]
+      },
+      {
+        "id": "brivs",
+        "label": "Brīvs",
+        "value": "no 1. februāra",
+        "question": "No kura datuma dzīvoklis ir brīvs?",
+        "also": ["No kura datuma ir brīvs dzīvoklis?"],
+        "reply": "Dzīvoklis ir brīvs no pirmā februāra.",
+        "en": "from what date the flat is free",
+        "ru": "с какого числа квартира свободна",
+        "traps": [
+          {
+            "word": "datumu",
+            "rule": "preposition",
+            "right": "no kura datuma"
+          },
+          {
+            "word": "brīva",
+            "rule": "agree",
+            "right": "dzīvoklis ir brīvs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ekskursija",
+    "emoji": "🚌",
+    "title": "Ekskursija uz Kuldīgu",
+    "text": "Viena diena, autobuss un gids.",
+    "en": "Trip to Kuldīga",
+    "ru": "Экскурсия в Кулдигу",
+    "questions": [
+      {
+        "id": "izbrauksana",
+        "label": "Izbraukšana",
+        "value": "plkst. 8.00",
+        "question": "Cikos atiet autobuss?",
+        "also": ["Cikos autobuss atiet?"],
+        "reply": "Autobuss atiet astoņos no rīta.",
+        "en": "what time the bus leaves",
+        "ru": "во сколько отходит автобус",
+        "traps": [
+          {
+            "word": "cik",
+            "rule": "question",
+            "right": "cikos"
+          },
+          {
+            "word": "autobusu",
+            "rule": "subject",
+            "right": "autobuss"
+          }
+        ]
+      },
+      {
+        "id": "vieta",
+        "label": "Sapulcēšanās vieta",
+        "value": "laukums pie operas",
+        "question": "No kurienes atiet autobuss?",
+        "also": ["No kurienes autobuss atiet?"],
+        "reply": "Autobuss atiet no laukuma pie operas.",
+        "en": "where the bus leaves from",
+        "ru": "откуда отходит автобус",
+        "traps": [
+          {
+            "word": "kurieni",
+            "rule": "preposition",
+            "right": "no kurienes"
+          },
+          {
+            "word": "autobusā",
+            "rule": "subject",
+            "right": "autobuss"
+          }
+        ]
+      },
+      {
+        "id": "cena",
+        "label": "Cena",
+        "value": "35 eiro",
+        "question": "Cik maksā ekskursija vienam cilvēkam?",
+        "also": [
+          "Cik vienam cilvēkam maksā ekskursija?",
+          "Cik ekskursija maksā vienam cilvēkam?",
+          "Cik vienam cilvēkam ekskursija maksā?"
+        ],
+        "reply": "Vienam cilvēkam ekskursija maksā trīsdesmit piecus eiro.",
+        "en": "how much the trip costs for one person",
+        "ru": "сколько стоит экскурсия для одного человека",
+        "traps": [
+          {
+            "word": "cilvēks",
+            "rule": "dative",
+            "right": "vienam cilvēkam"
+          },
+          {
+            "word": "ekskursiju",
+            "rule": "subject",
+            "right": "ekskursija"
+          }
+        ]
+      },
+      {
+        "id": "atgriesanas",
+        "label": "Atgriešanās",
+        "value": "ap plkst. 20.00",
+        "question": "Kad mēs atgriezīsimies Rīgā?",
+        "also": ["Kad mēs Rīgā atgriezīsimies?"],
+        "reply": "Mēs atgriezīsimies Rīgā ap astoņiem vakarā.",
+        "en": "when you will be back in Riga",
+        "ru": "когда вы вернётесь в Ригу",
+        "traps": [
+          {
+            "word": "Rīgu",
+            "rule": "locative",
+            "right": "Rīgā"
+          },
+          {
+            "word": "atgriezīsies",
+            "rule": "person",
+            "right": "mēs atgriezīsimies"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dejas",
+    "emoji": "💃",
+    "title": "Deju nodarbības pieaugušajiem",
+    "text": "Valsis, tango un salsa. Partneris nav vajadzīgs.",
+    "en": "Dance classes for adults",
+    "ru": "Танцы для взрослых",
+    "questions": [
+      {
+        "id": "dienas",
+        "label": "Dienas",
+        "value": "pirmdienās un trešdienās",
+        "question": "Kurās dienās notiek nodarbības?",
+        "also": ["Kurās dienās nodarbības notiek?"],
+        "reply": "Nodarbības notiek pirmdienās un trešdienās.",
+        "en": "which days the classes are on",
+        "ru": "по каким дням занятия",
+        "traps": [
+          {
+            "word": "dienas",
+            "rule": "locative",
+            "right": "kurās dienās"
+          },
+          {
+            "word": "nodarbībām",
+            "rule": "subject",
+            "right": "nodarbības"
+          }
+        ]
+      },
+      {
+        "id": "ilgums",
+        "label": "Ilgums",
+        "value": "pusotra stunda",
+        "question": "Cik ilga ir nodarbība?",
+        "also": [],
+        "reply": "Nodarbība ir pusotru stundu ilga.",
+        "en": "how long a class is",
+        "ru": "сколько длится занятие",
+        "traps": [
+          {
+            "word": "ilgs",
+            "rule": "agree",
+            "right": "ilga nodarbība"
+          },
+          {
+            "word": "nodarbību",
+            "rule": "subject",
+            "right": "nodarbība"
+          }
+        ]
+      },
+      {
+        "id": "lidzi",
+        "label": "Jāņem līdzi",
+        "value": "ērti apavi",
+        "question": "Kas man jāņem līdzi?",
+        "also": ["Kas man līdzi jāņem?", "Kas jāņem līdzi man?"],
+        "reply": "Jums jāņem līdzi ērti apavi.",
+        "en": "what you have to bring",
+        "ru": "что нужно взять с собой",
+        "traps": [
+          {
+            "word": "es",
+            "rule": "dative",
+            "right": "man jāņem"
+          },
+          {
+            "word": "ņemt",
+            "rule": "must",
+            "right": "jāņem"
+          }
+        ]
+      },
+      {
+        "id": "grupa",
+        "label": "Grupa",
+        "value": "12 cilvēki",
+        "question": "Cik cilvēku ir grupā?",
+        "also": ["Cik cilvēku grupā ir?"],
+        "reply": "Grupā ir divpadsmit cilvēki.",
+        "en": "how many people are in the group",
+        "ru": "сколько человек в группе",
+        "traps": [
+          {
+            "word": "cilvēkiem",
+            "rule": "amount",
+            "right": "cik cilvēku"
+          },
+          {
+            "word": "grupa",
+            "rule": "locative",
+            "right": "grupā"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "velosipeds",
+    "emoji": "🚲",
+    "title": "Pārdod velosipēdu",
+    "text": "Zaļš, ar jauniem riteņiem un lukturi.",
+    "en": "Bicycle for sale",
+    "ru": "Продаётся велосипед",
+    "questions": [
+      {
+        "id": "cena",
+        "label": "Cena",
+        "value": "90 eiro",
+        "question": "Cik jūs gribat par velosipēdu?",
+        "also": ["Cik jūs par velosipēdu gribat?", "Cik par velosipēdu jūs gribat?"],
+        "reply": "Par velosipēdu es gribu deviņdesmit eiro.",
+        "en": "how much they want for the bicycle",
+        "ru": "сколько хотят за велосипед",
+        "traps": [
+          {
+            "word": "velosipēds",
+            "rule": "preposition",
+            "right": "par velosipēdu"
+          },
+          {
+            "word": "grib",
+            "rule": "person",
+            "right": "jūs gribat"
+          }
+        ]
+      },
+      {
+        "id": "vecums",
+        "label": "Vecums",
+        "value": "divi gadi",
+        "question": "Cik vecs ir velosipēds?",
+        "also": [],
+        "reply": "Velosipēds ir divus gadus vecs.",
+        "en": "how old the bicycle is",
+        "ru": "сколько лет велосипеду",
+        "traps": [
+          {
+            "word": "veca",
+            "rule": "agree",
+            "right": "vecs velosipēds"
+          },
+          {
+            "word": "velosipēdu",
+            "rule": "subject",
+            "right": "velosipēds"
+          }
+        ]
+      },
+      {
+        "id": "apskate",
+        "label": "Apskate",
+        "value": "Ģertrūdes ielā",
+        "question": "Kur var apskatīt velosipēdu?",
+        "also": ["Kur velosipēdu var apskatīt?", "Kur var velosipēdu apskatīt?"],
+        "reply": "Velosipēdu var apskatīt Ģertrūdes ielā.",
+        "en": "where you can see the bicycle",
+        "ru": "где можно посмотреть велосипед",
+        "traps": [
+          {
+            "word": "apskata",
+            "rule": "infinitive",
+            "right": "var apskatīt"
+          },
+          {
+            "word": "velosipēds",
+            "rule": "object",
+            "right": "apskatīt velosipēdu"
+          }
+        ]
+      },
+      {
+        "id": "iemesls",
+        "label": "Pārdošanas iemesls",
+        "value": "nopirkts jauns",
+        "question": "Kāpēc jūs pārdodat velosipēdu?",
+        "also": ["Kāpēc jūs velosipēdu pārdodat?"],
+        "reply": "Es nopirku jaunu velosipēdu un veco vairs nelietoju.",
+        "en": "why they are selling the bicycle",
+        "ru": "почему продают велосипед",
+        "traps": [
+          {
+            "word": "pārdod",
+            "rule": "person",
+            "right": "jūs pārdodat"
+          },
+          {
+            "word": "velosipēds",
+            "rule": "object",
+            "right": "pārdodat velosipēdu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kafejnica",
+    "emoji": "☕",
+    "title": "Darbs kafejnīcā",
+    "text": "Meklējam viesmīli. Draudzīgi kolēģi.",
+    "en": "Job in a café",
+    "ru": "Работа в кафе",
+    "questions": [
+      {
+        "id": "alga",
+        "label": "Alga",
+        "value": "7 eiro stundā",
+        "question": "Cik liela ir alga?",
+        "also": [],
+        "reply": "Alga ir septiņi eiro stundā.",
+        "en": "how much the pay is",
+        "ru": "какая зарплата",
+        "traps": [
+          {
+            "word": "liels",
+            "rule": "agree",
+            "right": "liela alga"
+          },
+          {
+            "word": "algu",
+            "rule": "subject",
+            "right": "alga"
+          }
+        ]
+      },
+      {
+        "id": "laiks",
+        "label": "Darba laiks",
+        "value": "9.00–17.00",
+        "question": "No cikiem līdz cikiem man jāstrādā?",
+        "also": [],
+        "reply": "Jums jāstrādā no deviņiem līdz pieciem.",
+        "en": "from what time until what time you have to work",
+        "ru": "с какого и до какого времени нужно работать",
+        "traps": [
+          {
+            "word": "cikos",
+            "rule": "preposition",
+            "right": "no cikiem"
+          },
+          {
+            "word": "es",
+            "rule": "dative",
+            "right": "man jāstrādā"
+          }
+        ]
+      },
+      {
+        "id": "valodas",
+        "label": "Valodas",
+        "value": "latviešu un angļu",
+        "question": "Kādas valodas man jāzina?",
+        "also": ["Kādas valodas jāzina man?"],
+        "reply": "Jums jāzina latviešu un angļu valoda.",
+        "en": "which languages you have to know",
+        "ru": "какие языки нужно знать",
+        "traps": [
+          {
+            "word": "es",
+            "rule": "dative",
+            "right": "man jāzina"
+          },
+          {
+            "word": "kāda",
+            "rule": "agree",
+            "right": "kādas valodas"
+          }
+        ]
+      },
+      {
+        "id": "kontakts",
+        "label": "Kontaktpersona",
+        "value": "Anna",
+        "question": "Ar ko man jārunā par darbu?",
+        "also": ["Ar ko man par darbu jārunā?", "Ar ko par darbu man jārunā?"],
+        "reply": "Par darbu jums jārunā ar Annu.",
+        "en": "who to talk to about the job",
+        "ru": "с кем говорить о работе",
+        "traps": [
+          {
+            "word": "kas",
+            "rule": "preposition",
+            "right": "ar ko"
+          },
+          {
+            "word": "darbs",
+            "rule": "preposition",
+            "right": "par darbu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "baseins",
+    "emoji": "🏊",
+    "title": "Peldbaseins",
+    "text": "25 metru baseins un pirts. Atvērts katru dienu.",
+    "en": "Swimming pool",
+    "ru": "Бассейн",
+    "questions": [
+      {
+        "id": "laiks",
+        "label": "Atvērts",
+        "value": "līdz 22.00",
+        "question": "Līdz cikiem ir atvērts baseins?",
+        "also": ["Līdz cikiem baseins ir atvērts?"],
+        "reply": "Baseins ir atvērts līdz desmitiem vakarā.",
+        "en": "until what time the pool is open",
+        "ru": "до скольки открыт бассейн",
+        "traps": [
+          {
+            "word": "cikos",
+            "rule": "preposition",
+            "right": "līdz cikiem"
+          },
+          {
+            "word": "atvērta",
+            "rule": "agree",
+            "right": "atvērts baseins"
+          }
+        ]
+      },
+      {
+        "id": "bilete",
+        "label": "Biļete",
+        "value": "8 eiro",
+        "question": "Cik maksā viena biļete?",
+        "also": ["Cik viena biļete maksā?"],
+        "reply": "Viena biļete maksā astoņus eiro.",
+        "en": "how much one ticket costs",
+        "ru": "сколько стоит один билет",
+        "traps": [
+          {
+            "word": "kur",
+            "rule": "question",
+            "right": "cik"
+          },
+          {
+            "word": "biļeti",
+            "rule": "subject",
+            "right": "viena biļete"
+          }
+        ]
+      },
+      {
+        "id": "berni",
+        "label": "Bērni bez vecākiem",
+        "value": "no 12 gadiem",
+        "question": "No cik gadiem bērni var peldēt vieni?",
+        "also": ["No cik gadiem bērni vieni var peldēt?"],
+        "reply": "Bērni var peldēt vieni no divpadsmit gadiem.",
+        "en": "from what age children can swim on their own",
+        "ru": "с какого возраста дети могут плавать одни",
+        "traps": [
+          {
+            "word": "gadi",
+            "rule": "preposition",
+            "right": "no cik gadiem"
+          },
+          {
+            "word": "peld",
+            "rule": "infinitive",
+            "right": "var peldēt"
+          }
+        ]
+      },
+      {
+        "id": "masina",
+        "label": "Autostāvvieta",
+        "value": "aiz ēkas",
+        "question": "Kur var atstāt mašīnu?",
+        "also": ["Kur mašīnu var atstāt?", "Kur var mašīnu atstāt?"],
+        "reply": "Mašīnu var atstāt aiz ēkas.",
+        "en": "where you can leave the car",
+        "ru": "где можно оставить машину",
+        "traps": [
+          {
+            "word": "atstāj",
+            "rule": "infinitive",
+            "right": "var atstāt"
+          },
+          {
+            "word": "mašīna",
+            "rule": "object",
+            "right": "atstāt mašīnu"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zobarsts",
+    "emoji": "🦷",
+    "title": "Zobārsta kabinets",
+    "text": "Gaidām jaunus pacientus. Laipni ārsti.",
+    "en": "Dentist",
+    "ru": "Стоматолог",
+    "questions": [
+      {
+        "id": "laiks",
+        "label": "Pirmais brīvais laiks",
+        "value": "piektdien plkst. 10.00",
+        "question": "Kad ir pirmais brīvais laiks?",
+        "also": [],
+        "reply": "Pirmais brīvais laiks ir piektdien desmitos.",
+        "en": "when the first free appointment is",
+        "ru": "когда ближайшее свободное время",
+        "traps": [
+          {
+            "word": "kur",
+            "rule": "question",
+            "right": "kad"
+          },
+          {
+            "word": "laiku",
+            "rule": "subject",
+            "right": "pirmais brīvais laiks"
+          }
+        ]
+      },
+      {
+        "id": "cena",
+        "label": "Zobu higiēna",
+        "value": "60 eiro",
+        "question": "Cik maksā zobu higiēna?",
+        "also": ["Cik zobu higiēna maksā?"],
+        "reply": "Zobu higiēna maksā sešdesmit eiro.",
+        "en": "how much teeth cleaning costs",
+        "ru": "сколько стоит гигиена зубов",
+        "traps": [
+          {
+            "word": "zobi",
+            "rule": "genitive",
+            "right": "zobu higiēna"
+          },
+          {
+            "word": "higiēnu",
+            "rule": "subject",
+            "right": "zobu higiēna"
+          }
+        ]
+      },
+      {
+        "id": "adrese",
+        "label": "Adrese",
+        "value": "Brīvības iela, otrais stāvs",
+        "question": "Kur atrodas kabinets?",
+        "also": ["Kur kabinets atrodas?"],
+        "reply": "Kabinets atrodas Brīvības ielā, otrajā stāvā.",
+        "en": "where the practice is",
+        "ru": "где находится кабинет",
+        "traps": [
+          {
+            "word": "atrod",
+            "rule": "reflexive",
+            "right": "atrodas"
+          },
+          {
+            "word": "kabinetu",
+            "rule": "subject",
+            "right": "kabinets"
+          }
+        ]
+      },
+      {
+        "id": "dokumenti",
+        "label": "Dokumenti",
+        "value": "pase vai personas apliecība",
+        "question": "Kādi dokumenti man ir vajadzīgi?",
+        "also": ["Kādi dokumenti ir vajadzīgi man?"],
+        "reply": "Jums ir vajadzīga pase vai personas apliecība.",
+        "en": "which documents you need",
+        "ru": "какие документы нужны",
+        "traps": [
+          {
+            "word": "es",
+            "rule": "dative",
+            "right": "man ir vajadzīgi"
+          },
+          {
+            "word": "dokumentus",
+            "rule": "subject",
+            "right": "kādi dokumenti"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "koncerts",
+    "emoji": "🎻",
+    "title": "Ziemas koncerts",
+    "text": "Mūzika un sveces vecā baznīcā.",
+    "en": "Winter concert",
+    "ru": "Зимний концерт",
+    "questions": [
+      {
+        "id": "sakums",
+        "label": "Sākums",
+        "value": "plkst. 19.00",
+        "question": "Cikos sākas koncerts?",
+        "also": ["Cikos koncerts sākas?"],
+        "reply": "Koncerts sākas septiņos vakarā.",
+        "en": "what time the concert starts",
+        "ru": "во сколько начинается концерт",
+        "traps": [
+          {
+            "word": "sāk",
+            "rule": "reflexive",
+            "right": "sākas"
+          },
+          {
+            "word": "koncertu",
+            "rule": "subject",
+            "right": "koncerts"
+          }
+        ]
+      },
+      {
+        "id": "biletes",
+        "label": "Biļetes",
+        "value": "internetā",
+        "question": "Kur var nopirkt biļetes?",
+        "also": ["Kur biļetes var nopirkt?", "Kur var biļetes nopirkt?"],
+        "reply": "Biļetes var nopirkt internetā.",
+        "en": "where you can buy tickets",
+        "ru": "где можно купить билеты",
+        "traps": [
+          {
+            "word": "nopērk",
+            "rule": "infinitive",
+            "right": "var nopirkt"
+          },
+          {
+            "word": "biļetēm",
+            "rule": "object",
+            "right": "nopirkt biļetes"
+          }
+        ]
+      },
+      {
+        "id": "ilgums",
+        "label": "Ilgums",
+        "value": "divas stundas",
+        "question": "Cik ilgs ir koncerts?",
+        "also": [],
+        "reply": "Koncerts ir divas stundas ilgs.",
+        "en": "how long the concert is",
+        "ru": "сколько длится концерт",
+        "traps": [
+          {
+            "word": "ilga",
+            "rule": "agree",
+            "right": "ilgs koncerts"
+          },
+          {
+            "word": "koncertu",
+            "rule": "subject",
+            "right": "koncerts"
+          }
+        ]
+      },
+      {
+        "id": "dziedataji",
+        "label": "Uzstājas",
+        "value": "jauniešu koris",
+        "question": "Kas dzied koncertā?",
+        "also": ["Kas koncertā dzied?"],
+        "reply": "Koncertā dzied jauniešu koris.",
+        "en": "who sings at the concert",
+        "ru": "кто поёт на концерте",
+        "traps": [
+          {
+            "word": "ko",
+            "rule": "question",
+            "right": "kas"
+          },
+          {
+            "word": "koncerts",
+            "rule": "locative",
+            "right": "koncertā"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "datori",
+    "emoji": "💻",
+    "title": "Datoru remonts",
+    "text": "Labojam ātri un ar garantiju.",
+    "en": "Computer repairs",
+    "ru": "Ремонт компьютеров",
+    "questions": [
+      {
+        "id": "gaidisana",
+        "label": "Remonta laiks",
+        "value": "trīs dienas",
+        "question": "Cik ilgi man jāgaida?",
+        "also": ["Cik ilgi jāgaida man?"],
+        "reply": "Parasti jāgaida trīs dienas.",
+        "en": "how long you have to wait",
+        "ru": "сколько нужно ждать",
+        "traps": [
+          {
+            "word": "ilgs",
+            "rule": "adverb",
+            "right": "cik ilgi"
+          },
+          {
+            "word": "es",
+            "rule": "dative",
+            "right": "man jāgaida"
+          }
+        ]
+      },
+      {
+        "id": "cena",
+        "label": "Pārbaude",
+        "value": "20 eiro",
+        "question": "Cik maksā datora pārbaude?",
+        "also": ["Cik datora pārbaude maksā?"],
+        "reply": "Datora pārbaude maksā divdesmit eiro.",
+        "en": "how much it costs to have a computer checked",
+        "ru": "сколько стоит проверка компьютера",
+        "traps": [
+          {
+            "word": "dators",
+            "rule": "genitive",
+            "right": "datora pārbaude"
+          },
+          {
+            "word": "pārbaudi",
+            "rule": "subject",
+            "right": "datora pārbaude"
+          }
+        ]
+      },
+      {
+        "id": "garantija",
+        "label": "Garantija",
+        "value": "seši mēneši",
+        "question": "Cik ilga ir garantija?",
+        "also": [],
+        "reply": "Garantija ir seši mēneši.",
+        "en": "how long the guarantee is",
+        "ru": "сколько действует гарантия",
+        "traps": [
+          {
+            "word": "ilgs",
+            "rule": "agree",
+            "right": "ilga garantija"
+          },
+          {
+            "word": "garantiju",
+            "rule": "subject",
+            "right": "garantija"
+          }
+        ]
+      },
+      {
+        "id": "sestdiena",
+        "label": "Sestdienās",
+        "value": "līdz 15.00",
+        "question": "Līdz cikiem jūs strādājat sestdien?",
+        "also": [
+          "Līdz cikiem sestdien jūs strādājat?",
+          "Līdz cikiem jūs sestdien strādājat?",
+          "Līdz cikiem sestdien strādājat jūs?"
+        ],
+        "reply": "Sestdien mēs strādājam līdz trijiem.",
+        "en": "until what time they work on Saturday",
+        "ru": "до скольки они работают в субботу",
+        "traps": [
+          {
+            "word": "cikos",
+            "rule": "preposition",
+            "right": "līdz cikiem"
+          },
+          {
+            "word": "strādā",
+            "rule": "person",
+            "right": "jūs strādājat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "maize",
+    "emoji": "🥖",
+    "title": "Maizes cepšanas meistarklase",
+    "text": "Cepam rupjmaizi kopā ar maiznieku.",
+    "en": "Bread baking class",
+    "ru": "Мастер-класс по выпечке хлеба",
+    "questions": [
+      {
+        "id": "vieta",
+        "label": "Vieta",
+        "value": "vecā maiznīca",
+        "question": "Kur notiek meistarklase?",
+        "also": ["Kur meistarklase notiek?"],
+        "reply": "Meistarklase notiek vecajā maiznīcā.",
+        "en": "where the class takes place",
+        "ru": "где проходит мастер-класс",
+        "traps": [
+          {
+            "word": "kurš",
+            "rule": "question",
+            "right": "kur"
+          },
+          {
+            "word": "meistarklasi",
+            "rule": "subject",
+            "right": "meistarklase"
+          }
+        ]
+      },
+      {
+        "id": "ieklauts",
+        "label": "Cenā iekļauts",
+        "value": "visi produkti un tēja",
+        "question": "Kas ir iekļauts cenā?",
+        "also": ["Kas cenā ir iekļauts?"],
+        "reply": "Cenā ir iekļauti visi produkti un tēja.",
+        "en": "what is included in the price",
+        "ru": "что входит в цену",
+        "traps": [
+          {
+            "word": "ko",
+            "rule": "question",
+            "right": "kas"
+          },
+          {
+            "word": "cena",
+            "rule": "locative",
+            "right": "cenā"
+          }
+        ]
+      },
+      {
+        "id": "vietas",
+        "label": "Vietu skaits",
+        "value": "desmit",
+        "question": "Cik cilvēku var piedalīties?",
+        "also": [],
+        "reply": "Var piedalīties desmit cilvēki.",
+        "en": "how many people can take part",
+        "ru": "сколько человек может участвовать",
+        "traps": [
+          {
+            "word": "piedalās",
+            "rule": "infinitive",
+            "right": "var piedalīties"
+          },
+          {
+            "word": "cilvēkiem",
+            "rule": "amount",
+            "right": "cik cilvēku"
+          }
+        ]
+      },
+      {
+        "id": "valoda",
+        "label": "Valoda",
+        "value": "latviešu",
+        "question": "Kādā valodā notiek meistarklase?",
+        "also": ["Kādā valodā meistarklase notiek?"],
+        "reply": "Meistarklase notiek latviešu valodā.",
+        "en": "what language the class is in",
+        "ru": "на каком языке мастер-класс",
+        "traps": [
+          {
+            "word": "valoda",
+            "rule": "locative",
+            "right": "kādā valodā"
+          },
+          {
+            "word": "meistarklasi",
+            "rule": "subject",
+            "right": "meistarklase"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "viesunams",
+    "emoji": "🏡",
+    "title": "Viesu nams pie jūras",
+    "text": "Klusa vieta, dārzs un pirts.",
+    "en": "Guest house by the sea",
+    "ru": "Гостевой дом у моря",
+    "questions": [
+      {
+        "id": "cena",
+        "label": "Viena nakts",
+        "value": "55 eiro",
+        "question": "Cik maksā viena nakts?",
+        "also": ["Cik viena nakts maksā?"],
+        "reply": "Viena nakts maksā piecdesmit piecus eiro.",
+        "en": "how much one night costs",
+        "ru": "сколько стоит одна ночь",
+        "traps": [
+          {
+            "word": "kad",
+            "rule": "question",
+            "right": "cik"
+          },
+          {
+            "word": "nakti",
+            "rule": "subject",
+            "right": "viena nakts"
+          }
+        ]
+      },
+      {
+        "id": "jura",
+        "label": "Attālums līdz jūrai",
+        "value": "piecas minūtes kājām",
+        "question": "Cik tālu ir līdz jūrai?",
+        "also": ["Cik tālu līdz jūrai ir?"],
+        "reply": "Līdz jūrai ir piecas minūtes kājām.",
+        "en": "how far it is to the sea",
+        "ru": "как далеко до моря",
+        "traps": [
+          {
+            "word": "jūra",
+            "rule": "preposition",
+            "right": "līdz jūrai"
+          },
+          {
+            "word": "tāls",
+            "rule": "adverb",
+            "right": "cik tālu"
+          }
+        ]
+      },
+      {
+        "id": "ierasanas",
+        "label": "Ierašanās",
+        "value": "no 15.00",
+        "question": "No cikiem var ierasties?",
+        "also": [],
+        "reply": "Ierasties var no trijiem pēcpusdienā.",
+        "en": "from what time you can arrive",
+        "ru": "с какого времени можно заселиться",
+        "traps": [
+          {
+            "word": "cikos",
+            "rule": "preposition",
+            "right": "no cikiem"
+          },
+          {
+            "word": "ierodas",
+            "rule": "infinitive",
+            "right": "var ierasties"
+          }
+        ]
+      },
+      {
+        "id": "brokastis",
+        "label": "Brokastis",
+        "value": "pankūkas un kafija",
+        "question": "Kādas brokastis jūs piedāvājat?",
+        "also": ["Kādas brokastis piedāvājat jūs?"],
+        "reply": "Mēs piedāvājam pankūkas un kafiju.",
+        "en": "what kind of breakfast they offer",
+        "ru": "какой завтрак предлагают",
+        "traps": [
+          {
+            "word": "brokastīm",
+            "rule": "object",
+            "right": "piedāvājat brokastis"
+          },
+          {
+            "word": "piedāvā",
+            "rule": "person",
+            "right": "jūs piedāvājat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "autonoma",
+    "emoji": "🚗",
+    "title": "Auto noma",
+    "text": "Jaunas un tīras mašīnas visai ģimenei.",
+    "en": "Car rental",
+    "ru": "Прокат автомобилей",
+    "questions": [
+      {
+        "id": "cena",
+        "label": "Cena",
+        "value": "30 eiro dienā",
+        "question": "Cik maksā mašīna uz vienu dienu?",
+        "also": [
+          "Cik mašīna maksā uz vienu dienu?",
+          "Cik uz vienu dienu maksā mašīna?",
+          "Cik mašīna uz vienu dienu maksā?"
+        ],
+        "reply": "Mašīna uz vienu dienu maksā trīsdesmit eiro.",
+        "en": "how much a car costs for one day",
+        "ru": "сколько стоит машина на один день",
+        "traps": [
+          {
+            "word": "diena",
+            "rule": "preposition",
+            "right": "uz vienu dienu"
+          },
+          {
+            "word": "mašīnu",
+            "rule": "subject",
+            "right": "mašīna"
+          }
+        ]
+      },
+      {
+        "id": "vecums",
+        "label": "Vadītāja vecums",
+        "value": "vismaz 21 gads",
+        "question": "Cik vecam jābūt vadītājam?",
+        "also": ["Cik vecam vadītājam jābūt?"],
+        "reply": "Vadītājam jābūt vismaz divdesmit vienu gadu vecam.",
+        "en": "how old the driver has to be",
+        "ru": "сколько лет должно быть водителю",
+        "traps": [
+          {
+            "word": "vecs",
+            "rule": "dative",
+            "right": "vecam vadītājam"
+          },
+          {
+            "word": "vadītājs",
+            "rule": "dative",
+            "right": "vadītājam"
+          }
+        ]
+      },
+      {
+        "id": "atdosana",
+        "label": "Atdošanas vieta",
+        "value": "lidosta",
+        "question": "Kur man jāatdod mašīna?",
+        "also": ["Kur jāatdod man mašīna?", "Kur man mašīna jāatdod?", "Kur mašīna man jāatdod?"],
+        "reply": "Mašīna jāatdod lidostā.",
+        "en": "where you have to return the car",
+        "ru": "где нужно вернуть машину",
+        "traps": [
+          {
+            "word": "mašīnu",
+            "rule": "debitive",
+            "right": "jāatdod mašīna"
+          },
+          {
+            "word": "atdod",
+            "rule": "must",
+            "right": "jāatdod"
+          }
+        ]
+      },
+      {
+        "id": "drosiba",
+        "label": "Drošības nauda",
+        "value": "200 eiro",
+        "question": "Cik liela ir drošības nauda?",
+        "also": [],
+        "reply": "Drošības nauda ir divsimt eiro.",
+        "en": "how much the deposit is",
+        "ru": "какой залог",
+        "traps": [
+          {
+            "word": "liels",
+            "rule": "agree",
+            "right": "liela nauda"
+          },
+          {
+            "word": "drošība",
+            "rule": "genitive",
+            "right": "drošības nauda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kakens",
+    "emoji": "🐈",
+    "title": "Kaķēns meklē mājas",
+    "text": "Mazs, melns un ļoti mīļš.",
+    "en": "Kitten looking for a home",
+    "ru": "Котёнок ищет дом",
+    "questions": [
+      {
+        "id": "vecums",
+        "label": "Vecums",
+        "value": "trīs mēneši",
+        "question": "Cik vecs ir kaķēns?",
+        "also": [],
+        "reply": "Kaķēns ir trīs mēnešus vecs.",
+        "en": "how old the kitten is",
+        "ru": "сколько котёнку месяцев",
+        "traps": [
+          {
+            "word": "veca",
+            "rule": "agree",
+            "right": "vecs kaķēns"
+          },
+          {
+            "word": "kaķēnu",
+            "rule": "subject",
+            "right": "kaķēns"
+          }
+        ]
+      },
+      {
+        "id": "vards",
+        "label": "Vārds",
+        "value": "Muris",
+        "question": "Kā sauc kaķēnu?",
+        "also": ["Kā kaķēnu sauc?"],
+        "reply": "Kaķēnu sauc Muris.",
+        "en": "what the kitten is called",
+        "ru": "как зовут котёнка",
+        "traps": [
+          {
+            "word": "kas",
+            "rule": "question",
+            "right": "kā"
+          },
+          {
+            "word": "kaķēns",
+            "rule": "object",
+            "right": "sauc kaķēnu"
+          }
+        ]
+      },
+      {
+        "id": "ediens",
+        "label": "Ēdiens",
+        "value": "konservi un gaļa",
+        "question": "Ko ēd kaķēns?",
+        "also": ["Ko kaķēns ēd?"],
+        "reply": "Kaķēns ēd konservus un gaļu.",
+        "en": "what the kitten eats",
+        "ru": "что ест котёнок",
+        "traps": [
+          {
+            "word": "kas",
+            "rule": "question",
+            "right": "ko"
+          },
+          {
+            "word": "kaķēnam",
+            "rule": "subject",
+            "right": "kaķēns"
+          }
+        ]
+      },
+      {
+        "id": "laiks",
+        "label": "Var atbraukt",
+        "value": "svētdien",
+        "question": "Kad var atbraukt pēc kaķēna?",
+        "also": ["Kad pēc kaķēna var atbraukt?", "Kad var pēc kaķēna atbraukt?"],
+        "reply": "Pēc kaķēna var atbraukt svētdien.",
+        "en": "when you can come for the kitten",
+        "ru": "когда можно приехать за котёнком",
+        "traps": [
+          {
+            "word": "atbrauc",
+            "rule": "infinitive",
+            "right": "var atbraukt"
+          },
+          {
+            "word": "kaķēnu",
+            "rule": "preposition",
+            "right": "pēc kaķēna"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "klubs",
+    "emoji": "💬",
+    "title": "Latviešu valodas sarunu klubs",
+    "text": "Runājam par grāmatām, filmām un ceļojumiem.",
+    "en": "Latvian conversation club",
+    "ru": "Разговорный клуб латышского языка",
+    "questions": [
+      {
+        "id": "biezums",
+        "label": "Tikšanās",
+        "value": "reizi nedēļā",
+        "question": "Cik bieži tiekas klubs?",
+        "also": ["Cik bieži klubs tiekas?"],
+        "reply": "Klubs tiekas reizi nedēļā.",
+        "en": "how often the club meets",
+        "ru": "как часто встречается клуб",
+        "traps": [
+          {
+            "word": "biežs",
+            "rule": "adverb",
+            "right": "cik bieži"
+          },
+          {
+            "word": "klubu",
+            "rule": "subject",
+            "right": "klubs"
+          }
+        ]
+      },
+      {
+        "id": "vaditajs",
+        "label": "Vada",
+        "value": "skolotāja Ilze",
+        "question": "Kas vada sarunas?",
+        "also": ["Kas sarunas vada?"],
+        "reply": "Sarunas vada skolotāja Ilze.",
+        "en": "who leads the conversations",
+        "ru": "кто ведёт беседы",
+        "traps": [
+          {
+            "word": "ko",
+            "rule": "question",
+            "right": "kas"
+          },
+          {
+            "word": "sarunām",
+            "rule": "object",
+            "right": "vada sarunas"
+          }
+        ]
+      },
+      {
+        "id": "limenis",
+        "label": "Līmenis",
+        "value": "vismaz A2",
+        "question": "Kāds līmenis ir vajadzīgs?",
+        "also": [],
+        "reply": "Ir vajadzīgs vismaz A2 līmenis.",
+        "en": "what level you need",
+        "ru": "какой нужен уровень",
+        "traps": [
+          {
+            "word": "kāda",
+            "rule": "agree",
+            "right": "kāds līmenis"
+          },
+          {
+            "word": "vajadzīga",
+            "rule": "agree",
+            "right": "līmenis ir vajadzīgs"
+          }
+        ]
+      },
+      {
+        "id": "temats",
+        "label": "Nākamais temats",
+        "value": "ceļojumi",
+        "question": "Par ko jūs runāsiet nākamreiz?",
+        "also": [
+          "Par ko nākamreiz jūs runāsiet?",
+          "Par ko jūs nākamreiz runāsiet?",
+          "Par ko nākamreiz runāsiet jūs?"
+        ],
+        "reply": "Nākamreiz mēs runāsim par ceļojumiem.",
+        "en": "what they will talk about next time",
+        "ru": "о чём будут говорить в следующий раз",
+        "traps": [
+          {
+            "word": "kas",
+            "rule": "preposition",
+            "right": "par ko"
+          },
+          {
+            "word": "runās",
+            "rule": "person",
+            "right": "jūs runāsiet"
+          }
+        ]
+      }
+    ]
+  }
+]

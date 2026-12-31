@@ -1,0 +1,302 @@
+<!--
+  phone-call.html — Zvans par sludinājumu: questions that find out what an ad does not say.
+  Entry script: src/games/phone-call/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Zvans par sludinājumu — veido jautājumus un uzzini, kā sludinājumā trūkst. Latviešu valoda B līmenim."
+    />
+    <title>Zvans par sludinājumu — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/phone-call/styles.css" />
+  </head>
+  <body class="ex-page pc-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="pc-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="pc-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="phoneCall.eyebrow">
+              Pilni jautājumi, kā eksāmena runāšanas daļā
+            </p>
+            <h1 lang="lv" id="pc-title" class="ex-title">Zvans par sludinājumu</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="pc-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="pc-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="pc-start-title">
+          <div class="ex-question">
+            <h2
+              id="pc-start-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="phoneCall.startTitle"
+            >
+              Sludinājums ir nosmērēts
+            </h2>
+            <p class="ex-meta" data-i18n="phoneCall.intro">
+              Piezvani un uzzini, kas tajā bija rakstīts. Telefona baterija ir gandrīz tukša.
+            </p>
+          </div>
+          <ol class="ex-steps">
+            <li>
+              <strong data-i18n="phoneCall.stepLook">Skaties</strong>
+              <span data-i18n="phoneCall.stepLookText">Atrodi, kas sludinājumā nav salasāms.</span>
+            </li>
+            <li>
+              <strong data-i18n="phoneCall.stepAsk">Jautā</strong>
+              <span data-i18n="phoneCall.stepAskText">Saliec jautājumu. Divi vārdi ir lieki.</span>
+            </li>
+            <li>
+              <strong data-i18n="phoneCall.stepWrite">Pieraksti</strong>
+              <span data-i18n="phoneCall.stepWriteText">Atbilde uzreiz parādās sludinājumā.</span>
+            </li>
+          </ol>
+          <div class="ex-decks">
+            <button class="ex-deck" type="button" data-level="help" disabled>
+              <strong data-i18n="phoneCall.help">Ar palīdzību</strong>
+              <span data-i18n="phoneCall.helpText">Tulkojums saka, kas jāuzzina</span>
+            </button>
+            <button class="ex-deck" type="button" data-level="exam" disabled>
+              <strong data-i18n="phoneCall.exam">Kā eksāmenā</strong>
+              <span data-i18n="phoneCall.examText">Bez tulkojuma, lieks ir arī „vai”</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="pc-call" class="ex-hud__round"></p>
+            <span id="pc-points" class="ex-chip ex-chip--plain"></span>
+            <span id="pc-battery" class="ex-chip">
+              <span id="pc-battery-bars" class="pc-battery" aria-hidden="true"></span>
+              <span id="pc-battery-text" class="visually-hidden"></span>
+            </span>
+            <progress
+              id="pc-progress"
+              class="ex-progress"
+              value="0"
+              max="8"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+          <aside class="pc-ad" aria-label="Sludinājums" data-i18n-attrs="aria-label:phoneCall.ad">
+            <span id="pc-emoji" class="pc-ad__emoji" aria-hidden="true"></span>
+            <p class="pc-ad__title">
+              <strong id="pc-ad-title" lang="lv"></strong>
+              <small id="pc-ad-translation"></small>
+            </p>
+            <p id="pc-ad-text" class="pc-ad__text" lang="lv"></p>
+            <dl id="pc-details" class="pc-details" lang="lv"></dl>
+          </aside>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p class="ex-label" data-i18n="phoneCall.askAbout">Kas jāuzzina</p>
+              <h2 id="pc-prompt" class="ex-prompt" tabindex="-1" lang="lv"></h2>
+              <p id="pc-translation" class="ex-meta"></p>
+            </div>
+            <div
+              id="pc-line"
+              class="pc-line"
+              role="group"
+              lang="lv"
+              aria-label="Tavs jautājums"
+              data-i18n-attrs="aria-label:phoneCall.line"
+            ></div>
+            <p id="pc-spoken" class="visually-hidden" lang="lv" aria-live="polite"></p>
+            <div
+              id="pc-tiles"
+              class="ex-choices pc-tiles"
+              role="group"
+              lang="lv"
+              aria-label="Vārdi"
+              data-i18n-attrs="aria-label:phoneCall.tiles"
+            ></div>
+            <div id="pc-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <strong id="pc-feedback-title" class="ex-feedback__title"></strong>
+              <span id="pc-feedback-reply" class="pc-reply" lang="lv"></span>
+              <span id="pc-feedback-text"></span>
+            </div>
+            <div class="ex-actions">
+              <button id="pc-ask" class="ex-next" type="button" disabled data-i18n="phoneCall.ask">
+                Jautāt
+              </button>
+              <button id="pc-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="pc-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="pc-summary-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="pc-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.result">Rezultāts</dt>
+              <dd id="pc-summary-points">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="pc-summary-best">0</dd>
+            </div>
+          </dl>
+          <section class="ex-stack" aria-labelledby="pc-questions-heading">
+            <h3 id="pc-questions-heading" class="ex-label" data-i18n="phoneCall.questions">
+              Jautājumi un atbildes
+            </h3>
+            <ul id="pc-questions" class="ex-list pc-questions"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="pc-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="pc-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="pc-panel" aria-labelledby="pc-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="pc-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="pc-panel-title">
+        <section aria-labelledby="pc-language-label" data-translation-choice>
+          <h3 id="pc-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="pc-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="pc-how-heading">
+          <h3 id="pc-how-heading" data-i18n="phoneCall.how">Kā spēlēt</h3>
+          <p data-i18n="phoneCall.howText">
+            Katrs jautājums patērē vienu akumulatora iedaļu, arī nepareizs. Sešas iedaļas pietiek
+            četriem jautājumiem un divām kļūdām.
+          </p>
+          <p id="pc-bonus"></p>
+          <p data-i18n="phoneCall.keys">
+            Cipari izvēlas vārdu, Backspace paņem to atpakaļ, Enter jautā un turpina.
+          </p>
+        </section>
+        <section aria-labelledby="pc-stats-heading">
+          <h3 id="pc-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="pc-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="pc-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="pc-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="pc-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="pc-sync-dialog" aria-labelledby="pc-sync-title">
+      <h2 id="pc-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="pc-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/phone-call/index.js"></script>
+  </body>
+</html>

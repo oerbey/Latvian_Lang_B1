@@ -27,6 +27,7 @@ const LAYOUT_PAGES = {
   'maini-vai-mainies': null,
   'market-day': '#md-start',
   'passive-lab': null,
+  'phone-call': '[data-level="help"]',
   'prefixed-coming-verbs': null,
   'rakstura-ipasibas-expansion': null,
   'rakstura-ipasibas-match': '#traits-start',

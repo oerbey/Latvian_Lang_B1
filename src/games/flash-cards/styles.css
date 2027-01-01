@@ -8,12 +8,21 @@
 }
 
 /* Keeps the card in place when the button appears together with the answer. */
-.fc-question[data-voice] {
+.fc-question {
   min-height: 44px;
+}
+
+.fc-question > .ex-label {
+  margin-inline-end: auto;
 }
 
 .fc-listen {
   --ex-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7'/%3E%3C/svg%3E");
+}
+
+/* The label of the sentence button stays visible on phones, unlike that of the settings button. */
+#fc-listen-sentence {
+  padding-inline: 0.8rem;
 }
 
 /* A turned card can be swiped sideways; the page still scrolls up and down. */

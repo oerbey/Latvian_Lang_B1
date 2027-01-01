@@ -1,0 +1,646 @@
+[
+  {
+    "id": "pumpis",
+    "neighbour": "Andris",
+    "places": ["pagrabs"],
+    "text": "Labrīt, te Andris no otrā stāva. Es tikko biju pagrabā, jo meklēju velosipēda pumpi. Paskatījos arī aiz vecajām durvīm, bet kaķa pagrabā nav. Vakar vakarā es viņu gan dzirdēju kāpņu telpā.",
+    "claims": [
+      {
+        "lv": "Andris pagrabā meklēja pumpi.",
+        "en": "Andris was looking for a pump in the basement.",
+        "ru": "Андрис искал в подвале насос.",
+        "answer": "true",
+        "quote": "meklēju velosipēda pumpi"
+      },
+      {
+        "lv": "Andris kaķi dzirdēja šorīt.",
+        "en": "Andris heard the cat this morning.",
+        "ru": "Андрис слышал кота сегодня утром.",
+        "answer": "false",
+        "quote": "Vakar vakarā es viņu gan dzirdēju"
+      }
+    ]
+  },
+  {
+    "id": "elektrikis",
+    "neighbour": "Kārlis",
+    "places": ["pagrabs"],
+    "text": "Sveiki, zvana Kārlis. Šodien pagrabā strādāja elektriķis, un no rīta durvis bija aizslēgtas. Pēc tam es kopā ar viņu pārbaudīju katru telpu. Jūsu kaķa pagrabā nav, tur ir tikai divas peles.",
+    "claims": [
+      {
+        "lv": "No rīta pagraba durvis bija vaļā.",
+        "en": "In the morning the basement door was open.",
+        "ru": "Утром дверь подвала была открыта.",
+        "answer": "false",
+        "quote": "no rīta durvis bija aizslēgtas"
+      },
+      {
+        "lv": "Elektriķis strādās pagrabā arī rīt.",
+        "en": "The electrician will work in the basement tomorrow too.",
+        "ru": "Завтра электрик тоже будет работать в подвале.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "caurule",
+    "neighbour": "Imants",
+    "places": ["pagrabs"],
+    "text": "Labdien, šeit Imants. Pagrabā ir auksti un slapji, jo naktī pārplīsa caurule. Es tur biju pirms pusstundas un kaķi neredzēju. Ja gribat, varu jums vakarā palīdzēt meklēt.",
+    "claims": [
+      {
+        "lv": "Imants piedāvā vakarā palīdzēt.",
+        "en": "Imants offers to help in the evening.",
+        "ru": "Имантс предлагает помочь вечером.",
+        "answer": "true",
+        "quote": "varu jums vakarā palīdzēt meklēt"
+      },
+      {
+        "lv": "Imants pagrabā bija naktī.",
+        "en": "Imants was in the basement at night.",
+        "ru": "Имантс был в подвале ночью.",
+        "answer": "false",
+        "quote": "Es tur biju pirms pusstundas"
+      }
+    ]
+  },
+  {
+    "id": "atslega",
+    "neighbour": "Pēteris",
+    "places": ["skunis"],
+    "text": "Čau, te Pēteris. Es stāvu pie šķūņa, un tas ir aizslēgts. Atslēga ir tikai man, un pēdējo reizi es to atvēru pirms nedēļas. Kaķis šķūnī nevar būt.",
+    "claims": [
+      {
+        "lv": "Šķūņa atslēga ir tikai Pēterim.",
+        "en": "Only Pēteris has the key to the shed.",
+        "ru": "Ключ от сарая есть только у Петериса.",
+        "answer": "true",
+        "quote": "Atslēga ir tikai man"
+      },
+      {
+        "lv": "Pēteris šķūnī glabā instrumentus.",
+        "en": "Pēteris keeps his tools in the shed.",
+        "ru": "Петерис хранит в сарае инструменты.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "cimdi",
+    "neighbour": "Valdis",
+    "places": ["skunis"],
+    "text": "Labvakar, zvana Valdis. Es šodien kārtoju šķūni un izmetu vecas mēbeles. Paskatījos katrā stūrī, bet kaķi neatradu. Atradu tikai savus pazudušos cimdus.",
+    "claims": [
+      {
+        "lv": "Valdis šķūnī atrada savus cimdus.",
+        "en": "Valdis found his gloves in the shed.",
+        "ru": "Валдис нашёл в сарае свои перчатки.",
+        "answer": "true",
+        "quote": "Atradu tikai savus pazudušos cimdus"
+      },
+      {
+        "lv": "Valdis šķūnī ielika jaunas mēbeles.",
+        "en": "Valdis put new furniture in the shed.",
+        "ru": "Валдис поставил в сарай новую мебель.",
+        "answer": "false",
+        "quote": "izmetu vecas mēbeles"
+      }
+    ]
+  },
+  {
+    "id": "dels",
+    "neighbour": "Matīss",
+    "places": ["skunis"],
+    "text": "Sveiki, te Matīss. Mans dēls pēcpusdienā spēlējās šķūnī un kaķi tur neredzēja. Viņš tur bija gandrīz stundu. Rīt mēs varam pielikt sludinājumu pie veikala.",
+    "claims": [
+      {
+        "lv": "Matīsa dēls šķūnī bija gandrīz stundu.",
+        "en": "Matīss’s son was in the shed for almost an hour.",
+        "ru": "Сын Матиса был в сарае почти час.",
+        "answer": "true",
+        "quote": "Viņš tur bija gandrīz stundu"
+      },
+      {
+        "lv": "Matīsa dēlam ir septiņi gadi.",
+        "en": "Matīss’s son is seven years old.",
+        "ru": "Сыну Матиса семь лет.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "varnas",
+    "neighbour": "Juris",
+    "places": ["liepa"],
+    "text": "Labdien, te Juris no pirmā stāva. Pa manu logu var labi redzēt lielo liepu. Tajā sēž tikai divas vārnas, un tās ir ļoti skaļas. Kaķa liepā nav.",
+    "claims": [
+      {
+        "lv": "Juris dzīvo trešajā stāvā.",
+        "en": "Juris lives on the third floor.",
+        "ru": "Юрис живёт на третьем этаже.",
+        "answer": "false",
+        "quote": "te Juris no pirmā stāva"
+      },
+      {
+        "lv": "Liepā sēž divas vārnas.",
+        "en": "Two crows are sitting in the lime tree.",
+        "ru": "На липе сидят две вороны.",
+        "answer": "true",
+        "quote": "Tajā sēž tikai divas vārnas"
+      }
+    ]
+  },
+  {
+    "id": "zari",
+    "neighbour": "Edgars",
+    "places": ["liepa"],
+    "text": "Sveiki, zvana Edgars. Es šorīt zāģēju liepas sausos zarus un uzkāpu līdz pašai augšai. Kaķa tur nebija, bet es atradu vecu putna ligzdu. Uzmanieties, zari vēl ir pagalmā.",
+    "claims": [
+      {
+        "lv": "Edgars zarus zāģēja vakar.",
+        "en": "Edgars cut the branches yesterday.",
+        "ru": "Эдгарс пилил ветки вчера.",
+        "answer": "false",
+        "quote": "Es šorīt zāģēju liepas sausos zarus"
+      },
+      {
+        "lv": "Edgars zarus aizvedīs rīt.",
+        "en": "Edgars will take the branches away tomorrow.",
+        "ru": "Эдгарс увезёт ветки завтра.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "suns",
+    "neighbour": "Guntis",
+    "places": ["liepa"],
+    "text": "Labrīt, te Guntis. Mans suns vienmēr rej, kad kaķis ir kokā. Šodien mēs divas reizes gājām garām liepai, un suns bija pavisam mierīgs. Tāpēc liepā kaķa noteikti nav.",
+    "claims": [
+      {
+        "lv": "Šodien suns pie liepas bija mierīgs.",
+        "en": "Today the dog was calm by the lime tree.",
+        "ru": "Сегодня собака у липы была спокойна.",
+        "answer": "true",
+        "quote": "suns bija pavisam mierīgs"
+      },
+      {
+        "lv": "Gunta suns vēl ir jauns.",
+        "en": "Guntis’s dog is still young.",
+        "ru": "Собака Гунтиса ещё молодая.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "zila",
+    "neighbour": "Roberts",
+    "places": ["masina"],
+    "text": "Čau, te Roberts. Kaķim patīk gulēt zem manas zilās mašīnas, tāpēc es vispirms paskatījos tur. Šoreiz viņa tur nebija. Tagad man jābrauc uz darbu, bet es piezvanīšu pusdienlaikā.",
+    "claims": [
+      {
+        "lv": "Roberta mašīna ir zila.",
+        "en": "Roberts’s car is blue.",
+        "ru": "Машина Робертса синяя.",
+        "answer": "true",
+        "quote": "zem manas zilās mašīnas"
+      },
+      {
+        "lv": "Roberts piezvanīs vakarā.",
+        "en": "Roberts will call in the evening.",
+        "ru": "Робертс позвонит вечером.",
+        "answer": "false",
+        "quote": "es piezvanīšu pusdienlaikā"
+      }
+    ]
+  },
+  {
+    "id": "pelke",
+    "neighbour": "Andris",
+    "places": ["masina"],
+    "text": "Sveiki, te Andris. Pagalmā stāv tikai viena mašīna, un es tikko paskatījos zem tās. Tur ir liela peļķe, bet kaķa nav. Mēģiniet viņu pasaukt ar zivju konserviem.",
+    "claims": [
+      {
+        "lv": "Zem mašīnas ir ūdens.",
+        "en": "There is water under the car.",
+        "ru": "Под машиной вода.",
+        "answer": "true",
+        "quote": "Tur ir liela peļķe"
+      },
+      {
+        "lv": "Andris nopirka zivju konservus.",
+        "en": "Andris bought tinned fish.",
+        "ru": "Андрис купил рыбные консервы.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "ritenis",
+    "neighbour": "Kārlis",
+    "places": ["masina"],
+    "text": "Labvakar, zvana Kārlis. Es pie mašīnas pavadīju pusstundu, jo mainīju riteni. Zem tās kaķa nebija. Pie vārtiem es redzēju pelēku kaķi, bet tas laikam nav jūsējais.",
+    "claims": [
+      {
+        "lv": "Kārlis mainīja mašīnai riteni.",
+        "en": "Kārlis changed a wheel on the car.",
+        "ru": "Карлис менял у машины колесо.",
+        "answer": "true",
+        "quote": "jo mainīju riteni"
+      },
+      {
+        "lv": "Pie vārtiem bija oranžs kaķis.",
+        "en": "There was an orange cat by the gate.",
+        "ru": "У ворот был рыжий кот.",
+        "answer": "false",
+        "quote": "Pie vārtiem es redzēju pelēku kaķi"
+      }
+    ]
+  },
+  {
+    "id": "balozi",
+    "neighbour": "Imants",
+    "places": ["jumts"],
+    "text": "Labdien, te Imants no piektā stāva. Es dzīvoju tieši zem jumta un visu dzirdu. Šonakt tur bija kluss, un no rīta es uzkāpu paskatīties. Uz jumta ir tikai baloži.",
+    "claims": [
+      {
+        "lv": "Naktī uz jumta bija troksnis.",
+        "en": "There was noise on the roof at night.",
+        "ru": "Ночью на крыше был шум.",
+        "answer": "false",
+        "quote": "Šonakt tur bija kluss"
+      },
+      {
+        "lv": "Uz jumta ir baloži.",
+        "en": "There are pigeons on the roof.",
+        "ru": "На крыше голуби.",
+        "answer": "true",
+        "quote": "Uz jumta ir tikai baloži"
+      }
+    ]
+  },
+  {
+    "id": "skurstenis",
+    "neighbour": "Valdis",
+    "places": ["jumts"],
+    "text": "Sveiki, zvana Valdis. Uz jumta šodien strādā divi vīri, viņi labo skursteni. Es viņiem pajautāju par kaķi. Viņi tur ir kopš pulksten astoņiem, bet kaķi nav redzējuši.",
+    "claims": [
+      {
+        "lv": "Uz jumta strādā viens vīrs.",
+        "en": "One man is working on the roof.",
+        "ru": "На крыше работает один мужчина.",
+        "answer": "false",
+        "quote": "strādā divi vīri"
+      },
+      {
+        "lv": "Skurstenis būs gatavs rīt.",
+        "en": "The chimney will be finished tomorrow.",
+        "ru": "Труба будет готова завтра.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "drons",
+    "neighbour": "Matīss",
+    "places": ["jumts"],
+    "text": "Čau, te Matīss. Man ir drons, un es ar to apskatīju visu jumtu. Bildes ir ļoti labas, bet kaķa tajās nav. Ja vajag, varu jums tās atsūtīt.",
+    "claims": [
+      {
+        "lv": "Matīss var atsūtīt bildes.",
+        "en": "Matīss can send the pictures.",
+        "ru": "Матис может прислать снимки.",
+        "answer": "true",
+        "quote": "varu jums tās atsūtīt"
+      },
+      {
+        "lv": "Matīss dronu nopirka pagājušajā gadā.",
+        "en": "Matīss bought the drone last year.",
+        "ru": "Матис купил дрон в прошлом году.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "kastes",
+    "neighbour": "Pēteris",
+    "places": ["konteineri"],
+    "text": "Labrīt, te Pēteris. Es tikko iznesu atkritumus un paskatījos aiz konteineriem. Tur ir tikai tukšas kastes. Pagājušajā nedēļā kaķis tur ēda zivi, bet šodien viņa tur nav.",
+    "claims": [
+      {
+        "lv": "Aiz konteineriem ir kastes.",
+        "en": "There are boxes behind the bins.",
+        "ru": "За контейнерами коробки.",
+        "answer": "true",
+        "quote": "Tur ir tikai tukšas kastes"
+      },
+      {
+        "lv": "Kaķis pie konteineriem ēda vistu.",
+        "en": "The cat was eating chicken by the bins.",
+        "ru": "Кот ел у контейнеров курицу.",
+        "answer": "false",
+        "quote": "kaķis tur ēda zivi"
+      }
+    ]
+  },
+  {
+    "id": "troksnis",
+    "neighbour": "Juris",
+    "places": ["konteineri"],
+    "text": "Labdien, te Juris. Pulksten deviņos atbrauca atkritumu mašīna un iztukšoja konteinerus. Es palīdzēju tos nolikt atpakaļ un redzēju, ka aiz tiem kaķa nav. Troksnis bija liels, varbūt kaķis nobijās.",
+    "claims": [
+      {
+        "lv": "Atkritumu mašīna atbrauca septiņos.",
+        "en": "The bin lorry came at seven.",
+        "ru": "Мусоровоз приехал в семь.",
+        "answer": "false",
+        "quote": "Pulksten deviņos atbrauca atkritumu mašīna"
+      },
+      {
+        "lv": "Atkritumu mašīna brauc katru otrdienu.",
+        "en": "The bin lorry comes every Tuesday.",
+        "ru": "Мусоровоз приезжает каждый вторник.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "kaklasiksna",
+    "neighbour": "Guntis",
+    "places": ["konteineri"],
+    "text": "Sveiki, zvana Guntis. Mēs ar suni pastaigājāmies gar konteineriem. Suns tur visu apostīja, bet kaķa aiz konteineriem nav. Starp citu, vai kaķim ir kaklasiksna ar telefona numuru?",
+    "claims": [
+      {
+        "lv": "Guntis jautā par kaķa kaklasiksnu.",
+        "en": "Guntis asks about the cat’s collar.",
+        "ru": "Гунтис спрашивает про ошейник кота.",
+        "answer": "true",
+        "quote": "vai kaķim ir kaklasiksna ar telefona numuru"
+      },
+      {
+        "lv": "Kaķa kaklasiksna ir sarkana.",
+        "en": "The cat’s collar is red.",
+        "ru": "Ошейник у кота красный.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "lukturitis",
+    "neighbour": "Edgars",
+    "places": ["pagrabs", "skunis"],
+    "text": "Labdien, te Edgars. Man ir pagraba un šķūņa atslēgas, tāpēc es pārbaudīju abas vietas. Pagrabā nebija gaismas, un es paņēmu lukturīti. Kaķa nav ne pagrabā, ne šķūnī.",
+    "claims": [
+      {
+        "lv": "Edgars paņēma lukturīti.",
+        "en": "Edgars took a torch.",
+        "ru": "Эдгарс взял фонарик.",
+        "answer": "true",
+        "quote": "es paņēmu lukturīti"
+      },
+      {
+        "lv": "Edgaram nav šķūņa atslēgas.",
+        "en": "Edgars doesn’t have the key to the shed.",
+        "ru": "У Эдгарса нет ключа от сарая.",
+        "answer": "false",
+        "quote": "Man ir pagraba un šķūņa atslēgas"
+      }
+    ]
+  },
+  {
+    "id": "balkons",
+    "neighbour": "Roberts",
+    "places": ["liepa", "jumts"],
+    "text": "Sveiki, te Roberts. Esmu mājās un no balkona redzu gan liepu, gan jumtu. Skatos jau desmit minūtes, bet tur nekas nekustas. Kaķa nav ne liepā, ne uz jumta.",
+    "claims": [
+      {
+        "lv": "Roberts zvana no darba.",
+        "en": "Roberts is calling from work.",
+        "ru": "Робертс звонит с работы.",
+        "answer": "false",
+        "quote": "Esmu mājās"
+      },
+      {
+        "lv": "Roberts dzīvo ceturtajā stāvā.",
+        "en": "Roberts lives on the fourth floor.",
+        "ru": "Робертс живёт на четвёртом этаже.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "veikals",
+    "neighbour": "Andris",
+    "places": ["masina", "konteineri"],
+    "text": "Labvakar, te Andris. Es atnācu no veikala un apskatīju pagalmu. Kaķa nav ne zem mašīnas, ne aiz konteineriem. Pie mājas satiku pastnieci, bet arī viņa neko nezina.",
+    "claims": [
+      {
+        "lv": "Andris bija veikalā.",
+        "en": "Andris was at the shop.",
+        "ru": "Андрис был в магазине.",
+        "answer": "true",
+        "quote": "Es atnācu no veikala"
+      },
+      {
+        "lv": "Andris veikalā nopirka pienu.",
+        "en": "Andris bought milk at the shop.",
+        "ru": "Андрис купил в магазине молоко.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "kartupeli",
+    "neighbour": "Imants",
+    "places": ["pagrabs", "konteineri"],
+    "text": "Labrīt, zvana Imants. Es no rīta iznesu atkritumus un pēc tam gāju uz pagrabu pēc kartupeļiem. Kaķa nebija ne aiz konteineriem, ne pagrabā. Parasti viņš mani sagaida pie durvīm, bet šodien nesagaidīja.",
+    "claims": [
+      {
+        "lv": "Imants pagrabā gāja pēc āboliem.",
+        "en": "Imants went to the basement for apples.",
+        "ru": "Имантс ходил в подвал за яблоками.",
+        "answer": "false",
+        "quote": "gāju uz pagrabu pēc kartupeļiem"
+      },
+      {
+        "lv": "Parasti kaķis Imantu sagaida.",
+        "en": "The cat usually waits for Imants.",
+        "ru": "Обычно кот встречает Имантса.",
+        "answer": "true",
+        "quote": "Parasti viņš mani sagaida pie durvīm"
+      }
+    ]
+  },
+  {
+    "id": "krasa",
+    "neighbour": "Valdis",
+    "places": ["skunis", "masina"],
+    "text": "Čau, te Valdis. Es pagalmā krāsoju šķūņa durvis, un tās vēl ir slapjas. Šķūnis ir tukšs, un zem mašīnas kaķa arī nav. Lūdzu, neaiztieciet durvis līdz vakaram!",
+    "claims": [
+      {
+        "lv": "Šķūņa durvis vēl ir slapjas.",
+        "en": "The shed door is still wet.",
+        "ru": "Дверь сарая ещё мокрая.",
+        "answer": "true",
+        "quote": "tās vēl ir slapjas"
+      },
+      {
+        "lv": "Valdis durvis krāso zaļas.",
+        "en": "Valdis is painting the door green.",
+        "ru": "Валдис красит дверь в зелёный цвет.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "setnieks",
+    "neighbour": "Guntis",
+    "places": ["jumts", "konteineri"],
+    "text": "Labdien, te Guntis. Es runāju ar sētnieku. Viņš šorīt tīrīja jumtu un pēc tam slaucīja pagalmu pie konteineriem. Kaķa nav ne uz jumta, ne aiz konteineriem.",
+    "claims": [
+      {
+        "lv": "Sētnieks jumtu tīrīja vakar.",
+        "en": "The caretaker cleaned the roof yesterday.",
+        "ru": "Дворник чистил крышу вчера.",
+        "answer": "false",
+        "quote": "Viņš šorīt tīrīja jumtu"
+      },
+      {
+        "lv": "Sētnieks šeit strādā desmit gadus.",
+        "en": "The caretaker has worked here for ten years.",
+        "ru": "Дворник работает здесь десять лет.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "kafija",
+    "neighbour": "Juris",
+    "places": ["liepa", "masina"],
+    "text": "Sveiki, zvana Juris. Es sēžu uz soliņa starp liepu un mašīnu un dzeru kafiju. Liepā ir tikai putni, bet zem mašīnas ir bērnu bumba. Kaķa nav ne tur, ne tur.",
+    "claims": [
+      {
+        "lv": "Juris dzer tēju.",
+        "en": "Juris is drinking tea.",
+        "ru": "Юрис пьёт чай.",
+        "answer": "false",
+        "quote": "dzeru kafiju"
+      },
+      {
+        "lv": "Zem mašīnas ir bumba.",
+        "en": "There is a ball under the car.",
+        "ru": "Под машиной мяч.",
+        "answer": "true",
+        "quote": "zem mašīnas ir bērnu bumba"
+      }
+    ]
+  },
+  {
+    "id": "bralis",
+    "neighbour": "Matīss",
+    "places": ["pagrabs", "jumts"],
+    "text": "Labvakar, te Matīss. Mēs ar brāli meklējām divās vietās. Es biju uz jumta, bet brālis nogāja pagrabā. Kaķi mēs neatradām, un brālis pagrabā sasita celi.",
+    "claims": [
+      {
+        "lv": "Pagrabā meklēja pats Matīss.",
+        "en": "Matīss himself searched the basement.",
+        "ru": "В подвале искал сам Матис.",
+        "answer": "false",
+        "quote": "brālis nogāja pagrabā"
+      },
+      {
+        "lv": "Brālis aizbrauca pie ārsta.",
+        "en": "The brother went to the doctor.",
+        "ru": "Брат поехал к врачу.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "logs",
+    "neighbour": "Pēteris",
+    "places": ["skunis", "liepa"],
+    "text": "Labdien, te Pēteris. Šķūnis un liepa ir tieši pie mana loga. Es visu dienu strādāju mājās un kaķi neredzēju. Tikko vēl pārbaudīju: šķūnis ir tukšs, un liepā kaķa arī nav.",
+    "claims": [
+      {
+        "lv": "Pēteris šodien strādāja mājās.",
+        "en": "Pēteris worked at home today.",
+        "ru": "Петерис сегодня работал дома.",
+        "answer": "true",
+        "quote": "Es visu dienu strādāju mājās"
+      },
+      {
+        "lv": "Šķūnis ir tālu no Pētera loga.",
+        "en": "The shed is far from Pēteris’s window.",
+        "ru": "Сарай далеко от окна Петериса.",
+        "answer": "false",
+        "quote": "Šķūnis un liepa ir tieši pie mana loga"
+      }
+    ]
+  },
+  {
+    "id": "vakarinas",
+    "neighbour": "Kārlis",
+    "places": ["skunis", "konteineri"],
+    "text": "Sveiki, te Kārlis. Es izlasīju sludinājumu par kaķi un uzreiz gāju meklēt. Vispirms paskatījos šķūnī, pēc tam aiz konteineriem. Kaķa tur nebija, bet es meklēšu vēl pēc vakariņām.",
+    "claims": [
+      {
+        "lv": "Kārlis meklēs arī pēc vakariņām.",
+        "en": "Kārlis will search after dinner too.",
+        "ru": "Карлис будет искать и после ужина.",
+        "answer": "true",
+        "quote": "es meklēšu vēl pēc vakariņām"
+      },
+      {
+        "lv": "Kārlis vispirms skatījās aiz konteineriem.",
+        "en": "Kārlis looked behind the bins first.",
+        "ru": "Карлис сначала посмотрел за контейнерами.",
+        "answer": "false",
+        "quote": "Vispirms paskatījos šķūnī"
+      }
+    ]
+  },
+  {
+    "id": "antena",
+    "neighbour": "Edgars",
+    "places": ["jumts", "masina"],
+    "text": "Labrīt, zvana Edgars. Pa logu es redzu, ka zem mašīnas kaķa nav. Uz jumta es uzkāpu pats, jo man bija jāsalabo antena. Arī tur kaķa nebija, bet skats no jumta ir ļoti skaists.",
+    "claims": [
+      {
+        "lv": "Edgaram patika skats no jumta.",
+        "en": "Edgars liked the view from the roof.",
+        "ru": "Эдгарсу понравился вид с крыши.",
+        "answer": "true",
+        "quote": "skats no jumta ir ļoti skaists"
+      },
+      {
+        "lv": "Edgars antenu laboja divas stundas.",
+        "en": "Edgars spent two hours repairing the antenna.",
+        "ru": "Эдгарс чинил антенну два часа.",
+        "answer": "none"
+      }
+    ]
+  },
+  {
+    "id": "meita",
+    "neighbour": "Roberts",
+    "places": ["pagrabs", "liepa"],
+    "text": "Čau, te Roberts. Mana sieva šodien bija pagrabā, un meita skatījās liepā. Kaķa nav ne pagrabā, ne liepā. Meita uzzīmēja kaķi, un mēs varam zīmējumu pielikt pie sludinājuma.",
+    "claims": [
+      {
+        "lv": "Pagrabā bija Roberta meita.",
+        "en": "Roberts’s daughter was in the basement.",
+        "ru": "В подвале была дочь Робертса.",
+        "answer": "false",
+        "quote": "Mana sieva šodien bija pagrabā"
+      },
+      {
+        "lv": "Roberta meita uzzīmēja kaķi.",
+        "en": "Roberts’s daughter drew the cat.",
+        "ru": "Дочь Робертса нарисовала кота.",
+        "answer": "true",
+        "quote": "Meita uzzīmēja kaķi"
+      }
+    ]
+  }
+]

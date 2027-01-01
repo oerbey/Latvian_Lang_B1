@@ -136,6 +136,7 @@ export const EXERCISES = Object.freeze([
     ['bestScore'],
     'cloud',
   ),
+  exercise('cat-missing', 'Kaķis pazudis', 'cat-missing.html', 'round', ['bestScore'], 'cloud'),
   exercise(
     'travel-tracker',
     'Travel Tracker',

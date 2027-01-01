@@ -11,6 +11,7 @@ import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js'
 import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { flashCardsProgress } from '../../lib/progress/flash-cards.js';
+import { canSay, loadVoice, say, stopVoice } from '../../lib/voice.js';
 import { loadDecks } from './data.js';
 import {
   answerRound,
@@ -46,6 +47,7 @@ const els = {
   progress: /** @type {HTMLProgressElement} */ (mustId('fc-progress')),
   ask: mustId('fc-ask'),
   listen: button('fc-listen'),
+  listenSentence: button('fc-listen-sentence'),
   card: button('fc-card'),
   turn: /** @type {HTMLElement} */ (root.querySelector('.fc-card__turn')),
   front: mustId('fc-front'),
@@ -75,8 +77,6 @@ const state = {
   round: null,
   /** The answer has been seen, so the card can be graded. */
   revealed: false,
-  /** @type {SpeechSynthesisVoice | undefined} */
-  voice: undefined,
 };
 /** Replaced once the progress store is connected. */
 let saveProgress;
@@ -196,6 +196,7 @@ function buildDetails({ forms, parts, cases }) {
 
 function renderCard() {
   const card = currentCard();
+  stopVoice();
   const latvian = { text: card.lv, lang: 'lv' };
   const translation = getTranslation(card, state.progress.language);
   const front = getFront(card, state.progress.front);
@@ -251,7 +252,9 @@ function setRevealed(revealed) {
   els.again.disabled = !revealed;
   els.knew.disabled = !revealed;
   // The Latvian word is the answer when the card starts with its translation.
-  els.listen.hidden = !state.voice || (!revealed && state.progress.front !== 'lv');
+  const { lv, sentence } = currentCard();
+  els.listen.hidden = !canSay(lv) || (!revealed && state.progress.front !== 'lv');
+  els.listenSentence.hidden = !revealed || !sentence || !canSay(toPlain(sentence.lv));
 }
 
 function turnCard() {
@@ -408,21 +411,12 @@ function handleKeydown(event) {
   event.preventDefault();
 }
 
-/** Without a Latvian voice the browser would read the word by the rules of another language. */
-function findVoice() {
-  state.voice = window.speechSynthesis
-    ?.getVoices()
-    .find(({ lang }) => lang.toLowerCase().startsWith('lv'));
-  els.ask.parentElement.toggleAttribute('data-voice', Boolean(state.voice));
-  if (state.screen === 'play' && state.round) setRevealed(state.revealed);
-}
+/** The example sentence without the brackets around its word. */
+const toPlain = (sentence) => Object.values(splitSentence(sentence)).join('');
 
-function speak() {
-  const utterance = new SpeechSynthesisUtterance(currentCard().lv);
-  utterance.lang = 'lv-LV';
-  utterance.voice = state.voice;
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
+/** A device lists its voices late, and one of them may be Latvian. */
+function refreshListen() {
+  if (state.screen === 'play' && state.round) setRevealed(state.revealed);
 }
 
 /** A setting changes the open card at once, which starts it again from its front. */
@@ -450,7 +444,8 @@ function bindControls() {
   els.flip.addEventListener('click', turnCard);
   els.again.addEventListener('click', () => grade(false));
   els.knew.addEventListener('click', () => grade(true));
-  els.listen.addEventListener('click', speak);
+  els.listen.addEventListener('click', () => say(currentCard().lv));
+  els.listenSentence.addEventListener('click', () => say(toPlain(currentCard().sentence.lv)));
   mustId('fc-replay').addEventListener('click', () => startRound(state.round.deck));
   mustId('fc-home').addEventListener('click', goToStart);
   els.quit.addEventListener('click', () => {
@@ -466,8 +461,7 @@ function bindControls() {
     });
   bindSwipe();
   document.addEventListener('keydown', handleKeydown);
-  window.speechSynthesis?.addEventListener?.('voiceschanged', findVoice);
-  findVoice();
+  window.speechSynthesis?.addEventListener?.('voiceschanged', refreshListen);
 }
 
 function restore(data) {
@@ -494,7 +488,7 @@ async function init() {
   bindControls();
   showLoading(t('common.loadingExercise'));
   try {
-    state.decks = await loadDecks();
+    [state.decks] = await Promise.all([loadDecks(), loadVoice()]);
     // Connected only now, because a saved round needs its cards.
     saveProgress = connectExerciseProgress(GAME_ID, {
       status: mustId('fc-sync-status'),

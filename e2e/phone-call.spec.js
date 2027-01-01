@@ -21,6 +21,11 @@ test('the ad, the tiles and the feedback fit on a phone', async ({ page }) => {
   await page.route('**/data/phone-call/ads.json', (route) =>
     route.fulfill({ json: ads.filter(({ id }) => ['dejas', 'ekskursija'].includes(id)) }),
   );
+  // A slow connection: the page font arrives after the first question and wraps the title.
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    await route.continue();
+  });
   for (const size of [
     { width: 390, height: 844 },
     { width: 360, height: 640 },
@@ -28,6 +33,7 @@ test('the ad, the tiles and the feedback fit on a phone', async ({ page }) => {
     await page.setViewportSize(size);
     await start(page, 'exam');
     for (let question = 0; question < 4; question += 1) {
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
       for (const node of await page.locator('#pc-prompt, #pc-tiles button').all())
         await expect(node).toBeInViewport({ ratio: 1 });
       await build(page, (await read(page)).answer);
@@ -48,6 +54,9 @@ test('eight right questions fill both ads and earn the bonus', async ({ page }) 
   await page.locator('#pc-ask').click();
   await expect(page.locator('#pc-details .pc-written')).toHaveCount(1);
   await expect(page.locator('#pc-feedback-reply')).toHaveText(/^— .+\.$/);
+  const recording = page.waitForRequest('**/assets/voice/*.mp3');
+  await page.locator('#pc-listen').click();
+  await recording;
   await page.locator('#pc-next').click();
   await finish(page);
   await expect(page.locator('#pc-summary-title')).toHaveText('Viss ir uzzināts!');

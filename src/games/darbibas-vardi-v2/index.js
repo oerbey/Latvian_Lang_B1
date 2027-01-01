@@ -31,6 +31,7 @@ import {
   xpForAnswer,
 } from './logic.js';
 import { getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
+import { canSay, loadVoice, say, stopVoice } from '../../lib/voice.js';
 
 const GAME_ID = 'darbibas-vardi-v2';
 const SWIPE_THRESHOLD = 60;
@@ -181,8 +182,8 @@ function initGame(root) {
   };
 
   showLoading(t('common.loadingExercise'));
-  loadWords({ cache: 'force-cache' })
-    .then(({ items }) => {
+  Promise.all([loadWords({ cache: 'force-cache' }), loadVoice()])
+    .then(([{ items }]) => {
       state.verbs = normalizeVerbs(items);
       if (!state.verbs.length) throw new Error('Verb dataset is empty.');
       renderStart(els, state);
@@ -326,7 +327,7 @@ function renderTask(els, state) {
   els.stageLabel.textContent = t(STAGE_LABELS[task.stage]);
   els.promptLabel.textContent = task.promptLabel;
   els.prompt.textContent = task.prompt;
-  els.speak.hidden = !state.speech;
+  renderSpeak(els, state);
 
   const hasContext = Boolean(task.pronoun || task.tenseLabel);
   els.context.hidden = !hasContext;
@@ -339,7 +340,15 @@ function renderTask(els, state) {
   revealInCard(els.promptLabel.parentElement);
 
   announceLive(els.live, `${task.promptLabel} ${task.prompt}`);
-  if (state.speech) speak(state, task.speakText);
+  if (!givesAnswerAway(state)) speak(state);
+}
+
+/** The sound of a form that is still asked for would be the answer. */
+const givesAnswerAway = ({ task, locked }) => !locked && task.speakText !== task.prompt;
+
+function renderSpeak(els, state) {
+  els.speak.hidden =
+    !state.speech || !state.task || givesAnswerAway(state) || !canSay(state.task.speakText);
 }
 
 function renderProgress(els, state) {
@@ -456,6 +465,8 @@ function resolveAnswer(els, state, correct, chosen) {
   const task = state.task;
   state.locked = true;
   state.answered += 1;
+  if (task.speakText !== task.prompt) speak(state);
+  renderSpeak(els, state);
 
   if (correct) {
     state.correct += 1;
@@ -566,20 +577,8 @@ function renderSummary(els, state) {
 
 /* ---------- Output channels ---------- */
 
-function speak(state, text) {
-  if (!state.speech || !text) return;
-  const synth = window.speechSynthesis;
-  if (!synth) return;
-  try {
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'lv-LV';
-    const voice = synth.getVoices().find((entry) => entry.lang?.toLowerCase().startsWith('lv'));
-    if (voice) utterance.voice = voice;
-    synth.speak(utterance);
-  } catch (err) {
-    console.warn('Speech synthesis unavailable', err);
-  }
+function speak(state) {
+  if (state.speech && state.task && !givesAnswerAway(state)) say(state.task.speakText);
 }
 
 function vibrate(state, pattern) {
@@ -605,7 +604,7 @@ function bindControls(els, state, panel) {
   els.quit.addEventListener('click', () => quitRound(els, state));
   els.next.addEventListener('click', () => nextTask(els, state));
   els.check.addEventListener('click', () => submitAssembly(els, state));
-  els.speak.addEventListener('click', () => speak(state, state.task?.speakText));
+  els.speak.addEventListener('click', () => speak(state));
 
   els.languageButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -618,7 +617,8 @@ function bindControls(els, state, panel) {
 
   els.speechToggle.addEventListener('click', () => {
     state.speech = !state.speech;
-    els.speak.hidden = !state.speech;
+    if (!state.speech) stopVoice();
+    renderSpeak(els, state);
     renderSettings(els, state);
     persist(state);
   });
@@ -695,7 +695,7 @@ function bindSwipe(els, state) {
     const deltaY = event.clientY - startY;
     if (Math.abs(deltaX) < SWIPE_THRESHOLD || Math.abs(deltaX) < Math.abs(deltaY)) return;
     if (deltaX < 0 && state.locked) nextTask(els, state);
-    else if (deltaX > 0) speak(state, state.task?.speakText);
+    else if (deltaX > 0) speak(state);
   });
 
   els.card.addEventListener('pointercancel', () => {

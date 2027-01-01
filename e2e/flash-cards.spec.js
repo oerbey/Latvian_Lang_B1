@@ -224,21 +224,28 @@ test('a turned card can be swiped, and a short drag only slides back', async ({ 
   await expect(card(page)).toHaveCSS('--fc-shift', '0px');
 });
 
-test('the listen button appears only with a Latvian voice, and never gives the answer away', async ({
-  page,
-}) => {
-  await start(page);
-  await expect(page.locator('#fc-listen')).toBeHidden();
-  await page.addInitScript(() => {
-    window.speechSynthesis.getVoices = () => [{ lang: 'lv-LV', name: 'Test' }];
-  });
-  await page.reload();
-  await page.locator('[data-deck="verbs"]').click();
+test('a card says its word and its sentence, and never gives the answer away', async ({ page }) => {
+  await start(page, 'topics');
   await expect(page.locator('#fc-listen')).toBeVisible();
+  await expect(page.locator('#fc-listen-sentence')).toBeHidden();
+  const recording = page.waitForRequest('**/assets/voice/*.mp3');
+  await page.locator('#fc-listen').click();
+  await recording;
   await inPanel(page, () => page.locator('[data-front="translation"]').click());
   await expect(page.locator('#fc-listen')).toBeHidden();
   await page.locator('#fc-flip').click();
   await expect(page.locator('#fc-listen')).toBeVisible();
+  const sentence = page.waitForRequest('**/assets/voice/*.mp3');
+  await page.locator('#fc-listen-sentence').click();
+  await sentence;
+});
+
+test('without recordings or a Latvian voice there is no listen button', async ({ page }) => {
+  await page.route('**/data/voice/texts.json', (route) => route.abort());
+  await start(page);
+  await expect(page.locator('#fc-listen')).toBeHidden();
+  await page.locator('#fc-flip').click();
+  await expect(page.locator('#fc-listen')).toBeHidden();
 });
 
 test.describe('with the site in Russian', () => {

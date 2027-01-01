@@ -229,10 +229,12 @@ html[data-bs-theme='dark'] .pc-page {
   font-weight: 800;
 }
 
+/* The margin keeps the last row off the very edge after the jump to the words. */
 .pc-tiles {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  scroll-margin-bottom: 0.5rem;
 }
 
 .pc-tile {
@@ -256,6 +258,14 @@ html[data-bs-theme='dark'] .pc-page {
 
 .pc-reply:empty {
   display: none;
+}
+
+/* The label stays visible on phones, unlike that of the settings button. */
+.ex-open.pc-listen {
+  padding: 0.55rem 0.8rem;
+  justify-self: start;
+  margin-top: 0.35rem;
+  --ex-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7'/%3E%3C/svg%3E");
 }
 
 /* ---------- Result ---------- */

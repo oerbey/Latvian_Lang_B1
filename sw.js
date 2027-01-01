@@ -8,12 +8,18 @@
  *   • Navigation (HTML pages)  — network-first, falls back to cache (then index.html).
  *   • JSON data files          — stale-while-revalidate (serve cached, refresh in background).
  *   • Scripts, styles, images  — cache-first (immutable assets with versioned filenames).
+ *   • Recordings of the voice  — cache-first in a cache of their own, filled as they are played.
  *
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v80';
+const CACHE_VERSION = 'v81';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
+/**
+ * Recordings are kept once they have been played, and stay through new versions of the site, as
+ * all of them would be a large download. Raise this only when an existing text is recorded anew.
+ */
+const VOICE_CACHE_NAME = 'llb1-voice-v1';
 
 /**
  * CORE_ASSETS — the full set of URLs pre-cached during the `install` event.
@@ -107,6 +113,7 @@ const CORE_ASSETS = [
   './src/lib/progress/market-day.js',
   './src/lib/progress/ledus-iet.js',
   './src/lib/progress/phone-call.js',
+  './src/lib/progress/cat-missing.js',
   './src/lib/progress/already-done.js',
   './src/lib/verb-forms.js',
   './src/lib/progress/recent-answers.js',
@@ -180,6 +187,8 @@ const CORE_ASSETS = [
   './src/games/word-quest/legacy-progress.js',
   './src/games/word-quest/styles.css',
   './src/lib/utils.js',
+  './src/lib/voice.js',
+  './src/lib/voice-file.js',
   './src/lib/why.js',
   './src/lib/words-data.js',
   './src/lib/reward.js',
@@ -209,6 +218,7 @@ const CORE_ASSETS = [
   './market-day.html',
   './ledus-iet.html',
   './phone-call.html',
+  './cat-missing.html',
   './already-done.html',
   './daily-review.html',
   './sentence-surgery-passive.html',
@@ -274,6 +284,9 @@ const CORE_ASSETS = [
   './src/games/phone-call/index.js',
   './src/games/phone-call/logic.js',
   './src/games/phone-call/styles.css',
+  './src/games/cat-missing/index.js',
+  './src/games/cat-missing/logic.js',
+  './src/games/cat-missing/styles.css',
   './src/games/already-done/index.js',
   './src/games/already-done/logic.js',
   './src/games/already-done/styles.css',
@@ -321,6 +334,8 @@ const CORE_ASSETS = [
   './data/market-day/products.json',
   './data/ledus-iet/sentences.json',
   './data/phone-call/ads.json',
+  './data/cat-missing/messages.json',
+  './data/voice/texts.json',
   './data/already-done/sentences.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
@@ -410,7 +425,9 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => key.startsWith('llb1-cache-') && key !== CACHE_NAME)
+            .filter(
+              (key) => key.startsWith('llb1-') && ![CACHE_NAME, VOICE_CACHE_NAME].includes(key),
+            )
             .map((key) => caches.delete(key)),
         ),
       ),
@@ -430,6 +447,34 @@ self.addEventListener('message', (event) => {
 });
 
 /**
+ * Safari asks for sound in parts and refuses a whole file as the answer, so the part is cut out of
+ * the stored recording.
+ */
+async function getRecording(request) {
+  const cache = await caches.open(VOICE_CACHE_NAME);
+  let response = await cache.match(request.url);
+  if (!response) {
+    response = await fetch(request.url);
+    if (response.status !== 200) return response;
+    await cache.put(request.url, response.clone());
+  }
+  const range = /^bytes=(\d+)-(\d*)$/.exec(request.headers.get('range') ?? '');
+  if (!range) return response;
+  const sound = await response.arrayBuffer();
+  const start = Number(range[1]);
+  const end = Math.min(range[2] ? Number(range[2]) : Infinity, sound.byteLength - 1);
+  return new Response(sound.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') ?? 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${sound.byteLength}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
+/**
  * fetch — Intercept every outgoing GET request and apply the appropriate
  * caching strategy based on request type:
  *
@@ -441,6 +486,8 @@ self.addEventListener('message', (event) => {
  *
  *   3. Same-origin static assets (script, style, image, font) → Cache-first:
  *      serve from cache if available, otherwise fetch and cache.
+ *
+ *   4. Recordings in assets/voice → Cache-first, in parts if the browser asks for them.
  *
  * Non-GET requests and cross-origin requests are passed through unmodified.
  */
@@ -500,6 +547,12 @@ self.addEventListener('fetch', (event) => {
         }),
       ),
     );
+    return;
+  }
+
+  // --- Strategy 4: Recordings — cache-first in their own cache ---
+  if (url.origin === self.location.origin && url.pathname.includes('/assets/voice/')) {
+    event.respondWith(getRecording(request));
     return;
   }
 

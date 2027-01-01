@@ -58,3 +58,14 @@ export function revealInCard(element) {
   const isCovered = bottom <= window.innerHeight && bottom + margin > window.innerHeight;
   element.scrollIntoView({ block: isCovered ? 'end' : 'nearest' });
 }
+
+/**
+ * Jump to the part of a new question that a short screen has no room for. The page font can arrive
+ * after that and wrap the text above, which pushes the part down again, so look once more then.
+ * @param {Element} element
+ */
+export function jumpIntoView(element) {
+  const jump = () => element.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jump();
+  if (document.fonts?.status === 'loading') document.fonts.ready.then(jump);
+}

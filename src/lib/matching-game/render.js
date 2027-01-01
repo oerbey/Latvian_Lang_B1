@@ -65,13 +65,6 @@ export function renderRound({ elements, items, currentLang, onRoundRendered }) {
   onRoundRendered?.(items);
 }
 
-export function speakLV(state, speakLang, text) {
-  if (!state.speakOn || !('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = speakLang;
-  window.speechSynthesis.speak(u);
-}
-
 function releaseCards(list) {
   list.querySelectorAll(".word-card[aria-pressed='true']").forEach((el) => {
     el.setAttribute('aria-pressed', 'false');

@@ -8,11 +8,12 @@
 import { recordAnswer } from '../../lib/answer-stats.js';
 import { mustId } from '../../lib/dom.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
-import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
+import { createExercisePanel, jumpIntoView, revealInCard } from '../../lib/exercise-screen.js';
 import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib/i18n.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
 import { phoneCallProgress } from '../../lib/progress/phone-call.js';
+import { canSay, loadVoice, say, stopVoice } from '../../lib/voice.js';
 import {
   ADS_PATH,
   BATTERY,
@@ -59,6 +60,7 @@ const els = {
   feedback: mustId('pc-feedback'),
   feedbackTitle: mustId('pc-feedback-title'),
   feedbackReply: mustId('pc-feedback-reply'),
+  listen: button('pc-listen'),
   feedbackText: mustId('pc-feedback-text'),
   ask: button('pc-ask'),
   next: button('pc-next'),
@@ -177,6 +179,7 @@ function renderTranslation() {
 
 function renderQuestion() {
   const item = currentItem();
+  stopVoice();
   els.prompt.textContent = item.question.label;
   renderTranslation();
   showFeedback('', {});
@@ -187,7 +190,7 @@ function renderQuestion() {
   els.prompt.focus({ preventScroll: true });
   // A short phone has no room for the ad and all the words, so the words go first. This jumps,
   // because the reveal below would stop a smooth scroll before the words are in view.
-  els.tiles.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jumpIntoView(els.tiles);
   revealInCard(els.prompt.parentElement);
 }
 
@@ -348,6 +351,7 @@ function showFeedback(tone, { title = '', reply = '', text = '' }) {
   els.feedback.dataset.tone = tone;
   els.feedbackTitle.textContent = title;
   els.feedbackReply.textContent = reply && `— ${reply}`;
+  els.listen.hidden = !reply || !canSay(reply);
   els.feedbackText.textContent = text;
   if (title) revealInCard(els.feedback);
 }
@@ -447,6 +451,7 @@ function finishRound() {
 
 function leaveRound() {
   state.round = null;
+  stopVoice();
   showScreen('start');
   focusTitle();
 }
@@ -512,6 +517,10 @@ function bindControls() {
   for (const node of levels) node.addEventListener('click', () => startRound(node.dataset.level));
   els.ask.addEventListener('click', ask);
   els.next.addEventListener('click', goOn);
+  els.listen.addEventListener('click', () => {
+    const { question, reply } = currentItem().question;
+    say([question, reply]);
+  });
   els.quit.addEventListener('click', leaveRound);
   mustId('pc-replay').addEventListener('click', () => startRound(state.round.level));
   mustId('pc-home').addEventListener('click', leaveRound);
@@ -555,6 +564,7 @@ async function init() {
     const response = await fetch(assetUrl(ADS_PATH));
     if (!response.ok) throw new Error(`Failed to load ${ADS_PATH}: ${response.status}`);
     state.ads = await response.json();
+    await loadVoice();
     if (state.ads.length < CALLS) throw new Error('There are too few ads.');
     for (const node of root.querySelectorAll('[data-level]'))
       /** @type {HTMLButtonElement} */ (node).disabled = false;

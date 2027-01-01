@@ -13,6 +13,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import Ajv from 'ajv';
 import { getTopic } from '../src/lib/topic-words.js';
+import { voiceFile } from '../src/lib/voice-file.js';
 import {
   createPreserveTokenSet,
   tokenizeSentence,
@@ -60,6 +61,11 @@ const DATASETS = [
     name: 'phone-call ads',
     dataPath: 'data/phone-call/ads.json',
     schemaPath: 'schemas/phone-call-ads.schema.json',
+  },
+  {
+    name: 'cat-missing messages',
+    dataPath: 'data/cat-missing/messages.json',
+    schemaPath: 'schemas/cat-missing-messages.schema.json',
   },
   {
     name: 'already-done sentences',
@@ -252,6 +258,23 @@ async function validateTopicWords() {
   return false;
 }
 
+/** A text without its recording has no sound button, and nobody would notice. */
+async function validateVoice() {
+  const texts = await readJson(path.resolve(ROOT, 'data/voice/texts.json'));
+  const expected = new Map(texts.map((text) => [path.basename(voiceFile(text)), text]));
+  const files = new Set(await fs.readdir(path.resolve(ROOT, 'assets/voice')));
+  const missing = [...expected].filter(([file]) => !files.has(file));
+  const unused = [...files].filter((file) => !expected.has(file));
+  if (!missing.length && !unused.length && expected.size === texts.length) return true;
+  console.error('\nassets/voice does not match data/voice/texts.json; see data/voice/README.md');
+  missing
+    .slice(0, 10)
+    .forEach(([file, text]) => console.error(`  - no recording: ${text} (${file})`));
+  unused.slice(0, 10).forEach((file) => console.error(`  - no text: ${file}`));
+  console.error(`  ${missing.length} missing, ${unused.length} unused`);
+  return false;
+}
+
 async function main() {
   let ok = true;
   for (const entry of DATASETS) {
@@ -289,6 +312,14 @@ async function main() {
   } catch (err) {
     ok = false;
     console.error('\nFailed to validate topic words');
+    console.error(err instanceof Error ? err.message : String(err));
+  }
+
+  try {
+    if (!(await validateVoice())) ok = false;
+  } catch (err) {
+    ok = false;
+    console.error('\nFailed to validate the recordings');
     console.error(err instanceof Error ? err.message : String(err));
   }
 

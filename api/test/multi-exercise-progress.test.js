@@ -783,3 +783,21 @@ test('Dienas atkārtojums saves when each item returns and reports what is firml
   assert.deepEqual(summary.mastery, { mastered: 1, total: 2 });
   assert.equal(summary.accuracy, 83);
 });
+
+test('Kaķis pazudis saves answers per claim and reports the best search', async () => {
+  const gameId = 'cat-missing';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    stats: { 'zari-1': { correct: 3, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 100,
+    lastPlayedAt: '2027-01-01T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  const { summary } = result.jsonBody.exercises.find((entry) => entry.gameId === gameId);
+  assert.equal(summary.bestScore, 100);
+  assert.equal(summary.accuracy, 75);
+});

@@ -13,6 +13,7 @@ const readData = async (path) =>
 
 /** Exercises with a start screen name the button that opens the first question. */
 const LAYOUT_PAGES = {
+  'already-done': '[data-topic="tenses"]',
   'character-traits': null,
   'conjugation-sprint': null,
   'daily-review': '#dr-start',
@@ -482,6 +483,12 @@ test('week 1 pairs the words of a chosen topic and remembers it', async ({ page 
   expect(await allFromTopic()).toBe(true);
   await inPanel(page, () => page.locator('#topic-select').selectOption(''));
   expect((await shown()).some((word) => words.includes(word.trim()))).toBe(false);
+
+  const common = await readData('lv-en/units/biezakie-vardi.json');
+  const frequent = common.entries.map(({ translations }) => translations.lv);
+  await inPanel(page, () => page.locator('#topic-select').selectOption('common'));
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+  expect((await shown()).every((word) => frequent.includes(word.trim()))).toBe(true);
 });
 
 test('a week 1 challenge round ends after three mistakes', async ({ page }) => {

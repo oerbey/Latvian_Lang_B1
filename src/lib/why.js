@@ -18,8 +18,9 @@ const PRONOUNS = {
 
 /**
  * Endings that every verb shares, as [plain, reflexive]. Present “tu” and the third person differ
- * from verb to verb, so they have no rule. A further tense needs a row here and `grammar.<tense>`
- * in the locale files; without a row its mistakes are still explained, only without this rule.
+ * from verb to verb, so they have no rule. A row without persons holds for all of them. A further
+ * tense needs a row here and `grammar.<tense>` in the locale files; without a row its mistakes are
+ * still explained, only without this rule.
  */
 const VERB_ENDINGS = {
   present: { '1s': ['-u', '-os'], '1p': ['-m', '-mies'], '2p': ['-t', '-ties'] },
@@ -39,6 +40,7 @@ const VERB_ENDINGS = {
     '2p': ['-siet', '-sieties'],
     '3p': ['-s', '-sies'],
   },
+  conditional: ['-tu', '-tos'],
 };
 
 const PASSIVE_AUXILIARIES = { present: 'tiek', past: 'tika', future: 'tiks' };
@@ -58,44 +60,56 @@ const sentences = (...parts) => parts.filter(Boolean).join(' ');
 
 /** @typedef {{ verb: string, tense: string, slot: string, form: string }} VerbForm */
 
+const isSameForEveryPerson = (tense) => Array.isArray(VERB_ENDINGS[tense]);
+
 /** The ending a person takes in a tense, when it is the same for every verb. */
 export function explainVerbEnding({ verb, tense, slot, form }) {
-  const ending = VERB_ENDINGS[tense]?.[slot]?.[Number(verb.endsWith('ties'))];
+  const isShared = isSameForEveryPerson(tense);
+  const endings = isShared ? VERB_ENDINGS[tense] : VERB_ENDINGS[tense]?.[slot];
+  const ending = endings?.[Number(verb.endsWith('ties'))];
   if (!ending || !form.endsWith(ending.slice(1))) return '';
+  if (isShared) return t('why.verbRuleAll', { tense: t(`grammar.${tense}`), ending });
   return t('why.verbRule', { pronoun: PRONOUNS[slot], tense: t(`grammar.${tense}`), ending });
 }
 
 /**
- * Say which person, tense or verb the chosen form belongs to, then the ending that was needed.
+ * Say which person, tense or verb the chosen form belongs to, then the ending that was needed. One
+ * form can be two things at once: “abonēju” is the present and the past, and “zināt” is the
+ * infinitive and the present with “jūs”.
  * @param {string} chosen
  * @param {VerbForm} target The form that was asked for.
- * @param {VerbForm[]} forms Every form that could have been chosen, of any verb and tense.
+ * @param {VerbForm[]} forms Every form of every verb and tense, also of tenses that are not asked.
  */
 export function explainVerbForm(chosen, target, forms) {
   const rule = explainVerbEnding(target);
   const uses = forms.filter(({ form }) => form === chosen);
   const ofVerb = uses.filter(({ verb }) => verb === target.verb);
-  if (!ofVerb.length) {
+  const isInfinitive = chosen === target.verb;
+  if (!ofVerb.length && !isInfinitive) {
     return uses.length
       ? sentences(t('why.verbOther', { chosen, verb: uses[0].verb }), rule)
       : sentences(t('why.verbNoForm', { chosen }), rule);
   }
   const inTense = ofVerb.filter(({ tense }) => tense === target.tense);
-  const used = inTense.length ? inTense : ofVerb.filter(({ tense }) => tense === ofVerb[0].tense);
-  const person = used.some(({ slot }) => slot === target.slot)
-    ? ''
-    : t('why.verbPerson', {
+  const used = inTense.length ? inTense : ofVerb;
+  const tenses = [...new Set(used.map(({ tense }) => tense))];
+  const pronouns = [...new Set(used.map(({ slot }) => PRONOUNS[slot]))];
+  const isPersonWrong =
+    pronouns.length > 0 &&
+    !pronouns.includes(PRONOUNS[target.slot]) &&
+    ![target.tense, ...tenses].some(isSameForEveryPerson);
+  return sentences(
+    !inTense.length &&
+      t('why.verbTense', {
         chosen,
-        pronouns: [...new Set(used.map(({ slot }) => PRONOUNS[slot]))].join(', '),
-      });
-  const tense = inTense.length
-    ? ''
-    : t('why.verbTense', {
-        chosen,
-        tense: t(`grammar.${used[0].tense}`),
+        tense: [...(isInfinitive ? ['infinitive'] : []), ...tenses]
+          .map((name) => t(`grammar.${name}`))
+          .join(' / '),
         wanted: t(`grammar.${target.tense}`),
-      });
-  return sentences(tense, person, rule);
+      }),
+    isPersonWrong && t('why.verbPerson', { chosen, pronouns: pronouns.join(', ') }),
+    rule,
+  );
 }
 
 /** Why a sentence takes the reflexive or the plain verb. `cue` holds the words that decide it. */

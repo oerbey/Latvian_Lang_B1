@@ -68,6 +68,11 @@ export const HOME_CATALOGUE = {
     minutes: '6–9',
     image: 'sprint',
   },
+  'already-done': {
+    category: 'forms',
+    minutes: '4–6',
+    image: 'done',
+  },
   'endings-builder': {
     category: 'forms',
     minutes: '6–10',

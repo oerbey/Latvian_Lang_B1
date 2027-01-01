@@ -69,11 +69,17 @@ test('the review asks verbs, everyday words, verb forms and endings', () => {
   assert.equal(catalogue.get('word:apkure').ru, 'отопление');
   assert.equal(catalogue.get('form:mēģināt|future|1s').answer, 'mēģināšu');
   assert.equal(catalogue.get('ending:apkure|GEN|PL').answer, 'apkuru');
-  // One third person, no basic form, and no verb that is the same in every person.
+  assert.equal(catalogue.get('form:mēģināt|conditional|1s').answer, 'mēģinātu');
+  // One third person, and no basic form.
   assert.ok(catalogue.has('form:mēģināt|future|3s'));
   assert.ok(!catalogue.has('form:mēģināt|future|3p'));
   assert.ok(!catalogue.has('ending:apkure|NOM|SG'));
-  assert.ok(![...catalogue.keys()].some((id) => id.startsWith('form:vajadzēt')));
+  // With the conditional, a verb that only has the third person has four forms to choose from.
+  const only = [...catalogue.values()].filter(({ id }) => id.startsWith('form:vajadzēt|'));
+  assert.deepEqual(
+    only.map(({ answer }) => answer),
+    ['vajag', 'vajadzēja', 'vajadzēs', 'vajadzētu'],
+  );
 });
 
 test('every item can be asked with four different answers in both languages', () => {

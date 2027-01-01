@@ -9,7 +9,7 @@ import {
 } from './common.js';
 import { validateRecentAnswers } from './recent-answers.js';
 
-/** One number for each form of about 150 words takes some 35 KB, the latest answers 30 KB. */
+/** One number for each form of about 240 words takes some 53 KB, the latest answers 30 KB. */
 const maxBytes = 128 * 1024;
 const checkpointCounts = ['roundNumber', 'attempts', 'correct', 'streak'];
 

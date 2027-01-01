@@ -61,6 +61,7 @@ Current modules:
 | `ledus-iet`                  | `index.js` | `logic.js`, `scene.js`, `styles.css`                                                                                                     |
 | `daily-review`               | `index.js` | `logic.js`, `data.js`, `styles.css`                                                                                                      |
 | `phone-call`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `already-done`               | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
 | `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
@@ -151,7 +152,7 @@ Reusable modules consumed by the exercises:
 - `game-base.js` — base class / helpers for standalone games
 - `i18n-format.js` — i18n string formatting
 - `i18n.js` — site language, texts and page translation (see 2.3)
-- `why.js` — reasons for a wrong answer, built from facts in the exercise data; texts under `why` in `i18n/`. A further tense needs a row in `VERB_ENDINGS` and a `grammar.<tense>` text
+- `why.js` — reasons for a wrong answer, built from facts in the exercise data; texts under `why` in `i18n/`. A further tense needs a row in `VERB_ENDINGS` and a `grammar.<tense>` text; the conditional has one row for every person
 - `icon.js` — icon rendering
 - `loading.js` — loading screen utilities
 - `matching-game.js` — generic matching-game engine

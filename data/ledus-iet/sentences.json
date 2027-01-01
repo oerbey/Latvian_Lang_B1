@@ -1,28 +1,10 @@
 {
   "nouns": [
     {
-      "id": "jautājums",
-      "gender": "m",
-      "sg": ["jautājums", "jautājuma", "jautājumam", "jautājumu", "jautājumā"],
-      "pl": ["jautājumi", "jautājumu", "jautājumiem", "jautājumus", "jautājumos"]
-    },
-    {
-      "id": "bērns",
-      "gender": "m",
-      "sg": ["bērns", "bērna", "bērnam", "bērnu", "bērnā"],
-      "pl": ["bērni", "bērnu", "bērniem", "bērnus", "bērnos"]
-    },
-    {
       "id": "galds",
       "gender": "m",
       "sg": ["galds", "galda", "galdam", "galdu", "galdā"],
       "pl": ["galdi", "galdu", "galdiem", "galdus", "galdos"]
-    },
-    {
-      "id": "laiks",
-      "gender": "m",
-      "sg": ["laiks", "laika", "laikam", "laiku", "laikā"],
-      "pl": ["laiki", "laiku", "laikiem", "laikus", "laikos"]
     },
     {
       "id": "ciems",
@@ -79,12 +61,6 @@
       "pl": ["kalni", "kalnu", "kalniem", "kalnus", "kalnos"]
     },
     {
-      "id": "vārds",
-      "gender": "m",
-      "sg": ["vārds", "vārda", "vārdam", "vārdu", "vārdā"],
-      "pl": ["vārdi", "vārdu", "vārdiem", "vārdus", "vārdos"]
-    },
-    {
       "id": "cilvēks",
       "gender": "m",
       "sg": ["cilvēks", "cilvēka", "cilvēkam", "cilvēku", "cilvēkā"],
@@ -121,12 +97,6 @@
       "pl": ["torņi", "torņu", "torņiem", "torņus", "torņos"]
     },
     {
-      "id": "vīrietis",
-      "gender": "m",
-      "sg": ["vīrietis", "vīrieša", "vīrietim", "vīrieti", "vīrietī"],
-      "pl": ["vīrieši", "vīriešu", "vīriešiem", "vīriešus", "vīriešos"]
-    },
-    {
       "id": "suns",
       "gender": "m",
       "sg": ["suns", "suņa", "sunim", "suni", "sunī"],
@@ -145,28 +115,10 @@
       "pl": ["kafijas", "kafiju", "kafijām", "kafijas", "kafijās"]
     },
     {
-      "id": "skola",
-      "gender": "f",
-      "sg": ["skola", "skolas", "skolai", "skolu", "skolā"],
-      "pl": ["skolas", "skolu", "skolām", "skolas", "skolās"]
-    },
-    {
-      "id": "grāmata",
-      "gender": "f",
-      "sg": ["grāmata", "grāmatas", "grāmatai", "grāmatu", "grāmatā"],
-      "pl": ["grāmatas", "grāmatu", "grāmatām", "grāmatas", "grāmatās"]
-    },
-    {
       "id": "dziesma",
       "gender": "f",
       "sg": ["dziesma", "dziesmas", "dziesmai", "dziesmu", "dziesmā"],
       "pl": ["dziesmas", "dziesmu", "dziesmām", "dziesmas", "dziesmās"]
-    },
-    {
-      "id": "iela",
-      "gender": "f",
-      "sg": ["iela", "ielas", "ielai", "ielu", "ielā"],
-      "pl": ["ielas", "ielu", "ielām", "ielas", "ielās"]
     },
     {
       "id": "jaka",
@@ -185,12 +137,6 @@
       "gender": "f",
       "sg": ["soma", "somas", "somai", "somu", "somā"],
       "pl": ["somas", "somu", "somām", "somas", "somās"]
-    },
-    {
-      "id": "pilsēta",
-      "gender": "f",
-      "sg": ["pilsēta", "pilsētas", "pilsētai", "pilsētu", "pilsētā"],
-      "pl": ["pilsētas", "pilsētu", "pilsētām", "pilsētas", "pilsētās"]
     },
     {
       "id": "māja",
@@ -233,12 +179,6 @@
       "gender": "f",
       "sg": ["roze", "rozes", "rozei", "rozi", "rozē"],
       "pl": ["rozes", "rožu", "rozēm", "rozes", "rozēs"]
-    },
-    {
-      "id": "sieviete",
-      "gender": "f",
-      "sg": ["sieviete", "sievietes", "sievietei", "sievieti", "sievietē"],
-      "pl": ["sievietes", "sieviešu", "sievietēm", "sievietes", "sievietēs"]
     },
     {
       "id": "pudele",
@@ -371,6 +311,66 @@
       "gender": "m",
       "sg": ["padoms", "padoma", "padomam", "padomu", "padomā"],
       "pl": ["padomi", "padomu", "padomiem", "padomus", "padomos"]
+    },
+    {
+      "id": "laiks",
+      "gender": "m",
+      "sg": ["laiks", "laika", "laikam", "laiku", "laikā"],
+      "pl": ["laiki", "laiku", "laikiem", "laikus", "laikos"]
+    },
+    {
+      "id": "bērns",
+      "gender": "m",
+      "sg": ["bērns", "bērna", "bērnam", "bērnu", "bērnā"],
+      "pl": ["bērni", "bērnu", "bērniem", "bērnus", "bērnos"]
+    },
+    {
+      "id": "pilsēta",
+      "gender": "f",
+      "sg": ["pilsēta", "pilsētas", "pilsētai", "pilsētu", "pilsētā"],
+      "pl": ["pilsētas", "pilsētu", "pilsētām", "pilsētas", "pilsētās"]
+    },
+    {
+      "id": "iela",
+      "gender": "f",
+      "sg": ["iela", "ielas", "ielai", "ielu", "ielā"],
+      "pl": ["ielas", "ielu", "ielām", "ielas", "ielās"]
+    },
+    {
+      "id": "vārds",
+      "gender": "m",
+      "sg": ["vārds", "vārda", "vārdam", "vārdu", "vārdā"],
+      "pl": ["vārdi", "vārdu", "vārdiem", "vārdus", "vārdos"]
+    },
+    {
+      "id": "jautājums",
+      "gender": "m",
+      "sg": ["jautājums", "jautājuma", "jautājumam", "jautājumu", "jautājumā"],
+      "pl": ["jautājumi", "jautājumu", "jautājumiem", "jautājumus", "jautājumos"]
+    },
+    {
+      "id": "skola",
+      "gender": "f",
+      "sg": ["skola", "skolas", "skolai", "skolu", "skolā"],
+      "pl": ["skolas", "skolu", "skolām", "skolas", "skolās"]
+    },
+    {
+      "id": "sieviete",
+      "gender": "f",
+      "sg": ["sieviete", "sievietes", "sievietei", "sievieti", "sievietē"],
+      "pl": ["sievietes", "sieviešu", "sievietēm", "sievietes", "sievietēs"]
+    },
+    {
+      "id": "vīrietis",
+      "gender": "m",
+      "sg": ["vīrietis", "vīrieša", "vīrietim", "vīrieti", "vīrietī"],
+      "pl": ["vīrieši", "vīriešu", "vīriešiem", "vīriešus", "vīriešos"]
+    },
+    {
+      "id": "grāmata",
+      "gender": "f",
+      "sg": ["grāmata", "grāmatas", "grāmatai", "grāmatu", "grāmatā"],
+      "pl": ["grāmatas", "grāmatu", "grāmatām", "grāmatas", "grāmatās"]
     }
   ],
   "sentences": [

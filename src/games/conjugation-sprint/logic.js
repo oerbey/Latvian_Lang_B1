@@ -3,13 +3,14 @@
  * Core game logic for Conjugation Sprint.
  *
  * Responsibilities:
- *  - Builds round queues from verb conjugation data (6 pronouns × 3 tenses).
+ *  - Builds round queues from verb conjugation data (6 pronouns × 3 tenses and the conditional).
  *  - Validates user answers with diacritics-aware normalisation.
  *  - Manages scoring, streaks, and spaced-repetition weighting.
  *  - Explains a wrong form by its person, tense or verb.
  *  - Exposes PACE_MODES ('timed' / 'untimed') for the UI layer.
  */
 
+import { toConditional } from '../../lib/verb-forms.js';
 import { SPRINT_PACE_MODES, SPRINT_TENSES } from '../../lib/progress/conjugation-sprint.js';
 import { explainVerbEnding, explainVerbForm } from '../../lib/why.js';
 
@@ -47,6 +48,25 @@ function normalizeMode(mode) {
   return TENSES.includes(mode) ? mode : 'random';
 }
 
+/**
+ * Six equal forms of the conditional, for the persons that the verb has in the present.
+ * It is built here and not stored, so a verb added to data/words.json has it at once.
+ */
+function conditionalTable(verb) {
+  const form = toConditional(verb.lv.trim());
+  const persons = Object.entries(verb.conj?.present ?? {}).filter(([, raw]) => isValidForm(raw));
+  return form && Object.fromEntries(persons.map(([slot]) => [slot, form]));
+}
+
+/**
+ * Every person has the same conditional, so its wrong answers are the verb's other forms: those of
+ * the same person first, then the infinitive. Some verbs of the data have only a few forms.
+ */
+function conditionalMistakes({ lv, conj }, slot) {
+  const tables = [conj.future, conj.present, conj.past].filter(Boolean);
+  return [...tables.map((table) => table[slot]), lv, ...tables.flatMap(Object.values)];
+}
+
 export function buildPromptPool(items, tenseMode = 'random') {
   const mode = normalizeMode(tenseMode);
   const allowedTenses = mode === 'random' ? TENSES : [mode];
@@ -58,7 +78,8 @@ export function buildPromptPool(items, tenseMode = 'random') {
     if (!lv) return;
 
     allowedTenses.forEach((tense) => {
-      const table = verb?.conj?.[tense];
+      const isConditional = tense === 'conditional';
+      const table = isConditional ? conditionalTable(verb) : verb?.conj?.[tense];
       if (!table || typeof table !== 'object') return;
 
       PRONOUNS.forEach((pronoun) => {
@@ -75,6 +96,7 @@ export function buildPromptPool(items, tenseMode = 'random') {
           pronoun,
           slot,
           correct: raw.trim(),
+          ...(isConditional && { mistakes: conditionalMistakes(verb, slot) }),
         });
       });
     });
@@ -95,6 +117,7 @@ export function buildOptions(prompt, promptPool) {
   if (!prompt || !Array.isArray(promptPool)) return [];
 
   const distractors = [];
+  prompt.mistakes?.forEach((form) => addUnique(distractors, form));
 
   // Prefer "same verb + same tense" alternatives first to keep wrong answers plausible.
   promptPool.forEach((candidate) => {
@@ -138,11 +161,14 @@ export function buildOptions(prompt, promptPool) {
 
 const toVerbForm = ({ lv, tense, slot, correct }) => ({ verb: lv, tense, slot, form: correct });
 
-/** Why the chosen form is wrong. After a skip or a timeout only the needed ending is left to say. */
-export function explainMistake(prompt, selected, promptPool) {
+/**
+ * Why the chosen form is wrong. After a skip or a timeout only the needed ending is left to say.
+ * `allPrompts` has every tense, because a wrong answer can be from a tense that is not practised.
+ */
+export function explainMistake(prompt, selected, allPrompts) {
   const target = toVerbForm(prompt);
   if (!selected) return explainVerbEnding(target);
-  return explainVerbForm(selected, target, promptPool.map(toVerbForm));
+  return explainVerbForm(selected, target, allPrompts.map(toVerbForm));
 }
 
 export function calculateScoreDelta({ result, paceMode = 'timed', remainingMs = 0 }) {

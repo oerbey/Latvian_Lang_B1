@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { pressStart } from './exercise-screen.js';
+import { inPanel, pressStart } from './exercise-screen.js';
 import { buildPromptPool, explainMistake } from '../src/games/conjugation-sprint/logic.js';
 import { setStrings } from '../src/lib/i18n.js';
 
@@ -83,6 +83,22 @@ test.describe('in Russian on a small phone', () => {
       ).toBeLessThanOrEqual(0);
     });
   }
+
+  test('a mistake in the conditional names the real form, and every person', async ({ page }) => {
+    const pool = buildPromptPool(await readJson('data/words.json'));
+    setStrings(await readJson('i18n/ru.json'));
+    await page.goto('/conjugation-sprint.html');
+    await expect(answers(page)).toHaveCount(4);
+    await inPanel(page, () => page.selectOption('#tenseFilter', 'conditional'));
+    await expect(page.locator('#qtext')).toContainText('(сослагательное наклонение)');
+    const { prompt, chosen } = await chooseWrongForm(page);
+    const target = pool.find(({ lv, tense }) => lv === prompt.verb && tense === 'conditional');
+    const reason = page.locator('#why');
+    await expect(reason).toHaveText(explainMistake(target, chosen, pool));
+    await expect(reason).toContainText('здесь нужно сослагательное наклонение');
+    await expect(reason).toContainText('Во всех лицах');
+    await expect(wrongBox(page)).toBeInViewport({ ratio: 0.99 });
+  });
 });
 
 for (const language of ['lv', 'en', 'ru']) {

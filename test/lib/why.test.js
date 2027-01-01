@@ -11,7 +11,11 @@ import {
   explainVerbForm,
   passiveEnding,
 } from '../../src/lib/why.js';
-import { buildPromptPool, explainMistake } from '../../src/games/conjugation-sprint/logic.js';
+import {
+  buildOptions,
+  buildPromptPool,
+  explainMistake,
+} from '../../src/games/conjugation-sprint/logic.js';
 import { explainCase, explainForm, findCases } from '../../src/games/decl6-detective/why.js';
 import {
   explainPrefix,
@@ -85,18 +89,68 @@ test('every ending rule holds for every verb of the word list', () => {
   });
 });
 
+test('a mistake in the conditional names the real form, and the ending of every person', () => {
+  setStrings(LANGUAGES.en);
+  const rule = 'The conditional ends in -tu for every person.';
+  const target = prompt('runāt', 'conditional', '1s');
+  assert.equal(
+    explainMistake(target, 'runāšu', pool),
+    `“runāšu” is the future, and here you need the conditional. ${rule}`,
+  );
+  assert.equal(
+    explainMistake(target, 'runāt', pool),
+    `“runāt” is the infinitive, and here you need the conditional. ${rule}`,
+  );
+  assert.equal(explainMistake(target, null, pool), rule);
+  assert.match(
+    explainMistake(prompt('abonēt', 'conditional', '1s'), 'abonēju', pool),
+    /^“abonēju” is the present \/ past, and/,
+  );
+  assert.match(
+    explainMistake(prompt('zināt', 'conditional', '2p'), 'zināt', pool),
+    /^“zināt” is the infinitive \/ present, and/,
+  );
+  setStrings(LANGUAGES.lv);
+  assert.equal(
+    explainMistake(prompt('mācīties', 'conditional', '3s'), 'mācīties', pool),
+    '„mācīties” ir nenoteiksme, bet šeit jālieto vēlējuma izteiksme. ' +
+      'Visās personās vēlējuma izteiksme beidzas ar -tos.',
+  );
+});
+
+test('a conditional chosen instead of another form is explained by its tense alone', () => {
+  setStrings(LANGUAGES.en);
+  assert.equal(
+    explainMistake(prompt('runāt', 'past', '1s'), 'runātu', pool),
+    '“runātu” is the conditional, and here you need the past. With “es”, the past ends in -u.',
+  );
+});
+
+test('every wrong answer that Conjugation Sprint offers belongs to a real form', () => {
+  setStrings(LANGUAGES.en);
+  for (const mode of ['present', 'past', 'future', 'conditional']) {
+    const asked = buildPromptPool(words, mode);
+    asked.forEach((entry) =>
+      buildOptions(entry, asked)
+        .filter((option) => option !== entry.correct)
+        .forEach((option) => {
+          const text = explainMistake(entry, option, pool);
+          assertComplete(text, `${mode} ${entry.lv} ${option}`);
+          assert.doesNotMatch(text, /has no form/, `${mode} ${entry.lv} ${option}`);
+        }),
+    );
+  }
+});
+
 test('a tense without an ending rule is still explained', () => {
-  setStrings({
-    ...LANGUAGES.en,
-    grammar: { ...LANGUAGES.en.grammar, conditional: 'conditional' },
-  });
+  setStrings({ ...LANGUAGES.en, grammar: { ...LANGUAGES.en.grammar, debitive: 'debitive' } });
   const forms = [
-    { verb: 'runāt', tense: 'conditional', slot: '1p', form: 'runātum' },
+    { verb: 'runāt', tense: 'debitive', slot: '1p', form: 'jārunā' },
     { verb: 'runāt', tense: 'future', slot: '1p', form: 'runāsim' },
   ];
   assert.equal(
     explainVerbForm('runāsim', forms[0], forms),
-    '“runāsim” is the future, and here you need the conditional.',
+    '“runāsim” is the future, and here you need the debitive.',
   );
 });
 

@@ -22,7 +22,7 @@ export async function loadDecks() {
   ]);
   return {
     topics: buildTopicCards(english.units, russian.units, details),
-    verbs: buildVerbCards(words.items),
+    verbs: buildVerbCards(words.items, details),
     prefixes: buildPrefixCards(english.units, russian.units),
     traits: buildTraitCards(traits),
   };

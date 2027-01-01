@@ -1,8 +1,9 @@
 /**
  * conjugation-sprint/index.js — Conjugation Sprint game entry point.
  * ===================================================================
- * A rapid-fire quiz where players conjugate Latvian verbs across three
- * tenses (tagadne, pagātne, nākotne). Supports timed and untimed modes.
+ * A rapid-fire quiz where players conjugate Latvian verbs across three tenses
+ * (tagadne, pagātne, nākotne) and the conditional (vēlējuma izteiksme).
+ * Supports timed and untimed modes.
  *
  * Key features:
  *   • Loads verb data from words-data.js and builds a prompt pool via logic.js.
@@ -45,6 +46,8 @@ await loadLanguage();
 
   let verbs = [];
   let promptPool = [];
+  /** Every tense, also those that are not practised: a wrong answer can come from any of them. */
+  let allPrompts = [];
   let promptDeck = [];
   let current = null;
 
@@ -247,6 +250,7 @@ await loadLanguage();
     });
 
     promptPool = buildPromptPool(verbs, tenseMode);
+    allPrompts = buildPromptPool(verbs);
     promptDeck = [];
 
     if (!promptPool.length) {
@@ -462,7 +466,7 @@ await loadLanguage();
           'wrong',
         );
       }
-      whyEl.textContent = explainMistake(current, selected, promptPool);
+      whyEl.textContent = explainMistake(current, selected, allPrompts);
     }
 
     const correctButton = buttons.find((node) => node.textContent === current.correct);

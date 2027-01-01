@@ -1218,5 +1218,808 @@
       "en": "After a week he was healthy again.",
       "ru": "Через неделю он снова был здоров."
     }
+  },
+  "gads": {
+    "forms": { "genitive": "gada", "plural": "gadi", "pluralGenitive": "gadu" },
+    "sentence": {
+      "lv": "Mēs dzīvojam Rīgā jau trīs [gadus].",
+      "en": "We have been living in Riga for three years.",
+      "ru": "Мы живём в Риге уже три года."
+    }
+  },
+  "laiks": {
+    "forms": { "genitive": "laika", "plural": "laiki", "pluralGenitive": "laiku" },
+    "sentence": {
+      "lv": "Man šodien nav [laika], varbūt tiekamies rīt?",
+      "en": "I have no time today, maybe we can meet tomorrow?",
+      "ru": "У меня сегодня нет времени, может быть, встретимся завтра?"
+    }
+  },
+  "jauns": {
+    "forms": { "feminine": "jauna", "plural": "jauni" },
+    "sentence": {
+      "lv": "Viņa nopirka [jaunu] telefonu.",
+      "en": "She bought a new phone.",
+      "ru": "Она купила новый телефон."
+    }
+  },
+  "vieta": {
+    "forms": { "genitive": "vietas", "plural": "vietas", "pluralGenitive": "vietu" },
+    "sentence": {
+      "lv": "Šī ir laba [vieta] piknikam.",
+      "en": "This is a good place for a picnic.",
+      "ru": "Это хорошее место для пикника."
+    }
+  },
+  "bērns": {
+    "forms": { "genitive": "bērna", "plural": "bērni", "pluralGenitive": "bērnu" },
+    "sentence": {
+      "lv": "Pagalmā spēlējas [bērni].",
+      "en": "Children are playing in the yard.",
+      "ru": "Во дворе играют дети."
+    }
+  },
+  "daļa": {
+    "forms": { "genitive": "daļas", "plural": "daļas", "pluralGenitive": "daļu" },
+    "sentence": {
+      "lv": "Filmas pirmā [daļa] bija garlaicīga.",
+      "en": "The first part of the film was boring.",
+      "ru": "Первая часть фильма была скучной."
+    }
+  },
+  "labs": {
+    "forms": { "feminine": "laba", "plural": "labi" },
+    "sentence": {
+      "lv": "Tā ir ļoti [laba] ideja.",
+      "en": "That is a very good idea.",
+      "ru": "Это очень хорошая идея."
+    }
+  },
+  "ministrs": {
+    "forms": { "genitive": "ministra", "plural": "ministri", "pluralGenitive": "ministru" },
+    "sentence": {
+      "lv": "Veselības [ministrs] šodien atbildēs uz žurnālistu jautājumiem.",
+      "en": "The health minister will answer the journalists’ questions today.",
+      "ru": "Министр здравоохранения сегодня ответит на вопросы журналистов."
+    }
+  },
+  "pasaule": {
+    "forms": { "genitive": "pasaules", "plural": "pasaules", "pluralGenitive": "pasauļu" },
+    "sentence": {
+      "lv": "Viņš ir apceļojis visu [pasauli].",
+      "en": "He has travelled all over the world.",
+      "ru": "Он объездил весь мир."
+    }
+  },
+  "iespēja": {
+    "forms": { "genitive": "iespējas", "plural": "iespējas", "pluralGenitive": "iespēju" },
+    "sentence": {
+      "lv": "Šī ir laba [iespēja] atrast jaunu darbu.",
+      "en": "This is a good opportunity to find a new job.",
+      "ru": "Это хорошая возможность найти новую работу."
+    }
+  },
+  "punkts": {
+    "forms": { "genitive": "punkta", "plural": "punkti", "pluralGenitive": "punktu" },
+    "sentence": {
+      "lv": "Mums vēl jāapspriež viens svarīgs [punkts].",
+      "en": "We still have to discuss one important point.",
+      "ru": "Нам ещё нужно обсудить один важный пункт."
+    }
+  },
+  "iespējams": {
+    "forms": { "feminine": "iespējama", "plural": "iespējami" },
+    "sentence": {
+      "lv": "Vai ir [iespējams] pasūtīt biļetes internetā?",
+      "en": "Is it possible to order tickets online?",
+      "ru": "Возможно ли заказать билеты в интернете?"
+    }
+  },
+  "pilsēta": {
+    "forms": { "genitive": "pilsētas", "plural": "pilsētas", "pluralGenitive": "pilsētu" },
+    "sentence": {
+      "lv": "Svētdienās [pilsētā] ir mierīgi.",
+      "en": "On Sundays it is quiet in the city.",
+      "ru": "По воскресеньям в городе спокойно."
+    }
+  },
+  "gadījums": {
+    "forms": { "genitive": "gadījuma", "plural": "gadījumi", "pluralGenitive": "gadījumu" },
+    "sentence": {
+      "lv": "Šādā [gadījumā] zvaniet uz numuru 112.",
+      "en": "In such a case, call 112.",
+      "ru": "В таком случае звоните по номеру 112."
+    }
+  },
+  "dažāds": {
+    "forms": { "feminine": "dažāda", "plural": "dažādi" },
+    "sentence": {
+      "lv": "Tirgū var nopirkt [dažādus] dārzeņus.",
+      "en": "You can buy various vegetables at the market.",
+      "ru": "На рынке можно купить разные овощи."
+    }
+  },
+  "komisija": {
+    "forms": { "genitive": "komisijas", "plural": "komisijas", "pluralGenitive": "komisiju" },
+    "sentence": {
+      "lv": "Rīt [komisija] pieņems lēmumu.",
+      "en": "Tomorrow the committee will make a decision.",
+      "ru": "Завтра комиссия примет решение."
+    }
+  },
+  "informācija": {
+    "forms": {
+      "genitive": "informācijas",
+      "plural": "informācijas",
+      "pluralGenitive": "informāciju"
+    },
+    "sentence": {
+      "lv": "Vairāk [informācijas] ir mūsu mājaslapā.",
+      "en": "There is more information on our website.",
+      "ru": "Больше информации есть на нашем сайте."
+    }
+  },
+  "spēle": {
+    "forms": { "genitive": "spēles", "plural": "spēles", "pluralGenitive": "spēļu" },
+    "sentence": {
+      "lv": "Vakar mēs skatījāmies hokeja [spēli].",
+      "en": "Yesterday we watched a hockey game.",
+      "ru": "Вчера мы смотрели хоккейную игру."
+    }
+  },
+  "komanda": {
+    "forms": { "genitive": "komandas", "plural": "komandas", "pluralGenitive": "komandu" },
+    "sentence": {
+      "lv": "Mūsu [komanda] vakar uzvarēja.",
+      "en": "Our team won yesterday.",
+      "ru": "Наша команда вчера победила."
+    }
+  },
+  "ministrija": {
+    "forms": { "genitive": "ministrijas", "plural": "ministrijas", "pluralGenitive": "ministriju" },
+    "sentence": {
+      "lv": "Šo jautājumu risina Izglītības un zinātnes [ministrija].",
+      "en": "The Ministry of Education and Science is dealing with this issue.",
+      "ru": "Этим вопросом занимается Министерство образования и науки."
+    }
+  },
+  "iela": {
+    "forms": { "genitive": "ielas", "plural": "ielas", "pluralGenitive": "ielu" },
+    "sentence": {
+      "lv": "Veikals ir šīs [ielas] galā.",
+      "en": "The shop is at the end of this street.",
+      "ru": "Магазин находится в конце этой улицы."
+    }
+  },
+  "rezultāts": {
+    "forms": { "genitive": "rezultāta", "plural": "rezultāti", "pluralGenitive": "rezultātu" },
+    "sentence": {
+      "lv": "Analīžu [rezultāti] būs gatavi rīt.",
+      "en": "The test results will be ready tomorrow.",
+      "ru": "Результаты анализов будут готовы завтра."
+    }
+  },
+  "piemērs": {
+    "forms": { "genitive": "piemēra", "plural": "piemēri", "pluralGenitive": "piemēru" },
+    "sentence": {
+      "lv": "Vai varat minēt vienu [piemēru]?",
+      "en": "Can you give one example?",
+      "ru": "Можете привести один пример?"
+    }
+  },
+  "vārds": {
+    "forms": { "genitive": "vārda", "plural": "vārdi", "pluralGenitive": "vārdu" },
+    "sentence": {
+      "lv": "Es nesaprotu šo [vārdu].",
+      "en": "I do not understand this word.",
+      "ru": "Я не понимаю этого слова."
+    }
+  },
+  "noteikums": {
+    "forms": { "genitive": "noteikuma", "plural": "noteikumi", "pluralGenitive": "noteikumu" },
+    "sentence": {
+      "lv": "Visiem jāievēro spēles [noteikumi].",
+      "en": "Everyone must follow the rules of the game.",
+      "ru": "Все должны соблюдать правила игры."
+    }
+  },
+  "jautājums": {
+    "forms": { "genitive": "jautājuma", "plural": "jautājumi", "pluralGenitive": "jautājumu" },
+    "sentence": {
+      "lv": "Vai jums ir kādi [jautājumi]?",
+      "en": "Do you have any questions?",
+      "ru": "У вас есть вопросы?"
+    }
+  },
+  "darbība": {
+    "forms": { "genitive": "darbības", "plural": "darbības", "pluralGenitive": "darbību" },
+    "sentence": {
+      "lv": "Programma atkārto šo [darbību] katru dienu.",
+      "en": "The program repeats this action every day.",
+      "ru": "Программа повторяет это действие каждый день."
+    }
+  },
+  "dzīve": {
+    "forms": { "genitive": "dzīves", "plural": "dzīves", "pluralGenitive": "dzīvju" },
+    "sentence": {
+      "lv": "Laukos [dzīve] ir mierīgāka nekā pilsētā.",
+      "en": "Life in the country is calmer than in the city.",
+      "ru": "В деревне жизнь спокойнее, чем в городе."
+    }
+  },
+  "projekts": {
+    "forms": { "genitive": "projekta", "plural": "projekti", "pluralGenitive": "projektu" },
+    "sentence": {
+      "lv": "Mēs kopā strādājam pie šī [projekta].",
+      "en": "We are working on this project together.",
+      "ru": "Мы вместе работаем над этим проектом."
+    }
+  },
+  "centrs": {
+    "forms": { "genitive": "centra", "plural": "centri", "pluralGenitive": "centru" },
+    "sentence": {
+      "lv": "Mūsu birojs atrodas pilsētas [centrā].",
+      "en": "Our office is in the city center.",
+      "ru": "Наш офис находится в центре города."
+    }
+  },
+  "persona": {
+    "forms": { "genitive": "personas", "plural": "personas", "pluralGenitive": "personu" },
+    "sentence": {
+      "lv": "Galdiņu divām [personām], lūdzu.",
+      "en": "A table for two people, please.",
+      "ru": "Столик на две персоны, пожалуйста."
+    }
+  },
+  "skaits": {
+    "forms": { "genitive": "skaita", "plural": "skaiti", "pluralGenitive": "skaitu" },
+    "sentence": {
+      "lv": "Tūristu [skaits] Rīgā pieaug.",
+      "en": "The number of tourists in Riga is growing.",
+      "ru": "Число туристов в Риге растёт."
+    }
+  },
+  "nepieciešams": {
+    "forms": { "feminine": "nepieciešama", "plural": "nepieciešami" },
+    "sentence": {
+      "lv": "Ceļojumam ir [nepieciešama] derīga pase.",
+      "en": "A valid passport is necessary for the trip.",
+      "ru": "Для поездки необходим действующий паспорт."
+    }
+  },
+  "sistēma": {
+    "forms": { "genitive": "sistēmas", "plural": "sistēmas", "pluralGenitive": "sistēmu" },
+    "sentence": {
+      "lv": "Jaunā [sistēma] strādā ātrāk nekā vecā.",
+      "en": "The new system works faster than the old one.",
+      "ru": "Новая система работает быстрее старой."
+    }
+  },
+  "lieta": {
+    "forms": { "genitive": "lietas", "plural": "lietas", "pluralGenitive": "lietu" },
+    "sentence": {
+      "lv": "Man ir jāizdara vēl viena [lieta].",
+      "en": "I have one more thing to do.",
+      "ru": "Мне нужно сделать ещё одну вещь."
+    }
+  },
+  "mazs": {
+    "forms": { "feminine": "maza", "plural": "mazi" },
+    "sentence": {
+      "lv": "Viņi dzīvo [mazā] dzīvoklī.",
+      "en": "They live in a small flat.",
+      "ru": "Они живут в маленькой квартире."
+    }
+  },
+  "spēks": {
+    "forms": { "genitive": "spēka", "plural": "spēki", "pluralGenitive": "spēku" },
+    "sentence": {
+      "lv": "Man vairs nav [spēka] iet tālāk.",
+      "en": "I have no strength left to go on.",
+      "ru": "У меня больше нет сил идти дальше."
+    }
+  },
+  "veids": {
+    "forms": { "genitive": "veida", "plural": "veidi", "pluralGenitive": "veidu" },
+    "sentence": {
+      "lv": "Kāds sporta [veids] tev patīk?",
+      "en": "What kind of sport do you like?",
+      "ru": "Какой вид спорта тебе нравится?"
+    }
+  },
+  "ceļš": {
+    "forms": { "genitive": "ceļa", "plural": "ceļi", "pluralGenitive": "ceļu" },
+    "sentence": {
+      "lv": "Šis [ceļš] ved uz jūru.",
+      "en": "This road leads to the sea.",
+      "ru": "Эта дорога ведёт к морю."
+    }
+  },
+  "iedzīvotājs": {
+    "forms": {
+      "genitive": "iedzīvotāja",
+      "plural": "iedzīvotāji",
+      "pluralGenitive": "iedzīvotāju"
+    },
+    "sentence": {
+      "lv": "Mūsu mājas [iedzīvotāji] satiekas reizi gadā.",
+      "en": "The inhabitants of our building meet once a year.",
+      "ru": "Жители нашего дома встречаются раз в год."
+    }
+  },
+  "ģimene": {
+    "forms": { "genitive": "ģimenes", "plural": "ģimenes", "pluralGenitive": "ģimeņu" },
+    "sentence": {
+      "lv": "Brīvdienas es pavadu kopā ar [ģimeni].",
+      "en": "I spend my days off with my family.",
+      "ru": "Выходные я провожу с семьёй."
+    }
+  },
+  "skola": {
+    "forms": { "genitive": "skolas", "plural": "skolas", "pluralGenitive": "skolu" },
+    "sentence": {
+      "lv": "Bērni iet uz [skolu] kājām.",
+      "en": "The children go to school on foot.",
+      "ru": "Дети ходят в школу пешком."
+    }
+  },
+  "puse": {
+    "forms": { "genitive": "puses", "plural": "puses", "pluralGenitive": "pušu" },
+    "sentence": {
+      "lv": "Aptieka ir ielas otrā [pusē].",
+      "en": "The pharmacy is on the other side of the street.",
+      "ru": "Аптека находится на другой стороне улицы."
+    }
+  },
+  "augsts": {
+    "forms": { "feminine": "augsta", "plural": "augsti" },
+    "sentence": {
+      "lv": "Latvijā nav [augstu] kalnu.",
+      "en": "There are no high mountains in Latvia.",
+      "ru": "В Латвии нет высоких гор."
+    }
+  },
+  "sieviete": {
+    "forms": { "genitive": "sievietes", "plural": "sievietes", "pluralGenitive": "sieviešu" },
+    "sentence": {
+      "lv": "Šī [sieviete] ir mana kaimiņiene.",
+      "en": "This woman is my neighbour.",
+      "ru": "Эта женщина — моя соседка."
+    }
+  },
+  "situācija": {
+    "forms": { "genitive": "situācijas", "plural": "situācijas", "pluralGenitive": "situāciju" },
+    "sentence": {
+      "lv": "Ko jūs darītu šādā [situācijā]?",
+      "en": "What would you do in such a situation?",
+      "ru": "Что бы вы сделали в такой ситуации?"
+    }
+  },
+  "process": {
+    "forms": { "genitive": "procesa", "plural": "procesi", "pluralGenitive": "procesu" },
+    "sentence": {
+      "lv": "Valodas mācīšanās ir ilgs [process].",
+      "en": "Learning a language is a long process.",
+      "ru": "Изучение языка — долгий процесс."
+    }
+  },
+  "zeme": {
+    "forms": { "genitive": "zemes", "plural": "zemes", "pluralGenitive": "zemju" },
+    "sentence": {
+      "lv": "Viņi nopirka [zemi] pie ezera.",
+      "en": "They bought land by the lake.",
+      "ru": "Они купили землю у озера."
+    }
+  },
+  "policija": {
+    "forms": { "genitive": "policijas" },
+    "sentence": {
+      "lv": "Kaimiņi izsauca [policiju].",
+      "en": "The neighbours called the police.",
+      "ru": "Соседи вызвали полицию."
+    }
+  },
+  "tiesības": {
+    "forms": { "pluralGenitive": "tiesību" },
+    "sentence": {
+      "lv": "Katram ir [tiesības] uz atpūtu.",
+      "en": "Everyone has the right to rest.",
+      "ru": "Каждый имеет право на отдых."
+    }
+  },
+  "attiecība": {
+    "forms": { "genitive": "attiecības", "plural": "attiecības", "pluralGenitive": "attiecību" },
+    "sentence": {
+      "lv": "Man ir labas [attiecības] ar kolēģiem.",
+      "en": "I have good relations with my colleagues.",
+      "ru": "У меня хорошие отношения с коллегами."
+    }
+  },
+  "mēnesis": {
+    "forms": { "genitive": "mēneša", "plural": "mēneši", "pluralGenitive": "mēnešu" },
+    "sentence": {
+      "lv": "Īre jāmaksā katru [mēnesi].",
+      "en": "The rent has to be paid every month.",
+      "ru": "Аренду нужно платить каждый месяц."
+    }
+  },
+  "līdzeklis": {
+    "forms": { "genitive": "līdzekļa", "plural": "līdzekļi", "pluralGenitive": "līdzekļu" },
+    "sentence": {
+      "lv": "Šis ir labs [līdzeklis] pret klepu.",
+      "en": "This is a good remedy for a cough.",
+      "ru": "Это хорошее средство от кашля."
+    }
+  },
+  "pakalpojums": {
+    "forms": {
+      "genitive": "pakalpojuma",
+      "plural": "pakalpojumi",
+      "pluralGenitive": "pakalpojumu"
+    },
+    "sentence": {
+      "lv": "Šis [pakalpojums] ir bez maksas.",
+      "en": "This service is free of charge.",
+      "ru": "Эта услуга бесплатная."
+    }
+  },
+  "miljons": {
+    "forms": { "genitive": "miljona", "plural": "miljoni", "pluralGenitive": "miljonu" },
+    "sentence": {
+      "lv": "Māja maksā gandrīz [miljonu] eiro.",
+      "en": "The house costs almost a million euros.",
+      "ru": "Дом стоит почти миллион евро."
+    }
+  },
+  "veselība": {
+    "forms": { "genitive": "veselības", "plural": "veselības", "pluralGenitive": "veselību" },
+    "sentence": {
+      "lv": "Pastaigas ir labas [veselībai].",
+      "en": "Walks are good for your health.",
+      "ru": "Прогулки полезны для здоровья."
+    }
+  },
+  "nauda": {
+    "forms": { "genitive": "naudas" },
+    "sentence": {
+      "lv": "Cik [naudas] mums vēl ir?",
+      "en": "How much money do we still have?",
+      "ru": "Сколько денег у нас ещё есть?"
+    }
+  },
+  "iestāde": {
+    "forms": { "genitive": "iestādes", "plural": "iestādes", "pluralGenitive": "iestāžu" },
+    "sentence": {
+      "lv": "Svētku dienās valsts [iestādes] ir slēgtas.",
+      "en": "State institutions are closed on public holidays.",
+      "ru": "В праздничные дни государственные учреждения закрыты."
+    }
+  },
+  "īpašums": {
+    "forms": { "genitive": "īpašuma", "plural": "īpašumi", "pluralGenitive": "īpašumu" },
+    "sentence": {
+      "lv": "Šī zeme ir privāts [īpašums].",
+      "en": "This land is private property.",
+      "ru": "Эта земля — частная собственность."
+    }
+  },
+  "programma": {
+    "forms": { "genitive": "programmas", "plural": "programmas", "pluralGenitive": "programmu" },
+    "sentence": {
+      "lv": "Koncerta [programma] ir internetā.",
+      "en": "The concert program is on the internet.",
+      "ru": "Программа концерта есть в интернете."
+    }
+  },
+  "vīrietis": {
+    "forms": { "genitive": "vīrieša", "plural": "vīrieši", "pluralGenitive": "vīriešu" },
+    "sentence": {
+      "lv": "Kas ir tas [vīrietis] ar brillēm?",
+      "en": "Who is that man with glasses?",
+      "ru": "Кто этот мужчина в очках?"
+    }
+  },
+  "līmenis": {
+    "forms": { "genitive": "līmeņa", "plural": "līmeņi", "pluralGenitive": "līmeņu" },
+    "sentence": {
+      "lv": "Kāds ir jūsu latviešu valodas [līmenis]?",
+      "en": "What is your level of Latvian?",
+      "ru": "Какой у вас уровень латышского языка?"
+    }
+  },
+  "nedēļa": {
+    "forms": { "genitive": "nedēļas", "plural": "nedēļas", "pluralGenitive": "nedēļu" },
+    "sentence": {
+      "lv": "Pēc [nedēļas] es braukšu mājās.",
+      "en": "In a week I will go home.",
+      "ru": "Через неделю я поеду домой."
+    }
+  },
+  "prezidents": {
+    "forms": { "genitive": "prezidenta", "plural": "prezidenti", "pluralGenitive": "prezidentu" },
+    "sentence": {
+      "lv": "Jaunais [prezidents] uzrunāja valsts iedzīvotājus.",
+      "en": "The new president addressed the people of the country.",
+      "ru": "Новый президент обратился к жителям страны."
+    }
+  },
+  "ūdens": {
+    "forms": { "genitive": "ūdens", "plural": "ūdeņi", "pluralGenitive": "ūdeņu" },
+    "sentence": {
+      "lv": "Vai varu dabūt glāzi [ūdens]?",
+      "en": "Can I get a glass of water?",
+      "ru": "Можно мне стакан воды?"
+    }
+  },
+  "dati": {
+    "forms": { "pluralGenitive": "datu" },
+    "sentence": {
+      "lv": "Lūdzu, pārbaudiet savus [datus].",
+      "en": "Please check your data.",
+      "ru": "Пожалуйста, проверьте свои данные."
+    }
+  },
+  "kārtība": {
+    "forms": { "genitive": "kārtības" },
+    "sentence": {
+      "lv": "Virtuvē viss ir [kārtībā].",
+      "en": "Everything in the kitchen is in order.",
+      "ru": "На кухне всё в порядке."
+    }
+  },
+  "aizsardzība": {
+    "forms": {
+      "genitive": "aizsardzības",
+      "plural": "aizsardzības",
+      "pluralGenitive": "aizsardzību"
+    },
+    "sentence": {
+      "lv": "Dabas [aizsardzība] ir svarīga visiem.",
+      "en": "The protection of nature is important to everyone.",
+      "ru": "Защита природы важна для всех."
+    }
+  },
+  "sākums": {
+    "forms": { "genitive": "sākuma", "plural": "sākumi", "pluralGenitive": "sākumu" },
+    "sentence": {
+      "lv": "Filmas [sākums] bija interesants.",
+      "en": "The beginning of the film was interesting.",
+      "ru": "Начало фильма было интересным."
+    }
+  },
+  "dienests": {
+    "forms": { "genitive": "dienesta", "plural": "dienesti", "pluralGenitive": "dienestu" },
+    "sentence": {
+      "lv": "Viņa strādā ugunsdzēsības un glābšanas [dienestā].",
+      "en": "She works in the fire and rescue service.",
+      "ru": "Она работает в пожарно-спасательной службе."
+    }
+  },
+  "problēma": {
+    "forms": { "genitive": "problēmas", "plural": "problēmas", "pluralGenitive": "problēmu" },
+    "sentence": {
+      "lv": "Mums ir [problēma] ar apkuri.",
+      "en": "We have a problem with the heating.",
+      "ru": "У нас проблема с отоплением."
+    }
+  },
+  "līgums": {
+    "forms": { "genitive": "līguma", "plural": "līgumi", "pluralGenitive": "līgumu" },
+    "sentence": {
+      "lv": "Pirms parakstīšanas izlasiet [līgumu].",
+      "en": "Read the contract before signing it.",
+      "ru": "Прочитайте договор перед подписанием."
+    }
+  },
+  "brīdis": {
+    "forms": { "genitive": "brīža", "plural": "brīži", "pluralGenitive": "brīžu" },
+    "sentence": {
+      "lv": "Lūdzu, uzgaidiet vienu [brīdi].",
+      "en": "Please wait a moment.",
+      "ru": "Подождите, пожалуйста, один момент."
+    }
+  },
+  "vecums": {
+    "forms": { "genitive": "vecuma" },
+    "sentence": {
+      "lv": "Kādā [vecumā] bērni Latvijā sāk iet skolā?",
+      "en": "At what age do children in Latvia start school?",
+      "ru": "В каком возрасте дети в Латвии начинают ходить в школу?"
+    }
+  },
+  "beigas": {
+    "forms": { "pluralGenitive": "beigu" },
+    "sentence": {
+      "lv": "Mēneša [beigās] man ir atvaļinājums.",
+      "en": "I have a holiday at the end of the month.",
+      "ru": "В конце месяца у меня отпуск."
+    }
+  },
+  "roka": {
+    "forms": { "genitive": "rokas", "plural": "rokas", "pluralGenitive": "roku" },
+    "sentence": {
+      "lv": "Nomazgā [rokas] pirms ēšanas!",
+      "en": "Wash your hands before eating!",
+      "ru": "Помой руки перед едой!"
+    }
+  },
+  "filma": {
+    "forms": { "genitive": "filmas", "plural": "filmas", "pluralGenitive": "filmu" },
+    "sentence": {
+      "lv": "Šovakar mēs skatīsimies latviešu [filmu].",
+      "en": "Tonight we will watch a Latvian film.",
+      "ru": "Сегодня вечером мы посмотрим латышский фильм."
+    }
+  },
+  "mūzika": {
+    "forms": { "genitive": "mūzikas", "plural": "mūzikas", "pluralGenitive": "mūziku" },
+    "sentence": {
+      "lv": "Es klausos [mūziku], kad braucu uz darbu.",
+      "en": "I listen to music on my way to work.",
+      "ru": "Я слушаю музыку, когда еду на работу."
+    }
+  },
+  "minūte": {
+    "forms": { "genitive": "minūtes", "plural": "minūtes", "pluralGenitive": "minūšu" },
+    "sentence": {
+      "lv": "Autobuss pienāks pēc piecām [minūtēm].",
+      "en": "The bus will arrive in five minutes.",
+      "ru": "Автобус придёт через пять минут."
+    }
+  },
+  "palīdzība": {
+    "forms": { "genitive": "palīdzības", "plural": "palīdzības", "pluralGenitive": "palīdzību" },
+    "sentence": {
+      "lv": "Paldies par [palīdzību]!",
+      "en": "Thank you for your help!",
+      "ru": "Спасибо за помощь!"
+    }
+  },
+  "banka": {
+    "forms": { "genitive": "bankas", "plural": "bankas", "pluralGenitive": "banku" },
+    "sentence": {
+      "lv": "Šodien [banka] ir atvērta līdz pieciem.",
+      "en": "The bank is open until five today.",
+      "ru": "Сегодня банк открыт до пяти."
+    }
+  },
+  "grāmata": {
+    "forms": { "genitive": "grāmatas", "plural": "grāmatas", "pluralGenitive": "grāmatu" },
+    "sentence": {
+      "lv": "Es lasu interesantu [grāmatu].",
+      "en": "I am reading an interesting book.",
+      "ru": "Я читаю интересную книгу."
+    }
+  },
+  "stunda": {
+    "forms": { "genitive": "stundas", "plural": "stundas", "pluralGenitive": "stundu" },
+    "sentence": {
+      "lv": "Lidojums ilgst divas [stundas].",
+      "en": "The flight takes two hours.",
+      "ru": "Полёт длится два часа."
+    }
+  },
+  "zāle": {
+    "forms": { "genitive": "zāles", "plural": "zāles", "pluralGenitive": "zāļu" },
+    "sentence": {
+      "lv": "Koncerts notiks lielajā [zālē].",
+      "en": "The concert will take place in the large hall.",
+      "ru": "Концерт состоится в большом зале."
+    }
+  },
+  "plāns": {
+    "forms": { "genitive": "plāna", "plural": "plāni", "pluralGenitive": "plānu" },
+    "sentence": {
+      "lv": "Kādi ir tavi [plāni] nedēļas nogalei?",
+      "en": "What are your plans for the weekend?",
+      "ru": "Какие у тебя планы на выходные?"
+    }
+  },
+  "lauks": {
+    "forms": { "genitive": "lauka", "plural": "lauki", "pluralGenitive": "lauku" },
+    "sentence": {
+      "lv": "Aiz mājas ir liels [lauks].",
+      "en": "Behind the house there is a big field.",
+      "ru": "За домом большое поле."
+    }
+  },
+  "garš": {
+    "forms": { "feminine": "gara", "plural": "gari" },
+    "sentence": {
+      "lv": "Viņai ir [gari] mati.",
+      "en": "She has long hair.",
+      "ru": "У неё длинные волосы."
+    }
+  },
+  "izmantot": {
+    "sentence": {
+      "lv": "Es bieži [izmantoju] šo lietotni, lai mācītos latviešu valodu.",
+      "en": "I often use this app to learn Latvian.",
+      "ru": "Я часто использую это приложение, чтобы учить латышский язык."
+    }
+  },
+  "noteikt": {
+    "sentence": {
+      "lv": "Ārsts ātri [noteica] slimības cēloni.",
+      "en": "The doctor quickly determined the cause of the illness.",
+      "ru": "Врач быстро определил причину болезни."
+    }
+  },
+  "paredzēt": {
+    "sentence": {
+      "lv": "Plāns [paredz] vēl divas pieturas šajā ielā.",
+      "en": "The plan envisages two more stops in this street.",
+      "ru": "План предусматривает ещё две остановки на этой улице."
+    }
+  },
+  "radīt": {
+    "sentence": {
+      "lv": "Mākslinieks [radīja] šo darbu divos gados.",
+      "en": "The artist created this work in two years.",
+      "ru": "Художник создал эту работу за два года."
+    }
+  },
+  "uzskatīt": {
+    "sentence": {
+      "lv": "Es [uzskatu], ka tā ir kļūda.",
+      "en": "I consider it a mistake.",
+      "ru": "Я считаю, что это ошибка."
+    }
+  },
+  "atzīt": {
+    "sentence": {
+      "lv": "Viņš [atzina] savu kļūdu.",
+      "en": "He admitted his mistake.",
+      "ru": "Он признал свою ошибку."
+    }
+  },
+  "nodrošināt": {
+    "sentence": {
+      "lv": "Stingra kontrole [nodrošina] labu kvalitāti.",
+      "en": "Strict control ensures good quality.",
+      "ru": "Строгий контроль обеспечивает хорошее качество."
+    }
+  },
+  "piedalīties": {
+    "sentence": {
+      "lv": "Vai tu [piedalīsies] šajā konkursā?",
+      "en": "Will you take part in this competition?",
+      "ru": "Ты будешь участвовать в этом конкурсе?"
+    }
+  },
+  "atklāt": {
+    "sentence": {
+      "lv": "Zinātnieki [atklāja] jaunu augu sugu.",
+      "en": "Scientists discovered a new species of plant.",
+      "ru": "Учёные открыли новый вид растений."
+    }
+  },
+  "saprast": {
+    "sentence": {
+      "lv": "Vai tu [saproti], ko viņš saka?",
+      "en": "Do you understand what he is saying?",
+      "ru": "Ты понимаешь, что он говорит?"
+    }
+  },
+  "stāstīt": {
+    "sentence": {
+      "lv": "Vecmāmiņa bieži [stāsta] par savu bērnību.",
+      "en": "Grandma often tells us about her childhood.",
+      "ru": "Бабушка часто рассказывает о своём детстве."
+    }
+  },
+  "ļaut": {
+    "sentence": {
+      "lv": "Vecāki viņam [ļauj] ceļot vienam pašam.",
+      "en": "His parents allow him to travel alone.",
+      "ru": "Родители позволяют ему путешествовать одному."
+    }
+  },
+  "turpināt": {
+    "sentence": {
+      "lv": "Pēc pusdienām mēs [turpināsim] darbu.",
+      "en": "After lunch we will continue our work.",
+      "ru": "После обеда мы продолжим работу."
+    }
   }
 }

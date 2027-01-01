@@ -266,7 +266,8 @@ function settle(outcome, feedback) {
 function showFeedback(tone, { title = '', text = '' }) {
   els.feedback.dataset.tone = tone;
   els.feedbackTitle.textContent = title;
-  els.feedbackText.textContent = text;
+  // A hyphen that does not break keeps an ending such as “-iet” on one line.
+  els.feedbackText.textContent = text.replace(/(?<=\s)-(?=\p{L})/gu, '\u2011');
   if (title) revealInCard(els.feedback);
 }
 

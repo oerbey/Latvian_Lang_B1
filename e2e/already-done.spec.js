@@ -65,7 +65,7 @@ test('a mistake explains its rule and keeps the part that was right', async ({ p
   await choose(page, [answer[0], wrong]);
   await page.locator('#ad-check').click();
   await expect(page.locator('#ad-feedback-title')).toHaveText('Mēģini vēlreiz.');
-  await expect(page.locator('#ad-feedback-text')).toContainText('Galotne ir -');
+  await expect(page.locator('#ad-feedback-text')).toContainText('Galotne ir \u2011');
   await expect(page.locator('#ad-groups .is-correct')).toHaveCount(1);
   await expect(page.locator('#ad-groups .is-wrong')).toHaveCount(1);
   await expect(page.locator('#ad-check')).toBeDisabled();

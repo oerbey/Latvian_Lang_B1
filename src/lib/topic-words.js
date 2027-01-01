@@ -15,6 +15,7 @@ export const TOPICS = Object.freeze([
   { id: 'leisure', name: 'Brīvais laiks un kultūra', file: 'units/brivais-laiks-un-kultura.json' },
   { id: 'society', name: 'Valsts un sabiedrība', file: 'units/valsts-un-sabiedriba.json' },
   { id: 'media', name: 'Saziņa un mediji', file: 'units/sazina-un-mediji.json' },
+  { id: 'common', name: 'Biežākie vārdi', file: 'units/biezakie-vardi.json' },
   { id: 'adjectives', name: 'Īpašības vārdi', file: 'units/ipasibas-vardi.json' },
 ]);
 

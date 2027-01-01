@@ -28,6 +28,7 @@ import { listCardIds } from '../games/flash-cards/logic.js';
 
 import { ledusIetProgress } from '../lib/progress/ledus-iet.js';
 import { phoneCallProgress } from '../lib/progress/phone-call.js';
+import { alreadyDoneProgress } from '../lib/progress/already-done.js';
 import { marketDayProgress } from '../lib/progress/market-day.js';
 import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
 import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
@@ -108,6 +109,10 @@ const localAdapters = {
   },
   'phone-call': {
     adapter: phoneCallProgress,
+    summaryContext: () => ({}),
+  },
+  'already-done': {
+    adapter: alreadyDoneProgress,
     summaryContext: () => ({}),
   },
   'flash-cards': {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -60,6 +61,63 @@ test('buildPromptPool excludes invalid forms and honors tense filter', () => {
   const random = buildPromptPool(items, 'random');
   assert.ok(random.some((entry) => entry.tense === 'past'));
   assert.ok(random.some((entry) => entry.tense === 'future'));
+});
+
+test('the conditional has one form for every person that the verb has', () => {
+  const items = [
+    {
+      lv: 'mācīties',
+      en: 'to study',
+      conj: {
+        present: buildConj('mācos', 'mācies', 'mācās', 'mācāmies', 'mācāties', 'mācās'),
+        past: buildConj('mācījos', 'mācījies', 'mācījās', 'mācījāmies', 'mācījāties', 'mācījās'),
+        future: buildConj(
+          'mācīšos',
+          'mācīsies',
+          'mācīsies',
+          'mācīsimies',
+          'mācīsieties',
+          'mācīsies',
+        ),
+      },
+    },
+    {
+      lv: 'līt',
+      en: 'to rain',
+      conj: {
+        present: buildConj('—', '—', 'līst', '—', '—', 'līst'),
+        past: buildConj('—', '—', 'lija', '—', '—', 'lija'),
+        future: buildConj('—', '—', 'līs', '—', '—', 'līs'),
+      },
+    },
+  ];
+  const pool = buildPromptPool(items, 'conditional');
+  assert.deepEqual(
+    pool.map(({ lv, slot, correct }) => `${lv} ${slot} ${correct}`),
+    ['1s', '2s', '3s', '1p', '2p', '3p']
+      .map((slot) => `mācīties ${slot} mācītos`)
+      .concat('līt 3s lītu', 'līt 3p lītu'),
+  );
+  // The wrong answers are other forms of the same verb and person, also when only this is practised.
+  const [first] = pool;
+  assert.deepEqual(
+    buildOptions(first, pool).sort(),
+    ['mācos', 'mācījos', 'mācīšos', 'mācītos'].sort(),
+  );
+  assert.ok(buildPromptPool(items, 'random').some(({ tense }) => tense === 'conditional'));
+});
+
+test('every verb with forms can be asked in the conditional', () => {
+  const words = JSON.parse(
+    readFileSync(new URL('../../../data/words.json', import.meta.url), 'utf8'),
+  ).filter(({ conj }) => conj);
+  const pool = buildPromptPool(words, 'conditional');
+  assert.equal(new Set(pool.map(({ verbIndex }) => verbIndex)).size, words.length);
+  for (const prompt of pool) {
+    const options = buildOptions(prompt, pool);
+    assert.equal(new Set(options).size, 4, prompt.lv);
+    assert.ok(options.includes(prompt.correct), prompt.lv);
+  }
 });
 
 test('buildOptions creates four non-empty unique options with fallback distractors', () => {

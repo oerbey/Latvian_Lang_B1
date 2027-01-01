@@ -13,6 +13,7 @@ const readData = async (path) =>
 
 /** Exercises with a start screen name the button that opens the first question. */
 const LAYOUT_PAGES = {
+  'already-done': '[data-topic="tenses"]',
   'character-traits': null,
   'conjugation-sprint': null,
   'darbibas-vards': null,

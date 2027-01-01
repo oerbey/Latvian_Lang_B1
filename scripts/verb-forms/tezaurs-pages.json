@@ -1,0 +1,156 @@
+{
+  "paņemt": {
+    "tu": "paņem",
+    "jus": "paņemiet",
+    "now": "paņemat",
+    "vins": "paņem",
+    "mes": "paņemsim"
+  },
+  "atsūtīt": {
+    "tu": "atsūti",
+    "jus": "atsūtiet",
+    "now": "atsūtāt",
+    "vins": "atsūta",
+    "mes": "atsūtīsim"
+  },
+  "pasteigties": {
+    "tu": "pasteidzies",
+    "jus": "pasteidzieties",
+    "now": "pasteidzaties",
+    "vins": "pasteidzas",
+    "mes": "pasteigsimies"
+  },
+  "izslēgt": {
+    "tu": "izslēdz",
+    "jus": "izslēdziet",
+    "now": "izslēdzat",
+    "vins": "izslēdz",
+    "mes": "izslēgsim"
+  },
+  "uzvilkt": {
+    "tu": "uzvelc",
+    "jus": "uzvelciet",
+    "now": "uzvelkat",
+    "vins": "uzvelk",
+    "mes": "uzvilksim"
+  },
+  "lietot": {
+    "tu": "lieto",
+    "jus": "lietojiet",
+    "now": "lietojat",
+    "vins": "lieto",
+    "mes": "lietosim"
+  },
+  "ievadīt": {
+    "tu": "ievadi",
+    "jus": "ievadiet",
+    "now": "ievadāt",
+    "vins": "ievada",
+    "mes": "ievadīsim"
+  },
+  "pildīt": {
+    "tu": "pildi",
+    "jus": "pildiet",
+    "now": "pildāt",
+    "vins": "pilda",
+    "mes": "pildīsim"
+  },
+  "apstāties": {
+    "tu": "apstājies",
+    "jus": "apstājieties",
+    "now": "apstājaties",
+    "vins": "apstājas",
+    "mes": "apstāsimies"
+  },
+  "sekot": {
+    "tu": "seko",
+    "jus": "sekojiet",
+    "now": "sekojat",
+    "vins": "seko",
+    "mes": "sekosim"
+  },
+  "pielaikot": {
+    "tu": "pielaiko",
+    "jus": "pielaikojiet",
+    "now": "pielaikojat",
+    "vins": "pielaiko",
+    "mes": "pielaikosim"
+  },
+  "sagatavot": {
+    "tu": "sagatavo",
+    "jus": "sagatavojiet",
+    "now": "sagatavojat",
+    "vins": "sagatavo",
+    "mes": "sagatavosim"
+  },
+  "uztraukties": {
+    "tu": "uztraucies",
+    "jus": "uztraucieties",
+    "now": "uztraucaties",
+    "vins": "uztraucas",
+    "mes": "uztrauksimies"
+  },
+  "piezvanīt": {
+    "tu": "piezvani",
+    "jus": "piezvaniet",
+    "now": "piezvanāt",
+    "vins": "piezvana",
+    "mes": "piezvanīsim"
+  },
+  "atnākt": {
+    "tu": "atnāc",
+    "jus": "atnāciet",
+    "now": "atnākat",
+    "vins": "atnāk",
+    "mes": "atnāksim"
+  },
+  "izmazgāt": {
+    "tu": "izmazgā",
+    "jus": "izmazgājiet",
+    "now": "izmazgājat",
+    "vins": "izmazgā",
+    "mes": "izmazgāsim"
+  },
+  "sapulcēties": {
+    "tu": "sapulcējies",
+    "jus": "sapulcējieties",
+    "now": "sapulcējaties",
+    "vins": "sapulcējas",
+    "mes": "sapulcēsimies"
+  },
+  "atpūsties": {
+    "tu": "atpūties",
+    "jus": "atpūtieties",
+    "now": "atpūšaties",
+    "vins": "atpūšas",
+    "mes": "atpūtīsimies"
+  },
+  "sākt": {
+    "tu": "sāc",
+    "jus": "sāciet",
+    "now": "sākat",
+    "vins": "sāk",
+    "mes": "sāksim"
+  },
+  "strīdēties": {
+    "tu": "strīdies",
+    "jus": "strīdieties",
+    "now": "strīdaties",
+    "vins": "strīdas",
+    "mes": "strīdēsimies"
+  },
+  "sakārtot": {
+    "tu": "sakārto",
+    "jus": "sakārtojiet",
+    "now": "sakārtojat",
+    "vins": "sakārto",
+    "mes": "sakārtosim"
+  },
+  "satikties": {
+    "tu": "satiecies",
+    "jus": "satiecieties",
+    "now": "satiekaties",
+    "vins": "satiekas",
+    "mes": "satiksimies"
+  }
+}

@@ -1,5 +1,5 @@
 <!--
-  conjugation-sprint.html — Rapid-fire verb conjugation quiz across 3 tenses.
+  conjugation-sprint.html — Rapid-fire verb conjugation quiz across 3 tenses and the conditional.
   Supports timed and untimed modes. Entry script: src/games/conjugation-sprint/index.js
 -->
 <!doctype html>
@@ -129,7 +129,7 @@
           data-i18n-attrs="aria-label:conjugationSprint.sprintSettings"
         >
           <div class="ex-field">
-            <label for="tenseFilter" data-i18n="conjugationSprint.tense">Tense</label>
+            <label for="tenseFilter" data-i18n="conjugationSprint.tense">Tense or mood</label>
             <select id="tenseFilter" class="form-select">
               <option value="random" selected data-i18n="conjugationSprint.mixed">
                 Random mix
@@ -139,6 +139,9 @@
               </option>
               <option value="past" data-i18n="conjugationSprint.pastOnly">Past only</option>
               <option value="future" data-i18n="conjugationSprint.futureOnly">Future only</option>
+              <option value="conditional" data-i18n="conjugationSprint.conditionalOnly">
+                Conditional only
+              </option>
             </select>
           </div>
           <div class="ex-field">
@@ -157,8 +160,13 @@
         <section aria-labelledby="cs-help-heading">
           <h3 id="cs-help-heading" data-i18n="common.howToPlay">How to play</h3>
           <p data-i18n="conjugationSprint.how">
-            Pick the form that matches the pronoun and tense. A round has 20 questions. A correct
-            answer moves on by itself; after a mistake, read the correct form and press Next.
+            Pick the form that matches the pronoun and the tense or mood. A round has 20 questions.
+            A correct answer moves on by itself; after a mistake, read the correct form and press
+            Next.
+          </p>
+          <p data-i18n="conjugationSprint.conditionalHelp">
+            The conditional says what someone would do. Add -u to the infinitive, and -ties becomes
+            -tos: runāt, es runātu; mācīties, es mācītos. Every person has the same form.
           </p>
           <p class="cs-shortcuts">
             <span data-i18n="conjugationSprint.keyboard">Keyboard:</span> <kbd>1</kbd>–<kbd>4</kbd>

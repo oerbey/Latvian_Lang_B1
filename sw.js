@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v76';
+const CACHE_VERSION = 'v77';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -106,6 +106,8 @@ const CORE_ASSETS = [
   './src/lib/progress/market-day.js',
   './src/lib/progress/ledus-iet.js',
   './src/lib/progress/phone-call.js',
+  './src/lib/progress/already-done.js',
+  './src/lib/verb-forms.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -203,6 +205,7 @@ const CORE_ASSETS = [
   './market-day.html',
   './ledus-iet.html',
   './phone-call.html',
+  './already-done.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -265,6 +268,9 @@ const CORE_ASSETS = [
   './src/games/phone-call/index.js',
   './src/games/phone-call/logic.js',
   './src/games/phone-call/styles.css',
+  './src/games/already-done/index.js',
+  './src/games/already-done/logic.js',
+  './src/games/already-done/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',
@@ -304,6 +310,7 @@ const CORE_ASSETS = [
   './data/market-day/products.json',
   './data/ledus-iet/sentences.json',
   './data/phone-call/ads.json',
+  './data/already-done/sentences.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
   './data/personality/words.json',

@@ -740,3 +740,24 @@ test('Zvans par sludinājumu saves first tries per question and reports the best
   assert.equal(summary.bestScore, 120);
   assert.equal(summary.accuracy, 75);
 });
+
+test('Jau izdarīts! and the conditional of Conjugation Sprint can be saved', async () => {
+  const deps = dependencies(createProgressContainer());
+  const answers = {
+    ...definitions.getAdapter('already-done').createDefault(),
+    stats: { 'tense-aiziet': { correct: 1, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 95,
+    lastPlayedAt: '2027-01-01T10:00:00.000Z',
+  };
+  const sprint = {
+    ...definitions.getAdapter('conjugation-sprint').createDefault(),
+    tenseMode: 'conditional',
+  };
+  for (const [gameId, data] of Object.entries({
+    'already-done': answers,
+    'conjugation-sprint': sprint,
+  })) {
+    assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+    assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  }
+});

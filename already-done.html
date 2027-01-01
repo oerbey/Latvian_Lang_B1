@@ -1,0 +1,303 @@
+<!--
+  already-done.html — Jau izdarīts!: compound tenses and commands in sentences.
+  Entry script: src/games/already-done/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Jau izdarīts! — saliktie laiki un pavēles teikumos. Latviešu valoda B līmenim."
+    />
+    <title>Jau izdarīts! — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/already-done/styles.css" />
+  </head>
+  <body class="ex-page ad-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="ad-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="ad-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="alreadyDone.eyebrow">Saliktie laiki un pavēles</p>
+            <h1 lang="lv" id="ad-title" class="ex-title">Jau izdarīts!</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="ad-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="ad-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="ad-start-title">
+          <div class="ex-question">
+            <h2
+              id="ad-start-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="alreadyDone.startTitle"
+            >
+              Kas jau izdarīts un kas vēl jādara?
+            </h2>
+            <p class="ex-meta" data-i18n="alreadyDone.intro">
+              Raundā ir desmit teikumi. Izvēlies formas, kas tajos iederas.
+            </p>
+          </div>
+          <div class="ex-decks">
+            <button class="ex-deck" type="button" data-topic="mixed" disabled>
+              <strong data-i18n="alreadyDone.mixed">Abi kopā</strong>
+              <span data-i18n="alreadyDone.mixedText"
+                >6 teikumi ar saliktajiem laikiem un 4 pavēles</span
+              >
+            </button>
+            <button class="ex-deck" type="button" data-topic="tenses" disabled>
+              <strong data-i18n="alreadyDone.tenses">Saliktie laiki</strong>
+              <span data-i18n="alreadyDone.tensesText"
+                >esmu, biju, būšu vai būtu + darījis, darījusi</span
+              >
+            </button>
+            <button class="ex-deck" type="button" data-topic="commands" disabled>
+              <strong data-i18n="alreadyDone.commands">Pavēles</strong>
+              <span data-i18n="alreadyDone.commandsText">dod, dodiet, lai viņš dod, dosim</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="ad-round" class="ex-hud__round"></p>
+            <span id="ad-points" class="ex-chip ex-chip--plain"></span>
+            <progress
+              id="ad-progress"
+              class="ex-progress"
+              value="0"
+              max="10"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p class="ex-label">
+                <span id="ad-label"></span> · <span id="ad-verb" class="ad-verb" lang="lv"></span>
+              </p>
+              <h2 id="ad-sentence" class="ex-prompt" tabindex="-1" lang="lv"></h2>
+              <p id="ad-translation" class="ex-meta"></p>
+            </div>
+            <div id="ad-groups" class="ad-groups"></div>
+            <div id="ad-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <strong id="ad-feedback-title" class="ex-feedback__title"></strong>
+              <span id="ad-feedback-text"></span>
+            </div>
+            <div class="ex-actions">
+              <button
+                id="ad-check"
+                class="ex-secondary"
+                type="button"
+                disabled
+                data-i18n="common.check"
+              >
+                Pārbaudīt
+              </button>
+              <button id="ad-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="ad-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="ad-summary-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="ad-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.result">Rezultāts</dt>
+              <dd id="ad-summary-points">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="ad-summary-best">0</dd>
+            </div>
+          </dl>
+          <section id="ad-repeat" class="ex-stack" aria-labelledby="ad-repeat-heading">
+            <h3 id="ad-repeat-heading" class="ex-label" data-i18n="alreadyDone.repeat">
+              Atkārto šos teikumus
+            </h3>
+            <ul id="ad-repeat-list" class="ex-list"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="ad-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="ad-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="ad-panel" aria-labelledby="ad-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="ad-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="ad-panel-title">
+        <section aria-labelledby="ad-language-label" data-translation-choice>
+          <h3 id="ad-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="ad-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="ad-how-heading">
+          <h3 id="ad-how-heading" data-i18n="common.howToPlay">Kā spēlēt</h3>
+          <p data-i18n="alreadyDone.howText">
+            Katram teikumam ir divi mēģinājumi. Par pirmo ir 10 punkti, par otro 5. Teikumi ar
+            kļūdām atgriežas nākamajos raundos.
+          </p>
+          <p data-i18n="alreadyDone.keys">Cipari izvēlas formu, Enter pārbauda un turpina.</p>
+        </section>
+        <section aria-labelledby="ad-tenses-heading">
+          <h3 id="ad-tenses-heading" data-i18n="alreadyDone.tenses">Saliktie laiki</h3>
+          <ul class="ad-help">
+            <li data-i18n="alreadyDone.why.present">
+              Saliktā tagadne (esmu darījis): svarīgs ir rezultāts vai pieredze tagad.
+            </li>
+            <li data-i18n="alreadyDone.why.past">
+              Saliktā pagātne (biju darījis): tas notika pirms kāda cita brīža pagātnē.
+            </li>
+            <li data-i18n="alreadyDone.why.future">
+              Saliktā nākotne (būšu darījis): līdz kādam brīdim nākotnē tas jau būs noticis.
+            </li>
+            <li data-i18n="alreadyDone.why.conditional">
+              Vēlējuma izteiksme saliktā formā (būtu darījis): tas būtu noticis citos apstākļos.
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="ad-commands-heading">
+          <h3 id="ad-commands-heading" data-i18n="alreadyDone.commands">Pavēles</h3>
+          <ul class="ad-help">
+            <li data-i18n="alreadyDone.need.tu">
+              Pavēle uz „tu” ir tāda pati kā tagadnes forma: tu dod, dod!
+            </li>
+            <li data-i18n="alreadyDone.need.jus">
+              Pavēle uz „jūs” beidzas ar -iet vai -ieties: dodiet!
+            </li>
+            <li data-i18n="alreadyDone.need.vins">
+              Pavēli citam cilvēkam izsaka ar „lai” un tagadnes 3. personu: lai viņš dod!
+            </li>
+            <li data-i18n="alreadyDone.need.mes">
+              Kopīgam aicinājumam lieto nākotnes formu ar „mēs”: mēs dosim, dosim!
+            </li>
+          </ul>
+        </section>
+        <section aria-labelledby="ad-stats-heading">
+          <h3 id="ad-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="ad-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="ad-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="ad-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="ad-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="ad-sync-dialog" aria-labelledby="ad-sync-title">
+      <h2 id="ad-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="ad-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/already-done/index.js"></script>
+  </body>
+</html>

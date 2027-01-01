@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Conjugation Sprint asks for the conditional, such as “runātu” and “mācītos”. It is a fourth choice in the settings and part of the random mix, and every verb of `data/words.json` has it. `src/lib/verb-forms.js` builds the form from the infinitive, so a new verb needs no extra data.
+- Jau izdarīts!, sentences that need a compound tense or a command. A compound tense has two gaps: the form of “būt” (esmu, biju, būšu, būtu) and the participle, which agrees with the person. Commands are for “tu”, “jūs”, another person with “lai”, or “mēs”. After a mistake the rule is explained before a second try. It has 76 sentences in `data/already-done/sentences.json`, follows the account, and brings back sentences that went wrong. No native speaker has read the sentences yet.
+- `scripts/verb-forms/check-forms.mjs` compares these forms with verb tables, tagged texts and the stems of Tēzaurs, and fails when one is wrong or unconfirmed.
 - Ninety more everyday words, 150 in all, with five new topics: family and people, nature and weather, free time and culture, state and society, and communication and media. Fifteen of them are adjectives. They passed the same dictionary checks as the first sixty and can be used in the same exercises.
 - Every everyday word has an example sentence with English and Russian translations, in `data/topic-words/sentences.json`. In Vārdu kartītes the back of the card shows it, with the main forms of the word. The new front “Teikums” shows the sentence without its word, so the learner recalls the word in the right form. Cards without a sentence then start with the translation. No native speaker has read the sentences yet.
 - Ledus iet! has 24 more sentences, 73 in all. They use the everyday words, and `npm run build:topic-words` fills in the forms of those nouns.

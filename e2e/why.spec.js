@@ -8,7 +8,8 @@ const readJson = async (path) =>
   JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), 'utf8'));
 const readRound = (page) => page.evaluate(() => JSON.parse(window.render_game_to_text()));
 
-const answers = (page) => page.locator('.ex-card .ex-choice:visible:enabled');
+// The endings of Galotņu veidotājs are not form controls, so `:enabled` would miss them.
+const answers = (page) => page.locator('.ex-card .ex-choice:visible:not(:disabled)');
 const wrongBox = (page) => page.locator('.ex-feedback[data-tone="wrong"]');
 
 /** Answer until one is wrong; a lucky right answer moves on to the next question. */

@@ -111,9 +111,11 @@ function explainChoice(item) {
   const verb = item.choice_verbs?.[item.choices.indexOf(state.selectedChoice)];
   if (!verb) return '';
   const form = choiceLabel(item, state.selectedChoice);
-  return item.type === 'multiple_choice_sentence_completion'
-    ? t('why.comesFrom', { form, verb, meaning: t(`why.coming.${verb}`) })
-    : t('why.goesWith', { choice: form, verb });
+  if (item.type !== 'multiple_choice_sentence_completion')
+    return t('why.goesWith', { choice: form, verb });
+  const meaning = t(`why.coming.${verb}`);
+  if (form === verb) return t('why.formIs', { form, uses: meaning });
+  return t('why.comesFrom', { form, verb, meaning });
 }
 
 function renderTags(item) {

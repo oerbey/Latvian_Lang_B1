@@ -1122,7 +1122,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect(card.getByText(`1 of ${tasks.length}`)).toBeVisible();
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
-    await expect(second.locator('#swgPrompt')).toHaveText(next.meaningEn);
+    await expect(second.locator('#swgPrompt')).toHaveText(next.meaning);
     await expect(choose(second, wrong)).toBeDisabled();
     await expect(second.locator('#swgFeedback')).toHaveText('Try again.');
     await expect(second.locator('#swgScore')).toHaveText('Correct: 1');
@@ -1148,7 +1148,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await device.close();
   }
   await signOutAndReturn(page);
-  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaningEn);
+  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaning);
   await expect(page.locator('#swgFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });

@@ -236,6 +236,7 @@ function renderClaims() {
     }),
   );
   els.check.disabled = isChecked || marks.includes(null);
+  els.claims.classList.toggle('is-marked', !marks.includes(null));
 }
 
 function drawChoice(index, answer, place) {
@@ -272,6 +273,8 @@ function mark(index, answer) {
   const open = item.marks.indexOf(null);
   const target = open < 0 ? els.check : els.claims.children[open].querySelector('button');
   target.focus({ preventScroll: true });
+  // The button that appears now would cover the last choices on a short phone.
+  if (open < 0) revealInCard(els.claims);
 }
 
 function check() {

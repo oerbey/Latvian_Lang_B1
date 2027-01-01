@@ -31,6 +31,21 @@ test('the claims, the answers and the feedback fit on a phone', async ({ page })
   }
 });
 
+test('the button that checks covers no choice on a short phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await start(page);
+  const { answers } = await read(page);
+  for (const [index, answer] of answers.entries())
+    await page.locator('.cm-claim').nth(index).locator(`[data-answer="${answer}"]`).click();
+  const gap = () =>
+    page.evaluate(() => {
+      const top = document.querySelector('#cm-check').getBoundingClientRect().top;
+      return top - document.querySelector('#cm-claims').getBoundingClientRect().bottom;
+    });
+  await expect(page.locator('#cm-check')).toBeInViewport({ ratio: 1 });
+  await expect.poll(gap).toBeGreaterThan(0);
+});
+
 test('eight right marks leave one place, and the cat is there', async ({ page }) => {
   await start(page);
   for (let message = 0; message < 4; message += 1) await markRight(page);

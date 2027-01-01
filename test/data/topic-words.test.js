@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { buildRounds } from '../../src/games/endings-builder/rounds.js';
 import { splitSentence } from '../../src/games/flash-cards/logic.js';
 import { normalizeLvEnUnits } from '../../src/games/english-latvian-arcade/logic.js';
@@ -123,4 +124,14 @@ test('the checked verbs are in the shared list once, with their confirmed forms'
   // An exercise that asks for a verb by its meaning needs one right answer.
   for (const { lv, en, ru } of verbs)
     assert.ok(!list.some((row) => row.lv !== lv && (row.en === en || row.ru === ru)), lv);
+});
+
+test('the offline copy of the verbs is the current list', async () => {
+  const source = await readFile(new URL('../../data/words.offline.js', import.meta.url), 'utf8');
+  const scope = { window: {} };
+  runInNewContext(source, scope);
+  assert.equal(
+    JSON.stringify(scope.window.__LATVIAN_WORDS__),
+    JSON.stringify(await read('words.json')),
+  );
 });

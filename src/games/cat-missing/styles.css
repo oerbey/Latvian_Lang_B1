@@ -183,12 +183,12 @@ html[data-bs-theme='dark'] .cm-page {
 
 [data-place='masina'] {
   --cm-x: 53%;
-  --cm-y: 91%;
+  --cm-y: 84%;
 }
 
 [data-place='konteineri'] {
   --cm-x: 84%;
-  --cm-y: 88%;
+  --cm-y: 84%;
 }
 
 .cm-cat {

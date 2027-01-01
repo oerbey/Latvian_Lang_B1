@@ -264,7 +264,7 @@ function submitAnswer(els, state, answer, sourceButton) {
   els.clozeGap?.classList.add(correct ? 'is-correct' : 'is-wrong');
 
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
-  setText(els.feedbackText, buildExplanation(item, correct));
+  setText(els.feedbackText, buildExplanation(item, correct, answer));
   els.next.textContent =
     state.index >= state.deck.length - 1 ? t('common.results') : t('common.next');
   els.next.disabled = false;

@@ -374,7 +374,7 @@ function submitChoice(els, state, answer, sourceButton) {
       button.classList.add('is-correct');
     } else if (button === sourceButton) button.classList.add('is-wrong');
   });
-  resolveAnswer(els, state, correct);
+  resolveAnswer(els, state, correct, answer);
 }
 
 function submitTypedAnswer(els, state) {
@@ -389,10 +389,10 @@ function submitTypedAnswer(els, state) {
   els.buildInput.classList.toggle('is-wrong', !correct);
   els.check.hidden = true;
   if (!correct) els.buildInput.value = state.task.answer;
-  resolveAnswer(els, state, correct);
+  resolveAnswer(els, state, correct, answer);
 }
 
-function resolveAnswer(els, state, correct) {
+function resolveAnswer(els, state, correct, chosen) {
   const { task, current } = state;
   state.answered += 1;
   if (correct) {
@@ -425,10 +425,10 @@ function resolveAnswer(els, state, correct) {
   state.lastAccuracy = calculateAccuracy(state.correct, state.answered);
   saveCheckpoint(state);
   updateHud(els, state);
-  showFeedback(els, state, correct);
+  showFeedback(els, state, correct, chosen);
 }
 
-function showFeedback(els, state, correct) {
+function showFeedback(els, state, correct, chosen) {
   if (state.task.stage !== STAGES.RULE) {
     setText(els.clozeGap, state.task.answer);
     els.clozeGap?.classList.add(correct ? 'is-correct' : 'is-wrong');
@@ -436,7 +436,7 @@ function showFeedback(els, state, correct) {
   els.feedback.hidden = false;
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   setText(els.feedbackTitle, correct ? t('common.correct') : t('common.notQuite'));
-  setText(els.feedbackText, buildExplanation(state.current, correct));
+  setText(els.feedbackText, buildExplanation(state.current, correct, chosen));
   setText(els.next, state.queue.length ? t('common.next') : t('common.finish'));
   els.next.disabled = false;
   els.next.focus({ preventScroll: true });

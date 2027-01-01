@@ -155,4 +155,6 @@ test('buildExplanation reports the required ending in Latvian', () => {
   assert.ok(right.includes('-dama'));
   const wrong = buildExplanation(item, false);
   assert.ok(wrong.includes(item.answer));
+  const chosen = buildExplanation(item, false, item.distractors[0]);
+  assert.match(chosen, /Tava atbilde beidzas ar -dam/);
 });

@@ -10,6 +10,7 @@ import { FORM_FACTORY_DECKS } from '../../lib/progress/form-factory-v3.js';
 import { sanitizeText } from '../../lib/sanitize.js';
 import { clamp, shuffle } from '../../lib/utils.js';
 import { t } from '../../lib/i18n.js';
+import { explainParticiple } from '../../lib/why.js';
 
 export const STAGES = { RULE: 'rule', CLOZE: 'cloze', BUILD: 'build' };
 
@@ -303,15 +304,24 @@ export function xpForAnswer(stage, streak = 0) {
   return base + clamp(Math.floor(streak), 0, 5) * 2;
 }
 
-export function buildExplanation(item, correct) {
+export function buildExplanation(item, correct, chosen = '') {
   const profile = getSubjectProfile(item.subject);
+  const ending =
+    getRequiredEnding(item.subject, item.reflexive) || getAnswerEnding(item.answer) || '';
   const reason = t('formFactory.explain', {
     subject: capitalize(item.subject),
     profile: `${t(`grammar.${profile?.gender ?? 'masculine'}`)}, ${t(`grammar.${profile?.number ?? 'singular'}`)}`,
     verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
-    ending: getRequiredEnding(item.subject, item.reflexive) || getAnswerEnding(item.answer) || '',
+    ending,
   });
-  return correct ? reason : `${t('common.rightAnswer', { answer: item.answer })} ${reason}`;
+  if (correct) return reason;
+  return [
+    t('common.rightAnswer', { answer: item.answer }),
+    explainParticiple(chosen, ending),
+    reason,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 export function buildStemGap(item) {

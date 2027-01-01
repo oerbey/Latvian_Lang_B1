@@ -30,6 +30,7 @@ import { fetchJSON, loadMap } from './loaders.js';
 import { createUI, getMultiplier, normalizeAnswer } from './ui.js';
 import { showReward } from '../../lib/reward.js';
 import { loadLanguage, t } from '../../lib/i18n.js';
+import { explainPrefix, explainPrefixMistake } from './why.js';
 
 const GAME_ID = 'travel-tracker';
 const MAP_PATH = 'assets/img/travel-tracker/latvia.svg';
@@ -158,7 +159,10 @@ function onCorrect(route, form) {
   const others = route.gap.split('____').length > 2 ? [] : route.answers.filter((a) => a !== form);
   finishRoute(route, form, {
     title: strings.correct,
-    detail: [others.length ? `${strings.alsoRight}: ${others.join(', ')}.` : '', route.explain]
+    detail: [
+      others.length ? `${strings.alsoRight}: ${others.join(', ')}.` : '',
+      explainPrefix(route),
+    ]
       .filter(Boolean)
       .join(' '),
     tone: 'right',
@@ -184,11 +188,15 @@ function onWrong(route, guess) {
     const form = route.answers[0];
     finishRoute(route, form, {
       title: `${strings.answerLabel}: ${form}`,
-      detail: route.explain,
+      detail: explainPrefixMistake(route, guess),
       tone: 'wrong',
     });
   } else {
-    ui.showFeedback({ title: strings.wrong, detail: route.hint, tone: 'wrong' });
+    ui.showFeedback({
+      title: strings.wrong,
+      detail: explainPrefixMistake(route, guess),
+      tone: 'wrong',
+    });
     ui.updateScoreboard();
     ui.updateControls();
   }

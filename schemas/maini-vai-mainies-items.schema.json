@@ -5,7 +5,7 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "sentence", "choices", "answer", "hint", "explain", "tags"],
+    "required": ["id", "sentence", "choices", "answer", "hint", "why", "tags"],
     "properties": {
       "id": { "type": "string", "minLength": 1 },
       "sentence": { "type": "string", "minLength": 1 },
@@ -16,7 +16,17 @@
       },
       "answer": { "type": "string", "minLength": 1 },
       "hint": { "type": "string", "minLength": 1 },
-      "explain": { "type": "string", "minLength": 1 },
+      "why": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule"],
+        "properties": {
+          "rule": { "enum": ["object", "self", "with", "about", "teach", "learn", "name"] },
+          "cue": { "type": "string", "minLength": 1 }
+        },
+        "if": { "properties": { "rule": { "enum": ["object", "with", "about"] } } },
+        "then": { "required": ["cue"] }
+      },
       "tags": {
         "type": "array",
         "items": { "type": "string", "minLength": 1 },

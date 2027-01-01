@@ -24,6 +24,7 @@ import { wordQuestProgress } from '../../lib/progress/word-quest.js';
 import { WORD_QUEST_NODE_COUNTS } from '../../lib/progress/word-quest-worlds.js';
 import { readLegacyWordQuestProgress } from './legacy-progress.js';
 import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib/i18n.js';
+import { explainPassive, explainReflexive } from '../../lib/why.js';
 
 const XP_PER_LEVEL = 120;
 const BASE_XP = 10;
@@ -377,23 +378,25 @@ function buildPrefixChallenges(data, count) {
 /** Prefixed nākt challenges: match each verb to its core meaning and logic. */
 function buildPrefixedComingChallenges(data, count) {
   const words = Array.isArray(data?.target_words) ? data.target_words : [];
-  const usable = words.filter((entry) => entry.lemma && entry.meaning_en);
+  const meaningOf = (entry) => entry[`meaning_${wordLanguage}`];
+  const usable = words.filter((entry) => entry.lemma && meaningOf(entry));
   if (usable.length < 4) return [];
   const selected = pick(usable, count);
   return selected.map((entry) => {
     const wrongPool = usable.filter((word) => word.lemma !== entry.lemma);
-    const wrongs = pick(wrongPool, 3).map((word) => word.meaning_en);
-    const options = shuffle([entry.meaning_en, ...wrongs]);
+    const wrongs = pick(wrongPool, 3).map(meaningOf);
+    const meaning = meaningOf(entry);
+    const options = shuffle([meaning, ...wrongs]);
     return {
       type: 'meaning',
       word: entry.lemma,
       prompt: `${t('wordQuest.matchVerb')}<br/><strong lang="lv">${entry.lemma}</strong>`,
       hint: entry.example_lv ? t('wordQuest.example', { example: entry.example_lv }) : '',
       options,
-      correct: entry.meaning_en,
+      correct: meaning,
       explain: entry.example_lv
-        ? `${entry.lemma} = ${entry.meaning_en}. ${entry.example_lv}`
-        : `${entry.lemma} = ${entry.meaning_en}`,
+        ? `${entry.lemma} = ${meaning}. ${entry.example_lv}`
+        : `${entry.lemma} = ${meaning}`,
     };
   });
 }
@@ -412,7 +415,7 @@ function buildReflexiveChallenges(data, count) {
       hint: item.hint || '',
       options,
       correct: item.answer,
-      explain: item.explain || t('wordQuest.answer', { answer: item.answer }),
+      explain: explainReflexive(item),
     };
   });
 }
@@ -467,10 +470,10 @@ function buildPassiveChallenges(data, count) {
       word: item.verb,
       prompt: `${t('wordQuest.active')} <strong lang="lv">${item.active}</strong><br/><span
         class="wq-prompt-hint">${t('wordQuest.formPassive')} <em>${t(`grammar.${tense}`)}</em></span>`,
-      hint: item.hint || '',
+      hint: '',
       options,
       correct: correctForm,
-      explain: item.explain || correctForm,
+      explain: explainPassive(item, tense),
     };
   });
 }

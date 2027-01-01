@@ -8,7 +8,10 @@
  */
 
 import { mountDnD } from './dnd.js';
-import { getTable } from './endings-resolver.js';
+import { t } from '../../lib/i18n.js';
+import { getTable, isSoftened } from './endings-resolver.js';
+import { norm } from './norm.js';
+import { buildFullForm } from './rounds.js';
 
 function interpolate(template, values) {
   if (!template) return '';
@@ -53,10 +56,11 @@ export function buildRoundBrief({ round, state, strings }) {
 }
 
 /** @param {'right' | 'wrong' | ''} tone Without a tone the text is a plain hint. */
-export function setFeedback(feedbackEl, tone, text) {
+export function setFeedback(feedbackEl, tone, text, why = '') {
   if (tone) feedbackEl.dataset.tone = tone;
   else delete feedbackEl.dataset.tone;
   feedbackEl.querySelector('[data-eb-feedback]').textContent = text;
+  feedbackEl.querySelector('[data-eb-why]').textContent = why;
 }
 
 export function insertChar(answerInput, ch) {
@@ -141,6 +145,38 @@ export function renderExplanation({ round, strings, explainEl, shell }) {
   explainEl.append(body);
   explainEl.hidden = false;
   shell.setRuleOpen(true);
+}
+
+/** Every slot of the word's table with its ending and full form. */
+function listForms({ item }) {
+  const table = getTable(item.pos, item.schema) ?? {};
+  return Object.entries(table).flatMap(([name, row]) =>
+    Object.entries(row).map(([column, ending]) => {
+      const [number, gender] = column.split('_');
+      const gram = { case: name, number, ...(gender && { gender }) };
+      const stem = (isSoftened({ schema: item.schema, gram }) && item.softStem) || item.stem;
+      return { gram, ending, form: buildFullForm(stem, ending) };
+    }),
+  );
+}
+
+function explainMistake(round, found, strings, [key, values, unknown]) {
+  const names = [...new Set(found.map(({ gram }) => formatGramLabel(gram, strings)))];
+  const chosen = names.length ? t(key, { ...values, uses: names.join(', ') }) : t(unknown, values);
+  return `${chosen} ${t('why.needed', { uses: formatGramLabel(round.gram, strings) })}`;
+}
+
+/** Say which cases a wrong ending belongs to in the table of this word. */
+export function explainEnding(round, ending, strings) {
+  const found = listForms(round).filter((entry) => entry.ending === ending);
+  return explainMistake(round, found, strings, ['why.endingIs', { ending }, 'why.noEnding']);
+}
+
+/** Say which cases a wrong typed form stands for, when the word has such a form. */
+export function explainTyped(round, form, strings) {
+  const found = listForms(round).filter((entry) => norm(entry.form) === form);
+  const word = round.item.translation?.lv ?? round.item.display;
+  return explainMistake(round, found, strings, ['why.formIs', { form, word }, 'why.noForm']);
 }
 
 function explain(round, strings) {

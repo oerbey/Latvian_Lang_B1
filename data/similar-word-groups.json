@@ -19,24 +19,33 @@
           "id": "zimet-atzimeta",
           "word": "atzīmēta",
           "meaning_en": "marked, noted",
+          "meaning_ru": "отмеченная",
           "sentence_lv": "Šī kļūda ir ___ pārskatā.",
+          "explanation_lv": "„Atzīmēta” ir izcelta vai reģistrēta, piemēram, tekstā vai sarakstā.",
           "explanation_en": "Atzīmēta points to something marked, selected, or noted in a source.",
+          "explanation_ru": "«Atzīmēta» — что-то выделили или отметили, например в тексте или списке.",
           "tags": ["PREFIX", "PARTICIPLE"]
         },
         {
           "id": "zimet-piezimeta",
           "word": "piezīmēta",
           "meaning_en": "written down, annotated",
+          "meaning_ru": "приписанная рядом",
           "sentence_lv": "Adrese ir ___ blakus vārdam.",
+          "explanation_lv": "„Piezīmēta” ir pierakstīta klāt vai blakus kaut kam.",
           "explanation_en": "Piezīmēta means added as a note or written down beside something.",
+          "explanation_ru": "«Piezīmēta» — приписанная или дорисованная рядом с чем-то.",
           "tags": ["PREFIX", "NOTE"]
         },
         {
           "id": "zimet-parzimeta",
           "word": "pārzīmēta",
           "meaning_en": "copied, drawn over",
+          "meaning_ru": "перерисованная",
           "sentence_lv": "Karte ir ___ jaunā lapā.",
+          "explanation_lv": "„Pārzīmēta” ir karte, plāns vai attēls, ko uzzīmē vēlreiz citur.",
           "explanation_en": "Pārzīmēta is used when a drawing or plan is copied or redrawn.",
+          "explanation_ru": "«Pārzīmēta» говорят о карте, плане или рисунке, которые перерисовали.",
           "tags": ["PREFIX", "DRAWING"]
         }
       ]
@@ -50,24 +59,33 @@
           "id": "ciesama-pieciesama",
           "word": "pieciešama",
           "meaning_en": "tolerable, acceptable",
+          "meaning_ru": "допустимая, терпимая",
           "sentence_lv": "Neliela kavēšanās šoreiz ir ___.",
+          "explanation_lv": "„Pieciešama” ir tāda, ko var paciest vai pieļaut.",
           "explanation_en": "Pieciešama marks something that can be tolerated or accepted.",
+          "explanation_ru": "«Pieciešama» — такая, которую можно стерпеть или допустить.",
           "tags": ["ADJECTIVE", "TOLERANCE"]
         },
         {
           "id": "ciesama-ciesama",
           "word": "ciešama",
           "meaning_en": "bearable",
+          "meaning_ru": "сносная",
           "sentence_lv": "Situācija ir ___, bet ne patīkama.",
+          "explanation_lv": "„Ciešama” nav laba, bet to var izturēt.",
           "explanation_en": "Ciešama means bearable: not good, but possible to endure.",
+          "explanation_ru": "«Ciešama» — не хорошая, но её можно вынести.",
           "tags": ["ADJECTIVE", "STATE"]
         },
         {
           "id": "ciesama-nepieciesama",
           "word": "nepieciešama",
           "meaning_en": "necessary",
+          "meaning_ru": "необходимая",
           "sentence_lv": "Šī atļauja ir ___ pirms brauciena.",
+          "explanation_lv": "„Nepieciešama” ir tāda, bez kuras nevar iztikt.",
           "explanation_en": "Nepieciešama means required or necessary.",
+          "explanation_ru": "«Nepieciešama» — такая, без которой не обойтись.",
           "tags": ["ADJECTIVE", "NECESSITY"]
         }
       ]
@@ -81,24 +99,33 @@
           "id": "radit-radita-shown",
           "word": "rādīta",
           "meaning_en": "shown",
+          "meaning_ru": "показанная",
           "sentence_lv": "Filma vakar tika ___ televīzijā.",
+          "explanation_lv": "„Rādīta” ir no „rādīt”: to kāds rāda citiem, piemēram, televīzijā.",
           "explanation_en": "Rādīta comes from rādīt and means shown or broadcast.",
+          "explanation_ru": "«Rādīta» — от «rādīt»: её показывали, например по телевизору.",
           "tags": ["VOWEL", "PASSIVE"]
         },
         {
           "id": "radit-radita-created",
           "word": "radīta",
           "meaning_en": "created",
+          "meaning_ru": "созданная",
           "sentence_lv": "Šī metode ir ___ tieši studentiem.",
+          "explanation_lv": "„Radīta” ir no „radīt”: kāds to ir izveidojis no jauna.",
           "explanation_en": "Radīta comes from radīt and means created.",
+          "explanation_ru": "«Radīta» — от «radīt»: её создали.",
           "tags": ["VOWEL", "CREATION"]
         },
         {
           "id": "radit-paradita",
           "word": "parādīta",
           "meaning_en": "demonstrated, displayed",
+          "meaning_ru": "показанная, представленная",
           "sentence_lv": "Diagramma ir ___ prezentācijas beigās.",
+          "explanation_lv": "„Parādīta” uzsver, ka kaut kas vienreiz ir padarīts redzams citiem.",
           "explanation_en": "Parādīta emphasizes that something has been shown, displayed, or demonstrated.",
+          "explanation_ru": "«Parādīta» подчёркивает, что что-то один раз показали, продемонстрировали.",
           "tags": ["PREFIX", "DISPLAY"]
         }
       ]
@@ -112,24 +139,33 @@
           "id": "sakt-sacis",
           "word": "sācis",
           "meaning_en": "started, begun",
+          "meaning_ru": "начавший",
           "sentence_lv": "Viņš ir ___ jaunu kursu.",
+          "explanation_lv": "„Sācis” ir vienkāršākais vārds: kāds ir iesācis kaut ko darīt.",
           "explanation_en": "Sācis is the neutral form for having started or begun something.",
+          "explanation_ru": "«Sācis» — самое простое слово: кто-то начал что-то делать.",
           "tags": ["VERB FORM", "ACTION"]
         },
         {
           "id": "sakt-pasacis",
           "word": "pasācis",
           "meaning_en": "started doing, undertaken",
+          "meaning_ru": "затеявший",
           "sentence_lv": "Ko tu atkal esi ___ darīt?",
+          "explanation_lv": "„Pasācis” bieži nozīmē, ka kāds ir izdomājis un uzsācis ko negaidītu.",
           "explanation_en": "Pasācis often sounds like someone has taken up or started doing something.",
+          "explanation_ru": "«Pasācis» часто значит, что кто-то затеял что-то неожиданное.",
           "tags": ["PREFIX", "ACTION"]
         },
         {
           "id": "sakt-partraucis",
           "word": "pārtraucis",
           "meaning_en": "interrupted, stopped",
+          "meaning_ru": "прервавший",
           "sentence_lv": "Runātājs ir ___ lekciju uz brīdi.",
+          "explanation_lv": "„Pārtraucis” ir apturējis darbību, pirms tā ir beigusies.",
           "explanation_en": "Pārtraucis means stopped or interrupted an action.",
+          "explanation_ru": "«Pārtraucis» — остановил, прервал действие.",
           "tags": ["PREFIX", "STOP"]
         }
       ]
@@ -143,24 +179,33 @@
           "id": "sniegt-pasniegta",
           "word": "pasniegta",
           "meaning_en": "served, presented",
+          "meaning_ru": "поданная, преподнесённая",
           "sentence_lv": "Zupa tika ___ karsta.",
+          "explanation_lv": "„Pasniegta” lieto par ēdienu, ko noliek viesa priekšā, vai par dāvanu.",
           "explanation_en": "Pasniegta is used for food being served or something being presented.",
+          "explanation_ru": "«Pasniegta» говорят о поданной еде или о вручённом подарке.",
           "tags": ["PREFIX", "PRESENTATION"]
         },
         {
           "id": "sniegt-sniegta",
           "word": "sniegta",
           "meaning_en": "given, provided",
+          "meaning_ru": "оказанная, предоставленная",
           "sentence_lv": "Palīdzība tika ___ laikā.",
+          "explanation_lv": "„Sniegta” lieto par palīdzību, atbildi vai informāciju, ko kāds dod.",
           "explanation_en": "Sniegta means given, offered, or provided.",
+          "explanation_ru": "«Sniegta» говорят о помощи, ответе или информации, которые кто-то даёт.",
           "tags": ["PASSIVE", "SUPPORT"]
         },
         {
           "id": "sniegt-sasniegta",
           "word": "sasniegta",
           "meaning_en": "achieved, reached",
+          "meaning_ru": "достигнутая",
           "sentence_lv": "Vienošanās tika ___ pēc ilgām sarunām.",
+          "explanation_lv": "„Sasniegta” ir panākta, parasti pēc pūlēm.",
           "explanation_en": "Sasniegta means reached or achieved after effort.",
+          "explanation_ru": "«Sasniegta» — достигнутая, обычно после усилий.",
           "tags": ["PREFIX", "RESULT"]
         }
       ]
@@ -174,24 +219,33 @@
           "id": "veicami-veicami",
           "word": "veicami",
           "meaning_en": "to be done, performable",
+          "meaning_ru": "которые нужно выполнить",
           "sentence_lv": "Šie darbi ir ___ līdz piektdienai.",
+          "explanation_lv": "„Veicami” ir darbi, kas jāizdara vai ko var izdarīt.",
           "explanation_en": "Veicami describes tasks that are to be carried out or can be performed.",
+          "explanation_ru": "«Veicami» — дела, которые нужно или можно выполнить.",
           "tags": ["ADJECTIVE", "TASKS"]
         },
         {
           "id": "veicami-sveicami",
           "word": "sveicami",
           "meaning_en": "welcome, commendable",
+          "meaning_ru": "достойные одобрения",
           "sentence_lv": "Jūsu centieni ir ___.",
+          "explanation_lv": "„Sveicami” ir tādi, ko vērtē atzinīgi.",
           "explanation_en": "Sveicami describes something welcome or commendable.",
+          "explanation_ru": "«Sveicami» — такие, которые приветствуют и одобряют.",
           "tags": ["ADJECTIVE", "APPROVAL"]
         },
         {
           "id": "veicami-apsveicami",
           "word": "apsveicami",
           "meaning_en": "congratulatory, worthy of congratulations",
+          "meaning_ru": "достойные поздравления",
           "sentence_lv": "Uzvarētāji ir ___ pēc fināla.",
+          "explanation_lv": "„Apsveicami” ir cilvēki vai panākumi, kurus ir vērts apsveikt.",
           "explanation_en": "Apsveicami points to people or results worthy of congratulations.",
+          "explanation_ru": "«Apsveicami» — люди или успехи, с которыми стоит поздравить.",
           "tags": ["ADJECTIVE", "CONGRATULATION"]
         }
       ]
@@ -205,24 +259,33 @@
           "id": "amas-rekinamas",
           "word": "rēķināmas",
           "meaning_en": "countable, calculable",
+          "meaning_ru": "исчисляемые",
           "sentence_lv": "Izmaksas ir ___ jau šodien.",
+          "explanation_lv": "„Rēķināmas” ir tādas, ko var saskaitīt vai aprēķināt.",
           "explanation_en": "Rēķināmas describes things that can be counted or calculated.",
+          "explanation_ru": "«Rēķināmas» — такие, которые можно сосчитать или вычислить.",
           "tags": ["ADJECTIVE", "CALCULATION"]
         },
         {
           "id": "amas-iespejamas",
           "word": "iespējamas",
           "meaning_en": "possible",
+          "meaning_ru": "возможные",
           "sentence_lv": "Izmaiņas grafikā ir ___ nākamnedēļ.",
+          "explanation_lv": "„Iespējamas” ir tādas, kas var notikt.",
           "explanation_en": "Iespējamas means possible or able to happen.",
+          "explanation_ru": "«Iespējamas» — такие, которые могут произойти.",
           "tags": ["ADJECTIVE", "POSSIBILITY"]
         },
         {
           "id": "amas-risinamas",
           "word": "risināmas",
           "meaning_en": "solvable",
+          "meaning_ru": "решаемые",
           "sentence_lv": "Šīs problēmas ir ___ kopīgā darbā.",
+          "explanation_lv": "„Risināmas” ir problēmas, kuras var atrisināt.",
           "explanation_en": "Risināmas describes problems that can be solved.",
+          "explanation_ru": "«Risināmas» — проблемы, которые можно решить.",
           "tags": ["ADJECTIVE", "SOLUTION"]
         }
       ]
@@ -236,24 +299,33 @@
           "id": "teiktais-pateiktais",
           "word": "pateiktais",
           "meaning_en": "what was said",
+          "meaning_ru": "то, что было сказано",
           "sentence_lv": "___ sapulcē vēl jāprecizē.",
+          "explanation_lv": "„Pateiktais” ir tas, ko kāds jau ir pateicis.",
           "explanation_en": "Pateiktais refers to the content that was said.",
+          "explanation_ru": "«Pateiktais» — то, что кто-то уже сказал.",
           "tags": ["NOMINAL FORM", "SPEECH"]
         },
         {
           "id": "teiktais-paveiktais",
           "word": "paveiktais",
           "meaning_en": "what was accomplished",
+          "meaning_ru": "то, что было сделано",
           "sentence_lv": "___ šonedēļ ir redzams rezultātos.",
+          "explanation_lv": "„Paveiktais” ir darbs, kas jau ir izdarīts.",
           "explanation_en": "Paveiktais refers to completed work or what has been accomplished.",
+          "explanation_ru": "«Paveiktais» — уже сделанная работа.",
           "tags": ["NOMINAL FORM", "RESULT"]
         },
         {
           "id": "teiktais-pasakamais",
           "word": "pasakāmais",
           "meaning_en": "what must or should be said",
+          "meaning_ru": "то, что нужно сказать",
           "sentence_lv": "Viss ___ jāizsaka skaidri.",
+          "explanation_lv": "„Pasakāmais” ir tas, kas vēl jāpasaka.",
           "explanation_en": "Pasakāmais points to the message that still needs to be said.",
+          "explanation_ru": "«Pasakāmais» — то, что ещё нужно сказать.",
           "tags": ["NOMINAL FORM", "SPEECH"]
         }
       ]
@@ -267,24 +339,33 @@
           "id": "inos-kaitinoss",
           "word": "kaitinošs",
           "meaning_en": "annoying",
+          "meaning_ru": "раздражающий",
           "sentence_lv": "Šis troksnis ir ___.",
+          "explanation_lv": "„Kaitinošs” ir tāds, kas kādu kaitina.",
           "explanation_en": "Kaitinošs describes something that annoys or irritates.",
+          "explanation_ru": "«Kaitinošs» — такой, который раздражает.",
           "tags": ["ADJECTIVE", "EFFECT"]
         },
         {
           "id": "inos-motivejoss",
           "word": "motivējošs",
           "meaning_en": "motivating",
+          "meaning_ru": "мотивирующий",
           "sentence_lv": "Labs piemērs ir ___.",
+          "explanation_lv": "„Motivējošs” ir tāds, kas dod vēlēšanos kaut ko darīt.",
           "explanation_en": "Motivējošs describes something that gives motivation.",
+          "explanation_ru": "«Motivējošs» — такой, который даёт желание что-то делать.",
           "tags": ["ADJECTIVE", "EFFECT"]
         },
         {
           "id": "inos-izaicinoss",
           "word": "izaicinošs",
           "meaning_en": "challenging",
+          "meaning_ru": "требующий усилий, сложный",
           "sentence_lv": "Uzdevums bija ___, bet vērtīgs.",
+          "explanation_lv": "„Izaicinošs” ir grūts uzdevums, kas liek sasprindzināties.",
           "explanation_en": "Izaicinošs describes something challenging or demanding.",
+          "explanation_ru": "«Izaicinošs» — трудный, требующий усилий.",
           "tags": ["ADJECTIVE", "DIFFICULTY"]
         }
       ]
@@ -298,24 +379,33 @@
           "id": "ama-nepieciesama",
           "word": "nepieciešama",
           "meaning_en": "necessary",
+          "meaning_ru": "необходимая",
           "sentence_lv": "Komandai ir ___ skaidra stratēģija.",
+          "explanation_lv": "„Nepieciešama” ir tāda, bez kuras nevar iztikt.",
           "explanation_en": "Nepieciešama marks something that is required.",
+          "explanation_ru": "«Nepieciešama» — такая, без которой не обойтись.",
           "tags": ["ADJECTIVE", "NECESSITY"]
         },
         {
           "id": "ama-apsveicama",
           "word": "apsveicama",
           "meaning_en": "commendable, welcome",
+          "meaning_ru": "достойная одобрения",
           "sentence_lv": "Šāda iniciatīva ir ___.",
+          "explanation_lv": "„Apsveicama” ir rīcība vai iniciatīva, kuru vērtē atzinīgi.",
           "explanation_en": "Apsveicama describes an action or initiative that deserves approval.",
+          "explanation_ru": "«Apsveicama» — поступок или инициатива, которые заслуживают одобрения.",
           "tags": ["ADJECTIVE", "APPROVAL"]
         },
         {
           "id": "ama-skaidrojama",
           "word": "skaidrojama",
           "meaning_en": "explainable, needing explanation",
+          "meaning_ru": "объяснимая, требующая объяснения",
           "sentence_lv": "Šī atšķirība ir ___ ar kontekstu.",
+          "explanation_lv": "„Skaidrojama” ir tāda, ko var vai vajag izskaidrot.",
           "explanation_en": "Skaidrojama means explainable or requiring explanation.",
+          "explanation_ru": "«Skaidrojama» — такая, которую можно или нужно объяснить.",
           "tags": ["ADJECTIVE", "EXPLANATION"]
         }
       ]
@@ -329,24 +419,33 @@
           "id": "oties-darbojoties",
           "word": "darbojoties",
           "meaning_en": "while working, while functioning",
+          "meaning_ru": "во время работы",
           "sentence_lv": "Iekārta sakarst ___ visu dienu.",
+          "explanation_lv": "„Darbojoties” nozīmē „kamēr kaut kas darbojas”.",
           "explanation_en": "Darbojoties means while working or functioning.",
+          "explanation_ru": "«Darbojoties» — «пока что-то работает».",
           "tags": ["-OTIES", "PROCESS"]
         },
         {
           "id": "oties-pateicoties",
           "word": "pateicoties",
           "meaning_en": "thanks to",
+          "meaning_ru": "благодаря",
           "sentence_lv": "___ komandai, projekts izdevās.",
+          "explanation_lv": "„Pateicoties” nosauc cilvēku vai iemeslu, kas palīdzēja.",
           "explanation_en": "Pateicoties introduces the cause or support that made something possible.",
+          "explanation_ru": "«Pateicoties» называет того или то, что помогло.",
           "tags": ["-OTIES", "CAUSE"]
         },
         {
           "id": "oties-uzmanoties",
           "word": "uzmanoties",
           "meaning_en": "being careful, while taking care",
+          "meaning_ru": "остерегаясь",
           "sentence_lv": "Ej pa ledu, ___ no plaisām.",
+          "explanation_lv": "„Uzmanoties” nozīmē „esot uzmanīgam”, bieži ar „no”.",
           "explanation_en": "Uzmanoties means being careful, often with no plus the risk.",
+          "explanation_ru": "«Uzmanoties» — «остерегаясь», часто с «no».",
           "tags": ["-OTIES", "CAUTION"]
         }
       ]

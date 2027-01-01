@@ -27,6 +27,7 @@ import {
   buildOptions,
   buildPromptPool,
   calculateScoreDelta,
+  explainMistake,
   normalizePaceMode,
 } from './logic.js';
 import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
@@ -83,6 +84,7 @@ await loadLanguage();
   const perStatsEl = id('perstats');
   const roundProgressEl = id('roundProgress');
   const feedbackEl = id('feedback');
+  const whyEl = id('why');
   const againBtn = id('again');
   const skipBtn = id('skip');
   const nextBtn = id('next');
@@ -458,6 +460,7 @@ await loadLanguage();
           'wrong',
         );
       }
+      whyEl.textContent = explainMistake(current, selected, promptPool);
     }
 
     const correctButton = buttons.find((node) => node.textContent === current.correct);
@@ -665,6 +668,7 @@ await loadLanguage();
 
   function setFeedback(message, tone = '') {
     feedbackEl.textContent = message;
+    whyEl.textContent = '';
     feedbackEl.parentElement.dataset.tone = tone;
   }
 

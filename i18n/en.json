@@ -279,7 +279,6 @@
     "next": "Next task",
     "score": "Score",
     "streak": "Streak",
-    "hint": "Hint",
     "correct": "Correct!",
     "wrong": "Try again!",
     "instructions_builder": "Choose tense, patient, and the correct participle ending.",
@@ -316,7 +315,6 @@
     },
     "status": {
       "chooseAll": "Choose a tense, patient and ending first.",
-      "builderEndingHint": "Correct ending: {ending} ({gender}).",
       "streakBonus": "Streak bonus! ({count}) +10 xp",
       "loadError": "Failed to load tasks.",
       "noTasks": "No tasks available."
@@ -324,6 +322,78 @@
     "glyphAlt": {
       "ok": "Success icon",
       "error": "Error icon"
+    }
+  },
+  "why": {
+    "verbPerson": "“{chosen}” goes with “{pronouns}”.",
+    "verbTense": "“{chosen}” is the {tense}, and here you need the {wanted}.",
+    "verbOther": "“{chosen}” is a form of another verb, “{verb}”.",
+    "verbNoForm": "This verb has no form “{chosen}”.",
+    "verbRule": "With “{pronoun}”, the {tense} ends in {ending}.",
+    "formIs": "“{form}”: {uses}.",
+    "noForm": "“{word}” has no form “{form}”.",
+    "needed": "Needed here: {uses}.",
+    "asks": {
+      "kas": "The word answers “kas?”, so it is in the nominative.",
+      "ko": "The word answers “ko?”, so it is in the accusative.",
+      "kur": "The word answers “kur?”, so it is in the locative.",
+      "kā": "The word answers “kā?” and stands before another noun, so it is in the genitive."
+    },
+    "after": {
+      "case": "After “{prep}”, the singular is in the {case}.",
+      "uzPlace": "“Uz” with a place or a surface (“uz kā?”) takes the genitive.",
+      "uzGoal": "“Uz” with a direction (“uz kurieni?”) takes the accusative."
+    },
+    "reflexive": {
+      "object": "The action has an object, “ko?”: “{cue}”. So the verb is not reflexive.",
+      "self": "There is no object: the subject itself changes. So the verb is reflexive.",
+      "with": "“{cue}” answers “ar ko?”: both sides do it together. So the verb is reflexive.",
+      "about": "“{cue}” answers “par ko?”. Here the verb has to be reflexive.",
+      "teach": "Someone teaches others here, so it is “mācīt”. “Mācīties” means to learn.",
+      "learn": "Someone learns here, so it is “mācīties”. “Mācīt” means to teach others.",
+      "name": "This is about one’s own name, so it is “saukties”. “Saukt” needs an object: “ko sauc?”"
+    },
+    "passive": {
+      "ending": "“{patient}”: {gender}, {number}. So the participle ends in {ending}.",
+      "tense": "The tense you need is the {tense}, so “{aux}”.",
+      "patient": "In the passive, the object of the action becomes the subject, in the nominative: “{patient}”."
+    },
+    "participle": {
+      "ending": "Your answer ends in {ending}: {uses}.",
+      "stem": "The ending is right. Check the letters before it."
+    },
+    "prefix": {
+      "has": "“{form}” has the prefix {prefix}-: {meaning}.",
+      "none": "“{form}” has no prefix: it only names the movement.",
+      "needed": "“{cue}” needs {prefixes}.",
+      "plain": "“{cue}” already names the direction or the way, so the verb works without a prefix.",
+      "right": "The prefix is right. Check the tense and the person.",
+      "or": "or",
+      "meanings": {
+        "iz": "out, away from",
+        "ie": "in, into",
+        "at": "here, back",
+        "aiz": "away",
+        "pie": "up to, close to",
+        "pār": "across, over",
+        "ap": "around",
+        "uz": "up, onto",
+        "no": "down, off"
+      }
+    },
+    "endingIs": "{ending}: {uses}.",
+    "noEnding": "The rule table of this word has no ending {ending}.",
+    "duty": "Here this is someone else’s duty, not “{who}”. The person who has to do it is in the dative (“kam?”), then come jā- and the 3rd person.",
+    "comesFrom": "“{form}” comes from “{verb}”: {meaning}.",
+    "goesWith": "“{choice}” goes with “{verb}”.",
+    "coming": {
+      "nonākt": "to reach a result or end up somewhere",
+      "pārnākt": "to come back home",
+      "sanākt": "to gather together",
+      "atnākt": "to come to a place",
+      "pienākties": "to be due to someone",
+      "nākties": "to have to",
+      "pienākt": "to come up close, or to arrive (a time)"
     }
   },
   "sentenceSurgery": {
@@ -542,7 +612,6 @@
     "score0": "Score: 0",
     "streakValue": "Streak: {count}",
     "streak0": "Streak: 0",
-    "hint": "Hint",
     "step1": "Read what has happened and what has to be done.",
     "step2": "Tap the person who has to do it, or drag the card there.",
     "step3": "The first try is worth 10 points, and each mistake takes 3 away.",
@@ -563,7 +632,6 @@
     "pointsHelp": "A right answer is worth 5 points. Each mistake in the same sentence takes 2 away. Every 5 right answers in a row earn 10 more points.",
     "scoreValue": "Score: {count}",
     "streakValue": "Streak: {count}",
-    "hint": "Hint",
     "complete": "Level complete!"
   },
   "sync": {
@@ -1396,7 +1464,6 @@
     "next": "Next",
     "similarHelp": "Practise shades of meaning between similar prefixed verbs, participles and adjectives. You have two tries for each task.",
     "byGroup": "Tasks finished in each group",
-    "clue": "Clue: {clue}.",
     "revealed": "Here is the answer.",
     "completeSentence": "Complete the sentence",
     "matchMeaning": "Match the meaning",
@@ -1407,7 +1474,6 @@
     "clear": "Clear",
     "comingHelp": "Choose the form by its context: a place, home, a conclusion, meeting together, a duty or a right. You have two tries for each task.",
     "taskList": "List of tasks",
-    "tip": "Hint: {tip}",
     "inOrder": "Choose the words in order."
   }
 }

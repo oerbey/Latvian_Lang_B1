@@ -431,3 +431,15 @@ test('buildExplanation names the answer and its grammatical context', () => {
   assert.ok(text.includes(build.ending));
   assert.equal(buildExplanation(null, true), '');
 });
+
+test('buildExplanation says what a wrong form or a wrong assembly stands for', () => {
+  const build = buildTask(abonet, verbs, { stage: STAGES.BUILD, rng: seededRng(9) });
+  const forms = abonet.conj[build.tense];
+  const other = Object.values(forms).find((form) => form !== build.answer);
+  const text = buildExplanation(build, false, { chosen: other, verb: abonet });
+  assert.ok(text.includes(`„${other}” lieto ar`), text);
+  const invented = buildExplanation(build, false, { chosen: 'abonxyz', verb: abonet });
+  assert.ok(invented.includes('nav formas „abonxyz”'), invented);
+  const right = buildExplanation(build, true, { chosen: build.answer, verb: abonet });
+  assert.ok(!right.includes('lieto ar'), right);
+});

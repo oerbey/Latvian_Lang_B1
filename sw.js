@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v76';
+const CACHE_VERSION = 'v77';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -175,6 +175,7 @@ const CORE_ASSETS = [
   './src/games/word-quest/legacy-progress.js',
   './src/games/word-quest/styles.css',
   './src/lib/utils.js',
+  './src/lib/why.js',
   './src/lib/words-data.js',
   './src/lib/reward.js',
   './character-traits.html',
@@ -226,6 +227,7 @@ const CORE_ASSETS = [
   './src/games/darbibas-vardi-v2/styles.css',
   './src/games/decl6-detective/index.js',
   './src/games/decl6-detective/legacy-progress.js',
+  './src/games/decl6-detective/why.js',
   './src/games/duty-dispatcher/index.js',
   './src/games/duty-dispatcher/legacy-progress.js',
   './src/games/english-latvian-arcade/index.js',
@@ -283,6 +285,7 @@ const CORE_ASSETS = [
   './src/games/travel-tracker/ui.js',
   './src/lib/i18n-format.js',
   './src/games/travel-tracker/legacy-progress.js',
+  './src/games/travel-tracker/why.js',
   './data/words.json',
   './data/words/index.json',
   './data/words/chunk-01.json',

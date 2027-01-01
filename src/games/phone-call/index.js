@@ -8,7 +8,7 @@
 import { recordAnswer } from '../../lib/answer-stats.js';
 import { mustId } from '../../lib/dom.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
-import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
+import { createExercisePanel, jumpIntoView, revealInCard } from '../../lib/exercise-screen.js';
 import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib/i18n.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
@@ -190,7 +190,7 @@ function renderQuestion() {
   els.prompt.focus({ preventScroll: true });
   // A short phone has no room for the ad and all the words, so the words go first. This jumps,
   // because the reveal below would stop a smooth scroll before the words are in view.
-  els.tiles.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jumpIntoView(els.tiles);
   revealInCard(els.prompt.parentElement);
 }
 

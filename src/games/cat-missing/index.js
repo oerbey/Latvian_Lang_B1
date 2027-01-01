@@ -9,7 +9,7 @@
 import { recordAnswer } from '../../lib/answer-stats.js';
 import { mustId } from '../../lib/dom.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
-import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
+import { createExercisePanel, jumpIntoView, revealInCard } from '../../lib/exercise-screen.js';
 import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib/i18n.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
@@ -200,7 +200,7 @@ function renderMessage() {
   renderHud();
   els.prompt.focus({ preventScroll: true });
   // On a short phone the map leaves no room for both claims, so they go first.
-  els.claims.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jumpIntoView(els.claims);
   revealInCard(els.prompt.parentElement);
 }
 
@@ -332,7 +332,7 @@ function renderSearch() {
   renderMap();
   renderHud();
   els.prompt.focus({ preventScroll: true });
-  els.map.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jumpIntoView(els.map);
 }
 
 function guess(place) {

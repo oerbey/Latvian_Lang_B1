@@ -90,6 +90,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- On small phones the last words of a question in Zvans par sludinājumu no longer end up partly below the screen when the page font arrives late.
 - No exercise reads Latvian with the voice of another language any more. Without a recording or a Latvian voice on the device, the sound button stays hidden. This leaves out present and past forms of verbs such as “nest”, where the spelling does not show how the “e” sounds.
 - Zvans par sludinājumu scrolls to the words of a new question on short phones. Long questions used to open with the last row of words below the screen.
 - In Darbības Vārdi, “Jauns komplekts” replaces the words of a fixed set. It used to deal the same words again, and nothing else on the page could change them. Results and statistics stay.

@@ -1,9 +1,11 @@
 import { accuracy, assertValid, isCount, validateJsonObject } from './common.js';
+import { validateRecentAnswers } from './recent-answers.js';
 
 export const SPRINT_TENSES = Object.freeze(['present', 'past', 'future']);
 export const SPRINT_TENSE_MODES = Object.freeze(['random', ...SPRINT_TENSES]);
 export const SPRINT_PACE_MODES = Object.freeze(['timed', 'untimed']);
-const maxBytes = 8 * 1024;
+/** The latest answers, one per verb form, take most of it. */
+const maxBytes = 64 * 1024;
 
 function createDefault() {
   return {
@@ -15,6 +17,7 @@ function createDefault() {
     lastPlayedAt: null,
     paceMode: 'untimed',
     tenseMode: 'random',
+    recent: {},
   };
 }
 
@@ -38,12 +41,15 @@ function validate(data) {
   }
   if (!SPRINT_PACE_MODES.includes(data.paceMode) || !SPRINT_TENSE_MODES.includes(data.tenseMode))
     return 'invalid sprint preferences';
-  return null;
+  return validateRecentAnswers(data.recent);
 }
 
 function normalize(data) {
   assertValid(validate(data));
-  return Object.fromEntries(Object.keys(createDefault()).map((key) => [key, data[key]]));
+  const defaults = createDefault();
+  return structuredClone(
+    Object.fromEntries(Object.keys(defaults).map((key) => [key, data[key] ?? defaults[key]])),
+  );
 }
 
 /** Return recorded results without inferring historical answers from the legacy best score. */

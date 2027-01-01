@@ -15,6 +15,7 @@ const readData = async (path) =>
 const LAYOUT_PAGES = {
   'character-traits': null,
   'conjugation-sprint': null,
+  'daily-review': '#dr-start',
   'darbibas-vards': null,
   'darbibas-vardi-v2': '#dv2-start',
   'decl6-detective': '#decl6-start',

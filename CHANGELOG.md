@@ -21,6 +21,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Dienas atkārtojums, a daily review of ten mixed questions. It brings back verbs, everyday words, verb forms and endings that were practised in Darbības Vārdi, Darbības Vārdi V2, Vārdu kartītes, Conjugation Sprint or Galotņu veidotājs: mistakes and items whose day has come first, and new ones only to fill the ten. Right answers rest 1, 3, 7, 21 and then 60 days, and mistakes return the next day and once more at the end of the round. The answer is chosen at first and typed once an item is known well, where a missing mark costs only a second look. It follows the account, reads what was practised on other devices, and stands first on the home page once something has been practised.
+- Conjugation Sprint and Galotņu veidotājs remember their latest 400 answers by form, so the daily review can bring missed ones back. Progress saved before this still opens.
 - Ninety more everyday words, 150 in all, with five new topics: family and people, nature and weather, free time and culture, state and society, and communication and media. Fifteen of them are adjectives. They passed the same dictionary checks as the first sixty and can be used in the same exercises.
 - Every everyday word has an example sentence with English and Russian translations, in `data/topic-words/sentences.json`. In Vārdu kartītes the back of the card shows it, with the main forms of the word. The new front “Teikums” shows the sentence without its word, so the learner recalls the word in the right form. Cards without a sentence then start with the translation. No native speaker has read the sentences yet.
 - Ledus iet! has 24 more sentences, 73 in all. They use the everyday words, and `npm run build:topic-words` fills in the forms of those nouns.
@@ -41,6 +43,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
+- `data/words.json` lists each of its 300 verbs once. Twenty-two stood there two or three times, seven of them with different translations. Results, fixed sets and open boards of Darbības Vārdi that name a removed row move to the one that stayed.
 - The words were checked against Latvian dictionaries (Tēzaurs and LLVV). `data/words.json` loses 45 verbs that do not exist, are misspelt copies or are dialect words with another meaning, and 26 verbs get the right forms, spelling or translation. Saved results of a removed or renamed verb no longer count towards coverage; lifetime totals stay. The source workbook `data/latvian_words_with_translations.xlsx` is encrypted and still has the old words, so correct it before running `npm run build:data`.
 - Kas ir manā mājā?, Travel Tracker, Kas jādara kam?, Galotņu veidotājs, Ciešamās kārtas laboratorija, Nākt ar priedēkļiem and Pārvietošanās ar priedēkļiem have corrected answers, sentences and translations. For example, “uz govīm”, “aiz durvīm” and “nolikt uz plīts” are now right, and Travel Tracker accepts every right prefix in seven sentences.
 - Every exercise uses the colours of the home page, light and dark. Most still had the old cream and brown palette, and some had their own accent colour. Word Quest's background matches too.

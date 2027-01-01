@@ -21,6 +21,8 @@ import {
   conjugationSprintProgress,
   SPRINT_TENSE_MODES,
 } from '../../lib/progress/conjugation-sprint.js';
+import { rememberAnswer } from '../../lib/progress/recent-answers.js';
+import { formId } from '../../lib/review-memory.js';
 import { readLegacyConjugationSprint } from './legacy-progress.js';
 import {
   CONJUGATION_SPRINT_CONSTANTS,
@@ -472,8 +474,14 @@ await loadLanguage();
       progress.lastPlayedAt = new Date().toISOString();
       progress.bestScore = Math.max(progress.bestScore, score);
       progress.bestStreak = Math.max(progress.bestStreak, streak);
-      persistProgress();
     }
+    // A skipped form was not known either, so the daily review brings it back too.
+    progress.recent = rememberAnswer(
+      progress.recent,
+      formId(current.lv, current.tense, current.slot),
+      result === 'correct',
+    );
+    persistProgress();
     updateHUD();
 
     // A mistake stays on screen until Next, so the correct form can be read.

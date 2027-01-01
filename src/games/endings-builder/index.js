@@ -22,6 +22,7 @@ import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadItems } from './data.js';
 import { endingsBuilderProgress } from '../../lib/progress/endings-builder.js';
+import { rememberAnswer } from '../../lib/progress/recent-answers.js';
 import { readLegacyEndingsBuilder } from './legacy-progress.js';
 import { buildOptions, buildRounds } from './rounds.js';
 import { insertChar, renderRound, renderExplanation, setFeedback, setupKeypad } from './ui.js';
@@ -142,6 +143,7 @@ async function init() {
     state = {
       current: null,
       solved: false,
+      remembered: false,
       roundNumber: 0,
       attempts: 0,
       correct: 0,
@@ -167,7 +169,10 @@ async function init() {
       getProgress: () => progress.itemProgress,
       getStrict: () => progress.strict,
       onAnswer: recordAnswer,
-      onRoundShown: () => focusRound(elements),
+      onRoundShown: () => {
+        state.remembered = false;
+        focusRound(elements);
+      },
       onFeedback: () => revealInCard(elements.feedbackEl),
       buildOptions: (round) => buildOptions(round, items),
       renderRound: ({ onDrop, ...options }) =>
@@ -272,6 +277,11 @@ function recordAnswer(correct) {
   progress.attempts = (progress.attempts ?? 0) + 1;
   progress.correct = (progress.correct ?? 0) + Number(correct);
   progress.lastPlayedAt = new Date().toISOString();
+  // Only the first try tells the daily review whether the form was known.
+  if (!state.remembered) {
+    progress.recent = rememberAnswer(progress.recent, state.current.id, correct);
+    state.remembered = true;
+  }
   save();
 }
 

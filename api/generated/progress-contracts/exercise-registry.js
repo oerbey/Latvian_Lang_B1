@@ -15,6 +15,14 @@ function exercise(id, title, href, resume, metrics, tracking = 'planned') {
 
 export const EXERCISES = Object.freeze([
   exercise(
+    'daily-review',
+    'Dienas atkārtojums',
+    'daily-review.html',
+    'checkpoint',
+    ['mastery'],
+    'cloud',
+  ),
+  exercise(
     'darbibas-vards',
     'Darbības Vārdi',
     'darbibas-vards.html',

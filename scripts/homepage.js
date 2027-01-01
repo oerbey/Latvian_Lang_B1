@@ -7,6 +7,7 @@ import { daysBetween, suggestReview } from '../src/lib/daily-review.js';
 import { getCurrentUser, onAuthChange, reconcileAccount } from '../src/lib/email-auth.js';
 import { EXERCISES, getExercise } from '../src/lib/exercise-registry.js';
 import { getLanguage, loadLanguage, t } from '../src/lib/i18n.js';
+import { readLocalSource, toDay } from '../src/lib/review-memory.js';
 import { mostRecent, readCloudExercises, readLocalExercises } from '../src/lib/recent-exercises.js';
 import { CATEGORIES, FAMILIES, HOME_CATALOGUE } from './home-catalogue.js';
 
@@ -143,6 +144,19 @@ function describeLastPlayed(time) {
   return t('home.lastPlayed', { when });
 }
 
+/** The ten questions of the day: not begun, begun or finished in this browser. */
+function buildDailyCard(owner) {
+  const saved = readLocalSource('daily-review', owner, window.localStorage);
+  const today = toDay(Date.now());
+  let text = 'dailyReady';
+  let action = 'reviewAction';
+  if (saved?.checkpoint?.day === today) {
+    text = 'dailyOpen';
+    action = 'continue';
+  } else if (saved?.finishedDay === today) text = 'dailyDone';
+  return buildCard(getExercise('daily-review'), t(`home.${text}`), t(`home.${action}`));
+}
+
 const REVIEW_TEXTS = {
   due: ({ value }) => t('home.reviewDue', { count: value }),
   missed: ({ value }) => t('home.reviewMissed', { count: value }),
@@ -151,8 +165,8 @@ const REVIEW_TEXTS = {
 };
 
 /**
- * Show what to review today and the learner's latest exercises; a first-time visitor sees the
- * starting point instead.
+ * Show the daily review, an exercise worth repeating and the learner's latest exercises; a
+ * first-time visitor sees the starting point instead.
  */
 function initRecent() {
   const reviewSection = document.getElementById('review');
@@ -162,16 +176,19 @@ function initRecent() {
   const start = document.getElementById('hero-start');
   let request;
 
-  function show(entries, review = null) {
+  function show(entries, review = null, owner = null) {
     start.hidden = entries.length > 0;
-    reviewSection.hidden = !review;
+    reviewSection.hidden = entries.length === 0;
     reviewList.replaceChildren(
+      ...(entries.length ? [buildDailyCard(owner)] : []),
       ...(review
         ? [buildCard(review.exercise, REVIEW_TEXTS[review.reason](review), t('home.reviewAction'))]
         : []),
     );
-    // The suggested exercise is already on the page.
-    const others = entries.filter(({ exercise }) => exercise !== review?.exercise);
+    // Both are already on the page.
+    const others = entries.filter(
+      ({ exercise }) => exercise !== review?.exercise && exercise.id !== 'daily-review',
+    );
     const recent = mostRecent(others, RECENT_LIMIT);
     section.hidden = recent.length === 0;
     list.replaceChildren(
@@ -191,13 +208,14 @@ function initRecent() {
     if (session.status === 'reauth') return show([]);
     const owner = session.user?.userId ?? null;
     const local = readLocalExercises(owner, window.localStorage);
-    show(local, suggestReview(owner, window.localStorage));
+    show(local, suggestReview(owner, window.localStorage), owner);
     if (session.status !== 'authenticated') return;
     const result = await loadCloudProgressSummary({ userId: owner, signal });
     if (signal.aborted || result.status !== 'ok') return;
     show(
       [...local, ...readCloudExercises(result.exercises)],
       suggestReview(owner, window.localStorage, result.exercises),
+      owner,
     );
   }
 

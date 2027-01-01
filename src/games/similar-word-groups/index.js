@@ -176,9 +176,10 @@ const explain = ({ explanation }) => explanation[getLanguage()];
 
 const translate = ({ meaning }) => meaning[getTranslationLanguage()];
 
-/** What a chosen word means, so the learner sees why it does not fit. */
-function explainChoice(task, choice) {
-  return explain(state.tasks.find((other) => isCorrectChoice(choice, other)));
+/** What the last wrong word means, so the learner sees why it does not fit. */
+function explainMistake() {
+  const choice = state.wrongChoices.at(-1);
+  return explain(state.tasks.find((task) => isCorrectChoice(choice, task)));
 }
 
 function showCorrect(task) {
@@ -188,17 +189,17 @@ function showCorrect(task) {
   renderTags(task);
 }
 
-function showWrong(task, choice) {
+function showWrong(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('common.tryAgain'));
-  setText(selectors.explanation, explainChoice(task, choice));
+  setText(selectors.explanation, explainMistake());
   renderTags(task);
 }
 
-function revealAnswer(task, choice) {
+function revealAnswer(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('wordTasks.revealed'));
-  setText(selectors.explanation, `${explainChoice(task, choice)} ${explain(task)}`);
+  setText(selectors.explanation, `${explainMistake()} ${explain(task)}`);
   renderTags(task);
 }
 
@@ -243,7 +244,7 @@ function handleChoice(button, task) {
   button.disabled = true;
 
   if (state.wrongChoices.length >= 2) {
-    revealAnswer(task, choice);
+    revealAnswer(task);
     completeTask(task, 'revealed');
     revealCorrectChoice(task);
     disableChoices();
@@ -252,7 +253,7 @@ function handleChoice(button, task) {
     return;
   }
 
-  showWrong(task, choice);
+  showWrong(task);
   persist();
   selectors.choiceArea.querySelector('button:enabled')?.focus({ preventScroll: true });
   revealInCard(selectors.feedbackPanel);

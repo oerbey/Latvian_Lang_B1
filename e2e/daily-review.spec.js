@@ -229,7 +229,7 @@ test('Conjugation Sprint and Endings Builder tell the review what went wrong', a
 
   await page.goto('/endings-builder.html');
   await page.locator('[data-eb-start]').click();
-  await page.locator('[data-eb-typing] summary').click();
+  // On a wide screen the typing field is already open.
   const input = page.locator('.eb-answer');
   // Only the first try counts, although the word is finished with the second.
   await input.fill('nē');

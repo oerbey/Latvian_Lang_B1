@@ -161,6 +161,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       leisure: 'Brīvais laiks un kultūra',
       society: 'Valsts un sabiedrība',
       media: 'Saziņa un mediji',
+      common: 'Biežākie vārdi',
       adjectives: 'Īpašības vārdi',
     },
     endingsBuilder: {
@@ -1722,6 +1723,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       leisure: 'Free time and culture',
       society: 'State and society',
       media: 'Communication and media',
+      common: 'Most common words',
       adjectives: 'Adjectives',
     },
     endingsBuilder: {
@@ -3284,6 +3286,7 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       leisure: 'Досуг и культура',
       society: 'Государство и общество',
       media: 'Общение и СМИ',
+      common: 'Самые частые слова',
       adjectives: 'Прилагательные',
     },
     endingsBuilder: {

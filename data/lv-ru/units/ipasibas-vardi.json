@@ -125,6 +125,46 @@
       "translations": { "lv": "vesels", "ru": "здоровый" },
       "tags": ["topic:adjectives"],
       "games": ["match"]
+    },
+    {
+      "translations": { "lv": "jauns", "ru": "новый" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "labs", "ru": "хороший" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iespējams", "ru": "возможный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dažāds", "ru": "разный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "nepieciešams", "ru": "необходимый" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mazs", "ru": "маленький" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "augsts", "ru": "высокий" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "garš", "ru": "длинный" },
+      "tags": ["topic:adjectives"],
+      "games": ["match"]
     }
   ]
 }

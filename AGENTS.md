@@ -19,8 +19,8 @@
 - `npm run build:words:chunks` splits `data/words.json` into `data/words/index.json` + chunk files via `scripts/split-words-json.mjs`.
 - `npm run build:personality` rebuilds personality vocabulary JSON from `data/personality/words.csv` via `scripts/personality_csv_to_json.mjs`.
 - `npm run build:offline` refreshes offline bundles (`i18n/offline.js`, `data/week1.offline.js`, `data/endings-builder/offline.js`) via `scripts/build_week1_offline.mjs`.
-- `npm run build:topic-words` rebuilds the everyday words by topic from `data/topic-words/confirmed.json`. Never add a word there by hand; follow `data/topic-words/README.md`.
-- `npm run build:all` runs the full data build pipeline (`build:data`, `build:words:chunks`, `build:personality`, `build:topic-words`, `build:offline`).
+- `npm run build:topic-words` rebuilds the everyday words by topic from `data/topic-words/confirmed.json` and adds the verbs of `verbs.json` to `data/words.json`; run `build:words:chunks` after it. Never add a word there by hand; follow `data/topic-words/README.md`.
+- `npm run build:all` runs the full data build pipeline (`build:data`, `build:personality`, `build:topic-words`, `build:words:chunks`, `build:offline`).
 - `npm run validate:data` checks JSON datasets against schemas in `schemas/` (including word chunk totals).
 - `npm run validate:i18n` checks locale files (`i18n/lv.json`, `i18n/en.json`, `i18n/ru.json`) for key parity.
 - `npm test` runs Node's built-in test runner across `test/`.

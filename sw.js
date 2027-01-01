@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v76';
+const CACHE_VERSION = 'v77';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -329,6 +329,7 @@ const CORE_ASSETS = [
   './data/lv-en/units/brivais-laiks-un-kultura.json',
   './data/lv-en/units/valsts-un-sabiedriba.json',
   './data/lv-en/units/sazina-un-mediji.json',
+  './data/lv-en/units/biezakie-vardi.json',
   './data/lv-en/units/ipasibas-vardi.json',
   './data/lv-ru/units.json',
   './data/lv-ru/forge.json',
@@ -351,6 +352,7 @@ const CORE_ASSETS = [
   './data/lv-ru/units/brivais-laiks-un-kultura.json',
   './data/lv-ru/units/valsts-un-sabiedriba.json',
   './data/lv-ru/units/sazina-un-mediji.json',
+  './data/lv-ru/units/biezakie-vardi.json',
   './data/lv-ru/units/ipasibas-vardi.json',
   './data/topic-words/cards.json',
   './i18n/lv.json',

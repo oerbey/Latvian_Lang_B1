@@ -77,6 +77,10 @@
       "file": "units/sazina-un-mediji.json"
     },
     {
+      "name": "Biežākie vārdi",
+      "file": "units/biezakie-vardi.json"
+    },
+    {
       "name": "Īpašības vārdi",
       "file": "units/ipasibas-vardi.json"
     }

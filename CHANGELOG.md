@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- A hundred of the most common Latvian words that the app lacked: 79 nouns in the new topic “Biežākie vārdi”, 8 adjectives and 13 verbs, such as “saprast” and “turpināt”. They were chosen by how common they are in a balanced collection of Latvian texts and in film subtitles, and passed the same dictionary checks as the earlier words. Each has an example sentence with English and Russian translations. Vārdu kartītes, Word Catcher, Galotņu veidotājs and the word pairs of Pārvietošanās ar priedēkļiem use the nouns and adjectives, and every exercise that reads `data/words.json` uses the verbs. No native speaker has read the sentences yet.
+- In Vārdu kartītes the 13 new verbs show their example sentence, as the everyday words do.
+- `scripts/topic-words/check-words.mjs` also checks verbs, and nouns such as “ūdens”. It now reads English translation tables that it used to skip, so it refuses fewer words.
 - Ninety more everyday words, 150 in all, with five new topics: family and people, nature and weather, free time and culture, state and society, and communication and media. Fifteen of them are adjectives. They passed the same dictionary checks as the first sixty and can be used in the same exercises.
 - Every everyday word has an example sentence with English and Russian translations, in `data/topic-words/sentences.json`. In Vārdu kartītes the back of the card shows it, with the main forms of the word. The new front “Teikums” shows the sentence without its word, so the learner recalls the word in the right form. Cards without a sentence then start with the translation. No native speaker has read the sentences yet.
 - Ledus iet! has 24 more sentences, 73 in all. They use the everyday words, and `npm run build:topic-words` fills in the forms of those nouns.

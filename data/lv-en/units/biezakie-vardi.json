@@ -1,0 +1,400 @@
+{
+  "name": "Biežākie vārdi",
+  "entries": [
+    {
+      "translations": { "lv": "gads", "en": "year" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "laiks", "en": "time" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vieta", "en": "place" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "bērns", "en": "child" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "daļa", "en": "part" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ministrs", "en": "minister" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pasaule", "en": "world" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iespēja", "en": "opportunity" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "punkts", "en": "point" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pilsēta", "en": "city" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "gadījums", "en": "case" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "komisija", "en": "committee" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "informācija", "en": "information" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "spēle", "en": "game" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "komanda", "en": "team" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ministrija", "en": "ministry" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iela", "en": "street" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "rezultāts", "en": "result" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "piemērs", "en": "example" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vārds", "en": "word" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "noteikums", "en": "rule" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "jautājums", "en": "question" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "darbība", "en": "action" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dzīve", "en": "life" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "projekts", "en": "project" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "centrs", "en": "center" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "persona", "en": "person" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "skaits", "en": "number" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sistēma", "en": "system" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "lieta", "en": "thing" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "spēks", "en": "strength" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "veids", "en": "kind" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ceļš", "en": "road" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iedzīvotājs", "en": "inhabitant" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ģimene", "en": "family" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "skola", "en": "school" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "puse", "en": "side, half" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sieviete", "en": "woman" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "situācija", "en": "situation" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "process", "en": "process" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "zeme", "en": "land" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "policija", "en": "police" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "tiesības", "en": "right" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "attiecība", "en": "relation" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mēnesis", "en": "month" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "līdzeklis", "en": "tool, remedy" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "pakalpojums", "en": "service" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "miljons", "en": "million" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "veselība", "en": "health" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "nauda", "en": "money" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "iestāde", "en": "institution" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "īpašums", "en": "property" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "programma", "en": "program" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vīrietis", "en": "man" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "līmenis", "en": "level" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "nedēļa", "en": "week" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "prezidents", "en": "president" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "ūdens", "en": "water" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dati", "en": "data" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "kārtība", "en": "order" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "aizsardzība", "en": "protection" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "sākums", "en": "beginning" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "dienests", "en": "service, duty" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "problēma", "en": "problem" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "līgums", "en": "contract" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "brīdis", "en": "moment" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "vecums", "en": "age" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "beigas", "en": "end" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "roka", "en": "hand" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "filma", "en": "film" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "mūzika", "en": "music" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "minūte", "en": "minute" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "palīdzība", "en": "help" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "banka", "en": "bank" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "grāmata", "en": "book" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "stunda", "en": "hour" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "zāle", "en": "hall" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "plāns", "en": "plan" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    },
+    {
+      "translations": { "lv": "lauks", "en": "field" },
+      "tags": ["topic:common"],
+      "games": ["match"]
+    }
+  ]
+}

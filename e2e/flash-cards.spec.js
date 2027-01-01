@@ -57,7 +57,7 @@ test('a flash card and its buttons fit on a phone, before and after it turns', a
 test('everyday words are a set of their own, also in Russian', async ({ page }) => {
   await page.goto('/flash-cards.html');
   await expect(page.locator('[data-deck="topics"] [data-deck-info]')).toHaveText(
-    'Kartītes: 150 · apgūtas: 0',
+    'Kartītes: 237 · apgūtas: 0',
   );
   await page.evaluate(() => localStorage.clear());
   await start(page, 'topics');
@@ -92,11 +92,11 @@ test('a card can start with a sentence that lacks its word', async ({ page }) =>
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(0);
 
-    // The verbs have no sentences, so their cards start with the translation.
+    // Verbs with prefixes have no sentences, so their cards start with the translation.
     await page.locator('#fc-knew').click();
     await openPanel(page);
     await page.locator('#fc-quit').click();
-    await page.locator('[data-deck="verbs"]').click();
+    await page.locator('[data-deck="prefixes"]').click();
     await expect(page.locator('#fc-ask')).toHaveText('Kā to saka latviski?');
     await page.evaluate(() => localStorage.clear());
   }

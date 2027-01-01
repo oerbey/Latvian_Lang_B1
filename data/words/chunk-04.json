@@ -744,5 +744,408 @@
         "1s": "smelšos"
       }
     }
+  },
+  {
+    "lv": "izmantot",
+    "en": "to use, to employ",
+    "ru": "использовать",
+    "conj": {
+      "present": {
+        "1s": "izmantoju",
+        "2s": "izmanto",
+        "3s": "izmanto",
+        "1p": "izmantojam",
+        "2p": "izmantojat",
+        "3p": "izmanto"
+      },
+      "past": {
+        "1s": "izmantoju",
+        "2s": "izmantoji",
+        "3s": "izmantoja",
+        "1p": "izmantojām",
+        "2p": "izmantojāt",
+        "3p": "izmantoja"
+      },
+      "future": {
+        "1s": "izmantošu",
+        "2s": "izmantosi",
+        "3s": "izmantos",
+        "1p": "izmantosim",
+        "2p": "izmantosiet",
+        "3p": "izmantos"
+      }
+    }
+  },
+  {
+    "lv": "noteikt",
+    "en": "to determine",
+    "ru": "определять",
+    "conj": {
+      "present": {
+        "1s": "noteicu",
+        "2s": "noteic",
+        "3s": "noteic",
+        "1p": "noteicam",
+        "2p": "noteicat",
+        "3p": "noteic"
+      },
+      "past": {
+        "1s": "noteicu",
+        "2s": "noteici",
+        "3s": "noteica",
+        "1p": "noteicām",
+        "2p": "noteicāt",
+        "3p": "noteica"
+      },
+      "future": {
+        "1s": "noteikšu",
+        "2s": "noteiksi",
+        "3s": "noteiks",
+        "1p": "noteiksim",
+        "2p": "noteiksiet",
+        "3p": "noteiks"
+      }
+    }
+  },
+  {
+    "lv": "paredzēt",
+    "en": "to foresee, to envisage",
+    "ru": "предусматривать",
+    "conj": {
+      "present": {
+        "1s": "paredzu",
+        "2s": "paredzi",
+        "3s": "paredz",
+        "1p": "paredzam",
+        "2p": "paredzat",
+        "3p": "paredz"
+      },
+      "past": {
+        "1s": "paredzēju",
+        "2s": "paredzēji",
+        "3s": "paredzēja",
+        "1p": "paredzējām",
+        "2p": "paredzējāt",
+        "3p": "paredzēja"
+      },
+      "future": {
+        "1s": "paredzēšu",
+        "2s": "paredzēsi",
+        "3s": "paredzēs",
+        "1p": "paredzēsim",
+        "2p": "paredzēsiet",
+        "3p": "paredzēs"
+      }
+    }
+  },
+  {
+    "lv": "radīt",
+    "en": "to create",
+    "ru": "создавать",
+    "conj": {
+      "present": {
+        "1s": "radu",
+        "2s": "radi",
+        "3s": "rada",
+        "1p": "radām",
+        "2p": "radāt",
+        "3p": "rada"
+      },
+      "past": {
+        "1s": "radīju",
+        "2s": "radīji",
+        "3s": "radīja",
+        "1p": "radījām",
+        "2p": "radījāt",
+        "3p": "radīja"
+      },
+      "future": {
+        "1s": "radīšu",
+        "2s": "radīsi",
+        "3s": "radīs",
+        "1p": "radīsim",
+        "2p": "radīsiet",
+        "3p": "radīs"
+      }
+    }
+  },
+  {
+    "lv": "uzskatīt",
+    "en": "to consider",
+    "ru": "считать",
+    "conj": {
+      "present": {
+        "1s": "uzskatu",
+        "2s": "uzskati",
+        "3s": "uzskata",
+        "1p": "uzskatām",
+        "2p": "uzskatāt",
+        "3p": "uzskata"
+      },
+      "past": {
+        "1s": "uzskatīju",
+        "2s": "uzskatīji",
+        "3s": "uzskatīja",
+        "1p": "uzskatījām",
+        "2p": "uzskatījāt",
+        "3p": "uzskatīja"
+      },
+      "future": {
+        "1s": "uzskatīšu",
+        "2s": "uzskatīsi",
+        "3s": "uzskatīs",
+        "1p": "uzskatīsim",
+        "2p": "uzskatīsiet",
+        "3p": "uzskatīs"
+      }
+    }
+  },
+  {
+    "lv": "atzīt",
+    "en": "to admit, to recognize",
+    "ru": "признавать",
+    "conj": {
+      "present": {
+        "1s": "atzīstu",
+        "2s": "atzīsti",
+        "3s": "atzīst",
+        "1p": "atzīstam",
+        "2p": "atzīstat",
+        "3p": "atzīst"
+      },
+      "past": {
+        "1s": "atzinu",
+        "2s": "atzini",
+        "3s": "atzina",
+        "1p": "atzinām",
+        "2p": "atzināt",
+        "3p": "atzina"
+      },
+      "future": {
+        "1s": "atzīšu",
+        "2s": "atzīsi",
+        "3s": "atzīs",
+        "1p": "atzīsim",
+        "2p": "atzīsiet",
+        "3p": "atzīs"
+      }
+    }
+  },
+  {
+    "lv": "nodrošināt",
+    "en": "to ensure, to assure",
+    "ru": "обеспечивать",
+    "conj": {
+      "present": {
+        "1s": "nodrošinu",
+        "2s": "nodrošini",
+        "3s": "nodrošina",
+        "1p": "nodrošinām",
+        "2p": "nodrošināt",
+        "3p": "nodrošina"
+      },
+      "past": {
+        "1s": "nodrošināju",
+        "2s": "nodrošināji",
+        "3s": "nodrošināja",
+        "1p": "nodrošinājām",
+        "2p": "nodrošinājāt",
+        "3p": "nodrošināja"
+      },
+      "future": {
+        "1s": "nodrošināšu",
+        "2s": "nodrošināsi",
+        "3s": "nodrošinās",
+        "1p": "nodrošināsim",
+        "2p": "nodrošināsiet",
+        "3p": "nodrošinās"
+      }
+    }
+  },
+  {
+    "lv": "piedalīties",
+    "en": "to participate, to take part",
+    "ru": "участвовать",
+    "conj": {
+      "present": {
+        "1s": "piedalos",
+        "2s": "piedalies",
+        "3s": "piedalās",
+        "1p": "piedalāmies",
+        "2p": "piedalāties",
+        "3p": "piedalās"
+      },
+      "past": {
+        "1s": "piedalījos",
+        "2s": "piedalījies",
+        "3s": "piedalījās",
+        "1p": "piedalījāmies",
+        "2p": "piedalījāties",
+        "3p": "piedalījās"
+      },
+      "future": {
+        "1s": "piedalīšos",
+        "2s": "piedalīsies",
+        "3s": "piedalīsies",
+        "1p": "piedalīsimies",
+        "2p": "piedalīsieties",
+        "3p": "piedalīsies"
+      }
+    }
+  },
+  {
+    "lv": "atklāt",
+    "en": "to discover, to reveal",
+    "ru": "открывать",
+    "conj": {
+      "present": {
+        "1s": "atklāju",
+        "2s": "atklāj",
+        "3s": "atklāj",
+        "1p": "atklājam",
+        "2p": "atklājat",
+        "3p": "atklāj"
+      },
+      "past": {
+        "1s": "atklāju",
+        "2s": "atklāji",
+        "3s": "atklāja",
+        "1p": "atklājām",
+        "2p": "atklājāt",
+        "3p": "atklāja"
+      },
+      "future": {
+        "1s": "atklāšu",
+        "2s": "atklāsi",
+        "3s": "atklās",
+        "1p": "atklāsim",
+        "2p": "atklāsiet",
+        "3p": "atklās"
+      }
+    }
+  },
+  {
+    "lv": "saprast",
+    "en": "to understand",
+    "ru": "понимать",
+    "conj": {
+      "present": {
+        "1s": "saprotu",
+        "2s": "saproti",
+        "3s": "saprot",
+        "1p": "saprotam",
+        "2p": "saprotat",
+        "3p": "saprot"
+      },
+      "past": {
+        "1s": "sapratu",
+        "2s": "saprati",
+        "3s": "saprata",
+        "1p": "sapratām",
+        "2p": "sapratāt",
+        "3p": "saprata"
+      },
+      "future": {
+        "1s": "sapratīšu",
+        "2s": "sapratīsi",
+        "3s": "sapratīs",
+        "1p": "sapratīsim",
+        "2p": "sapratīsiet",
+        "3p": "sapratīs"
+      }
+    }
+  },
+  {
+    "lv": "stāstīt",
+    "en": "to tell, to narrate",
+    "ru": "рассказывать",
+    "conj": {
+      "present": {
+        "1s": "stāstu",
+        "2s": "stāsti",
+        "3s": "stāsta",
+        "1p": "stāstām",
+        "2p": "stāstāt",
+        "3p": "stāsta"
+      },
+      "past": {
+        "1s": "stāstīju",
+        "2s": "stāstīji",
+        "3s": "stāstīja",
+        "1p": "stāstījām",
+        "2p": "stāstījāt",
+        "3p": "stāstīja"
+      },
+      "future": {
+        "1s": "stāstīšu",
+        "2s": "stāstīsi",
+        "3s": "stāstīs",
+        "1p": "stāstīsim",
+        "2p": "stāstīsiet",
+        "3p": "stāstīs"
+      }
+    }
+  },
+  {
+    "lv": "ļaut",
+    "en": "to allow, to let",
+    "ru": "позволять",
+    "conj": {
+      "present": {
+        "1s": "ļauju",
+        "2s": "ļauj",
+        "3s": "ļauj",
+        "1p": "ļaujam",
+        "2p": "ļaujat",
+        "3p": "ļauj"
+      },
+      "past": {
+        "1s": "ļāvu",
+        "2s": "ļāvi",
+        "3s": "ļāva",
+        "1p": "ļāvām",
+        "2p": "ļāvāt",
+        "3p": "ļāva"
+      },
+      "future": {
+        "1s": "ļaušu",
+        "2s": "ļausi",
+        "3s": "ļaus",
+        "1p": "ļausim",
+        "2p": "ļausiet",
+        "3p": "ļaus"
+      }
+    }
+  },
+  {
+    "lv": "turpināt",
+    "en": "to continue",
+    "ru": "продолжать",
+    "conj": {
+      "present": {
+        "1s": "turpinu",
+        "2s": "turpini",
+        "3s": "turpina",
+        "1p": "turpinām",
+        "2p": "turpināt",
+        "3p": "turpina"
+      },
+      "past": {
+        "1s": "turpināju",
+        "2s": "turpināji",
+        "3s": "turpināja",
+        "1p": "turpinājām",
+        "2p": "turpinājāt",
+        "3p": "turpināja"
+      },
+      "future": {
+        "1s": "turpināšu",
+        "2s": "turpināsi",
+        "3s": "turpinās",
+        "1p": "turpināsim",
+        "2p": "turpināsiet",
+        "3p": "turpinās"
+      }
+    }
   }
 ]

@@ -2483,6 +2483,7 @@ for (const [gameId, status, ready] of [
   ['darbibas-vards', '#dv-sync-status', '#list-lv .word-card'],
   ['word-quest', '#wq-sync-status', '#wq-btn-play:enabled'],
   ['conjugation-sprint', '#cs-sync-status', '#choices button'],
+  ['daily-review', '#dr-sync-status', '#dr-start'],
 ])
   test(`${gameId} can be played without saving when storage is blocked`, async ({
     page,

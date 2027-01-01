@@ -547,11 +547,16 @@ function readEvidence() {
   state.evidence = new Map();
   state.ready = false;
   state.newEvidence = null;
-  void watchEvidence((evidence) => {
+  const use = (evidence) => {
     state.newEvidence = evidence;
     state.ready = true;
     if (state.screen === 'start') renderStart();
-  }, reading.signal);
+  };
+  // Without readable storage the review still works, from its own schedule and new items.
+  watchEvidence(use, reading.signal).catch((error) => {
+    console.error(error);
+    if (!state.ready) use(new Map());
+  });
 }
 
 function restore(data) {

@@ -1,5 +1,6 @@
 /**
- * daily-review.js — Picks the one exercise that is most worth repeating today.
+ * daily-review.js — Picks the one exercise that is most worth repeating today. The exercise
+ * Dienas atkārtojums is something else: it asks single words and forms (src/games/daily-review/).
  *
  * Everything comes from progress that is already saved. Exercises that plan their own reviews come
  * first, then words that were missed, then weak results, and last what was not practised for long.
@@ -76,6 +77,7 @@ function compare(a, b) {
  */
 export function suggestReview(owner, storage, cloud = [], now = Date.now()) {
   const suggestions = EXERCISES.flatMap((exercise) => {
+    if (exercise.id === 'daily-review') return [];
     let progress = readItems(exercise, owner, storage);
     const account = cloud.find(
       ({ gameId, status }) => gameId === exercise.id && status === 'saved',

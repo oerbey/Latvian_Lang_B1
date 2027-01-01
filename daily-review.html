@@ -1,0 +1,316 @@
+<!--
+  daily-review.html — Dienas atkārtojums: ten mixed questions from everything that was practised.
+  Entry script: src/games/daily-review/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Dienas atkārtojums — desmit jauktu jautājumu dienā par vārdiem un formām, ko esi trenējis citos vingrinājumos."
+    />
+    <title>Dienas atkārtojums — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/daily-review/styles.css" />
+  </head>
+  <body class="ex-page dr-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="dr-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="dr-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="dailyReview.eyebrow">Desmit jautājumi dienā</p>
+            <h1 lang="lv" class="ex-title">Dienas atkārtojums</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="dr-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="dr-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="dr-start-title">
+          <div class="ex-question">
+            <h2 id="dr-start-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="dr-start-text" class="ex-meta"></p>
+          </div>
+          <dl id="dr-waiting" class="ex-stats">
+            <div>
+              <dt data-i18n="dailyReview.missedCount">Kļūdas vingrinājumos</dt>
+              <dd id="dr-missed-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="dailyReview.dueCount">Laiks atkārtot</dt>
+              <dd id="dr-due-count">0</dd>
+            </div>
+          </dl>
+          <div class="ex-actions">
+            <a
+              id="dr-exercises"
+              class="ex-secondary"
+              href="index.html#games"
+              data-i18n="dailyReview.exercises"
+              >Citi vingrinājumi</a
+            >
+            <button
+              id="dr-start"
+              class="ex-next"
+              type="button"
+              disabled
+              data-i18n="dailyReview.start"
+            >
+              Sākt atkārtojumu
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="dr-count" class="ex-hud__round"></p>
+            <span id="dr-reason" class="ex-chip ex-chip--plain"></span>
+            <progress
+              id="dr-progress"
+              class="ex-progress"
+              value="0"
+              max="10"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+
+          <form id="dr-form" class="ex-card" autocomplete="off" novalidate>
+            <div class="ex-question">
+              <p id="dr-ask" class="ex-label"></p>
+              <h2 id="dr-prompt" class="ex-prompt" tabindex="-1"></h2>
+              <p id="dr-target" class="dr-target"></p>
+              <p id="dr-note" class="ex-meta"></p>
+            </div>
+            <div
+              id="dr-choices"
+              class="ex-choices"
+              role="group"
+              aria-label="Atbilžu varianti"
+              data-i18n-attrs="aria-label:common.answers"
+            ></div>
+            <div id="dr-typing" class="ex-field" hidden>
+              <label for="dr-input" data-i18n="dailyReview.yourAnswer">Tava atbilde</label>
+              <input
+                id="dr-input"
+                class="form-control"
+                type="text"
+                lang="lv"
+                maxlength="60"
+                autocapitalize="none"
+                autocorrect="off"
+                spellcheck="false"
+                enterkeyhint="done"
+                aria-describedby="dr-hint"
+              />
+              <div
+                id="dr-letters"
+                class="dr-letters"
+                role="group"
+                aria-label="Latviešu burti"
+                data-i18n-attrs="aria-label:endingsBuilder.labels.keypad"
+              ></div>
+              <p id="dr-hint" class="ex-meta"></p>
+            </div>
+            <div id="dr-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <p id="dr-feedback-title" class="ex-feedback__title"></p>
+              <p id="dr-feedback-text"></p>
+              <p id="dr-feedback-sentence" lang="lv"></p>
+              <p id="dr-feedback-meaning"></p>
+            </div>
+            <div class="ex-actions">
+              <button
+                id="dr-unknown"
+                class="ex-secondary"
+                type="button"
+                disabled
+                data-i18n="dailyReview.unknown"
+              >
+                Nezinu
+              </button>
+              <button id="dr-check" class="ex-next" type="submit" disabled data-i18n="common.check">
+                Pārbaudīt
+              </button>
+              <button id="dr-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="dr-summary-title" hidden>
+          <div class="ex-question">
+            <h2
+              id="dr-summary-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="dailyReview.complete"
+            >
+              Atkārtojums pabeigts
+            </h2>
+            <p id="dr-summary-text" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="dailyReview.firstTry">Pareizi uzreiz</dt>
+              <dd id="dr-summary-right">0/0</dd>
+            </div>
+            <div>
+              <dt data-i18n="dailyReview.remembered">Droši zini</dt>
+              <dd id="dr-summary-mastered">0</dd>
+            </div>
+          </dl>
+          <section class="ex-stack" aria-labelledby="dr-returns-heading">
+            <h3 id="dr-returns-heading" class="ex-label" data-i18n="dailyReview.returns">
+              Kad tie atgriezīsies
+            </h3>
+            <ul id="dr-returns" class="ex-list ex-review dr-returns"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="dr-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="dr-more" class="ex-next" type="button" data-i18n="dailyReview.more">
+              Vēl desmit jautājumi
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="dr-panel" aria-labelledby="dr-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="dr-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="dr-panel-title">
+        <section aria-labelledby="dr-language-label" data-translation-choice>
+          <h3 id="dr-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="dr-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="dr-how-heading">
+          <h3 id="dr-how-heading" data-i18n="flashCards.how">Kā tas darbojas</h3>
+          <p data-i18n="dailyReview.howSources">Jautājumi nāk no citiem vingrinājumiem.</p>
+          <p data-i18n="dailyReview.howGaps">Pareizas atbildes atgriežas arvien vēlāk.</p>
+          <p data-i18n="dailyReview.howTyping">Vispirms izvēlies atbildi, vēlāk to ieraksti.</p>
+        </section>
+        <section aria-labelledby="dr-stats-heading">
+          <h3 id="dr-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="dailyReview.inMemory">Atkārtojumā</dt>
+              <dd id="dr-total-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="dailyReview.remembered">Droši zini</dt>
+              <dd id="dr-mastered-count">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="dr-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="dr-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="dr-pause"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="dailyReview.pause"
+        >
+          Turpināt vēlāk
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="dr-sync-dialog" aria-labelledby="dr-sync-title">
+      <h2 id="dr-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="dr-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script defer src="data/words.offline.js"></script>
+    <script defer src="data/week1.offline.js"></script>
+    <script defer src="data/endings-builder/offline.js"></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/daily-review/index.js"></script>
+  </body>
+</html>

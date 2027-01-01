@@ -1,0 +1,64 @@
+/* Dienas atkārtojums — the target form, the letter keys and the result list. Layout: src/lib/exercise-screen.css. */
+
+/* Which form of the word above is wanted. */
+.ex-question > .dr-target {
+  margin-top: 0.15rem;
+  color: color-mix(in srgb, var(--ex-primary) 72%, var(--text));
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Two even rows on a phone, one on a wide screen. */
+.dr-letters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.dr-letters > button {
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--ex-subtle);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 750;
+  touch-action: manipulation;
+}
+
+a.ex-secondary {
+  text-decoration: none;
+}
+
+/* ---------- Result: each item, its answer and the day it returns ---------- */
+
+.dr-returns > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.75rem;
+}
+
+.dr-returns > li > :nth-child(2) {
+  color: var(--ex-success);
+  font-size: 0.88rem;
+  font-weight: 800;
+}
+
+.dr-returns > [data-state='missed'] > :nth-child(2) {
+  color: var(--ex-error);
+}
+
+.dr-returns > li > :nth-child(3) {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 560px) {
+  .dr-letters {
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+  }
+}

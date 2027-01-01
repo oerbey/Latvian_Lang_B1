@@ -98,6 +98,34 @@ function validate(data) {
 }
 
 /**
+ * An ID is `word|translation`, so it retires when the translation is corrected or a word listed
+ * twice becomes one. Its answers still belong to the word if that has exactly one current ID.
+ */
+function createRename(itemIds) {
+  const current = new Set(itemIds);
+  const byWord = new Map();
+  for (const id of current) {
+    const word = id.split('|')[0];
+    byWord.set(word, byWord.has(word) ? null : id);
+  }
+  return (id) => (current.has(id) ? id : (byWord.get(id.split('|')[0]) ?? id));
+}
+
+function mergeStats(stats, rename) {
+  const merged = {};
+  for (const [oldId, { correct, incorrect, lastSeen }] of Object.entries(stats)) {
+    const id = rename(oldId);
+    const known = merged[id] ?? { correct: 0, incorrect: 0, lastSeen: 0 };
+    merged[id] = {
+      correct: known.correct + correct,
+      incorrect: known.incorrect + incorrect,
+      lastSeen: Math.max(known.lastSeen, lastSeen),
+    };
+  }
+  return merged;
+}
+
+/**
  * Restore IDs against the current dataset without crediting answers or advancing the cursor.
  * Retired word statistics remain available for lifetime totals, but not current coverage.
  */
@@ -105,22 +133,18 @@ function normalize(data = null, { itemIds } = {}) {
   if (data === null) return createDefault();
   assertValid(validate(data));
   const allowed = itemIds === undefined ? null : new Set(itemIds);
+  const rename = allowed ? createRename(allowed) : (id) => id;
   const next = createDefault();
-  next.stats = Object.fromEntries(
-    Object.entries(data.stats).map(([id, { correct, incorrect, lastSeen }]) => [
-      id,
-      { correct, incorrect, lastSeen },
-    ]),
-  );
+  next.stats = mergeStats(data.stats, rename);
   for (const field of Object.keys(next.settings)) next.settings[field] = data.settings[field];
-  next.lockedSet.order = uniqueIds(data.lockedSet.order, allowed);
+  next.lockedSet.order = uniqueIds(data.lockedSet.order.map(rename), allowed);
   const length = next.lockedSet.order.length;
   // Removing a retired word before the cursor must not skip the next surviving word.
   function remapPosition(position) {
     const previous = data.lockedSet.order;
     const start = position % previous.length;
     for (let offset = 0; offset < previous.length; offset++) {
-      const id = previous[(start + offset) % previous.length];
+      const id = rename(previous[(start + offset) % previous.length]);
       const index = next.lockedSet.order.indexOf(id);
       if (index !== -1) return index;
     }
@@ -132,19 +156,19 @@ function normalize(data = null, { itemIds } = {}) {
       ? remapPosition(data.lockedSet.lastSliceStart)
       : null;
   next.lockedSet.priorityChain = Object.fromEntries(
-    Object.entries(data.lockedSet.priorityChain).filter(([id]) =>
-      next.lockedSet.order.includes(id),
-    ),
+    Object.entries(data.lockedSet.priorityChain)
+      .map(([id, turns]) => [rename(id), turns])
+      .filter(([id]) => next.lockedSet.order.includes(id)),
   );
   next.recentSets = data.recentSets
-    .map((ids) => uniqueIds(ids, allowed))
+    .map((ids) => uniqueIds(ids.map(rename), allowed))
     .filter((ids) => ids.length);
   if (data.currentBoard) {
-    const boardIds = uniqueIds(data.currentBoard.itemIds, allowed);
+    const boardIds = uniqueIds(data.currentBoard.itemIds.map(rename), allowed);
     if (boardIds.length) {
       next.currentBoard = {
         itemIds: boardIds,
-        matchedIds: uniqueIds(data.currentBoard.matchedIds, new Set(boardIds)),
+        matchedIds: uniqueIds(data.currentBoard.matchedIds.map(rename), new Set(boardIds)),
         wrong: data.currentBoard.wrong,
       };
     }

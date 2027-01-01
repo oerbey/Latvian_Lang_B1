@@ -62,6 +62,7 @@ updates from `main` for guest play only; it does not deploy the Azure API.
 | `market-day.html`                  | Market shopping: amounts, cases and prices in words        |
 | `ledus-iet.html`                   | River crossing on adjective and noun endings that agree    |
 | `phone-call.html`                  | Phone calls that ask for what a smudged ad does not say    |
+| `cat-missing.html`                 | Listening: neighbours’ voice messages about a missing cat  |
 | `flash-cards.html`                 | Flash cards with spaced reviews, in four sets              |
 | `english-latvian-arcade.html`      | EN → LV Word Catcher arcade                                |
 | `word-quest.html`                  | RPG-style grammar adventure                                |

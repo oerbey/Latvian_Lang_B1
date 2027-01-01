@@ -5,7 +5,7 @@ name: Record voice
 on:
   push:
     branches-ignore: [main, dev]
-    paths: ['data/voice/texts.json', 'scripts/voice/**']
+    paths: ['data/voice/texts.json', 'scripts/voice/**', 'assets/voice/**']
 
 permissions:
   contents: write

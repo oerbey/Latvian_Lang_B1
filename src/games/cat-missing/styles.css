@@ -200,10 +200,14 @@ html[data-bs-theme='dark'] .cm-page {
   animation: cm-appear 0.45s ease-out;
 }
 
-/* There is no room above the roof and the tree, so the cat sits beside the name. */
-.cm-cat:is([data-place='jumts'], [data-place='liepa']) {
+/* There is no room above these two names: the cat sits beside the chimney and among the leaves. */
+.cm-cat[data-place='jumts'] {
   top: calc(var(--cm-y) + 20%);
   left: calc(var(--cm-x) + 15%);
+}
+
+.cm-cat[data-place='liepa'] {
+  top: calc(var(--cm-y) + 32%);
 }
 
 .cm-fur {
@@ -369,6 +373,7 @@ html[data-bs-theme='dark'] .cm-page {
 }
 
 .cm-choice {
+  position: relative;
   min-height: 46px;
   padding: 0.3rem 0.35rem;
   font-size: 0.93rem;
@@ -395,19 +400,32 @@ html[data-bs-theme='dark'] .cm-page {
   margin: 0;
 }
 
-.cm-listen {
+/* The label stays visible on phones, unlike that of the settings button. */
+.ex-open.cm-listen {
+  padding: 0.55rem 0.8rem;
   --ex-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7'/%3E%3C/svg%3E");
 }
 
-/* Phones have no number keys, and the three answers need the width. */
+/* Phones have no number keys, and the answers need the width, so a result goes to the corner. */
 @media (max-width: 599px) {
-  .ex-choice.cm-choice:not(.is-correct, .is-wrong)::before {
+  .ex-choice.cm-choice::before {
     content: none;
   }
 
-  .ex-choice.cm-choice:is(.is-correct, .is-wrong) {
-    gap: 0.25rem;
-    font-size: 0.85rem;
+  .ex-choice.cm-choice:is(.is-correct, .is-wrong)::before {
+    position: absolute;
+    top: 1px;
+    right: 5px;
+    min-width: 0;
+    height: auto;
+    background: none;
+    content: '✓';
+    content: '✓' / '';
+  }
+
+  .ex-choice.cm-choice.is-wrong::before {
+    content: '×';
+    content: '×' / '';
   }
 }
 

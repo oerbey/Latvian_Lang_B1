@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- A recorded Latvian voice. About 4,600 words, verb forms, sentences and phone questions are stored in `assets/voice`, so the sound no longer depends on the device. Vārdu kartītes says the word and its sentence, Zvans par sludinājumu the question and its answer, and both Darbības Vārdi exercises and the character trait pairs their words. The voice is Aivars for Piper (CC0). No native speaker has checked the recordings yet.
+- Recordings are made by the workflow **Record voice** on a feature branch whenever `npm run build:voice` finds new texts. `data/voice/README.md` says how. `npm run validate:data` stops a text without a recording.
+- Kaķis pazudis, a listening game. Four neighbours leave voice messages about where they looked for a cat. The learner marks two claims about each message as true, false or not mentioned, as in the listening part of the B1 exam. Two right marks cross the places of that neighbour off a map, and the one place left is where the cat is. With help, messages can be repeated and slowed down, and the claims are translated; the exam level plays each message twice. Every message can be read at the end. It has 30 messages with 60 claims in `data/cat-missing/messages.json`, follows the account, and brings back messages that went wrong. The home page has the new category “Klausīšanās”. No native speaker has read the messages yet.
 - Ninety more everyday words, 150 in all, with five new topics: family and people, nature and weather, free time and culture, state and society, and communication and media. Fifteen of them are adjectives. They passed the same dictionary checks as the first sixty and can be used in the same exercises.
 - Every everyday word has an example sentence with English and Russian translations, in `data/topic-words/sentences.json`. In Vārdu kartītes the back of the card shows it, with the main forms of the word. The new front “Teikums” shows the sentence without its word, so the learner recalls the word in the right form. Cards without a sentence then start with the translation. No native speaker has read the sentences yet.
 - Ledus iet! has 24 more sentences, 73 in all. They use the everyday words, and `npm run build:topic-words` fills in the forms of those nouns.
@@ -41,6 +44,8 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
+- Darbības Vārdi 2 no longer says the form it asks for. It says the word at once when the question shows it, and otherwise after the answer.
+- Played recordings are kept on the device in a cache of their own, which new versions of the site leave alone. The offline copy itself does not grow by the 21 MB of all recordings.
 - The words were checked against Latvian dictionaries (Tēzaurs and LLVV). `data/words.json` loses 45 verbs that do not exist, are misspelt copies or are dialect words with another meaning, and 26 verbs get the right forms, spelling or translation. Saved results of a removed or renamed verb no longer count towards coverage; lifetime totals stay. The source workbook `data/latvian_words_with_translations.xlsx` is encrypted and still has the old words, so correct it before running `npm run build:data`.
 - Kas ir manā mājā?, Travel Tracker, Kas jādara kam?, Galotņu veidotājs, Ciešamās kārtas laboratorija, Nākt ar priedēkļiem and Pārvietošanās ar priedēkļiem have corrected answers, sentences and translations. For example, “uz govīm”, “aiz durvīm” and “nolikt uz plīts” are now right, and Travel Tracker accepts every right prefix in seven sentences.
 - Every exercise uses the colours of the home page, light and dark. Most still had the old cream and brown palette, and some had their own accent colour. Word Quest's background matches too.
@@ -74,6 +79,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Fixed
 
+- No exercise reads Latvian with the voice of another language any more. Without a recording or a Latvian voice on the device, the sound button stays hidden. This leaves out present and past forms of verbs such as “nest”, where the spelling does not show how the “e” sounds.
 - Zvans par sludinājumu scrolls to the words of a new question on short phones. Long questions used to open with the last row of words below the screen.
 - In Darbības Vārdi, “Jauns komplekts” replaces the words of a fixed set. It used to deal the same words again, and nothing else on the page could change them. Results and statistics stay.
 - On phones, an explanation that was partly behind the Next button is moved above it.

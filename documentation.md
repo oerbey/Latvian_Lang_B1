@@ -58,6 +58,7 @@ Current modules:
 | `market-day`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `ledus-iet`                  | `index.js` | `logic.js`, `scene.js`, `styles.css`                                                                                                     |
 | `phone-call`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `cat-missing`                | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
 | `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
@@ -371,7 +372,7 @@ verified sign-in. See [offline and recovery details](docs/word-quest-email-auth.
 When adding new pages or assets that must work offline:
 
 1. Add assets to service-worker cache lists.
-2. Bump `CACHE_VERSION` in `sw.js`.
+2. Bump `CACHE_VERSION` in `sw.js`. Recordings have a cache of their own, `VOICE_CACHE_NAME`; raise it only when an existing text is recorded again.
 3. Re-test both online and offline behaviour.
 
 ## 7. Configuration Files

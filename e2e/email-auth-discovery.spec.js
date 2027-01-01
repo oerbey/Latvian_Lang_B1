@@ -1174,7 +1174,9 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
     await expect(second.locator('#swgPrompt')).toHaveText(next.meaning.en);
     await expect(choose(second, wrong)).toBeDisabled();
-    const meaningOf = (word) => tasks.find(({ answer }) => answer === word).explanation.en;
+    const meaningOf = (word) =>
+      tasks.find(({ answer, groupId }) => answer === word && groupId === next.groupId).explanation
+        .en;
     await expect(second.locator('#swgExplanation')).toHaveText(meaningOf(wrong));
     await expect(second.locator('#swgFeedback')).toHaveText('Try again.');
     await expect(second.locator('#swgScore')).toHaveText('Correct: 1');

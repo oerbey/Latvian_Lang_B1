@@ -179,7 +179,10 @@ const translate = ({ meaning }) => meaning[getTranslationLanguage()];
 /** What the last wrong word means, so the learner sees why it does not fit. */
 function explainMistake() {
   const choice = state.wrongChoices.at(-1);
-  return explain(state.tasks.find((task) => isCorrectChoice(choice, task)));
+  const { groupId } = currentTask();
+  return explain(
+    state.tasks.find((task) => task.groupId === groupId && isCorrectChoice(choice, task)),
+  );
 }
 
 function showCorrect(task) {

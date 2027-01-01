@@ -4,307 +4,307 @@
     "scene": "virtuve",
     "lemma": "plīts",
     "prompt": "Katls stāv uz _____.",
-    "case": "GenSg (location with 'uz')",
+    "case": "GEN",
+    "number": "SG",
+    "why": "uzPlace",
     "options": ["plīts", "plītis", "plīti", "plītī"],
-    "answer": "plīts",
-    "hint": "‘uz’ (kur?) → Ģen.",
-    "explain": "Location: uz plīts."
+    "answer": "plīts"
   },
   {
     "id": "d6-02",
     "scene": "virtuve",
     "lemma": "krāsns",
     "prompt": "Pīrāgs cepas _____. (Kur?)",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["krāsnī", "krāsni", "krāsns", "krāsnis"],
-    "answer": "krāsnī",
-    "hint": "Kur? → Lok.",
-    "explain": "Locative singular: krāsnī."
+    "answer": "krāsnī"
   },
   {
     "id": "d6-03",
     "scene": "virtuve",
     "lemma": "plīts",
     "prompt": "Panna tiek nolikta uz ____ (Uz kā?).",
-    "case": "GenSg (surface with 'uz')",
+    "case": "GEN",
+    "number": "SG",
+    "why": "uzPlace",
     "options": ["plīts", "plīti", "plītī", "plītis"],
-    "answer": "plīts",
-    "hint": "Nolikt uz virsmas: uz + Ģen.",
-    "explain": "nolikt uz plīts."
+    "answer": "plīts"
   },
   {
     "id": "d6-04",
     "scene": "virtuve",
-    "lemma": "durvis (pl., only)",
+    "lemma": "durvis",
     "prompt": "Lūdzu, aizver _____.",
-    "case": "AccPl",
+    "case": "ACC",
+    "number": "PL",
+    "why": "ko",
     "options": ["durvis", "durvīm", "durvju", "durvīs"],
-    "answer": "durvis",
-    "hint": "Plural‑only; Akuz.=Nom.pl.",
-    "explain": "Durvis (pl. only)."
+    "answer": "durvis"
   },
   {
     "id": "d6-05",
     "scene": "pirts",
     "lemma": "pirts",
     "prompt": "Malku tur aiz _____.",
-    "case": "GenSg (aiz + Ģen.)",
+    "case": "GEN",
+    "number": "SG",
+    "why": "aiz",
     "options": ["pirts", "pirti", "pirtī", "pirtis"],
-    "answer": "pirts",
-    "hint": "aiz + Ģen.",
-    "explain": "aiz pirts."
+    "answer": "pirts"
   },
   {
     "id": "d6-06",
     "scene": "pirts",
     "lemma": "pirts",
     "prompt": "Slotas karājas _____. (Kur?)",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["pirtī", "pirti", "pirts", "pirtis"],
-    "answer": "pirtī",
-    "hint": "Kur? → Lok.",
-    "explain": "pirtī."
+    "answer": "pirtī"
   },
   {
     "id": "d6-07",
     "scene": "pirts",
     "lemma": "zivs",
     "prompt": "Pēc pirts gatavosim ____ zupu.",
-    "case": "GenPl",
+    "case": "GEN",
+    "number": "PL",
+    "why": "kā",
     "options": ["zivju", "zivīm", "zivis", "zivi"],
-    "answer": "zivju",
-    "hint": "Sastāvdaļa → Ģen.pl.",
-    "explain": "zivju zupa."
+    "answer": "zivju"
   },
   {
     "id": "d6-08",
     "scene": "klēts",
     "lemma": "klēts",
     "prompt": "Graudi glabājas _____. (Kur?)",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["klētī", "klēti", "klēts", "klētis"],
-    "answer": "klētī",
-    "hint": "Kur? → Lok.",
-    "explain": "klētī."
+    "answer": "klētī"
   },
   {
     "id": "d6-09",
     "scene": "kūts",
     "lemma": "kūts",
     "prompt": "Govis dzīvo _____. (Kur?)",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["kūtī", "kūti", "kūts", "kūtis"],
-    "answer": "kūtī",
-    "hint": "Kur? → Lok.",
-    "explain": "kūtī."
+    "answer": "kūtī"
   },
   {
     "id": "d6-10",
     "scene": "kūts",
     "lemma": "govs",
     "prompt": "Rīt vedīs barību uz _____. (Uz kurieni?)",
-    "case": "DatPl",
+    "case": "DAT",
+    "number": "PL",
+    "why": "plural",
     "options": ["govis", "goves", "govīm", "govi"],
-    "answer": "govīm",
-    "hint": "Daudzskaitlī uz + Dat.: -īm.",
-    "explain": "uz govīm."
+    "answer": "govīm"
   },
   {
     "id": "d6-11",
     "scene": "telts",
     "lemma": "telts",
     "prompt": "Mēs nakšņojam _____. (Kur?)",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["teltī", "telti", "telts", "teltis"],
-    "answer": "teltī",
-    "hint": "Kur? → Lok.",
-    "explain": "teltī."
+    "answer": "teltī"
   },
   {
     "id": "d6-12",
     "scene": "telts",
     "lemma": "telts",
     "prompt": "No rīta saliksim ____ atpakaļ somā.",
-    "case": "AccSg",
+    "case": "ACC",
+    "number": "SG",
+    "why": "ko",
     "options": ["telti", "teltī", "telts", "teltis"],
-    "answer": "telti",
-    "hint": "Ko? → Akuz.sg -i.",
-    "explain": "telti."
+    "answer": "telti"
   },
   {
     "id": "d6-13",
     "scene": "viesistaba",
     "lemma": "krāsns",
     "prompt": "Vecajā mājā bija divas _____.",
-    "case": "NomPl",
+    "case": "NOM",
+    "number": "PL",
+    "why": "kas",
     "options": ["krāsnis", "krāsns", "krāsnīm", "krāsnīs"],
-    "answer": "krāsnis",
-    "hint": "Nom.pl -is.",
-    "explain": "krāsnis."
+    "answer": "krāsnis"
   },
   {
     "id": "d6-14",
     "scene": "viesistaba",
     "lemma": "plīts",
     "prompt": "Dzīvoklī ir dažādas ____: gāzes, elektriskā, indukcijas.",
-    "case": "NomPl",
+    "case": "NOM",
+    "number": "PL",
+    "why": "kas",
     "options": ["plītis", "plīšu", "plīts", "plītīm"],
-    "answer": "plītis",
-    "hint": "Nom.pl -is.",
-    "explain": "plītis."
+    "answer": "plītis"
   },
   {
     "id": "d6-15",
     "scene": "virtuve",
     "lemma": "zoss",
     "prompt": "Šovakar cepsim ____ kājas.",
-    "case": "GenSg",
+    "case": "GEN",
+    "number": "SG",
+    "why": "kā",
     "options": ["zoss", "zosi", "zosu", "zosses"],
-    "answer": "zoss",
-    "hint": "Ģen.sg = zoss.",
-    "explain": "zoss kājas."
+    "answer": "zoss"
   },
   {
     "id": "d6-16",
     "scene": "virtuve",
     "lemma": "zivs",
     "prompt": "Bērniem negaršo ____ gaļa.",
-    "case": "GenSg",
+    "case": "GEN",
+    "number": "SG",
+    "why": "kā",
     "options": ["zivs", "zivi", "zivju", "zivis"],
-    "answer": "zivs",
-    "hint": "Ģen.sg = lemma.",
-    "explain": "zivs gaļa."
+    "answer": "zivs"
   },
   {
     "id": "d6-17",
     "scene": "pagalms",
     "lemma": "klints",
     "prompt": "Takai jāiet pāri _____.",
-    "case": "DatSg (pāri + Dat.)",
+    "case": "DAT",
+    "number": "SG",
+    "why": "pāri",
     "options": ["klintij", "klints", "klinti", "klintī"],
-    "answer": "klintij",
-    "hint": "pāri + Dat.",
-    "explain": "pāri klintij."
+    "answer": "klintij"
   },
   {
     "id": "d6-18",
     "scene": "virtuve",
     "lemma": "plīts",
     "prompt": "Katls ir virs _____.",
-    "case": "GenSg",
+    "case": "GEN",
+    "number": "SG",
+    "why": "virs",
     "options": ["plīts", "plīti", "plītī", "plītis"],
-    "answer": "plīts",
-    "hint": "virs + Ģen.",
-    "explain": "virs plīts."
+    "answer": "plīts"
   },
   {
     "id": "d6-19",
     "scene": "viesistaba",
     "lemma": "krāsns",
     "prompt": "Mēs stāvam pie _____.",
-    "case": "GenSg",
+    "case": "GEN",
+    "number": "SG",
+    "why": "pie",
     "options": ["krāsns", "krāsnī", "krāsni", "krāsnis"],
-    "answer": "krāsns",
-    "hint": "pie + Ģen.",
-    "explain": "pie krāsns."
+    "answer": "krāsns"
   },
   {
     "id": "d6-20",
     "scene": "viesistaba",
     "lemma": "krāsns",
     "prompt": "Bērns paskatījās uz ____ (virzienā).",
-    "case": "AccSg (uz + Akuz.)",
+    "case": "ACC",
+    "number": "SG",
+    "why": "uzGoal",
     "options": ["krāsni", "krāsns", "krāsnī", "krāsnis"],
-    "answer": "krāsni",
-    "hint": "uz (kurieni?) → Akuz.",
-    "explain": "uz krāsni."
+    "answer": "krāsni"
   },
   {
     "id": "d6-21",
     "scene": "virtuve",
-    "lemma": "brokastis (pl., only)",
+    "lemma": "brokastis",
     "prompt": "Viesnīcā bija garšīgas _____.",
-    "case": "NomPl",
+    "case": "NOM",
+    "number": "PL",
+    "why": "kas",
     "options": ["brokastis", "brokastīm", "brokastīs", "brokastu"],
-    "answer": "brokastis",
-    "hint": "Plural‑only.",
-    "explain": "brokastis."
+    "answer": "brokastis"
   },
   {
     "id": "d6-22",
     "scene": "koridors",
-    "lemma": "durvis (pl., only)",
+    "lemma": "durvis",
     "prompt": "Aiz ____ stāv skapis.",
-    "case": "DatPl",
+    "case": "DAT",
+    "number": "PL",
+    "why": "plural",
     "options": ["durvju", "durvīm", "durvis", "durvīs"],
-    "answer": "durvīm",
-    "hint": "Daudzskaitlī aiz + Dat.: -īm.",
-    "explain": "aiz durvīm."
+    "answer": "durvīm"
   },
   {
     "id": "d6-23",
     "scene": "karte",
-    "lemma": "Cēsis (pl., only)",
+    "lemma": "Cēsis",
     "prompt": "Mēs braucam uz ____ (pilsēta).",
-    "case": "DatPl (plural place name)",
+    "case": "DAT",
+    "number": "PL",
+    "why": "plural",
     "options": ["Cēsīm", "Cēsis", "Cēsu", "Cēsīs"],
-    "answer": "Cēsīm",
-    "hint": "Daudzskaitlī uz + Dat.: -īm.",
-    "explain": "uz Cēsīm."
+    "answer": "Cēsīm"
   },
   {
     "id": "d6-24",
     "scene": "karte",
     "lemma": "valsts",
     "prompt": "Latvija ir skaista _____.",
-    "case": "NomSg",
-    "options": ["valsts", "valsti", "valstī", "valsts (pl.)"],
-    "answer": "valsts",
-    "hint": "Nom.sg.",
-    "explain": "skaista valsts."
+    "case": "NOM",
+    "number": "SG",
+    "why": "kas",
+    "options": ["valsts", "valsti", "valstī", "valstis"],
+    "answer": "valsts"
   },
   {
     "id": "d6-25",
     "scene": "karte",
     "lemma": "valsts",
     "prompt": "Es dzīvoju brīvā _____.",
-    "case": "LocSg",
+    "case": "LOC",
+    "number": "SG",
+    "why": "kur",
     "options": ["valstī", "valsti", "valsts", "valstīm"],
-    "answer": "valstī",
-    "hint": "Kur? → Lok.",
-    "explain": "valstī."
+    "answer": "valstī"
   },
   {
     "id": "d6-26",
     "scene": "pagalms",
     "lemma": "zoss",
     "prompt": "Bērni baro ____ ar graudiem.",
-    "case": "AccSg",
+    "case": "ACC",
+    "number": "SG",
+    "why": "ko",
     "options": ["zosi", "zoss", "zosu", "zošu"],
-    "answer": "zosi",
-    "hint": "Ko? → Akuz.sg -i.",
-    "explain": "zosi."
+    "answer": "zosi"
   },
   {
     "id": "d6-27",
     "scene": "parks",
     "lemma": "zivs",
     "prompt": "Viņi vēro ____ dīķī.",
-    "case": "AccPl",
+    "case": "ACC",
+    "number": "PL",
+    "why": "ko",
     "options": ["zivis", "zivju", "zivīm", "zivs"],
-    "answer": "zivis",
-    "hint": "Ko? (daudz) → Akuz.pl.",
-    "explain": "zivis."
+    "answer": "zivis"
   },
   {
     "id": "d6-28",
     "scene": "pludmale",
-    "lemma": "smiltis (pl., only)",
+    "lemma": "smiltis",
     "prompt": "Bērni spēlējas _____.",
-    "case": "LocPl",
+    "case": "LOC",
+    "number": "PL",
+    "why": "kur",
     "options": ["smiltīs", "smiltis", "smilšu", "smiltīm"],
-    "answer": "smiltīs",
-    "hint": "Kur? → Lok.pl -īs.",
-    "explain": "smiltīs."
+    "answer": "smiltīs"
   }
 ]

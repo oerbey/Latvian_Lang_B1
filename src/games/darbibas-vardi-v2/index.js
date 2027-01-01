@@ -431,7 +431,7 @@ function submitChoice(els, state, value) {
     if (isAnswer) button.classList.add('is-correct');
     else if (button.dataset.value === value) button.classList.add('is-wrong');
   });
-  resolveAnswer(els, state, correct);
+  resolveAnswer(els, state, correct, value);
 }
 
 function submitAssembly(els, state) {
@@ -449,10 +449,10 @@ function submitAssembly(els, state) {
   }
   els.buildStem.classList.add(stem === state.task.stem ? 'is-correct' : 'is-wrong');
   els.buildEnding.classList.add(ending === state.task.ending ? 'is-correct' : 'is-wrong');
-  resolveAnswer(els, state, correct);
+  resolveAnswer(els, state, correct, `${stem}${ending}`);
 }
 
-function resolveAnswer(els, state, correct) {
+function resolveAnswer(els, state, correct, chosen) {
   const task = state.task;
   state.locked = true;
   state.answered += 1;
@@ -492,11 +492,12 @@ function resolveAnswer(els, state, correct) {
   vibrate(state, correct ? 18 : [12, 60, 12]);
   saveCheckpoint(state);
   renderProgress(els, state);
-  showFeedback(els, state, correct);
+  showFeedback(els, state, correct, chosen);
 }
 
-function showFeedback(els, state, correct) {
-  const message = buildExplanation(state.task, correct);
+function showFeedback(els, state, correct, chosen) {
+  const verb = state.verbs.find(({ id }) => id === state.task.verbId);
+  const message = buildExplanation(state.task, correct, { chosen, verb });
   const title = t(correct ? 'common.correct' : 'common.notQuite');
   els.feedback.dataset.tone = correct ? 'right' : 'wrong';
   els.feedbackTitle.textContent = title;

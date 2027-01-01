@@ -9,6 +9,7 @@
 import { sanitizeText } from '../../lib/sanitize.js';
 import { shuffle } from '../../lib/utils.js';
 import { t } from '../../lib/i18n.js';
+import { explainParticiple } from '../../lib/why.js';
 
 export const ENDINGS = ['-dams', '-dama', '-damies', '-damās', '-dami', '-damas'];
 
@@ -124,18 +125,26 @@ export function calculateAccuracy(correct, answered) {
   return Math.round((correct / answered) * 100);
 }
 
-/** Feedback line explaining why the required ending applies. */
-export function buildExplanation(item, correct) {
+/** Feedback line explaining what a wrong ending stands for and why the required one applies. */
+export function buildExplanation(item, correct, chosen = '') {
   const profile = getSubjectProfile(item.subject);
+  const ending = getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item);
   const reason = t('formFactory.explain', {
     subject: capitalize(item.subject),
     profile: profile
       ? `${t(`grammar.${profile.gender}`)}, ${t(`grammar.${profile.number}`)}`
       : t('grammar.subject'),
     verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
-    ending: getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item),
+    ending,
   });
-  return `${correct ? t('common.correct') : t('common.rightAnswer', { answer: item.answer })} ${reason}`;
+  if (correct) return `${t('common.correct')} ${reason}`;
+  return [
+    t('common.rightAnswer', { answer: item.answer }),
+    explainParticiple(chosen, ending),
+    reason,
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 function endingFromAnswer(item) {

@@ -130,7 +130,8 @@ export function createHandlers({
       window.setTimeout(() => btn.classList.remove('is-wrong'), 600);
     }
     setFeedback(t('common.tryAgain'), 'wrong');
-    setHint(task.hint ? `${t('dutyDispatcher.hint')}: ${task.hint}` : '');
+    const who = state.roles.find(({ id }) => id === roleId)?.dative ?? '';
+    setHint(t('why.duty', { who }));
     showResult();
     dispatchAnalytics('wrong', { taskId: task.id });
   }

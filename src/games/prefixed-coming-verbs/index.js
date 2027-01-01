@@ -14,7 +14,7 @@ import {
   PREFIXED_VERB_SPEC_PATH,
   shuffleChunks,
 } from './logic.js';
-import { loadLanguage, t } from '../../lib/i18n.js';
+import { getLanguage, getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'prefixed-coming-verbs';
 let saveProgress;
@@ -97,7 +97,25 @@ function clearElement(element) {
 }
 
 function explanationFor(item) {
-  return item?.explanation_en ?? '';
+  return item[`explanation_${getLanguage()}`];
+}
+
+/** The choices of a meaning task are translations; every other choice is Latvian. */
+function choiceLabel(item, choice) {
+  const labels = getTranslationLanguage() === 'ru' && item.choices_ru;
+  return labels ? labels[item.choices.indexOf(choice)] : choice;
+}
+
+/** Which verb a wrong choice belongs to. A sentence or a case pattern has none. */
+function explainChoice(item) {
+  const verb = item.choice_verbs?.[item.choices.indexOf(state.selectedChoice)];
+  if (!verb) return '';
+  const form = choiceLabel(item, state.selectedChoice);
+  if (item.type !== 'multiple_choice_sentence_completion')
+    return t('why.goesWith', { choice: form, verb });
+  const meaning = t(`why.coming.${verb}`);
+  if (form === verb) return t('why.formIs', { form, uses: meaning });
+  return t('why.comesFrom', { form, verb, meaning });
 }
 
 function renderTags(item) {
@@ -128,16 +146,19 @@ function showCorrect(item) {
 function showWrong(item) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('common.tryAgain'));
-  setText(selectors.explanation, t('wordTasks.tip', { tip: explanationFor(item) }));
+  setText(selectors.explanation, `${explainChoice(item)} ${explanationFor(item)}`.trim());
   renderTags(item);
 }
 
 function showReveal(item) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('common.tryAgain'));
+  const answer = item.choices ? choiceLabel(item, item.answer) : item.answer;
   setText(
     selectors.explanation,
-    `${t('common.rightAnswer', { answer: item.answer })} ${explanationFor(item)}`,
+    [t('common.rightAnswer', { answer }), explainChoice(item), explanationFor(item)]
+      .filter(Boolean)
+      .join(' '),
   );
   renderTags(item);
 }
@@ -284,7 +305,7 @@ function renderChoices(item) {
 
   // The data lists the correct answer first.
   shuffle(item.choices).forEach((choice) => {
-    const button = createButton(choice, 'ex-choice pcv-choice');
+    const button = createButton(choiceLabel(item, choice), 'ex-choice pcv-choice');
     button.dataset.answer = choice;
     button.addEventListener('click', () => handleChoice(button, item));
     selectors.choiceArea.appendChild(button);

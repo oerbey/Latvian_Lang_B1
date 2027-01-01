@@ -30,6 +30,7 @@ import {
   buildOptions,
   buildPromptPool,
   calculateScoreDelta,
+  explainMistake,
   normalizePaceMode,
 } from './logic.js';
 import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
@@ -45,6 +46,8 @@ await loadLanguage();
 
   let verbs = [];
   let promptPool = [];
+  /** Every tense, also those that are not practised: a wrong answer can come from any of them. */
+  let allPrompts = [];
   let promptDeck = [];
   let current = null;
 
@@ -86,6 +89,7 @@ await loadLanguage();
   const perStatsEl = id('perstats');
   const roundProgressEl = id('roundProgress');
   const feedbackEl = id('feedback');
+  const whyEl = id('why');
   const againBtn = id('again');
   const skipBtn = id('skip');
   const nextBtn = id('next');
@@ -246,6 +250,7 @@ await loadLanguage();
     });
 
     promptPool = buildPromptPool(verbs, tenseMode);
+    allPrompts = buildPromptPool(verbs);
     promptDeck = [];
 
     if (!promptPool.length) {
@@ -461,6 +466,7 @@ await loadLanguage();
           'wrong',
         );
       }
+      whyEl.textContent = explainMistake(current, selected, allPrompts);
     }
 
     const correctButton = buttons.find((node) => node.textContent === current.correct);
@@ -674,6 +680,7 @@ await loadLanguage();
 
   function setFeedback(message, tone = '') {
     feedbackEl.textContent = message;
+    whyEl.textContent = '';
     feedbackEl.parentElement.dataset.tone = tone;
   }
 

@@ -10,6 +10,7 @@ import { MAX_BOX, ROUND_SIZE } from '../../lib/progress/darbibas-vardi-v2.js';
 import { sanitizeText } from '../../lib/sanitize.js';
 import { clamp, pickRandom, shuffle } from '../../lib/utils.js';
 import { t } from '../../lib/i18n.js';
+import { explainVerbForm } from '../../lib/why.js';
 
 export const STAGES = { MEANING: 'meaning', FORM: 'form', BUILD: 'build' };
 
@@ -539,8 +540,11 @@ function toDayNumber(timestamp) {
 /**
  * Describe the answer. The correct case stays free of praise because the
  * feedback sheet already carries the verdict in its title.
+ * @param {object} task
+ * @param {boolean} correct
+ * @param {{ chosen?: string, verb?: object }} [mistake] The wrong form, explained by the verb's own.
  */
-export function buildExplanation(task, correct) {
+export function buildExplanation(task, correct, { chosen, verb } = {}) {
   if (!task) return '';
   // A meaning pair already spells the answer out, so it needs no prefix.
   if (task.stage === STAGES.MEANING) {
@@ -548,10 +552,22 @@ export function buildExplanation(task, correct) {
   }
   const head = correct ? '' : `${t('common.rightAnswer', { answer: task.answer })} `;
   const context = `${task.pronoun} · ${task.tenseLabel} — ${task.lv} (${task.translation}).`;
+  const why = !correct && chosen && verb ? ` ${explainForm(task, chosen, verb)}` : '';
   if (task.stage === STAGES.BUILD) {
-    return `${head}${context} ${t('verbsV2.parts', { stem: task.stem, ending: task.ending })}`;
+    return `${head}${context} ${t('verbsV2.parts', { stem: task.stem, ending: task.ending })}${why}`;
   }
-  return `${head}${context}`;
+  return `${head}${context}${why}`;
+}
+
+function explainForm(task, chosen, verb) {
+  const forms = listForms(verb).map(({ tense, person, form }) => ({
+    verb: verb.lv,
+    tense,
+    slot: person,
+    form,
+  }));
+  const target = { verb: verb.lv, tense: task.tense, slot: task.person, form: task.answer };
+  return explainVerbForm(chosen, target, forms);
 }
 
 function collectUnique(values, exclude, limit) {

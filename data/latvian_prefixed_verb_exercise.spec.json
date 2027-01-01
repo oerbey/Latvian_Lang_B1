@@ -13,36 +13,43 @@
     {
       "lemma": "pienākt",
       "meaning_en": "to arrive; to approach; for a time/deadline to come",
+      "meaning_ru": "прибыть; подойти; наступить (о времени, сроке)",
       "example_lv": "Vilciens pienāca laikā."
     },
     {
       "lemma": "nonākt",
       "meaning_en": "to end up; to arrive at a place, result, or situation",
+      "meaning_ru": "оказаться; прийти к месту, результату или ситуации",
       "example_lv": "Viņi nonāca pie secinājuma."
     },
     {
       "lemma": "nākt",
       "meaning_en": "to come; in nāksies = will have to",
+      "meaning_ru": "идти, приходить; nāksies = придётся",
       "example_lv": "Mums nāksies atrisināt šo problēmu."
     },
     {
       "lemma": "sanākt",
       "meaning_en": "to gather; to turn out; to manage",
+      "meaning_ru": "собраться; получиться; суметь",
       "example_lv": "Vai tev sanāca pabeigt darbu laikā?"
     },
     {
       "lemma": "pārnākt",
       "meaning_en": "to come back home",
+      "meaning_ru": "вернуться домой",
       "example_lv": "Kad tu pārnāksi mājās?"
     },
     {
       "lemma": "atnākt",
       "meaning_en": "to come to a place",
+      "meaning_ru": "прийти куда-то",
       "example_lv": "Vai tu vari atnākt pie loga?"
     },
     {
       "lemma": "pienākties",
       "meaning_en": "to be due; to be entitled to",
+      "meaning_ru": "полагаться, причитаться",
       "example_lv": "Katram darbiniekam pienākas atvaļinājums."
     }
   ],

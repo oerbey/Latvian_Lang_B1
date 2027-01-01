@@ -1192,8 +1192,12 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect(card.getByText(`1 of ${tasks.length}`)).toBeVisible();
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
-    await expect(second.locator('#swgPrompt')).toHaveText(next.meaningEn);
+    await expect(second.locator('#swgPrompt')).toHaveText(next.meaning.en);
     await expect(choose(second, wrong)).toBeDisabled();
+    const meaningOf = (word) =>
+      tasks.find(({ answer, groupId }) => answer === word && groupId === next.groupId).explanation
+        .en;
+    await expect(second.locator('#swgExplanation')).toHaveText(meaningOf(wrong));
     await expect(second.locator('#swgFeedback')).toHaveText('Try again.');
     await expect(second.locator('#swgScore')).toHaveText('Correct: 1');
     expect(saves).toHaveLength(writes);
@@ -1205,6 +1209,9 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect.poll(() => saves.at(-1)?.data.checkpoint.outcome).toBe('revealed');
     await second.reload();
     await expect(second.locator('#swgFeedback')).toHaveText('Here is the answer.');
+    await expect(second.locator('#swgExplanation')).toHaveText(
+      `${meaningOf(otherWrong)} ${next.explanation.en}`,
+    );
     await openPanel(second);
     await second.locator('#swgRestart').click();
     await expect(second.locator('#swgScore')).toHaveText('Correct: 0');
@@ -1218,7 +1225,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await device.close();
   }
   await signOutAndReturn(page);
-  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaningEn);
+  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaning.en);
   await expect(page.locator('#swgFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });

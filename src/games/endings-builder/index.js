@@ -184,7 +184,7 @@ async function init() {
         }),
       renderExplanation: ({ round, strings: roundStrings, explainEl, shell: roundShell }) =>
         renderExplanation({ round, strings: roundStrings, explainEl, shell: roundShell }),
-      setFeedback: (tone, text) => setFeedback(elements.feedbackEl, tone, text),
+      setFeedback: (...args) => setFeedback(elements.feedbackEl, ...args),
       norm,
       equalsLoose,
     });

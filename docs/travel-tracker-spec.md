@@ -20,7 +20,7 @@ This folder contains ready-to-use materials for the **Travel Tracker** mini‑ga
 ## Screen
 
 - A tap on a form answers at once; typing the form is a second way in. The number keys pick a form.
-- A wrong form gives the route's hint and can be tried again. The third mistake shows the answer.
+- A wrong form is explained by its prefix and by the words in the sentence that decide it (`cue`), and can be tried again. The third mistake shows the answer.
 - A right answer gives 10 points, 20 from the third in a row and 30 from the sixth.
 - The map shows the part of Latvia with cities and names only the two stops of the route on phones.
 

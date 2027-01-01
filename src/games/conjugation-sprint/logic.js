@@ -6,11 +6,13 @@
  *  - Builds round queues from verb conjugation data (6 pronouns × 3 tenses and the conditional).
  *  - Validates user answers with diacritics-aware normalisation.
  *  - Manages scoring, streaks, and spaced-repetition weighting.
+ *  - Explains a wrong form by its person, tense or verb.
  *  - Exposes PACE_MODES ('timed' / 'untimed') for the UI layer.
  */
 
 import { toConditional } from '../../lib/verb-forms.js';
 import { SPRINT_PACE_MODES, SPRINT_TENSES } from '../../lib/progress/conjugation-sprint.js';
+import { explainVerbEnding, explainVerbForm } from '../../lib/why.js';
 
 const PRONOUNS = ['es', 'tu', 'viņš/viņa', 'mēs', 'jūs', 'viņi/viņas'];
 const SLOT_BY_PRONOUN = {
@@ -155,6 +157,18 @@ export function buildOptions(prompt, promptPool) {
   if (filteredDistractors.length < 3) return [];
 
   return shuffle([prompt.correct, ...filteredDistractors.slice(0, 3)]);
+}
+
+const toVerbForm = ({ lv, tense, slot, correct }) => ({ verb: lv, tense, slot, form: correct });
+
+/**
+ * Why the chosen form is wrong. After a skip or a timeout only the needed ending is left to say.
+ * `allPrompts` has every tense, because a wrong answer can be from a tense that is not practised.
+ */
+export function explainMistake(prompt, selected, allPrompts) {
+  const target = toVerbForm(prompt);
+  if (!selected) return explainVerbEnding(target);
+  return explainVerbForm(selected, target, allPrompts.map(toVerbForm));
 }
 
 export function calculateScoreDelta({ result, paceMode = 'timed', remainingMs = 0 }) {

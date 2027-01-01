@@ -31,7 +31,7 @@ LocalStorage key: `llb1:passive-lab:progress`
 
 ## Data model (`items.json`)
 
-Each item contains the **active** base and precomputed **expected** passives. `patient` encodes gender/number for agreement.
+Each item contains the **active** base and precomputed **expected** passives. `patient` encodes gender/number for agreement, and the reasons after a mistake are built from it (`src/lib/why.js`).
 
 ```json
 {
@@ -48,9 +48,7 @@ Each item contains the **active** base and precomputed **expected** passives. `p
     "Jautājumi ir sagatavoti.",
     "Jautājumi bija sagatavoti.",
     "Jautājumi būs sagatavoti."
-  ],
-  "hint": "Ciešamā kārta: tiek/tika/tiks + -ti (m.pl.).",
-  "explain": "Patient (Nom.) + tikt + passive participle; agree gender/number."
+  ]
 }
 ```
 

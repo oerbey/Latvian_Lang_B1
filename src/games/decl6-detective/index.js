@@ -16,6 +16,7 @@ import { shuffle } from '../../lib/utils.js';
 import { showFatalError } from '../../lib/errors.js';
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { loadItems } from './data.js';
+import { explainCase, explainForm, nameTarget } from './why.js';
 import { connectExerciseProgress } from '../../lib/exercise-progress-sync.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { decl6DetectiveProgress } from '../../lib/progress/decl6-detective.js';
@@ -83,7 +84,6 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
     round: mustId('decl6-round'),
     prompt: mustId('decl6-prompt'),
     case: mustId('decl6-case'),
-    hint: mustId('decl6-hint'),
     next: mustId('decl6-next'),
     options: mustId('decl6-options'),
     feedback: mustId('decl6-feedback'),
@@ -230,7 +230,7 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
     revealInCard(nodes.overlay);
   }
 
-  function applyPenalty(timeMs, message) {
+  function applyPenalty(timeMs, message, explain = '') {
     state.hearts = Math.max(0, state.hearts - 1);
     state.timeLeftMs = Math.max(0, state.timeLeftMs - timeMs);
     state.streak = 0;
@@ -242,7 +242,7 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
       finish('gameover', t('decl6Detective.noTime'));
       return;
     }
-    setFeedback(message, 'wrong');
+    setFeedback(message, 'wrong', explain);
     render();
     revealInCard(nodes.feedback);
   }
@@ -303,7 +303,11 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
       state.disabledOptions.add(option);
       state.streak = 0;
       recordAnswer(false);
-      applyPenalty(5000, t('decl6Detective.wrongForm', { form: option }));
+      applyPenalty(
+        5000,
+        t('decl6Detective.wrongForm', { form: option }),
+        explainForm(state.currentItem, option),
+      );
       return;
     }
 
@@ -321,7 +325,7 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
     setFeedback(
       t('decl6Detective.right', { answer: state.currentItem.answer, points }),
       'right',
-      state.currentItem.explain,
+      explainCase(state.currentItem),
     );
     recordAnswer(true);
     render();
@@ -449,8 +453,7 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
       ? t('decl6Detective.inRoom', { room: SCENE_META[state.currentItem.scene].label })
       : t('decl6Detective.where');
     nodes.prompt.textContent = state.currentItem.prompt;
-    nodes.case.textContent = state.currentItem.case;
-    nodes.hint.textContent = state.currentItem.hint ?? '—';
+    nodes.case.textContent = nameTarget(state.currentItem);
     nodes.rooms.hidden = state.sceneUnlocked;
     nodes.rooms.querySelectorAll('button').forEach((button) => {
       const searched = state.searchedScenes.has(button.dataset.scene);
@@ -497,7 +500,7 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
             id: state.currentItem.id,
             prompt: state.currentItem.prompt,
             case: state.currentItem.case,
-            hint: state.currentItem.hint,
+            hint: explainCase(state.currentItem),
             scene: state.currentItem.scene,
             options: state.currentOptions,
             expectedAnswer: state.currentItem.answer,

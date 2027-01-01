@@ -541,7 +541,8 @@ test('Travel Tracker answers with one tap and explains the third mistake', async
   const first = await current();
   await choice(first.distractors[0]).click();
   await expect(choice(first.distractors[0])).toBeDisabled();
-  await expect(page.locator('#tt-hint')).toHaveText(first.hint);
+  await expect(page.locator('#tt-hint')).toContainText(`„${first.distractors[0]}”`);
+  await expect(page.locator('#tt-hint')).toContainText(`„${first.cue}”`);
   await expect(page.locator('#tt-next')).toBeHidden();
   await choice(first.answers[0]).click();
   await expect(gap).toContainText(first.answers[0]);
@@ -556,6 +557,7 @@ test('Travel Tracker answers with one tap and explains the third mistake', async
     await page.keyboard.press('Enter');
   }
   await expect(page.locator('#tt-feedback-message')).toHaveText(`Atbilde: ${second.answers[0]}`);
+  await expect(page.locator('#tt-hint')).toContainText(`„${second.cue}”`);
   await expect(page.locator('#tt-next')).toBeFocused();
   await expect(page.locator('#tt-streak strong')).toHaveText('0');
 });

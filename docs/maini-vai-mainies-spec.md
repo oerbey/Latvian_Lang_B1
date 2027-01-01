@@ -13,7 +13,7 @@ A B-level mini-game to master **reflexive vs. non‑reflexive** Latvian verbs (e
 ## Game loop
 
 1. Show a one‑sentence scenario with a gap and two big buttons (non‑reflexive vs reflexive).
-2. On correct answer: short feedback + avatar change; on error: hint with case cue.
+2. On correct answer: short feedback + avatar change; on error: the reason for the form, in the language of the site (`why`).
 3. Score, streak, level unlocks. Keyboard accessible (Tab/Enter), ARIA live feedback.
 
 ## Files & structure
@@ -41,7 +41,7 @@ Each item:
   "choices": ["maina", "mainās"],
   "answer": "maina",
   "hint": "mainīt ko? + akuzatīvs (darbu).",
-  "explain": "Transitive action on an object."
+  "why": { "rule": "object", "cue": "darbu" }
 }
 ```
 

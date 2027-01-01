@@ -229,10 +229,12 @@ html[data-bs-theme='dark'] .pc-page {
   font-weight: 800;
 }
 
+/* The margin keeps the last row off the very edge after the jump to the words. */
 .pc-tiles {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
+  scroll-margin-bottom: 0.5rem;
 }
 
 .pc-tile {

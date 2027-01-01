@@ -13,7 +13,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v81';
+const CACHE_VERSION = 'v82';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 /**
  * Recordings are kept once they have been played, and stay through new versions of the site, as

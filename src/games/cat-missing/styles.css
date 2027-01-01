@@ -353,6 +353,10 @@ html[data-bs-theme='dark'] .cm-page {
   scroll-margin-block: 8.5rem 0.75rem;
 }
 
+.cm-claims.is-marked {
+  scroll-margin-bottom: 4.75rem;
+}
+
 .cm-claim > * {
   margin: 0;
 }

@@ -12,7 +12,7 @@
     "test": "find test -type f -name '*.test.js' -print0 | xargs -0 node --test --import ./scripts/jsdom-setup.js",
     "test:watch": "node --test --watch --import ./scripts/jsdom-setup.js",
     "test:coverage": "find test -type f -name '*.test.js' -print0 | xargs -0 node --test --experimental-test-coverage --import ./scripts/jsdom-setup.js",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test zz-shots --retries=0 --reporter=line",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.check.json",

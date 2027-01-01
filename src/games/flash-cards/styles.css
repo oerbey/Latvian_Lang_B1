@@ -8,8 +8,12 @@
 }
 
 /* Keeps the card in place when the button appears together with the answer. */
-.fc-question[data-voice] {
+.fc-question {
   min-height: 44px;
+}
+
+.fc-question > .ex-label {
+  margin-inline-end: auto;
 }
 
 .fc-listen {

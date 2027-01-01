@@ -33,11 +33,11 @@ import {
   renderRound,
   showHelp,
   showScore,
-  speakLV,
 } from './matching-game/render.js';
 import { readState, writeState } from './matching-game/storage.js';
 import { showReward } from './reward.js';
 import { t } from './i18n.js';
+import { loadVoice, say, stopVoice } from './voice.js';
 
 export function initMatchingGame(options) {
   const {
@@ -59,7 +59,6 @@ export function initMatchingGame(options) {
     autoStart = true,
     /** Decides which translation language is shown, given the saved one. */
     pickLanguage = (saved) => saved,
-    speakLang = 'lv-LV',
     getItemId = (item) => `${item.lv}|${item[defaultLanguage] || ''}`,
   } = options;
 
@@ -231,14 +230,7 @@ export function initMatchingGame(options) {
   function setSpeakOn(nextValue) {
     const shouldSpeak = Boolean(nextValue);
     state.speakOn = shouldSpeak;
-    if (
-      !shouldSpeak &&
-      typeof window !== 'undefined' &&
-      'speechSynthesis' in window &&
-      typeof window.speechSynthesis.cancel === 'function'
-    ) {
-      window.speechSynthesis.cancel();
-    }
+    if (!shouldSpeak) stopVoice();
     persistSpeakPreference();
     syncSpeakControls();
   }
@@ -270,7 +262,7 @@ export function initMatchingGame(options) {
     const attempt = chooseCard(state, els, card);
     const spoken = attempt ? attempt.lv : state.selections.lv;
     if (card.dataset.list === 'lv' && spoken !== null)
-      speakLV(state, speakLang, state.current[spoken].lv);
+      if (state.speakOn) say(state.current[spoken].lv);
     if (!attempt) return;
 
     const item = state.current[attempt.lv];
@@ -834,6 +826,8 @@ export function initMatchingGame(options) {
   // Bootstrap ----------------------------------------------------
   (async () => {
     showLoading(t('common.loadingExercise'));
+    // The board does not wait for the sound.
+    loadVoice();
     try {
       await loadData();
       hydrateStoredState();

@@ -21,6 +21,7 @@ import { darbibasVardsProgress } from './darbibas-vards.js';
 import { flashCardsProgress } from './flash-cards.js';
 import { ledusIetProgress } from './ledus-iet.js';
 import { phoneCallProgress } from './phone-call.js';
+import { catMissingProgress } from './cat-missing.js';
 import { marketDayProgress } from './market-day.js';
 import { wordQuestProgress } from './word-quest.js';
 
@@ -50,6 +51,7 @@ const adapters = new Map([
   ['market-day', marketDayProgress],
   ['ledus-iet', ledusIetProgress],
   ['phone-call', phoneCallProgress],
+  ['cat-missing', catMissingProgress],
 ]);
 
 export const CLOUD_PROGRESS_GAME_IDS = Object.freeze([...adapters.keys()]);

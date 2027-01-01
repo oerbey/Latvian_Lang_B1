@@ -3,6 +3,7 @@ import test from 'node:test';
 import { ledusIetProgress } from '../../../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../../../src/lib/progress/market-day.js';
 import { phoneCallProgress } from '../../../src/lib/progress/phone-call.js';
+import { catMissingProgress } from '../../../src/lib/progress/cat-missing.js';
 import { scoredAnswersProgress as progress } from '../../../src/lib/progress/scored-answers.js';
 
 const sample = () => ({
@@ -15,10 +16,11 @@ const sample = () => ({
   lastPlayedAt: '2026-12-29T10:00:00.000Z',
 });
 
-test('Tirgus diena, Ledus iet! and Zvans par sludinājumu save in the same shape', () => {
+test('the games with separate rounds save in the same shape', () => {
   assert.equal(marketDayProgress, progress);
   assert.equal(ledusIetProgress, progress);
   assert.equal(phoneCallProgress, progress);
+  assert.equal(catMissingProgress, progress);
 });
 
 test('scored answers keep a detached snapshot and add up', () => {

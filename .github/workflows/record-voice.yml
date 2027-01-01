@@ -5,7 +5,7 @@ name: Record voice
 on:
   push:
     branches-ignore: [main, dev]
-    paths: ['data/voice/texts.json']
+    paths: ['data/voice/texts.json', 'scripts/voice/**']
 
 permissions:
   contents: write
@@ -17,6 +17,9 @@ env:
   VOICE: lv_LV-aivars-medium.onnx
   # The voice as its author published it: CC0, pinned to one version.
   VOICE_URL: https://huggingface.co/RaivisDejus/Piper-lv_LV-Aivars-medium/resolve/73042201eba4efdaa68a10143fdb3302b7bb4134
+  VOICE_SUMS: |
+    9d855a47c22e2b94795be9e0eb9e8c4c02ce251dc89461dede94de20ff08bd8e  lv_LV-aivars-medium.onnx
+    08ae2c297be8aa04f15f3f97b7ffeae0146b30b0bd8f7baebcdc46bc2c2f33dc  lv_LV-aivars-medium.onnx.json
 
 jobs:
   record:
@@ -46,7 +49,7 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           curl -fsSL --retry 3 -O "$VOICE_URL/$VOICE" -O "$VOICE_URL/$VOICE.json"
-          sha256sum "$VOICE" "$VOICE.json"
+          sha256sum --check <<< "$VOICE_SUMS"
       - name: Record
         if: env.JOBS != '0'
         run: python scripts/voice/record.py "$RUNNER_TEMP/jobs.json" "$RUNNER_TEMP/$VOICE"

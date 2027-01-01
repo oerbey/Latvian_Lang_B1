@@ -7,6 +7,7 @@
 1. Change the words, sentences or messages in `data/` as usual. A new source of texts also needs a line in `scripts/voice/texts.mjs`.
 2. Run `npm run build:voice`. It writes `texts.json` and deletes recordings that no text uses any more.
 3. Commit and push to a feature branch. The workflow **Record voice** records only what has no file yet and adds the files to the same branch. It does not run on `dev` or `main`.
+   To record a text again, for example after a change in `scripts/voice/record.py`, delete its file in the same push and raise `VOICE_CACHE_NAME` in `sw.js`.
 4. Raise the cache version in `sw.js` and start the CI workflow for the branch, because a commit made by a workflow does not start it.
 
 `npm run validate:data` stops a text without a recording and a recording without a text.

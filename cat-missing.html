@@ -1,0 +1,394 @@
+<!--
+  cat-missing.html — Kaķis pazudis: voice messages that say where the cat is not.
+  Entry script: src/games/cat-missing/index.js
+-->
+<!doctype html>
+<html lang="lv" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <script src="language.js"></script>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https:; style-src 'self' https: 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' https: data:; object-src 'none'; base-uri 'self';"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f6fb" />
+    <meta
+      name="description"
+      content="Kaķis pazudis — klausies kaimiņu balss ziņas un atrodi kaķi. Latviešu valoda B līmenim."
+    />
+    <title>Kaķis pazudis — Latvian B Level</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="src/lib/exercise-screen.css" />
+    <link rel="stylesheet" href="src/games/cat-missing/styles.css" />
+  </head>
+  <body class="ex-page cm-page">
+    <a class="dp-skip" href="#main" data-i18n="common.skip">Pāriet uz galveno saturu</a>
+    <nav data-site-nav></nav>
+
+    <main id="main" class="ex-main">
+      <p class="ex-sync" id="cm-sync-status" role="status" data-i18n="sync.authChecking">
+        Pārbauda pierakstīšanos…
+      </p>
+      <div id="cm-root" hidden>
+        <header class="ex-header">
+          <div>
+            <p class="ex-eyebrow" data-i18n="catMissing.eyebrow">Klausīšanās, kā eksāmenā</p>
+            <h1 lang="lv" id="cm-title" class="ex-title">Kaķis pazudis</h1>
+          </div>
+          <button class="ex-open" type="button" aria-haspopup="dialog" aria-controls="cm-panel">
+            <span class="ex-open__label" data-i18n="common.settings">Iestatījumi</span>
+          </button>
+        </header>
+
+        <div id="cm-error" class="ex-error" role="alert" hidden></div>
+
+        <section class="ex-card" data-screen="start" aria-labelledby="cm-start-title">
+          <div class="ex-question">
+            <h2
+              id="cm-start-title"
+              class="ex-prompt"
+              tabindex="-1"
+              data-i18n="catMissing.startTitle"
+            >
+              Kaķis nav atnācis mājās
+            </h2>
+            <p class="ex-meta" data-i18n="catMissing.intro">
+              Četri kaimiņi viņu meklēja un atstāja balss ziņas. Noklausies un atrodi kaķi.
+            </p>
+          </div>
+          <ol class="ex-steps">
+            <li>
+              <strong data-i18n="catMissing.stepListen">Klausies</strong>
+              <span data-i18n="catMissing.stepListenText"
+                >Uzzini, kur kaimiņš jau ir skatījies.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="catMissing.stepMark">Atzīmē</strong>
+              <span data-i18n="catMissing.stepMarkText">
+                Vai apgalvojums ir patiess, nepatiess vai nav minēts?
+              </span>
+            </li>
+            <li>
+              <strong data-i18n="catMissing.stepFind">Atrodi</strong>
+              <span data-i18n="catMissing.stepFindText">
+                Pareizas atbildes izsvītro vietas, kur kaķa nav.
+              </span>
+            </li>
+          </ol>
+          <div class="ex-decks">
+            <button class="ex-deck" type="button" data-level="help" disabled>
+              <strong data-i18n="catMissing.help">Ar palīdzību</strong>
+              <span data-i18n="catMissing.helpText"
+                >Klausies, cik gribi, arī lēnāk, ar tulkojumu</span
+              >
+            </button>
+            <button class="ex-deck" type="button" data-level="exam" disabled>
+              <strong data-i18n="catMissing.exam">Kā eksāmenā</strong>
+              <span data-i18n="catMissing.examText">Katru ziņu var klausīties divas reizes</span>
+            </button>
+          </div>
+        </section>
+
+        <section
+          data-screen="play"
+          aria-label="Uzdevums"
+          hidden
+          data-i18n-attrs="aria-label:common.task"
+        >
+          <div class="ex-hud">
+            <p id="cm-step" class="ex-hud__round"></p>
+            <span id="cm-points" class="ex-chip ex-chip--plain"></span>
+            <progress
+              id="cm-progress"
+              class="ex-progress"
+              value="0"
+              max="5"
+              aria-label="Raunda progress"
+              data-i18n-attrs="aria-label:common.roundProgress"
+            ></progress>
+          </div>
+          <div
+            id="cm-map"
+            class="cm-map"
+            role="group"
+            aria-label="Pagalms"
+            data-i18n-attrs="aria-label:catMissing.map"
+          >
+            <svg class="cm-yard" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+              <rect class="cm-sky" width="360" height="170" />
+              <circle class="cm-sun" cx="322" cy="24" r="11" />
+              <path class="cm-far" d="M170 84h28V52h20v20h26V44h24v40h22V60h30v24h40v20H170Z" />
+              <path class="cm-ground" d="M0 104c70-8 250-10 360-2v68H0Z" />
+              <path
+                class="cm-path"
+                d="M58 170c10-22 44-30 110-34s150-4 192-2v22c-90-6-196-4-232 14Z"
+              />
+              <path class="cm-wall" d="M14 46h164v88H14Z" />
+              <path class="cm-roof" d="m8 46 22-28h132l22 28Z" />
+              <path class="cm-chimney" d="M134 8h13v16h-13Z" />
+              <path
+                class="cm-window"
+                d="M28 56h16v20H28Zm28 0h16v20H56Zm56 0h16v20h-16Zm28 0h16v20h-16ZM28 86h16v20H28Zm28 0h16v20H56Zm56 0h16v20h-16Zm28 0h16v20h-16Z"
+              />
+              <path class="cm-door" d="M80 92h22v42H80Z" />
+              <path class="cm-trunk" d="M219 78h11l3 46h-17Z" />
+              <path
+                class="cm-crown"
+                d="M224 16c17-4 28 8 26 19 14 3 17 20 6 28-4 14-22 18-32 10-11 8-29 3-31-10-12-8-8-25 5-28-2-12 10-22 26-19Z"
+              />
+              <path class="cm-shed" d="M284 74h54v46h-54Z" />
+              <path class="cm-shed-roof" d="m278 76 10-18h46l10 18Z" />
+              <path class="cm-shed-door" d="M302 86h18v34h-18Z" />
+              <path
+                class="cm-car"
+                d="M146 138c2-6 8-7 14-8l10-12c2-3 5-4 9-4h22c5 0 8 2 11 5l9 10c9 1 15 3 15 10v7h-90Z"
+              />
+              <path class="cm-window" d="m167 129 8-9h13v9Zm25-9h11l9 9h-20Z" />
+              <circle class="cm-wheel" cx="165" cy="146" r="7" />
+              <circle class="cm-wheel" cx="217" cy="146" r="7" />
+              <path class="cm-bin" d="M272 128h24l-3 26h-18Zm32 0h24l-3 26h-18Z" />
+              <path class="cm-lid" d="M269 122h30v7h-30Zm32 0h30v7h-30Z" />
+            </svg>
+            <button class="cm-place" type="button" data-place="jumts" disabled>
+              <span data-i18n="catMissing.places.jumts">Jumts</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <button class="cm-place" type="button" data-place="liepa" disabled>
+              <span data-i18n="catMissing.places.liepa">Liepa</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <button class="cm-place" type="button" data-place="skunis" disabled>
+              <span data-i18n="catMissing.places.skunis">Šķūnis</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <button class="cm-place" type="button" data-place="pagrabs" disabled>
+              <span data-i18n="catMissing.places.pagrabs">Pagrabs</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <button class="cm-place" type="button" data-place="masina" disabled>
+              <span data-i18n="catMissing.places.masina">Mašīna</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <button class="cm-place" type="button" data-place="konteineri" disabled>
+              <span data-i18n="catMissing.places.konteineri">Konteineri</span>
+              <span class="visually-hidden"></span>
+            </button>
+            <svg
+              id="cm-cat"
+              class="cm-cat"
+              viewBox="0 0 110 104"
+              aria-hidden="true"
+              focusable="false"
+              hidden
+            >
+              <path class="cm-tail" d="M38 92C16 97 5 84 13 70c4-7 11-5 11 1" />
+              <path class="cm-fur" d="M34 98c-8-24 6-50 30-52 17-1 25 18 23 52Z" />
+              <path class="cm-belly" d="M75 60c9 5 11 22 9 38H70c4-14 1-26 5-38Z" />
+              <path class="cm-fur" d="m58 27 1-24 17 13ZM81 15 97 3l1 25Z" />
+              <path class="cm-fur" d="M54 34c0-14 11-21 24-21s24 7 24 21-11 20-24 20-24-6-24-20Z" />
+              <path
+                class="cm-stripe"
+                d="M78 14v8M71 15l2 6M85 15l-2 6M36 74c5 1 9 4 12 8M42 61c5 1 9 4 11 8"
+              />
+              <path class="cm-belly" d="M70 43c0-5 4-7 9-7s9 2 9 7-4 9-9 9-9-4-9-9Z" />
+              <path
+                class="cm-face"
+                d="M65 34c2-4 6-4 8 0M85 34c2-4 6-4 8 0M79 42c0 4-5 5-6 2M79 42c0 4 5 5 6 2"
+              />
+            </svg>
+          </div>
+          <article class="ex-card">
+            <div class="ex-question">
+              <p id="cm-label" class="ex-label"></p>
+              <h2 id="cm-prompt" class="ex-prompt" tabindex="-1"></h2>
+              <p id="cm-hint" class="ex-meta" hidden></p>
+            </div>
+            <div id="cm-player" class="cm-player">
+              <button id="cm-play" class="cm-play" type="button">
+                <span class="cm-play__icon" aria-hidden="true"></span>
+                <span id="cm-play-text"></span>
+                <span class="cm-wave" aria-hidden="true"></span>
+              </button>
+              <button
+                id="cm-slow"
+                class="cm-slow"
+                type="button"
+                aria-pressed="false"
+                data-i18n="catMissing.slow"
+              >
+                Lēnāk
+              </button>
+              <p id="cm-plays" class="ex-label" aria-live="polite"></p>
+            </div>
+            <p
+              id="cm-sound-error"
+              class="ex-error"
+              role="alert"
+              hidden
+              data-i18n="catMissing.soundError"
+            >
+              Ierakstu nevar atskaņot. Pārbaudi savienojumu un mēģini vēlreiz.
+            </p>
+            <div id="cm-claims" class="cm-claims"></div>
+            <div id="cm-feedback" class="ex-feedback" role="status" aria-live="polite">
+              <strong id="cm-feedback-title" class="ex-feedback__title"></strong>
+              <span id="cm-feedback-text"></span>
+            </div>
+            <div class="ex-actions">
+              <button id="cm-check" class="ex-next" type="button" disabled data-i18n="common.check">
+                Pārbaudīt
+              </button>
+              <button id="cm-next" class="ex-next" type="button" disabled data-i18n="common.next">
+                Tālāk
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section class="ex-card" data-screen="summary" aria-labelledby="cm-summary-title" hidden>
+          <div class="ex-question">
+            <h2 id="cm-summary-title" class="ex-prompt" tabindex="-1"></h2>
+            <p id="cm-summary-message" class="ex-meta"></p>
+          </div>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.result">Rezultāts</dt>
+              <dd id="cm-summary-points">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="cm-summary-best">0</dd>
+            </div>
+          </dl>
+          <section class="ex-stack" aria-labelledby="cm-messages-heading">
+            <h3 id="cm-messages-heading" class="ex-label" data-i18n="catMissing.messages">
+              Kaimiņu ziņas
+            </h3>
+            <ul id="cm-messages" class="ex-list cm-messages"></ul>
+          </section>
+          <div class="ex-actions">
+            <button id="cm-home" class="ex-secondary" type="button" data-i18n="common.toStart">
+              Uz sākumu
+            </button>
+            <button id="cm-replay" class="ex-next" type="button" data-i18n="common.anotherRound">
+              Vēl viens raunds
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="ex-panel" id="cm-panel" aria-labelledby="cm-panel-title">
+      <header class="ex-panel__header">
+        <h2 id="cm-panel-title" data-i18n="common.settings">Iestatījumi</h2>
+        <button
+          class="ex-close"
+          type="button"
+          data-ex-close
+          aria-label="Aizvērt iestatījumus"
+          data-i18n-attrs="aria-label:common.closeSettings"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <div class="ex-panel__body" role="group" tabindex="0" aria-labelledby="cm-panel-title">
+        <section aria-labelledby="cm-language-label" data-translation-choice>
+          <h3 id="cm-language-label" data-i18n="common.translationLanguage">Tulkojuma valoda</h3>
+          <div class="ex-segment" role="group" aria-labelledby="cm-language-label">
+            <button type="button" data-language="en" aria-pressed="true" data-i18n="common.english">
+              Angļu
+            </button>
+            <button type="button" data-language="ru" aria-pressed="false">Русский</button>
+          </div>
+        </section>
+        <section aria-labelledby="cm-how-heading">
+          <h3 id="cm-how-heading" data-i18n="catMissing.how">Kā spēlēt</h3>
+          <p data-i18n="catMissing.howText">
+            Ja abas atbildes ir pareizas, kaimiņa pārbaudītās vietas kartē ir izsvītrotas. Beigās
+            paliek viena vieta. Ja kļūdies, atceries pats, ko dzirdēji.
+          </p>
+          <p id="cm-scoring"></p>
+          <p data-i18n="catMissing.keys">
+            Cipari izvēlas atbildi, atstarpe atskaņo ziņu, Enter turpina.
+          </p>
+        </section>
+        <section aria-labelledby="cm-stats-heading">
+          <h3 id="cm-stats-heading" data-i18n="common.yourProgress">Tavs progress</h3>
+          <dl class="ex-stats">
+            <div>
+              <dt data-i18n="common.bestScore">Labākais rezultāts</dt>
+              <dd id="cm-best">0</dd>
+            </div>
+            <div>
+              <dt data-i18n="common.accuracy">Precizitāte</dt>
+              <dd id="cm-accuracy">0%</dd>
+            </div>
+          </dl>
+          <button id="cm-reset" class="ex-secondary" type="button" data-i18n="common.clearProgress">
+            Notīrīt progresu
+          </button>
+        </section>
+      </div>
+      <footer class="ex-panel__footer">
+        <button class="ex-next" type="button" data-ex-close data-i18n="common.resume">
+          Turpināt
+        </button>
+        <button
+          id="cm-quit"
+          class="ex-secondary"
+          type="button"
+          data-ex-close
+          hidden
+          data-i18n="common.endRound"
+        >
+          Beigt raundu
+        </button>
+      </footer>
+    </dialog>
+
+    <dialog class="ex-sync-dialog" id="cm-sync-dialog" aria-labelledby="cm-sync-title">
+      <h2 id="cm-sync-title" data-i18n="sync.conflictTitle">Kuru progresu saglabāt?</h2>
+      <p id="cm-sync-comparison"></p>
+      <button
+        class="dp-btn"
+        type="button"
+        data-progress-choice="local"
+        data-i18n="sync.deviceProgress"
+      >
+        Šīs ierīces progress
+      </button>
+      <button
+        class="dp-btn dp-btn--outline"
+        type="button"
+        data-progress-choice="cloud"
+        data-i18n="sync.cloudProgress"
+      >
+        Mākoņa progress
+      </button>
+    </dialog>
+
+    <footer class="dp-footer" data-site-footer></footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="theme.js"></script>
+    <script type="module" src="scripts/nav.js"></script>
+    <script type="module" src="scripts/page-init.js"></script>
+    <script type="module" src="src/games/cat-missing/index.js"></script>
+  </body>
+</html>

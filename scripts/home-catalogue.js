@@ -13,6 +13,7 @@ export const CATEGORIES = [
   'cases',
   'vocabulary',
   'speaking',
+  'listening',
   'mixed',
 ];
 
@@ -130,6 +131,11 @@ export const HOME_CATALOGUE = {
     category: 'speaking',
     minutes: '4–6',
     image: 'phone',
+  },
+  'cat-missing': {
+    category: 'listening',
+    minutes: '5–7',
+    image: 'cat',
   },
   'similar-word-groups': {
     category: 'vocabulary',

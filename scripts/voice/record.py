@@ -12,9 +12,9 @@ import sys
 import numpy as np
 from piper_tts import PiperVoice, SynthesisConfig
 
-# A word on its own is over quickly, so it is said a little slower than a sentence.
+# The voice learned from audio books, which are too fast for a learner.
 WORD = SynthesisConfig(length_scale=1.15, noise_scale=0.5, noise_w_scale=0.5)
-SENTENCE = SynthesisConfig(length_scale=1.05, sentence_silence=0.35)
+SENTENCE = SynthesisConfig(length_scale=1.2, sentence_silence=0.4)
 SILENCE = 0.012
 LOUDNESS = 0.11
 PEAK = 0.89

@@ -18,6 +18,7 @@ SENTENCE = SynthesisConfig(length_scale=1.2, sentence_silence=0.4)
 SILENCE = 0.012
 LOUDNESS = 0.11
 PEAK = 0.89
+LONGEST_PAUSE = 0.6
 
 
 def polish(audio: np.ndarray, rate: int) -> np.ndarray:
@@ -27,7 +28,16 @@ def polish(audio: np.ndarray, rate: int) -> np.ndarray:
     loud = np.flatnonzero(level > SILENCE)
     if not loud.size:
         raise ValueError("silent recording")
-    audio = audio[max(0, loud[0] - rate // 25) : loud[-1] + rate // 12]
+    # The voice sometimes stops in the middle of a sentence, so longer pauses are cut short.
+    keep = np.ones(audio.size, dtype=bool)
+    for start, end in zip(loud[:-1], loud[1:]):
+        extra = end - start - int(LONGEST_PAUSE * rate)
+        if extra > 0:
+            middle = (start + end) // 2
+            keep[middle - extra // 2 : middle + extra // 2] = False
+    keep[: max(0, loud[0] - rate // 25)] = False
+    keep[loud[-1] + rate // 12 :] = False
+    audio = audio[keep]
     rms = np.sqrt(np.mean(audio[np.abs(audio) > SILENCE] ** 2))
     audio = audio * min(LOUDNESS / rms, PEAK / np.abs(audio).max())
     fade = np.linspace(0, 1, rate // 200)

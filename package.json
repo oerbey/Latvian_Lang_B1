@@ -25,6 +25,7 @@
     "build:words:chunks": "node scripts/split-words-json.mjs",
     "build:personality": "node scripts/personality_csv_to_json.mjs",
     "build:topic-words": "node scripts/topic-words/build.mjs",
+    "build:voice": "node scripts/voice/texts.mjs",
     "build:offline": "node scripts/build_week1_offline.mjs",
     "lint": "eslint . --ext .js",
     "build:auth-client": "node scripts/build-auth-client.mjs"

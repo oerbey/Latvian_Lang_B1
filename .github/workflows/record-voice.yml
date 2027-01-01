@@ -1,0 +1,63 @@
+name: Record voice
+
+# Records the Latvian texts that have no sound yet and adds the files to the same branch.
+# data/voice/README.md says how to ask for more.
+on:
+  push:
+    branches-ignore: [main, dev]
+    paths: ['data/voice/texts.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record-voice-${{ github.ref }}
+
+env:
+  VOICE: lv_LV-aivars-medium.onnx
+  # The voice as its author published it: CC0, pinned to one version.
+  VOICE_URL: https://huggingface.co/RaivisDejus/Piper-lv_LV-Aivars-medium/resolve/73042201eba4efdaa68a10143fdb3302b7bb4134
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: List what is missing
+        run: |
+          node scripts/voice/texts.mjs --missing > "$RUNNER_TEMP/jobs.json"
+          echo "JOBS=$(node -p "require('$RUNNER_TEMP/jobs.json').length")" >> "$GITHUB_ENV"
+      - name: Install Piper and ffmpeg
+        if: env.JOBS != '0'
+        run: |
+          pip install piper-tts==1.9.3
+          command -v ffmpeg || { sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; }
+      - name: Get the voice
+        if: env.JOBS != '0'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 -O "$VOICE_URL/$VOICE" -O "$VOICE_URL/$VOICE.json"
+          sha256sum "$VOICE" "$VOICE.json"
+      - name: Record
+        if: env.JOBS != '0'
+        run: python scripts/voice/record.py "$RUNNER_TEMP/jobs.json" "$RUNNER_TEMP/$VOICE"
+      - name: Add the recordings to the branch
+        if: env.JOBS != '0'
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/voice
+          git commit -m "Record $JOBS Latvian texts"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"

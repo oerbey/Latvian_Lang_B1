@@ -24,6 +24,15 @@ async function answerWrongly(page) {
   }
 }
 
+/** Conjugation Sprint moves on by itself after a right answer, so the first try has to be wrong. */
+async function chooseWrongForm(page) {
+  await expect(answers(page)).toHaveCount(4);
+  const { prompt } = await readRound(page);
+  const chosen = (await answers(page).allTextContents()).find((text) => text !== prompt.answer);
+  await page.locator('#choices').getByText(chosen, { exact: true }).click();
+  return { prompt, chosen };
+}
+
 async function openRoom(page) {
   const { clue } = await readRound(page);
   await page.locator(`.decl6-room[data-scene="${clue.scene}"]`).click();
@@ -41,7 +50,7 @@ async function buildWrongPassive(page) {
 }
 
 const EXERCISES = {
-  'conjugation-sprint': { reason: '#why' },
+  'conjugation-sprint': { reason: '#why', mistake: chooseWrongForm },
   'decl6-detective': { start: '#decl6-start', reason: '#decl6-explain', mistake: openRoom },
   'duty-dispatcher': { start: '#ddStart', reason: '#ddHint' },
   'endings-builder': { start: '[data-eb-start]', reason: '[data-eb-why]' },
@@ -83,12 +92,8 @@ for (const language of ['lv', 'en', 'ru']) {
     test('names the person of the wrong form and the ending that was needed', async ({ page }) => {
       const pool = buildPromptPool(await readJson('data/words.json'));
       await page.goto('/conjugation-sprint.html');
-      await expect(answers(page)).toHaveCount(4);
-      const { prompt } = await readRound(page);
+      const { prompt, chosen } = await chooseWrongForm(page);
       const question = await page.locator('#qtext').textContent();
-      const texts = await answers(page).allTextContents();
-      const chosen = texts.find((text) => text !== prompt.answer);
-      await page.locator('#choices').getByText(chosen, { exact: true }).click();
 
       setStrings(await readJson(`i18n/${language}.json`));
       const target = pool.find(

@@ -6,9 +6,10 @@ import {
   uniqueIds,
   validateJsonObject,
 } from './common.js';
+import { validateRecentAnswers } from './recent-answers.js';
 
-/** One number for each form of about 240 words takes some 53 KB, so more words need more room. */
-const maxBytes = 64 * 1024;
+/** One number for each form of about 240 words takes some 53 KB, the latest answers 30 KB. */
+const maxBytes = 128 * 1024;
 const checkpointCounts = ['roundNumber', 'attempts', 'correct', 'streak'];
 
 function createDefault() {
@@ -16,6 +17,7 @@ function createDefault() {
     schemaVersion: 1,
     // Practice strength per form, keyed by `itemId|case|number[|gender]`.
     itemProgress: {},
+    recent: {},
     strict: false,
     attempts: null,
     correct: null,
@@ -53,13 +55,14 @@ function validate(data) {
       return 'invalid activity date';
   }
   if (!validCheckpoint(data.checkpoint)) return 'invalid checkpoint';
-  return null;
+  return validateRecentAnswers(data.recent);
 }
 
 function normalize(data) {
   assertValid(validate(data));
+  const defaults = createDefault();
   return structuredClone(
-    Object.fromEntries(Object.keys(createDefault()).map((key) => [key, data[key]])),
+    Object.fromEntries(Object.keys(defaults).map((key) => [key, data[key] ?? defaults[key]])),
   );
 }
 

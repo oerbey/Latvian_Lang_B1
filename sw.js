@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v77';
+const CACHE_VERSION = 'v78';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -83,6 +83,7 @@ const CORE_ASSETS = [
   './src/lib/errors.js',
   './src/lib/loading.js',
   './src/lib/daily-review.js',
+  './src/lib/review-memory.js',
   './src/lib/unsaved-guard.js',
   './src/lib/i18n.js',
   './src/lib/paths.js',
@@ -106,6 +107,8 @@ const CORE_ASSETS = [
   './src/lib/progress/market-day.js',
   './src/lib/progress/ledus-iet.js',
   './src/lib/progress/phone-call.js',
+  './src/lib/progress/recent-answers.js',
+  './src/lib/progress/daily-review.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -203,6 +206,7 @@ const CORE_ASSETS = [
   './market-day.html',
   './ledus-iet.html',
   './phone-call.html',
+  './daily-review.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -265,6 +269,10 @@ const CORE_ASSETS = [
   './src/games/phone-call/index.js',
   './src/games/phone-call/logic.js',
   './src/games/phone-call/styles.css',
+  './src/games/daily-review/index.js',
+  './src/games/daily-review/data.js',
+  './src/games/daily-review/logic.js',
+  './src/games/daily-review/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',

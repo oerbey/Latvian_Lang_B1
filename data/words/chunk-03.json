@@ -1,842 +1,5 @@
 [
   {
-    "lv": "pajautāt",
-    "en": "to ask (a question)",
-    "ru": "спросить, задать вопрос",
-    "conj": {
-      "present": {
-        "1s": "pajautāju",
-        "2s": "pajautā",
-        "3s": "pajautā",
-        "1p": "pajautājam",
-        "2p": "pajautājat",
-        "3p": "pajautā"
-      },
-      "past": {
-        "1s": "pajautāju",
-        "2s": "pajautāji",
-        "3s": "pajautāja",
-        "1p": "pajautājām",
-        "2p": "pajautājāt",
-        "3p": "pajautāja"
-      },
-      "future": {
-        "1s": "pajautāšu",
-        "2s": "pajautāsi",
-        "3s": "pajautās",
-        "1p": "pajautāsim",
-        "2p": "pajautāsiet",
-        "3p": "pajautās"
-      }
-    }
-  },
-  {
-    "lv": "palīdzēt",
-    "en": "to help",
-    "ru": "помогать, помочь",
-    "conj": {
-      "present": {
-        "1s": "palīdzu",
-        "2s": "palīdzi",
-        "3s": "palīdz",
-        "1p": "palīdzam",
-        "2p": "palīdzat",
-        "3p": "palīdz"
-      },
-      "past": {
-        "1s": "palīdzēju",
-        "2s": "palīdzēji",
-        "3s": "palīdzēja",
-        "1p": "palīdzējām",
-        "2p": "palīdzējāt",
-        "3p": "palīdzēja"
-      },
-      "future": {
-        "1s": "palīdzēšu",
-        "2s": "palīdzēsi",
-        "3s": "palīdzēs",
-        "1p": "palīdzēsim",
-        "2p": "palīdzēsiet",
-        "3p": "palīdzēs"
-      }
-    }
-  },
-  {
-    "lv": "palikt",
-    "en": "to stay, to remain",
-    "ru": "оставаться, остаться",
-    "conj": {
-      "present": {
-        "1s": "palieku",
-        "2s": "paliec",
-        "3s": "paliek",
-        "1p": "paliekam",
-        "2p": "paliekat",
-        "3p": "paliek"
-      },
-      "past": {
-        "1s": "paliku",
-        "2s": "paliki",
-        "3s": "palika",
-        "1p": "palikām",
-        "2p": "palikāt",
-        "3p": "palika"
-      },
-      "future": {
-        "1s": "palikšu",
-        "2s": "paliksi",
-        "3s": "paliks",
-        "1p": "paliksim",
-        "2p": "paliksiet",
-        "3p": "paliks"
-      }
-    }
-  },
-  {
-    "lv": "pamatot",
-    "en": "to justify, to substantiate",
-    "ru": "обосновывать, оправдывать",
-    "conj": {
-      "present": {
-        "1s": "pamatoju",
-        "2s": "pamato",
-        "3s": "pamato",
-        "1p": "pamatojam",
-        "2p": "pamatojat",
-        "3p": "pamato"
-      },
-      "past": {
-        "1s": "pamatoju",
-        "2s": "pamatoji",
-        "3s": "pamatoja",
-        "1p": "pamatojām",
-        "2p": "pamatojāt",
-        "3p": "pamatoja"
-      },
-      "future": {
-        "1s": "pamatošu",
-        "2s": "pamatosi",
-        "3s": "pamatos",
-        "1p": "pamatosim",
-        "2p": "pamatosiet",
-        "3p": "pamatos"
-      }
-    }
-  },
-  {
-    "lv": "paņemt",
-    "en": "to take",
-    "ru": "взять",
-    "conj": {
-      "present": {
-        "1s": "paņemu",
-        "2s": "paņem",
-        "3s": "paņem",
-        "1p": "paņemam",
-        "2p": "paņemat",
-        "3p": "paņem"
-      },
-      "past": {
-        "1s": "paņēmu",
-        "2s": "paņēmi",
-        "3s": "paņēma",
-        "1p": "paņēmām",
-        "2p": "paņēmāt",
-        "3p": "paņēma"
-      },
-      "future": {
-        "1s": "paņemšu",
-        "2s": "paņemsi",
-        "3s": "paņems",
-        "1p": "paņemsim",
-        "2p": "paņemsiet",
-        "3p": "paņems"
-      }
-    }
-  },
-  {
-    "lv": "parādīt",
-    "en": "to show",
-    "ru": "показать, показывать",
-    "conj": {
-      "present": {
-        "1s": "parādu",
-        "2s": "parādi",
-        "3s": "parāda",
-        "1p": "parādām",
-        "2p": "parādāt",
-        "3p": "parāda"
-      },
-      "past": {
-        "1s": "parādīju",
-        "2s": "parādīji",
-        "3s": "parādīja",
-        "1p": "parādījām",
-        "2p": "parādījāt",
-        "3p": "parādīja"
-      },
-      "future": {
-        "1s": "parādīšu",
-        "2s": "parādīsi",
-        "3s": "parādīs",
-        "1p": "parādīsim",
-        "2p": "parādīsiet",
-        "3p": "parādīs"
-      }
-    }
-  },
-  {
-    "lv": "parakstīt",
-    "en": "to sign",
-    "ru": "подписать",
-    "conj": {
-      "present": {
-        "1s": "parakstu",
-        "2s": "paraksti",
-        "3s": "paraksta",
-        "1p": "parakstām",
-        "2p": "parakstāt",
-        "3p": "paraksta"
-      },
-      "past": {
-        "1s": "parakstīju",
-        "2s": "parakstīji",
-        "3s": "parakstīja",
-        "1p": "parakstījām",
-        "2p": "parakstījāt",
-        "3p": "parakstīja"
-      },
-      "future": {
-        "1s": "parakstīšu",
-        "2s": "parakstīsi",
-        "3s": "parakstīs",
-        "1p": "parakstīsim",
-        "2p": "parakstīsiet",
-        "3p": "parakstīs"
-      }
-    }
-  },
-  {
-    "lv": "parakstīties",
-    "en": "to sign (one's name); to subscribe",
-    "ru": "расписаться; подписаться",
-    "conj": {
-      "present": {
-        "1s": "parakstos",
-        "2s": "paraksties",
-        "3s": "parakstās",
-        "1p": "parakstāmies",
-        "2p": "parakstāties",
-        "3p": "parakstās"
-      },
-      "past": {
-        "1s": "parakstījos",
-        "2s": "parakstījies",
-        "3s": "parakstījās",
-        "1p": "parakstījāmies",
-        "2p": "parakstījāties",
-        "3p": "parakstījās"
-      },
-      "future": {
-        "1s": "parakstīšos",
-        "2s": "parakstīsies",
-        "3s": "parakstīsies",
-        "1p": "parakstīsimies",
-        "2p": "parakstīsieties",
-        "3p": "parakstīsies"
-      }
-    }
-  },
-  {
-    "lv": "pārdot",
-    "en": "to sell",
-    "ru": "продавать, продать",
-    "conj": {
-      "present": {
-        "1s": "pārdodu",
-        "2s": "pārdod",
-        "3s": "pārdod",
-        "1p": "pārdodam",
-        "2p": "pārdodat",
-        "3p": "pārdod"
-      },
-      "past": {
-        "1s": "pārdevu",
-        "2s": "pārdevi",
-        "3s": "pārdeva",
-        "1p": "pārdevām",
-        "2p": "pārdevāt",
-        "3p": "pārdeva"
-      },
-      "future": {
-        "1s": "pārdošu",
-        "2s": "pārdosi",
-        "3s": "pārdos",
-        "1p": "pārdosim",
-        "2p": "pārdosiet",
-        "3p": "pārdos"
-      }
-    }
-  },
-  {
-    "lv": "pāriet",
-    "en": "to cross, to pass, to switch (to)",
-    "ru": "переходить, перейти",
-    "conj": {
-      "present": {
-        "1s": "pāreju",
-        "2s": "pārej",
-        "3s": "pāriet",
-        "1p": "pārejam",
-        "2p": "pārejat",
-        "3p": "pāriet"
-      },
-      "past": {
-        "1s": "pārgāju",
-        "2s": "pārgāji",
-        "3s": "pārgāja",
-        "1p": "pārgājām",
-        "2p": "pārgājāt",
-        "3p": "pārgāja"
-      },
-      "future": {
-        "1s": "pāriešu",
-        "2s": "pāriesi",
-        "3s": "pāries",
-        "1p": "pāriesim",
-        "2p": "pāriesiet",
-        "3p": "pāries"
-      }
-    }
-  },
-  {
-    "lv": "paskatīties",
-    "en": "to have a look, to look at",
-    "ru": "посмотреть",
-    "conj": {
-      "present": {
-        "1s": "paskatos",
-        "2s": "paskaties",
-        "3s": "paskatās",
-        "1p": "paskatāmies",
-        "2p": "paskatāties",
-        "3p": "paskatās"
-      },
-      "past": {
-        "1s": "paskatījos",
-        "2s": "paskatījies",
-        "3s": "paskatījās",
-        "1p": "paskatījāmies",
-        "2p": "paskatījāties",
-        "3p": "paskatījās"
-      },
-      "future": {
-        "1s": "paskatīšos",
-        "2s": "paskatīsies",
-        "3s": "paskatīsies",
-        "1p": "paskatīsimies",
-        "2p": "paskatīsieties",
-        "3p": "paskatīsies"
-      }
-    }
-  },
-  {
-    "lv": "pasniegt",
-    "en": "to serve (food); to hand; to teach (a course)",
-    "ru": "подавать; вручать; преподавать",
-    "conj": {
-      "present": {
-        "1s": "pasniedzu",
-        "2s": "pasniedz",
-        "3s": "pasniedz",
-        "1p": "pasniedzam",
-        "2p": "pasniedzat",
-        "3p": "pasniedz"
-      },
-      "past": {
-        "1s": "pasniedzu",
-        "2s": "pasniedzi",
-        "3s": "pasniedza",
-        "1p": "pasniedzām",
-        "2p": "pasniedzāt",
-        "3p": "pasniedza"
-      },
-      "future": {
-        "1s": "pasniegšu",
-        "2s": "pasniegsi",
-        "3s": "pasniegs",
-        "1p": "pasniegsim",
-        "2p": "pasniegsiet",
-        "3p": "pasniegs"
-      }
-    }
-  },
-  {
-    "lv": "pastaigāties",
-    "en": "to go for a walk, to stroll",
-    "ru": "гулять, прогуливаться",
-    "conj": {
-      "present": {
-        "1s": "pastaigājos",
-        "2s": "pastaigājies",
-        "3s": "pastaigājas",
-        "1p": "pastaigājamies",
-        "2p": "pastaigājaties",
-        "3p": "pastaigājas"
-      },
-      "past": {
-        "1s": "pastaigājos",
-        "2s": "pastaigājies",
-        "3s": "pastaigājās",
-        "1p": "pastaigājāmies",
-        "2p": "pastaigājāties",
-        "3p": "pastaigājās"
-      },
-      "future": {
-        "1s": "pastaigāšos",
-        "2s": "pastaigāsies",
-        "3s": "pastaigāsies",
-        "1p": "pastaigāsimies",
-        "2p": "pastaigāsieties",
-        "3p": "pastaigāsies"
-      }
-    }
-  },
-  {
-    "lv": "pastāstīt",
-    "en": "to tell (in detail), to relate",
-    "ru": "рассказать",
-    "conj": {
-      "present": {
-        "1s": "pastāstu",
-        "2s": "pastāsti",
-        "3s": "pastāsta",
-        "1p": "pastāstām",
-        "2p": "pastāstāt",
-        "3p": "pastāsta"
-      },
-      "past": {
-        "1s": "pastāstīju",
-        "2s": "pastāstīji",
-        "3s": "pastāstīja",
-        "1p": "pastāstījām",
-        "2p": "pastāstījāt",
-        "3p": "pastāstīja"
-      },
-      "future": {
-        "1s": "pastāstīšu",
-        "2s": "pastāstīsi",
-        "3s": "pastāstīs",
-        "1p": "pastāstīsim",
-        "2p": "pastāstīsiet",
-        "3p": "pastāstīs"
-      }
-    }
-  },
-  {
-    "lv": "pasūtīt",
-    "en": "to order",
-    "ru": "заказывать, заказать",
-    "conj": {
-      "present": {
-        "1s": "pasūtu",
-        "2s": "pasūti",
-        "3s": "pasūta",
-        "1p": "pasūtām",
-        "2p": "pasūtāt",
-        "3p": "pasūta"
-      },
-      "past": {
-        "1s": "pasūtīju",
-        "2s": "pasūtīji",
-        "3s": "pasūtīja",
-        "1p": "pasūtījām",
-        "2p": "pasūtījāt",
-        "3p": "pasūtīja"
-      },
-      "future": {
-        "1s": "pasūtīšu",
-        "2s": "pasūtīsi",
-        "3s": "pasūtīs",
-        "1p": "pasūtīsim",
-        "2p": "pasūtīsiet",
-        "3p": "pasūtīs"
-      }
-    }
-  },
-  {
-    "lv": "pateikt",
-    "en": "to say, to tell",
-    "ru": "сказать, сообщить",
-    "conj": {
-      "present": {
-        "1s": "pasaku",
-        "2s": "pasaki",
-        "3s": "pasaka",
-        "1p": "pasakām",
-        "2p": "pasakāt",
-        "3p": "pasaka"
-      },
-      "past": {
-        "1s": "pateicu",
-        "2s": "pateici",
-        "3s": "pateica",
-        "1p": "pateicām",
-        "2p": "pateicāt",
-        "3p": "pateica"
-      },
-      "future": {
-        "1s": "pateikšu",
-        "2s": "pateiksi",
-        "3s": "pateiks",
-        "1p": "pateiksim",
-        "2p": "pateiksiet",
-        "3p": "pateiks"
-      }
-    }
-  },
-  {
-    "lv": "patikt",
-    "en": "to like (be pleasing)",
-    "ru": "нравиться",
-    "conj": {
-      "present": {
-        "1s": "patīku",
-        "2s": "patīc",
-        "3s": "patīk",
-        "1p": "patīkam",
-        "2p": "patīkat",
-        "3p": "patīk"
-      },
-      "past": {
-        "1s": "patiku",
-        "2s": "patiki",
-        "3s": "patika",
-        "1p": "patikām",
-        "2p": "patikāt",
-        "3p": "patika"
-      },
-      "future": {
-        "1s": "patikšu",
-        "2s": "patiksi",
-        "3s": "patiks",
-        "1p": "patiksim",
-        "2p": "patiksiet",
-        "3p": "patiks"
-      }
-    }
-  },
-  {
-    "lv": "pavadīt",
-    "en": "to accompany; to spend (time)",
-    "ru": "провожать; проводить (время)",
-    "conj": {
-      "present": {
-        "1s": "pavadu",
-        "2s": "pavadi",
-        "3s": "pavada",
-        "1p": "pavadām",
-        "2p": "pavadāt",
-        "3p": "pavada"
-      },
-      "past": {
-        "1s": "pavadīju",
-        "2s": "pavadīji",
-        "3s": "pavadīja",
-        "1p": "pavadījām",
-        "2p": "pavadījāt",
-        "3p": "pavadīja"
-      },
-      "future": {
-        "1s": "pavadīšu",
-        "2s": "pavadīsi",
-        "3s": "pavadīs",
-        "1p": "pavadīsim",
-        "2p": "pavadīsiet",
-        "3p": "pavadīs"
-      }
-    }
-  },
-  {
-    "lv": "pazīt",
-    "en": "to know (a person), to recognize",
-    "ru": "знать; узнавать (кого-то)",
-    "conj": {
-      "present": {
-        "1s": "pazīstu",
-        "2s": "pazīsti",
-        "3s": "pazīst",
-        "1p": "pazīstam",
-        "2p": "pazīstat",
-        "3p": "pazīst"
-      },
-      "past": {
-        "1s": "pazinu",
-        "2s": "pazini",
-        "3s": "pazina",
-        "1p": "pazinām",
-        "2p": "pazināt",
-        "3p": "pazina"
-      },
-      "future": {
-        "1s": "pazīšu",
-        "2s": "pazīsi",
-        "3s": "pazīs",
-        "1p": "pazīsim",
-        "2p": "pazīsiet",
-        "3p": "pazīs"
-      }
-    }
-  },
-  {
-    "lv": "pazust",
-    "en": "to disappear, to vanish",
-    "ru": "исчезать, исчезнуть; пропадать",
-    "conj": {
-      "present": {
-        "1s": "pazūdu",
-        "2s": "pazūdi",
-        "3s": "pazūd",
-        "1p": "pazūdam",
-        "2p": "pazūdat",
-        "3p": "pazūd"
-      },
-      "past": {
-        "1s": "pazudu",
-        "2s": "pazudi",
-        "3s": "pazuda",
-        "1p": "pazudām",
-        "2p": "pazudāt",
-        "3p": "pazuda"
-      },
-      "future": {
-        "1s": "pazudīšu",
-        "2s": "pazudīsi",
-        "3s": "pazudīs",
-        "1p": "pazudīsim",
-        "2p": "pazudīsiet",
-        "3p": "pazudīs"
-      }
-    }
-  },
-  {
-    "lv": "pārcelties",
-    "en": "to move, to relocate",
-    "ru": "переезжать, переселяться",
-    "conj": {
-      "present": {
-        "1s": "pārceļos",
-        "2s": "pārcelies",
-        "3s": "pārceļas",
-        "1p": "pārceļamies",
-        "2p": "pārceļaties",
-        "3p": "pārceļas"
-      },
-      "past": {
-        "1s": "pārcēlos",
-        "2s": "pārcēlies",
-        "3s": "pārcēlās",
-        "1p": "pārcēlāmies",
-        "2p": "pārcēlāties",
-        "3p": "pārcēlās"
-      },
-      "future": {
-        "1s": "pārcelšos",
-        "2s": "pārcelsies",
-        "3s": "pārcelsies",
-        "1p": "pārcelsimies",
-        "2p": "pārcelsieties",
-        "3p": "pārcelsies"
-      }
-    }
-  },
-  {
-    "lv": "peldēt",
-    "en": "to swim",
-    "ru": "плавать",
-    "conj": {
-      "present": {
-        "1s": "peldu",
-        "2s": "peldi",
-        "3s": "peld",
-        "1p": "peldam",
-        "2p": "peldat",
-        "3p": "peld"
-      },
-      "past": {
-        "1s": "peldēju",
-        "2s": "peldēji",
-        "3s": "peldēja",
-        "1p": "peldējām",
-        "2p": "peldējāt",
-        "3p": "peldēja"
-      },
-      "future": {
-        "1s": "peldēšu",
-        "2s": "peldēsi",
-        "3s": "peldēs",
-        "1p": "peldēsim",
-        "2p": "peldēsiet",
-        "3p": "peldēs"
-      }
-    }
-  },
-  {
-    "lv": "peldēties",
-    "en": "to bathe, to swim (recreationally)",
-    "ru": "купаться",
-    "conj": {
-      "present": {
-        "1s": "peldos",
-        "2s": "peldies",
-        "3s": "peldas",
-        "1p": "peldamies",
-        "2p": "peldaties",
-        "3p": "peldas"
-      },
-      "past": {
-        "1s": "peldējos",
-        "2s": "peldējies",
-        "3s": "peldējās",
-        "1p": "peldējāmies",
-        "2p": "peldējāties",
-        "3p": "peldējās"
-      },
-      "future": {
-        "1s": "peldēšos",
-        "2s": "peldēsies",
-        "3s": "peldēsies",
-        "1p": "peldēsimies",
-        "2p": "peldēsieties",
-        "3p": "peldēsies"
-      }
-    }
-  },
-  {
-    "lv": "pētīt",
-    "en": "to research, to study, to explore",
-    "ru": "исследовать",
-    "conj": {
-      "present": {
-        "1s": "pētu",
-        "2s": "pēti",
-        "3s": "pēta",
-        "1p": "pētām",
-        "2p": "pētāt",
-        "3p": "pēta"
-      },
-      "past": {
-        "1s": "pētīju",
-        "2s": "pētīji",
-        "3s": "pētīja",
-        "1p": "pētījām",
-        "2p": "pētījāt",
-        "3p": "pētīja"
-      },
-      "future": {
-        "1s": "pētīšu",
-        "2s": "pētīsi",
-        "3s": "pētīs",
-        "1p": "pētīsim",
-        "2p": "pētīsiet",
-        "3p": "pētīs"
-      }
-    }
-  },
-  {
-    "lv": "piecelties",
-    "en": "to get up, to stand up",
-    "ru": "вставать, встать",
-    "conj": {
-      "present": {
-        "1s": "pieceļos",
-        "2s": "piecelies",
-        "3s": "pieceļas",
-        "1p": "pieceļamies",
-        "2p": "pieceļaties",
-        "3p": "pieceļas"
-      },
-      "past": {
-        "1s": "piecēlos",
-        "2s": "piecēlies",
-        "3s": "piecēlās",
-        "1p": "piecēlāmies",
-        "2p": "piecēlāties",
-        "3p": "piecēlās"
-      },
-      "future": {
-        "1s": "piecelšos",
-        "2s": "piecelsies",
-        "3s": "piecelsies",
-        "1p": "piecelsimies",
-        "2p": "piecelsieties",
-        "3p": "piecelsies"
-      }
-    }
-  },
-  {
-    "lv": "piedāvāt",
-    "en": "to offer",
-    "ru": "предлагать, предложить",
-    "conj": {
-      "present": {
-        "1s": "piedāvāju",
-        "2s": "piedāvā",
-        "3s": "piedāvā",
-        "1p": "piedāvājam",
-        "2p": "piedāvājat",
-        "3p": "piedāvā"
-      },
-      "past": {
-        "1s": "piedāvāju",
-        "2s": "piedāvāji",
-        "3s": "piedāvāja",
-        "1p": "piedāvājām",
-        "2p": "piedāvājāt",
-        "3p": "piedāvāja"
-      },
-      "future": {
-        "1s": "piedāvāšu",
-        "2s": "piedāvāsi",
-        "3s": "piedāvās",
-        "1p": "piedāvāsim",
-        "2p": "piedāvāsiet",
-        "3p": "piedāvās"
-      }
-    }
-  },
-  {
-    "lv": "piederēt",
-    "en": "to belong",
-    "ru": "принадлежать",
-    "conj": {
-      "present": {
-        "1s": "piederu",
-        "2s": "piederi",
-        "3s": "pieder",
-        "1p": "piederam",
-        "2p": "piederat",
-        "3p": "pieder"
-      },
-      "past": {
-        "1s": "piederēju",
-        "2s": "piederēji",
-        "3s": "piederēja",
-        "1p": "piederējām",
-        "2p": "piederējāt",
-        "3p": "piederēja"
-      },
-      "future": {
-        "1s": "piederēšu",
-        "2s": "piederēsi",
-        "3s": "piederēs",
-        "1p": "piederēsim",
-        "2p": "piederēsiet",
-        "3p": "piederēs"
-      }
-    }
-  },
-  {
     "lv": "pienākt",
     "en": "to arrive (time/train), to approach; to be due",
     "ru": "прибывать; подходить; наступать (о времени)",
@@ -3070,6 +2233,752 @@
         "1p": "uzrādīsim",
         "2p": "uzrādīsiet",
         "3p": "uzrādīs"
+      }
+    }
+  },
+  {
+    "lv": "uzrakstīt",
+    "en": "to write, to write down",
+    "ru": "написать",
+    "conj": {
+      "present": {
+        "1s": "uzrakstu",
+        "2s": "uzraksti",
+        "3s": "uzraksta",
+        "1p": "uzrakstām",
+        "2p": "uzrakstāt",
+        "3p": "uzraksta"
+      },
+      "past": {
+        "1s": "uzrakstīju",
+        "2s": "uzrakstīji",
+        "3s": "uzrakstīja",
+        "1p": "uzrakstījām",
+        "2p": "uzrakstījāt",
+        "3p": "uzrakstīja"
+      },
+      "future": {
+        "1s": "uzrakstīšu",
+        "2s": "uzrakstīsi",
+        "3s": "uzrakstīs",
+        "1p": "uzrakstīsim",
+        "2p": "uzrakstīsiet",
+        "3p": "uzrakstīs"
+      }
+    }
+  },
+  {
+    "lv": "uzvilkt",
+    "en": "to put on (clothes); to pull (up/on)",
+    "ru": "надеть; натянуть; тянуть",
+    "conj": {
+      "present": {
+        "1s": "uzvelku",
+        "2s": "uzvelc",
+        "3s": "uzvelk",
+        "1p": "uzvelkam",
+        "2p": "uzvelkat",
+        "3p": "uzvelk"
+      },
+      "past": {
+        "1s": "uzvilku",
+        "2s": "uzvilki",
+        "3s": "uzvilka",
+        "1p": "uzvilkām",
+        "2p": "uzvilkāt",
+        "3p": "uzvilka"
+      },
+      "future": {
+        "1s": "uzvilkšu",
+        "2s": "uzvilksi",
+        "3s": "uzvilks",
+        "1p": "uzvilksim",
+        "2p": "uzvilksiet",
+        "3p": "uzvilks"
+      }
+    }
+  },
+  {
+    "lv": "uzzināt",
+    "en": "to find out, to learn",
+    "ru": "узнать",
+    "conj": {
+      "present": {
+        "1s": "uzzinu",
+        "2s": "uzzini",
+        "3s": "uzzina",
+        "1p": "uzzinām",
+        "2p": "uzzināt",
+        "3p": "uzzina"
+      },
+      "past": {
+        "1s": "uzzināju",
+        "2s": "uzzināji",
+        "3s": "uzzināja",
+        "1p": "uzzinājām",
+        "2p": "uzzinājāt",
+        "3p": "uzzināja"
+      },
+      "future": {
+        "1s": "uzzināšu",
+        "2s": "uzzināsi",
+        "3s": "uzzinās",
+        "1p": "uzzināsim",
+        "2p": "uzzināsiet",
+        "3p": "uzzinās"
+      }
+    }
+  },
+  {
+    "lv": "vadīt",
+    "en": "to drive; to lead; to conduct",
+    "ru": "вести; управлять; водить (машину)",
+    "conj": {
+      "present": {
+        "1s": "vadu",
+        "2s": "vadi",
+        "3s": "vada",
+        "1p": "vadām",
+        "2p": "vadāt",
+        "3p": "vada"
+      },
+      "past": {
+        "1s": "vadīju",
+        "2s": "vadīji",
+        "3s": "vadīja",
+        "1p": "vadījām",
+        "2p": "vadījāt",
+        "3p": "vadīja"
+      },
+      "future": {
+        "1s": "vadīšu",
+        "2s": "vadīsi",
+        "3s": "vadīs",
+        "1p": "vadīsim",
+        "2p": "vadīsiet",
+        "3p": "vadīs"
+      }
+    }
+  },
+  {
+    "lv": "vajadzēt",
+    "en": "to need, should, ought to",
+    "ru": "нужно, следует",
+    "conj": {
+      "present": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajag",
+        "1p": "",
+        "2p": "",
+        "3p": "vajag"
+      },
+      "past": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajadzēja",
+        "1p": "",
+        "2p": "",
+        "3p": "vajadzēja"
+      },
+      "future": {
+        "1s": "",
+        "2s": "",
+        "3s": "vajadzēs",
+        "1p": "",
+        "2p": "",
+        "3p": "vajadzēs"
+      }
+    }
+  },
+  {
+    "lv": "varēt",
+    "en": "to be able, can",
+    "ru": "мочь, уметь",
+    "conj": {
+      "present": {
+        "1s": "varu",
+        "2s": "vari",
+        "3s": "var",
+        "1p": "varam",
+        "2p": "varat",
+        "3p": "var"
+      },
+      "past": {
+        "1s": "varēju",
+        "2s": "varēji",
+        "3s": "varēja",
+        "1p": "varējām",
+        "2p": "varējāt",
+        "3p": "varēja"
+      },
+      "future": {
+        "1s": "varēšu",
+        "2s": "varēsi",
+        "3s": "varēs",
+        "1p": "varēsim",
+        "2p": "varēsiet",
+        "3p": "varēs"
+      }
+    }
+  },
+  {
+    "lv": "veidot",
+    "en": "to form, to shape, to create",
+    "ru": "формировать, создавать",
+    "conj": {
+      "present": {
+        "1s": "veidoju",
+        "2s": "veido",
+        "3s": "veido",
+        "1p": "veidojam",
+        "2p": "veidojat",
+        "3p": "veido"
+      },
+      "past": {
+        "1s": "veidoju",
+        "2s": "veidoji",
+        "3s": "veidoja",
+        "1p": "veidojām",
+        "2p": "veidojāt",
+        "3p": "veidoja"
+      },
+      "future": {
+        "1s": "veidošu",
+        "2s": "veidosi",
+        "3s": "veidos",
+        "1p": "veidosim",
+        "2p": "veidosiet",
+        "3p": "veidos"
+      }
+    }
+  },
+  {
+    "lv": "veikt",
+    "en": "to perform, to carry out, to accomplish",
+    "ru": "выполнять, совершать",
+    "conj": {
+      "present": {
+        "1s": "veicu",
+        "2s": "veic",
+        "3s": "veic",
+        "1p": "veicam",
+        "2p": "veicat",
+        "3p": "veic"
+      },
+      "past": {
+        "1s": "veicu",
+        "2s": "veici",
+        "3s": "veica",
+        "1p": "veicām",
+        "2p": "veicāt",
+        "3p": "veica"
+      },
+      "future": {
+        "1s": "veikšu",
+        "2s": "veiksi",
+        "3s": "veiks",
+        "1p": "veiksim",
+        "2p": "veiksiet",
+        "3p": "veiks"
+      }
+    }
+  },
+  {
+    "lv": "vēlēties",
+    "en": "to wish, to want",
+    "ru": "желать, хотеть",
+    "conj": {
+      "present": {
+        "1s": "vēlos",
+        "2s": "vēlies",
+        "3s": "vēlas",
+        "1p": "vēlamies",
+        "2p": "vēlaties",
+        "3p": "vēlas"
+      },
+      "past": {
+        "1s": "vēlējos",
+        "2s": "vēlējies",
+        "3s": "vēlējās",
+        "1p": "vēlējāmies",
+        "2p": "vēlējāties",
+        "3p": "vēlējās"
+      },
+      "future": {
+        "1s": "vēlēšos",
+        "2s": "vēlēsies",
+        "3s": "vēlēsies",
+        "1p": "vēlēsimies",
+        "2p": "vēlēsieties",
+        "3p": "vēlēsies"
+      }
+    }
+  },
+  {
+    "lv": "veltīt",
+    "en": "to devote, to dedicate",
+    "ru": "посвящать",
+    "conj": {
+      "present": {
+        "1s": "veltu",
+        "2s": "velti",
+        "3s": "velta",
+        "1p": "veltām",
+        "2p": "veltāt",
+        "3p": "velta"
+      },
+      "past": {
+        "1s": "veltīju",
+        "2s": "veltīji",
+        "3s": "veltīja",
+        "1p": "veltījām",
+        "2p": "veltījāt",
+        "3p": "veltīja"
+      },
+      "future": {
+        "1s": "veltīšu",
+        "2s": "veltīsi",
+        "3s": "veltīs",
+        "1p": "veltīsim",
+        "2p": "veltīsiet",
+        "3p": "veltīs"
+      }
+    }
+  },
+  {
+    "lv": "vest",
+    "en": "to take, to lead, to transport",
+    "ru": "везти; вести",
+    "conj": {
+      "present": {
+        "1s": "vedu",
+        "2s": "ved",
+        "3s": "ved",
+        "1p": "vedam",
+        "2p": "vedat",
+        "3p": "ved"
+      },
+      "past": {
+        "1s": "vedu",
+        "2s": "vedi",
+        "3s": "veda",
+        "1p": "vedām",
+        "2p": "vedāt",
+        "3p": "veda"
+      },
+      "future": {
+        "1s": "vedīšu",
+        "2s": "vedīsi",
+        "3s": "vedīs",
+        "1p": "vedīsim",
+        "2p": "vedīsiet",
+        "3p": "vedīs"
+      }
+    }
+  },
+  {
+    "lv": "vilkt",
+    "en": "to pull, to draw; to put on (clothes)",
+    "ru": "тянуть, тащить; надевать (разг.)",
+    "conj": {
+      "present": {
+        "1s": "velku",
+        "2s": "velc",
+        "3s": "velk",
+        "1p": "velkam",
+        "2p": "velkat",
+        "3p": "velk"
+      },
+      "past": {
+        "1s": "vilku",
+        "2s": "vilki",
+        "3s": "vilka",
+        "1p": "vilkām",
+        "2p": "vilkāt",
+        "3p": "vilka"
+      },
+      "future": {
+        "1s": "vilkšu",
+        "2s": "vilksi",
+        "3s": "vilks",
+        "1p": "vilksim",
+        "2p": "vilksiet",
+        "3p": "vilks"
+      }
+    }
+  },
+  {
+    "lv": "vingrot",
+    "en": "to exercise, to do gymnastics",
+    "ru": "заниматься гимнастикой",
+    "conj": {
+      "present": {
+        "1s": "vingroju",
+        "2s": "vingro",
+        "3s": "vingro",
+        "1p": "vingrojam",
+        "2p": "vingrojat",
+        "3p": "vingro"
+      },
+      "past": {
+        "1s": "vingroju",
+        "2s": "vingroji",
+        "3s": "vingroja",
+        "1p": "vingrojām",
+        "2p": "vingrojāt",
+        "3p": "vingroja"
+      },
+      "future": {
+        "1s": "vingrošu",
+        "2s": "vingrosi",
+        "3s": "vingros",
+        "1p": "vingrosim",
+        "2p": "vingrosiet",
+        "3p": "vingros"
+      }
+    }
+  },
+  {
+    "lv": "zāģēt",
+    "en": "to saw; (slang) to nag",
+    "ru": "пилить",
+    "conj": {
+      "present": {
+        "1s": "zāģēju",
+        "2s": "zāģē",
+        "3s": "zāģē",
+        "1p": "zāģējam",
+        "2p": "zāģējat",
+        "3p": "zāģē"
+      },
+      "past": {
+        "1s": "zāģēju",
+        "2s": "zāģēji",
+        "3s": "zāģēja",
+        "1p": "zāģējām",
+        "2p": "zāģējāt",
+        "3p": "zāģēja"
+      },
+      "future": {
+        "1s": "zāģēšu",
+        "2s": "zāģēsi",
+        "3s": "zāģēs",
+        "1p": "zāģēsim",
+        "2p": "zāģēsiet",
+        "3p": "zāģēs"
+      }
+    }
+  },
+  {
+    "lv": "ziedēt",
+    "en": "to bloom, to flower",
+    "ru": "цвести",
+    "conj": {
+      "present": {
+        "1s": "ziedu",
+        "2s": "ziedi",
+        "3s": "zied",
+        "1p": "ziedam",
+        "2p": "ziedat",
+        "3p": "zied"
+      },
+      "past": {
+        "1s": "ziedēju",
+        "2s": "ziedēji",
+        "3s": "ziedēja",
+        "1p": "ziedējām",
+        "2p": "ziedējāt",
+        "3p": "ziedēja"
+      },
+      "future": {
+        "1s": "ziedēšu",
+        "2s": "ziedēsi",
+        "3s": "ziedēs",
+        "1p": "ziedēsim",
+        "2p": "ziedēsiet",
+        "3p": "ziedēs"
+      }
+    }
+  },
+  {
+    "lv": "zīmēt",
+    "en": "to draw",
+    "ru": "рисовать",
+    "conj": {
+      "present": {
+        "1s": "zīmēju",
+        "2s": "zīmē",
+        "3s": "zīmē",
+        "1p": "zīmējam",
+        "2p": "zīmējat",
+        "3p": "zīmē"
+      },
+      "past": {
+        "1s": "zīmēju",
+        "2s": "zīmēji",
+        "3s": "zīmēja",
+        "1p": "zīmējām",
+        "2p": "zīmējāt",
+        "3p": "zīmēja"
+      },
+      "future": {
+        "1s": "zīmēšu",
+        "2s": "zīmēsi",
+        "3s": "zīmēs",
+        "1p": "zīmēsim",
+        "2p": "zīmēsiet",
+        "3p": "zīmēs"
+      }
+    }
+  },
+  {
+    "lv": "zināt",
+    "en": "to know",
+    "ru": "знать",
+    "conj": {
+      "present": {
+        "1s": "zinu",
+        "2s": "zini",
+        "3s": "zina",
+        "1p": "zinām",
+        "2p": "zināt",
+        "3p": "zina"
+      },
+      "past": {
+        "1s": "zināju",
+        "2s": "zināji",
+        "3s": "zināja",
+        "1p": "zinājām",
+        "2p": "zinājāt",
+        "3p": "zināja"
+      },
+      "future": {
+        "1s": "zināšu",
+        "2s": "zināsi",
+        "3s": "zinās",
+        "1p": "zināsim",
+        "2p": "zināsiet",
+        "3p": "zinās"
+      }
+    }
+  },
+  {
+    "lv": "zust",
+    "en": "to vanish, to disappear",
+    "ru": "исчезать, пропадать",
+    "conj": {
+      "present": {
+        "1s": "zūdu",
+        "2s": "zūdi",
+        "3s": "zūd",
+        "1p": "zūdam",
+        "2p": "zūdat",
+        "3p": "zūd"
+      },
+      "past": {
+        "1s": "zudu",
+        "2s": "zudi",
+        "3s": "zuda",
+        "1p": "zudām",
+        "2p": "zudāt",
+        "3p": "zuda"
+      },
+      "future": {
+        "1s": "zudīšu",
+        "2s": "zudīsi",
+        "3s": "zudīs",
+        "1p": "zudīsim",
+        "2p": "zudīsiet",
+        "3p": "zudīs"
+      }
+    }
+  },
+  {
+    "lv": "zvanīt",
+    "en": "to call, to ring",
+    "ru": "звонить, позвонить",
+    "conj": {
+      "present": {
+        "1s": "zvanu",
+        "2s": "zvani",
+        "3s": "zvana",
+        "1p": "zvanām",
+        "2p": "zvanāt",
+        "3p": "zvana"
+      },
+      "past": {
+        "1s": "zvanīju",
+        "2s": "zvanīji",
+        "3s": "zvanīja",
+        "1p": "zvanījām",
+        "2p": "zvanījāt",
+        "3p": "zvanīja"
+      },
+      "future": {
+        "1s": "zvanīšu",
+        "2s": "zvanīsi",
+        "3s": "zvanīs",
+        "1p": "zvanīsim",
+        "2p": "zvanīsiet",
+        "3p": "zvanīs"
+      }
+    }
+  },
+  {
+    "lv": "apiet",
+    "en": "to go around; to bypass",
+    "ru": "обойти; миновать",
+    "conj": {
+      "present": {
+        "1s": "apeju",
+        "2s": "apej",
+        "3s": "apiet"
+      },
+      "past": {
+        "1s": "apgāju"
+      },
+      "future": {
+        "1s": "apiešu"
+      }
+    }
+  },
+  {
+    "lv": "flīzēt",
+    "en": "to tile",
+    "ru": "облицовывать плиткой",
+    "conj": {
+      "present": {
+        "1s": "flīzēju",
+        "2s": "flīzē",
+        "3s": "flīzē"
+      },
+      "past": {
+        "1s": "flīzēju"
+      },
+      "future": {
+        "1s": "flīzēšu"
+      }
+    }
+  },
+  {
+    "lv": "mājot",
+    "en": "to live, to dwell",
+    "ru": "жить, обитать",
+    "conj": {
+      "present": {
+        "1s": "mājoju",
+        "2s": "mājo",
+        "3s": "mājo",
+        "1p": "mājojam",
+        "2p": "mājojat",
+        "3p": "mājo"
+      },
+      "past": {
+        "1s": "mājoju",
+        "2s": "mājoji",
+        "3s": "mājoja",
+        "1p": "mājojām",
+        "2p": "mājojāt",
+        "3p": "mājoja"
+      },
+      "future": {
+        "1s": "mājošu",
+        "2s": "mājosi",
+        "3s": "mājos",
+        "1p": "mājosim",
+        "2p": "mājosiet",
+        "3p": "mājos"
+      }
+    }
+  },
+  {
+    "lv": "miglot",
+    "en": "to mist; to spray",
+    "ru": "опрыскивать; распылять",
+    "conj": {
+      "present": {
+        "1s": "migloju",
+        "2s": "miglo",
+        "3s": "miglo"
+      },
+      "past": {
+        "1s": "migloju"
+      },
+      "future": {
+        "1s": "miglošu"
+      }
+    }
+  },
+  {
+    "lv": "mīkstināt",
+    "en": "to soften",
+    "ru": "смягчать",
+    "conj": {
+      "present": {
+        "1s": "mīkstinu",
+        "2s": "mīkstini",
+        "3s": "mīkstina"
+      },
+      "past": {
+        "1s": "mīkstināju"
+      },
+      "future": {
+        "1s": "mīkstināšu"
+      }
+    }
+  },
+  {
+    "lv": "ņaudēt",
+    "en": "to meow",
+    "ru": "мяукать",
+    "conj": {
+      "present": {
+        "1s": "ņaudu",
+        "2s": "ņaudi",
+        "3s": "ņaud"
+      },
+      "past": {
+        "1s": "ņaudēju"
+      },
+      "future": {
+        "1s": "ņaudēšu"
+      }
+    }
+  },
+  {
+    "lv": "pietikt",
+    "en": "to be enough",
+    "ru": "хватать; быть достаточным",
+    "conj": {
+      "present": {
+        "1s": "pietieku",
+        "2s": "pietiec",
+        "3s": "pietiek"
+      },
+      "past": {
+        "1s": "pietiku"
+      },
+      "future": {
+        "1s": "pietikšu"
+      }
+    }
+  },
+  {
+    "lv": "smelties",
+    "en": "to draw from; to take inspiration from",
+    "ru": "черпать; брать пример",
+    "conj": {
+      "present": {
+        "1s": "smeļos",
+        "2s": "smelies",
+        "3s": "smeļas"
+      },
+      "past": {
+        "1s": "smēlos"
+      },
+      "future": {
+        "1s": "smelšos"
       }
     }
   }

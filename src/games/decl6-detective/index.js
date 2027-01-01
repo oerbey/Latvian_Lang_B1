@@ -84,7 +84,6 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
     round: mustId('decl6-round'),
     prompt: mustId('decl6-prompt'),
     case: mustId('decl6-case'),
-    hint: mustId('decl6-hint'),
     next: mustId('decl6-next'),
     options: mustId('decl6-options'),
     feedback: mustId('decl6-feedback'),
@@ -455,7 +454,6 @@ import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
       : t('decl6Detective.where');
     nodes.prompt.textContent = state.currentItem.prompt;
     nodes.case.textContent = nameTarget(state.currentItem);
-    nodes.hint.textContent = explainCase(state.currentItem);
     nodes.rooms.hidden = state.sceneUnlocked;
     nodes.rooms.querySelectorAll('button').forEach((button) => {
       const searched = state.searchedScenes.has(button.dataset.scene);

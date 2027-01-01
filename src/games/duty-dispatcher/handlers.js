@@ -131,7 +131,7 @@ export function createHandlers({
     }
     setFeedback(t('common.tryAgain'), 'wrong');
     const who = state.roles.find(({ id }) => id === roleId)?.dative ?? '';
-    setHint(`${t('why.duty', { who })} ${task.hint ?? ''}`.trim());
+    setHint(t('why.duty', { who }));
     showResult();
     dispatchAnalytics('wrong', { taskId: task.id });
   }

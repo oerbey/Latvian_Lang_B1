@@ -161,9 +161,12 @@ function listForms({ item }) {
 }
 
 function explainMistake(round, found, strings, [key, values, unknown]) {
-  const names = [...new Set(found.map(({ gram }) => formatGramLabel(gram, strings)))];
-  const chosen = names.length ? t(key, { ...values, uses: names.join(', ') }) : t(unknown, values);
-  return `${chosen} ${t('why.needed', { uses: formatGramLabel(round.gram, strings) })}`;
+  // Some labels end in an abbreviation, whose full stop would double the one of the sentence.
+  const describe = (grams) =>
+    [...new Set(grams.map((gram) => formatGramLabel(gram, strings)))].join(', ').replace(/\.$/, '');
+  const uses = describe(found.map(({ gram }) => gram));
+  const chosen = uses ? t(key, { ...values, uses }) : t(unknown, values);
+  return `${chosen} ${t('why.needed', { uses: describe([round.gram]) })}`;
 }
 
 /** Say which cases a wrong ending belongs to in the table of this word. */

@@ -16,6 +16,7 @@ const LAYOUT_PAGES = {
   'already-done': '[data-topic="tenses"]',
   'character-traits': null,
   'conjugation-sprint': null,
+  'daily-review': '#dr-start',
   'darbibas-vards': null,
   'darbibas-vardi-v2': '#dv2-start',
   'decl6-detective': '#decl6-start',

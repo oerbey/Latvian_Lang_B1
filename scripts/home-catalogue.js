@@ -163,6 +163,11 @@ export const HOME_CATALOGUE = {
     image: 'traits_match',
     hue: 120,
   },
+  'daily-review': {
+    category: 'mixed',
+    minutes: '3–5',
+    image: 'review',
+  },
   'word-quest': {
     category: 'mixed',
     minutes: '10–20',

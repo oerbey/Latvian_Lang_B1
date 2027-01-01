@@ -51,6 +51,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.deepEqual(
     EXERCISES.filter(({ tracking }) => tracking === 'cloud').map(({ id }) => id),
     [
+      'daily-review',
       'darbibas-vards',
       'darbibas-vardi-v2',
       'prefixed-coming-verbs',
@@ -92,6 +93,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('ledus-iet'));
   assert.ok(getProgressAdapter('phone-call'));
   assert.ok(getProgressAdapter('already-done'));
+  assert.ok(getProgressAdapter('daily-review'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
   assert.ok(getProgressAdapter('conjugation-sprint'));
   assert.ok(getProgressAdapter('form-factory'));

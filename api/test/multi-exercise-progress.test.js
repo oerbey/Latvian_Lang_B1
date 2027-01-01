@@ -761,3 +761,25 @@ test('Jau izdarīts! and the conditional of Conjugation Sprint can be saved', as
     assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
   }
 });
+
+test('Dienas atkārtojums saves when each item returns and reports what is firmly known', async () => {
+  const gameId = 'daily-review';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    records: {
+      'form:mēģināt|future|1s': { box: 4, due: 20900, at: 1000, correct: 5, wrong: 0 },
+      'verb:maksāt': { box: 0, due: 20830, at: 1000, correct: 0, wrong: 1 },
+    },
+    attempts: 6,
+    correct: 5,
+    lastAnswerISO: '2027-01-05T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  const { summary } = result.jsonBody.exercises.find((entry) => entry.gameId === gameId);
+  assert.deepEqual(summary.mastery, { mastered: 1, total: 2 });
+  assert.equal(summary.accuracy, 83);
+});

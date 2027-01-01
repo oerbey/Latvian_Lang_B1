@@ -344,7 +344,7 @@ html[data-bs-theme='dark'] .cm-page {
 .cm-claims {
   display: grid;
   gap: 0.8rem;
-  scroll-margin-block: 8.5rem 5rem;
+  scroll-margin-block: 8.5rem 0.75rem;
 }
 
 .cm-claim > * {

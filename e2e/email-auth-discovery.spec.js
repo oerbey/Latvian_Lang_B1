@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 import { closePanel, inPanel, openPanel } from './exercise-screen.js';
 import { askRight } from './phone-call-steps.js';
+import { findCat, markRight } from './cat-missing-steps.js';
 
 import { readFile } from 'node:fs/promises';
 import { getTranslation, normalizeVerbs } from '../src/games/darbibas-vardi-v2/logic.js';
@@ -16,6 +17,7 @@ import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
 import { ledusIetProgress } from '../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../src/lib/progress/market-day.js';
 import { phoneCallProgress } from '../src/lib/progress/phone-call.js';
+import { catMissingProgress } from '../src/lib/progress/cat-missing.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
 import {
@@ -1014,6 +1016,25 @@ test('Zvans par sludinājumu saves a round to the account and shows it on My Pro
   await page.goto('/my-progress.html');
   const card = page.getByRole('article', { name: 'Zvans par sludinājumu' });
   await expect(card.getByText('120', { exact: true })).toBeVisible();
+});
+
+test('Kaķis pazudis saves a search to the account and shows it on My Progress', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('cat-missing', catMissingProgress, []);
+  await connectDevice(context);
+  await page.goto('/cat-missing.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#cm-sync-status')).toContainText('to your account');
+  await page.locator('[data-level="help"]').click();
+  for (let message = 0; message < 4; message += 1) await markRight(page);
+  await findCat(page);
+  await expect.poll(() => saves.at(-1)?.data.bestScore).toBe(100);
+  expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(8);
+  await page.goto('/my-progress.html');
+  const card = page.getByRole('article', { name: 'Kaķis pazudis' });
+  await expect(card.getByText('100', { exact: true })).toBeVisible();
 });
 
 test('Vārdu kartītes continue the round in a second browser and keep guest cards separate', async ({

@@ -740,3 +740,21 @@ test('Zvans par sludinājumu saves first tries per question and reports the best
   assert.equal(summary.bestScore, 120);
   assert.equal(summary.accuracy, 75);
 });
+
+test('Kaķis pazudis saves answers per claim and reports the best search', async () => {
+  const gameId = 'cat-missing';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    stats: { 'zari-1': { correct: 3, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 100,
+    lastPlayedAt: '2027-01-01T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  const { summary } = result.jsonBody.exercises.find((entry) => entry.gameId === gameId);
+  assert.equal(summary.bestScore, 100);
+  assert.equal(summary.accuracy, 75);
+});

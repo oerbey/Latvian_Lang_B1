@@ -48,6 +48,9 @@ test('eight right questions fill both ads and earn the bonus', async ({ page }) 
   await page.locator('#pc-ask').click();
   await expect(page.locator('#pc-details .pc-written')).toHaveCount(1);
   await expect(page.locator('#pc-feedback-reply')).toHaveText(/^— .+\.$/);
+  const recording = page.waitForRequest('**/assets/voice/*.mp3');
+  await page.locator('#pc-listen').click();
+  await recording;
   await page.locator('#pc-next').click();
   await finish(page);
   await expect(page.locator('#pc-summary-title')).toHaveText('Viss ir uzzināts!');

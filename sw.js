@@ -13,7 +13,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v77';
+const CACHE_VERSION = 'v81';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 /**
  * Recordings are kept once they have been played, and stay through new versions of the site, as
@@ -89,6 +89,7 @@ const CORE_ASSETS = [
   './src/lib/errors.js',
   './src/lib/loading.js',
   './src/lib/daily-review.js',
+  './src/lib/review-memory.js',
   './src/lib/unsaved-guard.js',
   './src/lib/i18n.js',
   './src/lib/paths.js',
@@ -113,6 +114,10 @@ const CORE_ASSETS = [
   './src/lib/progress/ledus-iet.js',
   './src/lib/progress/phone-call.js',
   './src/lib/progress/cat-missing.js',
+  './src/lib/progress/already-done.js',
+  './src/lib/verb-forms.js',
+  './src/lib/progress/recent-answers.js',
+  './src/lib/progress/daily-review.js',
   './src/lib/progress/similar-word-groups.js',
   './src/lib/progress/prefixed-coming-verbs.js',
   './src/lib/progress/task-progress.js',
@@ -184,6 +189,7 @@ const CORE_ASSETS = [
   './src/lib/utils.js',
   './src/lib/voice.js',
   './src/lib/voice-file.js',
+  './src/lib/why.js',
   './src/lib/words-data.js',
   './src/lib/reward.js',
   './character-traits.html',
@@ -213,6 +219,8 @@ const CORE_ASSETS = [
   './ledus-iet.html',
   './phone-call.html',
   './cat-missing.html',
+  './already-done.html',
+  './daily-review.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
   './rakstura-ipasibas-match.html',
@@ -236,6 +244,7 @@ const CORE_ASSETS = [
   './src/games/darbibas-vardi-v2/styles.css',
   './src/games/decl6-detective/index.js',
   './src/games/decl6-detective/legacy-progress.js',
+  './src/games/decl6-detective/why.js',
   './src/games/duty-dispatcher/index.js',
   './src/games/duty-dispatcher/legacy-progress.js',
   './src/games/english-latvian-arcade/index.js',
@@ -278,6 +287,13 @@ const CORE_ASSETS = [
   './src/games/cat-missing/index.js',
   './src/games/cat-missing/logic.js',
   './src/games/cat-missing/styles.css',
+  './src/games/already-done/index.js',
+  './src/games/already-done/logic.js',
+  './src/games/already-done/styles.css',
+  './src/games/daily-review/index.js',
+  './src/games/daily-review/data.js',
+  './src/games/daily-review/logic.js',
+  './src/games/daily-review/styles.css',
   './src/games/similar-word-groups/index.js',
   './src/games/similar-word-groups/logic.js',
   './src/games/similar-word-groups/styles.css',
@@ -296,6 +312,7 @@ const CORE_ASSETS = [
   './src/games/travel-tracker/ui.js',
   './src/lib/i18n-format.js',
   './src/games/travel-tracker/legacy-progress.js',
+  './src/games/travel-tracker/why.js',
   './data/words.json',
   './data/words/index.json',
   './data/words/chunk-01.json',
@@ -319,6 +336,7 @@ const CORE_ASSETS = [
   './data/phone-call/ads.json',
   './data/cat-missing/messages.json',
   './data/voice/texts.json',
+  './data/already-done/sentences.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
   './data/personality/words.json',
@@ -344,6 +362,7 @@ const CORE_ASSETS = [
   './data/lv-en/units/brivais-laiks-un-kultura.json',
   './data/lv-en/units/valsts-un-sabiedriba.json',
   './data/lv-en/units/sazina-un-mediji.json',
+  './data/lv-en/units/biezakie-vardi.json',
   './data/lv-en/units/ipasibas-vardi.json',
   './data/lv-ru/units.json',
   './data/lv-ru/forge.json',
@@ -366,6 +385,7 @@ const CORE_ASSETS = [
   './data/lv-ru/units/brivais-laiks-un-kultura.json',
   './data/lv-ru/units/valsts-un-sabiedriba.json',
   './data/lv-ru/units/sazina-un-mediji.json',
+  './data/lv-ru/units/biezakie-vardi.json',
   './data/lv-ru/units/ipasibas-vardi.json',
   './data/topic-words/cards.json',
   './i18n/lv.json',

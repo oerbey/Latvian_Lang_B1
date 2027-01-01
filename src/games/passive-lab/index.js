@@ -33,6 +33,7 @@ import {
   updateTargetLabel,
 } from './ui.js';
 import { loadLanguage, t as translate } from '../../lib/i18n.js';
+import { explainPassive, passiveEnding } from '../../lib/why.js';
 
 (async () => {
   const TENSES = ['present', 'past', 'future'];
@@ -40,12 +41,6 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
   const BASE_POINTS = { builder: 4, typein: 5 };
   const STREAK_INTERVAL = 5;
   const STREAK_BONUS = 10;
-  const ENDING_MAP = {
-    'm.sg': '-ts',
-    'f.sg': '-ta',
-    'm.pl': '-ti',
-    'f.pl': '-tas',
-  };
 
   const mustSelect = (selector) => {
     const el = document.querySelector(selector);
@@ -68,7 +63,7 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
     resultSentence: mustId('pl-result-sentence'),
     itemHint: mustId('pl-item-hint'),
     itemHintRow: mustId('pl-item-hint-row'),
-    endingHint: mustId('pl-ending-hint'),
+    patientHint: mustId('pl-patient-hint'),
     scoreValue: mustId('pl-score-value'),
     streakValue: mustId('pl-streak-value'),
     lastPlayedValue: mustId('pl-last-played-value'),
@@ -102,11 +97,6 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
     showResult(nodes, value);
   }
 
-  function getEndingForPatient(patient) {
-    const mapKey = `${patient.gender}.${patient.number}`;
-    return ENDING_MAP[mapKey] || '-ts';
-  }
-
   function createPatientChoices() {
     const targetKey = patientKey(currentItem.patient);
     const targetRecord = patientBank.find((entry) => entry.key === targetKey);
@@ -132,7 +122,7 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
     selectPatient('');
   }
 
-  // The hint often spells out the ending, so it waits for a first miss on the prompt.
+  // The reasons spell out the ending, so they wait for a first miss on the prompt.
   function syncHint() {
     nodes.itemHintRow.hidden = builderAttempts + typeAttempts === 0;
   }
@@ -177,20 +167,13 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
     updateStatus(message, 'right');
   }
 
-  function handleFailure(detail = {}) {
+  function handleFailure({ patientMissed = false } = {}) {
     progress.streak = 0;
     recordAnswer(false);
     syncHint();
-    if (detail.reason === 'ending' && nodes.endingHint) {
-      const ending = getEndingForPatient(currentItem.patient);
-      const { gender, number } = currentItem.patient;
-      nodes.endingHint.textContent = t('status.builderEndingHint', {
-        ending,
-        gender: t(`genderLabels.${gender}.${number}`),
-      });
-    } else if (nodes.endingHint) {
-      nodes.endingHint.textContent = '';
-    }
+    nodes.patientHint.textContent = patientMissed
+      ? explainPassive(currentItem, currentTense, { patient: true })
+      : '';
     nodes.nextButton.disabled = true;
     updateStatus(t('wrong'), 'wrong');
   }
@@ -243,11 +226,9 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
       nodes.activeSentence.textContent = currentItem.active;
     }
     if (nodes.itemHint) {
-      nodes.itemHint.textContent = currentItem.hint || '';
+      nodes.itemHint.textContent = explainPassive(currentItem, currentTense);
     }
-    if (nodes.endingHint) {
-      nodes.endingHint.textContent = '';
-    }
+    nodes.patientHint.textContent = '';
     hideResult(nodes);
     syncHint();
     updateTargetLabelUi();
@@ -308,21 +289,14 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
       return;
     }
     builderAttempts += 1;
-    const endsCorrect = selectedEnding === getEndingForPatient(currentItem.patient);
+    const endsCorrect = selectedEnding === passiveEnding(currentItem.patient);
     const tenseCorrect = selectedTense === currentTense;
     const patientCorrect = selectedPatient?.key === patientKey(currentItem.patient);
     if (patientCorrect && tenseCorrect && endsCorrect) {
       handleSuccess('builder');
       return;
     }
-    const reason = !endsCorrect
-      ? 'ending'
-      : !patientCorrect
-        ? 'patient'
-        : !tenseCorrect
-          ? 'tense'
-          : undefined;
-    handleFailure({ reason });
+    handleFailure({ patientMissed: !patientCorrect });
   }
 
   function handleTypeSubmit() {
@@ -337,7 +311,7 @@ import { loadLanguage, t as translate } from '../../lib/i18n.js';
       handleSuccess('typein');
       return;
     }
-    handleFailure({ reason: 'typein' });
+    handleFailure();
   }
 
   async function loadData() {

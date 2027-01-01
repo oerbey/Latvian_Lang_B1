@@ -1,8 +1,9 @@
 /**
  * conjugation-sprint/index.js — Conjugation Sprint game entry point.
  * ===================================================================
- * A rapid-fire quiz where players conjugate Latvian verbs across three
- * tenses (tagadne, pagātne, nākotne). Supports timed and untimed modes.
+ * A rapid-fire quiz where players conjugate Latvian verbs across three tenses
+ * (tagadne, pagātne, nākotne) and the conditional (vēlējuma izteiksme).
+ * Supports timed and untimed modes.
  *
  * Key features:
  *   • Loads verb data from words-data.js and builds a prompt pool via logic.js.
@@ -21,12 +22,15 @@ import {
   conjugationSprintProgress,
   SPRINT_TENSE_MODES,
 } from '../../lib/progress/conjugation-sprint.js';
+import { rememberAnswer } from '../../lib/progress/recent-answers.js';
+import { formId } from '../../lib/review-memory.js';
 import { readLegacyConjugationSprint } from './legacy-progress.js';
 import {
   CONJUGATION_SPRINT_CONSTANTS,
   buildOptions,
   buildPromptPool,
   calculateScoreDelta,
+  explainMistake,
   normalizePaceMode,
 } from './logic.js';
 import { loadLanguage, protectRound, t } from '../../lib/i18n.js';
@@ -42,6 +46,8 @@ await loadLanguage();
 
   let verbs = [];
   let promptPool = [];
+  /** Every tense, also those that are not practised: a wrong answer can come from any of them. */
+  let allPrompts = [];
   let promptDeck = [];
   let current = null;
 
@@ -83,6 +89,7 @@ await loadLanguage();
   const perStatsEl = id('perstats');
   const roundProgressEl = id('roundProgress');
   const feedbackEl = id('feedback');
+  const whyEl = id('why');
   const againBtn = id('again');
   const skipBtn = id('skip');
   const nextBtn = id('next');
@@ -243,6 +250,7 @@ await loadLanguage();
     });
 
     promptPool = buildPromptPool(verbs, tenseMode);
+    allPrompts = buildPromptPool(verbs);
     promptDeck = [];
 
     if (!promptPool.length) {
@@ -458,6 +466,7 @@ await loadLanguage();
           'wrong',
         );
       }
+      whyEl.textContent = explainMistake(current, selected, allPrompts);
     }
 
     const correctButton = buttons.find((node) => node.textContent === current.correct);
@@ -472,8 +481,14 @@ await loadLanguage();
       progress.lastPlayedAt = new Date().toISOString();
       progress.bestScore = Math.max(progress.bestScore, score);
       progress.bestStreak = Math.max(progress.bestStreak, streak);
-      persistProgress();
     }
+    // A skipped form was not known either, so the daily review brings it back too.
+    progress.recent = rememberAnswer(
+      progress.recent,
+      formId(current.lv, current.tense, current.slot),
+      result === 'correct',
+    );
+    persistProgress();
     updateHUD();
 
     // A mistake stays on screen until Next, so the correct form can be read.
@@ -665,6 +680,7 @@ await loadLanguage();
 
   function setFeedback(message, tone = '') {
     feedbackEl.textContent = message;
+    whyEl.textContent = '';
     feedbackEl.parentElement.dataset.tone = tone;
   }
 

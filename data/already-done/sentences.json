@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "tense-but",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "1s",
+    "agree": "ms",
+    "verb": "būt",
+    "negative": true,
+    "subject": "Mārtiņš",
+    "sentence": "Mārtiņš: „Es vēl nekad [neesmu] [bijis] Liepājā, bet ļoti gribu aizbraukt.”",
+    "participles": {
+      "ms": "bijis",
+      "fs": "bijusi",
+      "mp": "bijuši",
+      "fp": "bijušas"
+    },
+    "en": "Mārtiņš: “I have never been to Liepāja, but I really want to go.”",
+    "ru": "Мартиньш: «Я ещё никогда не был в Лиепае, но очень хочу съездить»."
+  },
+  {
+    "id": "tense-nopirkt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "1s",
+    "agree": "fs",
+    "verb": "nopirkt",
+    "negative": false,
+    "subject": "Anna",
+    "sentence": "Anna: „Es jau [esmu] [nopirkusi] biļetes, varam braukt.”",
+    "participles": {
+      "ms": "nopircis",
+      "fs": "nopirkusi",
+      "mp": "nopirkuši",
+      "fp": "nopirkušas"
+    },
+    "en": "Anna: “I’ve already bought the tickets, we can go.”",
+    "ru": "Анна: «Я уже купила билеты, можем ехать»."
+  },
+  {
+    "id": "tense-est",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "2s",
+    "agree": "ms",
+    "verb": "ēst",
+    "negative": false,
+    "subject": "Jānis",
+    "sentence": "Jāni, vai tu kādreiz [esi] [ēdis] pelēkos zirņus?",
+    "participles": {
+      "ms": "ēdis",
+      "fs": "ēdusi",
+      "mp": "ēduši",
+      "fp": "ēdušas"
+    },
+    "en": "Jānis, have you ever eaten grey peas?",
+    "ru": "Янис, ты когда-нибудь ел серый горох?"
+  },
+  {
+    "id": "tense-nolikt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "2s",
+    "agree": "fs",
+    "verb": "nolikt",
+    "negative": false,
+    "subject": "Ilze",
+    "sentence": "Ilze, kur tu [esi] [nolikusi] atslēgas? Es nevaru tās atrast.",
+    "participles": {
+      "ms": "nolicis",
+      "fs": "nolikusi",
+      "mp": "nolikuši",
+      "fp": "nolikušas"
+    },
+    "en": "Ilze, where have you put the keys? I can’t find them.",
+    "ru": "Илзе, куда ты положила ключи? Я не могу их найти."
+  },
+  {
+    "id": "tense-aiziet",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "aiziet",
+    "negative": false,
+    "subject": "vectēvs",
+    "sentence": "Vectēvs [ir] [aizgājis] uz veikalu, viņš drīz būs mājās.",
+    "participles": {
+      "ms": "aizgājis",
+      "fs": "aizgājusi",
+      "mp": "aizgājuši",
+      "fp": "aizgājušas"
+    },
+    "en": "Grandfather has gone to the shop, he will be home soon.",
+    "ru": "Дедушка ушёл в магазин, он скоро будет дома."
+  },
+  {
+    "id": "tense-parcelties",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "3s",
+    "agree": "fs",
+    "verb": "pārcelties",
+    "negative": false,
+    "subject": "māsa",
+    "sentence": "Māsa [ir] [pārcēlusies] uz Cēsīm un tagad dzīvo tur.",
+    "participles": {
+      "ms": "pārcēlies",
+      "fs": "pārcēlusies",
+      "mp": "pārcēlušies",
+      "fp": "pārcēlušās"
+    },
+    "en": "My sister has moved to Cēsis and lives there now.",
+    "ru": "Сестра переехала в Цесис и теперь живёт там."
+  },
+  {
+    "id": "tense-iemacities",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "1p",
+    "agree": "mp",
+    "verb": "iemācīties",
+    "negative": false,
+    "subject": "mēs ar Andri",
+    "sentence": "Mēs ar Andri [esam] [iemācījušies] peldēt un tagad katru nedēļu ejam uz baseinu.",
+    "participles": {
+      "ms": "iemācījies",
+      "fs": "iemācījusies",
+      "mp": "iemācījušies",
+      "fp": "iemācījušās"
+    },
+    "en": "Andris and I have learned to swim and now go to the pool every week.",
+    "ru": "Мы с Андрисом научились плавать и теперь каждую неделю ходим в бассейн.",
+    "mixed": true
+  },
+  {
+    "id": "tense-nopirkt-2",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "3p",
+    "agree": "mp",
+    "verb": "nopirkt",
+    "negative": false,
+    "subject": "kaimiņi",
+    "sentence": "Kaimiņi [ir] [nopirkuši] jaunu mašīnu. Tā tagad stāv pagalmā.",
+    "participles": {
+      "ms": "nopircis",
+      "fs": "nopirkusi",
+      "mp": "nopirkuši",
+      "fp": "nopirkušas"
+    },
+    "en": "The neighbours have bought a new car. It is in the yard now.",
+    "ru": "Соседи купили новую машину. Она теперь стоит во дворе."
+  },
+  {
+    "id": "tense-izaugt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "3p",
+    "agree": "fp",
+    "verb": "izaugt",
+    "negative": false,
+    "subject": "meitas",
+    "sentence": "Abas meitas [ir] [izaugušas] un vairs nedzīvo pie mums.",
+    "participles": {
+      "ms": "izaudzis",
+      "fs": "izaugusi",
+      "mp": "izauguši",
+      "fp": "izaugušas"
+    },
+    "en": "Both daughters have grown up and no longer live with us.",
+    "ru": "Обе дочери выросли и больше не живут с нами."
+  },
+  {
+    "id": "tense-pabeigt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "2p",
+    "agree": "mp",
+    "verb": "pabeigt",
+    "negative": false,
+    "subject": "bērni",
+    "sentence": "Bērni, vai jūs jau [esat] [pabeiguši] mājasdarbus? Tad varat iet pagalmā.",
+    "participles": {
+      "ms": "pabeidzis",
+      "fs": "pabeigusi",
+      "mp": "pabeiguši",
+      "fp": "pabeigušas"
+    },
+    "en": "Children, have you finished your homework yet? Then you can go out to the yard.",
+    "ru": "Дети, вы уже закончили домашнее задание? Тогда можете идти во двор."
+  },
+  {
+    "id": "tense-uzsnigt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "uzsnigt",
+    "negative": false,
+    "subject": "sniegs",
+    "sentence": "Pa nakti [ir] [uzsnidzis] sniegs, un tagad viss ir balts.",
+    "participles": {
+      "ms": "uzsnidzis",
+      "fs": "uzsnigusi",
+      "mp": "uzsniguši",
+      "fp": "uzsnigušas"
+    },
+    "en": "Snow has fallen overnight, and now everything is white.",
+    "ru": "За ночь выпал снег, и теперь всё белое."
+  },
+  {
+    "id": "tense-izlemt",
+    "topic": "tenses",
+    "tense": "present",
+    "person": "1p",
+    "agree": "fp",
+    "verb": "izlemt",
+    "negative": true,
+    "subject": "Laura un Elīna",
+    "sentence": "Laura un Elīna: „Mēs vēl [neesam] [izlēmušas], kur svinēsim Jāņus.”",
+    "participles": {
+      "ms": "izlēmis",
+      "fs": "izlēmusi",
+      "mp": "izlēmuši",
+      "fp": "izlēmušas"
+    },
+    "en": "Laura and Elīna: “We haven’t decided yet where we will celebrate Jāņi.”",
+    "ru": "Лаура и Элина: «Мы ещё не решили, где будем праздновать Лиго»."
+  },
+  {
+    "id": "tense-aiziet-2",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3s",
+    "agree": "fs",
+    "verb": "aiziet",
+    "negative": false,
+    "subject": "Anna",
+    "sentence": "Kad es atnācu, Anna jau [bija] [aizgājusi].",
+    "participles": {
+      "ms": "aizgājis",
+      "fs": "aizgājusi",
+      "mp": "aizgājuši",
+      "fp": "aizgājušas"
+    },
+    "en": "When I arrived, Anna had already left.",
+    "ru": "Когда я пришёл, Анна уже ушла."
+  },
+  {
+    "id": "tense-atiet",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "atiet",
+    "negative": false,
+    "subject": "vilciens",
+    "sentence": "Vilciens [bija] [atgājis], pirms mēs tikām līdz stacijai.",
+    "participles": {
+      "ms": "atgājis",
+      "fs": "atgājusi",
+      "mp": "atgājuši",
+      "fp": "atgājušas"
+    },
+    "en": "The train had left before we got to the station.",
+    "ru": "Поезд ушёл до того, как мы добрались до станции."
+  },
+  {
+    "id": "tense-pamosties",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "1s",
+    "agree": "ms",
+    "verb": "pamosties",
+    "negative": true,
+    "subject": "Kārlis",
+    "sentence": "Kārlis: „Kad skolotāja piezvanīja, es vēl [nebiju] [pamodies].”",
+    "participles": {
+      "ms": "pamodies",
+      "fs": "pamodusies",
+      "mp": "pamodušies",
+      "fp": "pamodušās"
+    },
+    "en": "Kārlis: “When the teacher called, I hadn’t woken up yet.”",
+    "ru": "Карлис: «Когда позвонила учительница, я ещё не проснулся»."
+  },
+  {
+    "id": "tense-aizmirst",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "1s",
+    "agree": "fs",
+    "verb": "aizmirst",
+    "negative": false,
+    "subject": "Zane",
+    "sentence": "Zane: „Vakar es nevarēju samaksāt, jo [biju] [aizmirsusi] maku mājās.”",
+    "participles": {
+      "ms": "aizmirsis",
+      "fs": "aizmirsusi",
+      "mp": "aizmirsuši",
+      "fp": "aizmirsušas"
+    },
+    "en": "Zane: “Yesterday I couldn’t pay, because I had left my wallet at home.”",
+    "ru": "Зане: «Вчера я не смогла заплатить, потому что забыла кошелёк дома»."
+  },
+  {
+    "id": "tense-nomazgat",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "1p",
+    "agree": "mp",
+    "verb": "nomazgāt",
+    "negative": false,
+    "subject": "mēs ar brāli",
+    "sentence": "Mēs ar brāli drīkstējām ēst tikai tad, kad [bijām] [nomazgājuši] rokas.",
+    "participles": {
+      "ms": "nomazgājis",
+      "fs": "nomazgājusi",
+      "mp": "nomazgājuši",
+      "fp": "nomazgājušas"
+    },
+    "en": "My brother and I were allowed to eat only once we had washed our hands.",
+    "ru": "Нам с братом разрешали есть только после того, как мы вымыли руки.",
+    "mixed": true
+  },
+  {
+    "id": "tense-atgriezties",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3p",
+    "agree": "mp",
+    "verb": "atgriezties",
+    "negative": false,
+    "subject": "bērni",
+    "sentence": "Kad sākās lietus, bērni jau [bija] [atgriezušies] mājās.",
+    "participles": {
+      "ms": "atgriezies",
+      "fs": "atgriezusies",
+      "mp": "atgriezušies",
+      "fp": "atgriezušās"
+    },
+    "en": "When the rain started, the children had already come back home.",
+    "ru": "Когда начался дождь, дети уже вернулись домой."
+  },
+  {
+    "id": "tense-dzivot",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3p",
+    "agree": "fp",
+    "verb": "dzīvot",
+    "negative": false,
+    "subject": "māsas",
+    "sentence": "Māsas uzreiz pazina šo ielu, jo bērnībā [bija] tur [dzīvojušas].",
+    "participles": {
+      "ms": "dzīvojis",
+      "fs": "dzīvojusi",
+      "mp": "dzīvojuši",
+      "fp": "dzīvojušas"
+    },
+    "en": "The sisters recognised this street at once, because they had lived there as children.",
+    "ru": "Сёстры сразу узнали эту улицу, потому что в детстве жили там."
+  },
+  {
+    "id": "tense-beigt",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "2s",
+    "agree": "ms",
+    "verb": "beigt",
+    "negative": false,
+    "subject": "Jānis",
+    "sentence": "Jāni, vai tu jau [biji] [beidzis] skolu, kad sāki strādāt?",
+    "participles": {
+      "ms": "beidzis",
+      "fs": "beigusi",
+      "mp": "beiguši",
+      "fp": "beigušas"
+    },
+    "en": "Jānis, had you already finished school when you started working?",
+    "ru": "Янис, ты уже окончил школу, когда начал работать?"
+  },
+  {
+    "id": "tense-aizsalt",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "aizsalt",
+    "negative": false,
+    "subject": "ezers",
+    "sentence": "Ezers naktī [bija] [aizsalis], tāpēc no rīta mēs gājām slidot.",
+    "participles": {
+      "ms": "aizsalis",
+      "fs": "aizsalusi",
+      "mp": "aizsaluši",
+      "fp": "aizsalušas"
+    },
+    "en": "The lake had frozen over in the night, so in the morning we went skating.",
+    "ru": "Ночью озеро замёрзло, поэтому утром мы пошли кататься на коньках."
+  },
+  {
+    "id": "tense-sakties",
+    "topic": "tenses",
+    "tense": "past",
+    "person": "3s",
+    "agree": "fs",
+    "verb": "sākties",
+    "negative": false,
+    "subject": "filma",
+    "sentence": "Filma jau [bija] [sākusies], kad mēs iegājām zālē.",
+    "participles": {
+      "ms": "sācies",
+      "fs": "sākusies",
+      "mp": "sākušies",
+      "fp": "sākušās"
+    },
+    "en": "The film had already started when we entered the hall.",
+    "ru": "Фильм уже начался, когда мы вошли в зал."
+  },
+  {
+    "id": "tense-izlasit",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "1s",
+    "agree": "ms",
+    "verb": "izlasīt",
+    "negative": false,
+    "subject": "Roberts",
+    "sentence": "Roberts: „Līdz pirmdienai es [būšu] [izlasījis] visu grāmatu.”",
+    "participles": {
+      "ms": "izlasījis",
+      "fs": "izlasījusi",
+      "mp": "izlasījuši",
+      "fp": "izlasījušas"
+    },
+    "en": "Roberts: “By Monday I will have read the whole book.”",
+    "ru": "Робертс: «К понедельнику я прочитаю всю книгу»."
+  },
+  {
+    "id": "tense-paest",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "1s",
+    "agree": "fs",
+    "verb": "paēst",
+    "negative": false,
+    "subject": "Inese",
+    "sentence": "Inese: „Zvani pēc astoņiem, tad es jau [būšu] [paēdusi].”",
+    "participles": {
+      "ms": "paēdis",
+      "fs": "paēdusi",
+      "mp": "paēduši",
+      "fp": "paēdušas"
+    },
+    "en": "Inese: “Call after eight, I will have eaten by then.”",
+    "ru": "Инесе: «Звони после восьми, тогда я уже поем»."
+  },
+  {
+    "id": "tense-aizbraukt",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "aizbraukt",
+    "negative": false,
+    "subject": "vilciens",
+    "sentence": "Pulksten desmitos vilciens jau [būs] [aizbraucis], tāpēc pasteidzies!",
+    "participles": {
+      "ms": "aizbraucis",
+      "fs": "aizbraukusi",
+      "mp": "aizbraukuši",
+      "fp": "aizbraukušas"
+    },
+    "en": "By ten o’clock the train will have left, so hurry up!",
+    "ru": "В десять поезд уже уедет, поэтому поторопись!"
+  },
+  {
+    "id": "tense-atdzist",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "3s",
+    "agree": "fs",
+    "verb": "atdzist",
+    "negative": false,
+    "subject": "zupa",
+    "sentence": "Kad tu atgriezīsies, zupa jau [būs] [atdzisusi].",
+    "participles": {
+      "ms": "atdzisis",
+      "fs": "atdzisusi",
+      "mp": "atdzisuši",
+      "fp": "atdzisušas"
+    },
+    "en": "When you come back, the soup will have gone cold.",
+    "ru": "Когда ты вернёшься, суп уже остынет."
+  },
+  {
+    "id": "tense-sakrat",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "1p",
+    "agree": "mp",
+    "verb": "sakrāt",
+    "negative": false,
+    "subject": "mēs ar vīru",
+    "sentence": "Mēs ar vīru līdz vasarai [būsim] [sakrājuši] naudu ceļojumam.",
+    "participles": {
+      "ms": "sakrājis",
+      "fs": "sakrājusi",
+      "mp": "sakrājuši",
+      "fp": "sakrājušas"
+    },
+    "en": "My husband and I will have saved money for a trip by summer.",
+    "ru": "Мы с мужем к лету накопим денег на поездку.",
+    "mixed": true
+  },
+  {
+    "id": "tense-iemacities-2",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "2p",
+    "agree": "mp",
+    "verb": "iemācīties",
+    "negative": false,
+    "subject": "Andris un Marta",
+    "sentence": "Andri un Marta, ja trenēsieties katru dienu, līdz maijam jūs [būsiet] [iemācījušies] dejot valsi.",
+    "participles": {
+      "ms": "iemācījies",
+      "fs": "iemācījusies",
+      "mp": "iemācījušies",
+      "fp": "iemācījušās"
+    },
+    "en": "Andris and Marta, if you practise every day, you will have learned to waltz by May.",
+    "ru": "Андрис и Марта, если будете тренироваться каждый день, к маю вы научитесь танцевать вальс.",
+    "mixed": true
+  },
+  {
+    "id": "tense-pabeigt-2",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "3p",
+    "agree": "fp",
+    "verb": "pabeigt",
+    "negative": false,
+    "subject": "māsas",
+    "sentence": "Nākamajā rudenī abas māsas jau [būs] [pabeigušas] universitāti.",
+    "participles": {
+      "ms": "pabeidzis",
+      "fs": "pabeigusi",
+      "mp": "pabeiguši",
+      "fp": "pabeigušas"
+    },
+    "en": "By next autumn both sisters will have finished university.",
+    "ru": "Следующей осенью обе сестры уже окончат университет."
+  },
+  {
+    "id": "tense-pargerbties",
+    "topic": "tenses",
+    "tense": "future",
+    "person": "2s",
+    "agree": "fs",
+    "verb": "pārģērbties",
+    "negative": false,
+    "subject": "Līga",
+    "sentence": "Līga, kad mēs atbrauksim, vai tu jau [būsi] [pārģērbusies]?",
+    "participles": {
+      "ms": "pārģērbies",
+      "fs": "pārģērbusies",
+      "mp": "pārģērbušies",
+      "fp": "pārģērbušās"
+    },
+    "en": "Līga, when we arrive, will you have changed your clothes already?",
+    "ru": "Лига, когда мы приедем, ты уже переоденешься?"
+  },
+  {
+    "id": "tense-atnakt",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "1s",
+    "agree": "ms",
+    "verb": "atnākt",
+    "negative": false,
+    "subject": "Edgars",
+    "sentence": "Edgars: „Kāpēc neviens man nepateica par koncertu? Es noteikti [būtu] [atnācis].”",
+    "participles": {
+      "ms": "atnācis",
+      "fs": "atnākusi",
+      "mp": "atnākuši",
+      "fp": "atnākušas"
+    },
+    "en": "Edgars: “Why did nobody tell me about the concert? I would definitely have come.”",
+    "ru": "Эдгарс: «Почему мне никто не сказал о концерте? Я бы обязательно пришёл»."
+  },
+  {
+    "id": "tense-palidzet",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "1s",
+    "agree": "fs",
+    "verb": "palīdzēt",
+    "negative": false,
+    "subject": "Sandra",
+    "sentence": "Sandra: „Žēl, ka tu nepiezvanīji. Es [būtu] tev [palīdzējusi].”",
+    "participles": {
+      "ms": "palīdzējis",
+      "fs": "palīdzējusi",
+      "mp": "palīdzējuši",
+      "fp": "palīdzējušas"
+    },
+    "en": "Sandra: “It’s a pity you didn’t call. I would have helped you.”",
+    "ru": "Сандра: «Жаль, что ты не позвонил. Я бы тебе помогла»."
+  },
+  {
+    "id": "tense-nokavet",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "3s",
+    "agree": "ms",
+    "verb": "nokavēt",
+    "negative": false,
+    "subject": "Pēteris",
+    "sentence": "Labi, ka taksometrs atbrauca laikā. Citādi Pēteris [būtu] [nokavējis] lidmašīnu.",
+    "participles": {
+      "ms": "nokavējis",
+      "fs": "nokavējusi",
+      "mp": "nokavējuši",
+      "fp": "nokavējušas"
+    },
+    "en": "It’s good that the taxi came on time. Otherwise Pēteris would have missed the plane.",
+    "ru": "Хорошо, что такси приехало вовремя. Иначе Петерис опоздал бы на самолёт."
+  },
+  {
+    "id": "tense-priecaties",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "3s",
+    "agree": "fs",
+    "verb": "priecāties",
+    "negative": false,
+    "subject": "māte",
+    "sentence": "Kāpēc tu vakar neatbrauci? Māte [būtu] tik ļoti [priecājusies]!",
+    "participles": {
+      "ms": "priecājies",
+      "fs": "priecājusies",
+      "mp": "priecājušies",
+      "fp": "priecājušās"
+    },
+    "en": "Why didn’t you come yesterday? Mother would have been so happy!",
+    "ru": "Почему ты вчера не приехал? Мама бы так обрадовалась!"
+  },
+  {
+    "id": "tense-apmaldities",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "1p",
+    "agree": "mp",
+    "verb": "apmaldīties",
+    "negative": false,
+    "subject": "mēs ar Juri",
+    "sentence": "Paldies, ka pagaidīji! Bez tevis mēs ar Juri [būtu] [apmaldījušies].",
+    "participles": {
+      "ms": "apmaldījies",
+      "fs": "apmaldījusies",
+      "mp": "apmaldījušies",
+      "fp": "apmaldījušās"
+    },
+    "en": "Thank you for waiting! Without you, Juris and I would have got lost.",
+    "ru": "Спасибо, что подождал! Без тебя мы с Юрисом заблудились бы.",
+    "mixed": true
+  },
+  {
+    "id": "tense-speleties",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "3p",
+    "agree": "mp",
+    "verb": "spēlēties",
+    "negative": false,
+    "subject": "bērni",
+    "sentence": "Diemžēl visu dienu lija. Citādi bērni [būtu] [spēlējušies] ārā.",
+    "participles": {
+      "ms": "spēlējies",
+      "fs": "spēlējusies",
+      "mp": "spēlējušies",
+      "fp": "spēlējušās"
+    },
+    "en": "Unfortunately, it rained all day. Otherwise the children would have played outside.",
+    "ru": "К сожалению, весь день шёл дождь. Иначе дети играли бы на улице."
+  },
+  {
+    "id": "tense-nokartot",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "2s",
+    "agree": "ms",
+    "verb": "nokārtot",
+    "negative": false,
+    "subject": "Raivis",
+    "sentence": "Raivi, tu mācījies par maz. Citādi tu [būtu] [nokārtojis] eksāmenu.",
+    "participles": {
+      "ms": "nokārtojis",
+      "fs": "nokārtojusi",
+      "mp": "nokārtojuši",
+      "fp": "nokārtojušas"
+    },
+    "en": "Raivis, you studied too little. Otherwise you would have passed the exam.",
+    "ru": "Райвис, ты мало занимался. Иначе ты сдал бы экзамен."
+  },
+  {
+    "id": "tense-atrast",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "3p",
+    "agree": "fp",
+    "verb": "atrast",
+    "negative": true,
+    "subject": "meitenes",
+    "sentence": "Labi, ka bija karte! Bez tās meitenes šo vietu [nebūtu] [atradušas].",
+    "participles": {
+      "ms": "atradis",
+      "fs": "atradusi",
+      "mp": "atraduši",
+      "fp": "atradušas"
+    },
+    "en": "It’s good that there was a map! Without it the girls wouldn’t have found this place.",
+    "ru": "Хорошо, что была карта! Без неё девочки не нашли бы это место."
+  },
+  {
+    "id": "tense-izcept",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "1p",
+    "agree": "fp",
+    "verb": "izcept",
+    "negative": false,
+    "subject": "Ieva un Dace",
+    "sentence": "Ieva un Dace: „Kāpēc tu neteici, ka nāksi? Mēs [būtu] [izcepušas] kūku.”",
+    "participles": {
+      "ms": "izcepis",
+      "fs": "izcepusi",
+      "mp": "izcepuši",
+      "fp": "izcepušas"
+    },
+    "en": "Ieva and Dace: “Why didn’t you say you were coming? We would have baked a cake.”",
+    "ru": "Иева и Даце: «Почему ты не сказал, что придёшь? Мы бы испекли торт»."
+  },
+  {
+    "id": "tense-samirkt",
+    "topic": "tenses",
+    "tense": "conditional",
+    "person": "2s",
+    "agree": "fs",
+    "verb": "samirkt",
+    "negative": false,
+    "subject": "Kristīne",
+    "sentence": "Kristīne, labi, ka tu paņēmi lietussargu. Citādi tu [būtu] [samirkusi].",
+    "participles": {
+      "ms": "samircis",
+      "fs": "samirkusi",
+      "mp": "samirkuši",
+      "fp": "samirkušas"
+    },
+    "en": "Kristīne, it’s good that you took an umbrella. Otherwise you would have got soaked.",
+    "ru": "Кристине, хорошо, что ты взяла зонт. Иначе ты бы промокла."
+  },
+  {
+    "id": "command-iet",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "iet",
+    "negative": false,
+    "sentence": "Mamma — Jurim: „[Ej] gulēt, jau ir vēls!”",
+    "forms": {
+      "tu": "ej",
+      "jus": "ejiet",
+      "now": "ejat",
+      "vins": "iet",
+      "mes": "iesim"
+    },
+    "en": "Mum to Juris: “Go to bed, it’s late!”",
+    "ru": "Мама — Юрису: «Иди спать, уже поздно!»"
+  },
+  {
+    "id": "command-pagaidit",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "pagaidīt",
+    "negative": false,
+    "sentence": "Laura — draudzenei: „[Pagaidi] mani pie kino!”",
+    "forms": {
+      "tu": "pagaidi",
+      "jus": "pagaidiet",
+      "now": "pagaidāt",
+      "vins": "pagaida",
+      "mes": "pagaidīsim"
+    },
+    "en": "Laura to a friend: “Wait for me at the cinema!”",
+    "ru": "Лаура — подруге: «Подожди меня у кинотеатра!»"
+  },
+  {
+    "id": "command-panemt",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "paņemt",
+    "negative": false,
+    "sentence": "Tētis — meitai: „[Paņem] lietussargu, ārā līst!”",
+    "forms": {
+      "tu": "paņem",
+      "jus": "paņemiet",
+      "now": "paņemat",
+      "vins": "paņem",
+      "mes": "paņemsim"
+    },
+    "en": "Dad to his daughter: “Take an umbrella, it’s raining outside!”",
+    "ru": "Папа — дочери: «Возьми зонт, на улице дождь!»"
+  },
+  {
+    "id": "command-nakt",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "nākt",
+    "negative": false,
+    "sentence": "Vecmāmiņa — mazdēlam: „[Nāc] ēst, zupa jau dziest!”",
+    "forms": {
+      "tu": "nāc",
+      "jus": "nāciet",
+      "now": "nākat",
+      "vins": "nāk",
+      "mes": "nāksim"
+    },
+    "en": "Grandma to her grandson: “Come and eat, the soup is getting cold!”",
+    "ru": "Бабушка — внуку: «Иди есть, суп уже остывает!»"
+  },
+  {
+    "id": "command-aizmirst",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "aizmirst",
+    "negative": true,
+    "sentence": "Ilze — brālim: „[Neaizmirsti] pabarot kaķi!”",
+    "forms": {
+      "tu": "aizmirsti",
+      "jus": "aizmirstiet",
+      "now": "aizmirstat",
+      "vins": "aizmirst",
+      "mes": "aizmirsīsim"
+    },
+    "en": "Ilze to her brother: “Don’t forget to feed the cat!”",
+    "ru": "Илзе — брату: «Не забудь покормить кота!»"
+  },
+  {
+    "id": "command-atsutit",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "atsūtīt",
+    "negative": false,
+    "sentence": "Jānis — draugam: „[Atsūti] man to bildi!”",
+    "forms": {
+      "tu": "atsūti",
+      "jus": "atsūtiet",
+      "now": "atsūtāt",
+      "vins": "atsūta",
+      "mes": "atsūtīsim"
+    },
+    "en": "Jānis to a friend: “Send me that picture!”",
+    "ru": "Янис — другу: «Пришли мне эту фотографию!»"
+  },
+  {
+    "id": "command-pasteigties",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "pasteigties",
+    "negative": false,
+    "sentence": "Dace — māsai: „[Pasteidzies], autobuss jau brauc!”",
+    "forms": {
+      "tu": "pasteidzies",
+      "jus": "pasteidzieties",
+      "now": "pasteidzaties",
+      "vins": "pasteidzas",
+      "mes": "pasteigsimies"
+    },
+    "en": "Dace to her sister: “Hurry up, the bus is coming!”",
+    "ru": "Даце — сестре: «Поторопись, автобус уже едет!»"
+  },
+  {
+    "id": "command-baidities",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "baidīties",
+    "negative": true,
+    "sentence": "Treneris — zēnam: „[Nebaidies], ūdens ir silts!”",
+    "forms": {
+      "tu": "baidies",
+      "jus": "baidieties",
+      "now": "baidāties",
+      "vins": "baidās",
+      "mes": "baidīsimies"
+    },
+    "en": "Coach to a boy: “Don’t be afraid, the water is warm!”",
+    "ru": "Тренер — мальчику: «Не бойся, вода тёплая!»"
+  },
+  {
+    "id": "command-izslegt",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "izslēgt",
+    "negative": false,
+    "sentence": "Andris — dēlam: „[Izslēdz] mūziku, man sāp galva!”",
+    "forms": {
+      "tu": "izslēdz",
+      "jus": "izslēdziet",
+      "now": "izslēdzat",
+      "vins": "izslēdz",
+      "mes": "izslēgsim"
+    },
+    "en": "Andris to his son: “Turn off the music, I have a headache!”",
+    "ru": "Андрис — сыну: «Выключи музыку, у меня болит голова!»"
+  },
+  {
+    "id": "command-uzvilkt",
+    "topic": "commands",
+    "to": "tu",
+    "verb": "uzvilkt",
+    "negative": false,
+    "sentence": "Mamma — Annai: „[Uzvelc] cepuri, ārā ir auksts!”",
+    "forms": {
+      "tu": "uzvelc",
+      "jus": "uzvelciet",
+      "now": "uzvelkat",
+      "vins": "uzvelk",
+      "mes": "uzvilksim"
+    },
+    "en": "Mum to Anna: “Put on a hat, it’s cold outside!”",
+    "ru": "Мама — Анне: «Надень шапку, на улице холодно!»"
+  },
+  {
+    "id": "command-lietot",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "lietot",
+    "negative": false,
+    "sentence": "Ārste — pacientam: „[Lietojiet] šīs zāles trīs reizes dienā!”",
+    "forms": {
+      "tu": "lieto",
+      "jus": "lietojiet",
+      "now": "lietojat",
+      "vins": "lieto",
+      "mes": "lietosim"
+    },
+    "en": "Doctor to a patient: “Take this medicine three times a day!”",
+    "ru": "Врач — пациенту: «Принимайте это лекарство три раза в день!»"
+  },
+  {
+    "id": "command-atvert",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "atvērt",
+    "negative": false,
+    "sentence": "Skolotāja — skolēniem: „[Atveriet] grāmatu divdesmitajā lappusē!”",
+    "forms": {
+      "tu": "atver",
+      "jus": "atveriet",
+      "now": "atverat",
+      "vins": "atver",
+      "mes": "atvērsim"
+    },
+    "en": "Teacher to the pupils: “Open your book on page twenty!”",
+    "ru": "Учительница — ученикам: «Откройте книгу на двадцатой странице!»"
+  },
+  {
+    "id": "command-ievadit",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "ievadīt",
+    "negative": false,
+    "sentence": "Kasiere — pircējam: „Lūdzu, [ievadiet] PIN kodu!”",
+    "forms": {
+      "tu": "ievadi",
+      "jus": "ievadiet",
+      "now": "ievadāt",
+      "vins": "ievada",
+      "mes": "ievadīsim"
+    },
+    "en": "Cashier to a customer: “Please enter your PIN!”",
+    "ru": "Кассир — покупателю: «Пожалуйста, введите PIN-код!»"
+  },
+  {
+    "id": "command-aizpildit",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "aizpildīt",
+    "negative": false,
+    "sentence": "Viesnīcas darbiniece — viesim: „Lūdzu, [aizpildiet] šo veidlapu!”",
+    "forms": {
+      "tu": "aizpildi",
+      "jus": "aizpildiet",
+      "now": "aizpildāt",
+      "vins": "aizpilda",
+      "mes": "aizpildīsim"
+    },
+    "en": "Hotel employee to a guest: “Please fill in this form!”",
+    "ru": "Сотрудница гостиницы — гостю: «Пожалуйста, заполните этот бланк!»"
+  },
+  {
+    "id": "command-apstaties",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "apstāties",
+    "negative": false,
+    "sentence": "Policists — autovadītājam: „[Apstājieties] ceļa malā!”",
+    "forms": {
+      "tu": "apstājies",
+      "jus": "apstājieties",
+      "now": "apstājaties",
+      "vins": "apstājas",
+      "mes": "apstāsimies"
+    },
+    "en": "Police officer to a driver: “Stop at the side of the road!”",
+    "ru": "Полицейский — водителю: «Остановитесь на обочине!»"
+  },
+  {
+    "id": "command-sekot",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "sekot",
+    "negative": false,
+    "sentence": "Gids — tūristiem: „[Sekojiet] man!”",
+    "forms": {
+      "tu": "seko",
+      "jus": "sekojiet",
+      "now": "sekojat",
+      "vins": "seko",
+      "mes": "sekosim"
+    },
+    "en": "Guide to the tourists: “Follow me!”",
+    "ru": "Гид — туристам: «Следуйте за мной!»"
+  },
+  {
+    "id": "command-runat",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "runāt",
+    "negative": true,
+    "sentence": "Bibliotekāre — lasītājiem: „Lūdzu, [nerunājiet] skaļi!”",
+    "forms": {
+      "tu": "runā",
+      "jus": "runājiet",
+      "now": "runājat",
+      "vins": "runā",
+      "mes": "runāsim"
+    },
+    "en": "Librarian to the readers: “Please don’t talk loudly!”",
+    "ru": "Библиотекарь — читателям: «Пожалуйста, не разговаривайте громко!»"
+  },
+  {
+    "id": "command-pielaikot",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "pielaikot",
+    "negative": false,
+    "sentence": "Pārdevēja — pircējai: „[Pielaikojiet] arī šo kleitu!”",
+    "forms": {
+      "tu": "pielaiko",
+      "jus": "pielaikojiet",
+      "now": "pielaikojat",
+      "vins": "pielaiko",
+      "mes": "pielaikosim"
+    },
+    "en": "Shop assistant to a customer: “Try on this dress too!”",
+    "ru": "Продавщица — покупательнице: «Примерьте и это платье!»"
+  },
+  {
+    "id": "command-sagatavot",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "sagatavot",
+    "negative": false,
+    "sentence": "Konduktore — pasažieriem: „Lūdzu, [sagatavojiet] biļetes!”",
+    "forms": {
+      "tu": "sagatavo",
+      "jus": "sagatavojiet",
+      "now": "sagatavojat",
+      "vins": "sagatavo",
+      "mes": "sagatavosim"
+    },
+    "en": "Conductor to the passengers: “Please have your tickets ready!”",
+    "ru": "Кондуктор — пассажирам: «Пожалуйста, приготовьте билеты!»"
+  },
+  {
+    "id": "command-uztraukties",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "uztraukties",
+    "negative": true,
+    "sentence": "Ārsts — pacientei: „[Neuztraucieties], viss ir kārtībā!”",
+    "forms": {
+      "tu": "uztraucies",
+      "jus": "uztraucieties",
+      "now": "uztraucaties",
+      "vins": "uztraucas",
+      "mes": "uztrauksimies"
+    },
+    "en": "Doctor to a patient: “Don’t worry, everything is fine!”",
+    "ru": "Врач — пациентке: «Не волнуйтесь, всё в порядке!»"
+  },
+  {
+    "id": "command-piezvanit",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "piezvanīt",
+    "negative": false,
+    "sentence": "Sekretāre — klientam: „Lūdzu, [piezvaniet] rīt no rīta!”",
+    "forms": {
+      "tu": "piezvani",
+      "jus": "piezvaniet",
+      "now": "piezvanāt",
+      "vins": "piezvana",
+      "mes": "piezvanīsim"
+    },
+    "en": "Secretary to a client: “Please call tomorrow morning!”",
+    "ru": "Секретарь — клиенту: «Пожалуйста, позвоните завтра утром!»"
+  },
+  {
+    "id": "command-atvainot",
+    "topic": "commands",
+    "to": "jus",
+    "verb": "atvainot",
+    "negative": false,
+    "sentence": "Kolēģe — direktorei: „[Atvainojiet], ka nokavēju!”",
+    "forms": {
+      "tu": "atvaino",
+      "jus": "atvainojiet",
+      "now": "atvainojat",
+      "vins": "atvaino",
+      "mes": "atvainosim"
+    },
+    "en": "A colleague to the director: “I’m sorry I’m late!”",
+    "ru": "Коллега — директору: «Извините, что я опоздала!»"
+  },
+  {
+    "id": "command-atnakt",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "atnākt",
+    "negative": false,
+    "sentence": "Direktore — sekretārei: „Lai Jānis [atnāk] pie manis!”",
+    "forms": {
+      "tu": "atnāc",
+      "jus": "atnāciet",
+      "now": "atnākat",
+      "vins": "atnāk",
+      "mes": "atnāksim"
+    },
+    "en": "Director to her secretary: “Tell Jānis to come and see me!”",
+    "ru": "Директор — секретарю: «Пусть Янис придёт ко мне!»"
+  },
+  {
+    "id": "command-panemt-2",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "paņemt",
+    "negative": false,
+    "sentence": "Skolotāja — vecākiem: „Lai bērni [paņem] līdzi siltas drēbes!”",
+    "forms": {
+      "tu": "paņem",
+      "jus": "paņemiet",
+      "now": "paņemat",
+      "vins": "paņem",
+      "mes": "paņemsim"
+    },
+    "en": "Teacher to the parents: “The children should bring warm clothes!”",
+    "ru": "Учительница — родителям: «Пусть дети возьмут с собой тёплую одежду!»"
+  },
+  {
+    "id": "command-pagaidit-2",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "pagaidīt",
+    "negative": false,
+    "sentence": "Priekšnieks — sekretārei: „Lai klients [pagaida] piecas minūtes!”",
+    "forms": {
+      "tu": "pagaidi",
+      "jus": "pagaidiet",
+      "now": "pagaidāt",
+      "vins": "pagaida",
+      "mes": "pagaidīsim"
+    },
+    "en": "Boss to the secretary: “Ask the client to wait five minutes!”",
+    "ru": "Начальник — секретарю: «Пусть клиент подождёт пять минут!»"
+  },
+  {
+    "id": "command-izmazgat",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "izmazgāt",
+    "negative": false,
+    "sentence": "Mamma — tētim: „Lai Anna [izmazgā] veļu!”",
+    "forms": {
+      "tu": "izmazgā",
+      "jus": "izmazgājiet",
+      "now": "izmazgājat",
+      "vins": "izmazgā",
+      "mes": "izmazgāsim"
+    },
+    "en": "Mum to dad: “Anna should do the laundry!”",
+    "ru": "Мама — папе: «Пусть Анна постирает бельё!»"
+  },
+  {
+    "id": "command-skriet",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "skriet",
+    "negative": true,
+    "sentence": "Vecmāmiņa — meitai: „Lai puikas [neskrien] pa kāpnēm!”",
+    "forms": {
+      "tu": "skrien",
+      "jus": "skrieniet",
+      "now": "skrienat",
+      "vins": "skrien",
+      "mes": "skriesim"
+    },
+    "en": "Grandma to her daughter: “The boys mustn’t run on the stairs!”",
+    "ru": "Бабушка — дочери: «Пусть мальчики не бегают по лестнице!»"
+  },
+  {
+    "id": "command-palikt",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "palikt",
+    "negative": false,
+    "sentence": "Ārste — mātei: „Lai dēls šodien [paliek] gultā!”",
+    "forms": {
+      "tu": "paliec",
+      "jus": "palieciet",
+      "now": "paliekat",
+      "vins": "paliek",
+      "mes": "paliksim"
+    },
+    "en": "Doctor to a mother: “Your son should stay in bed today!”",
+    "ru": "Врач — матери: «Пусть сын сегодня останется в постели!»"
+  },
+  {
+    "id": "command-sapulceties",
+    "topic": "commands",
+    "to": "vins",
+    "verb": "sapulcēties",
+    "negative": false,
+    "sentence": "Treneris — kapteinim: „Lai visi [sapulcējas] pie vārtiem!”",
+    "forms": {
+      "tu": "sapulcējies",
+      "jus": "sapulcējieties",
+      "now": "sapulcējaties",
+      "vins": "sapulcējas",
+      "mes": "sapulcēsimies"
+    },
+    "en": "Coach to the captain: “Everybody should gather at the goal!”",
+    "ru": "Тренер — капитану: «Пусть все соберутся у ворот!»"
+  },
+  {
+    "id": "command-iet-2",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "iet",
+    "negative": false,
+    "sentence": "Toms — draugiem: „[Iesim] visi kopā uz kino!”",
+    "forms": {
+      "tu": "ej",
+      "jus": "ejiet",
+      "now": "ejat",
+      "vins": "iet",
+      "mes": "iesim"
+    },
+    "en": "Toms to his friends: “Let’s all go to the cinema together!”",
+    "ru": "Томс — друзьям: «Пойдёмте все вместе в кино!»"
+  },
+  {
+    "id": "command-atpusties",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "atpūsties",
+    "negative": false,
+    "sentence": "Vīrs — sievai: „[Atpūtīsimies] kopā šajā nedēļas nogalē!”",
+    "forms": {
+      "tu": "atpūties",
+      "jus": "atpūtieties",
+      "now": "atpūšaties",
+      "vins": "atpūšas",
+      "mes": "atpūtīsimies"
+    },
+    "en": "Husband to his wife: “Let’s relax together this weekend!”",
+    "ru": "Муж — жене: «Давай отдохнём вместе в эти выходные!»"
+  },
+  {
+    "id": "command-izcept",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "izcept",
+    "negative": false,
+    "sentence": "Anna — māsai: „[Izcepsim] kopā mammai kūku!”",
+    "forms": {
+      "tu": "izcep",
+      "jus": "izcepiet",
+      "now": "izcepat",
+      "vins": "izcep",
+      "mes": "izcepsim"
+    },
+    "en": "Anna to her sister: “Let’s bake mum a cake together!”",
+    "ru": "Анна — сестре: «Давай вместе испечём маме торт!»"
+  },
+  {
+    "id": "command-sakt",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "sākt",
+    "negative": false,
+    "sentence": "Vadītāja — kolēģiem: „Visi ir klāt, [sāksim] sapulci!”",
+    "forms": {
+      "tu": "sāc",
+      "jus": "sāciet",
+      "now": "sākat",
+      "vins": "sāk",
+      "mes": "sāksim"
+    },
+    "en": "Manager to her colleagues: “Everyone is here, let’s start the meeting!”",
+    "ru": "Руководительница — коллегам: «Все здесь, начнём собрание!»"
+  },
+  {
+    "id": "command-strideties",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "strīdēties",
+    "negative": true,
+    "sentence": "Laura — Kārlim: „[Nestrīdēsimies] par sīkumiem!”",
+    "forms": {
+      "tu": "strīdies",
+      "jus": "strīdieties",
+      "now": "strīdaties",
+      "vins": "strīdas",
+      "mes": "strīdēsimies"
+    },
+    "en": "Laura to Kārlis: “Let’s not argue about little things!”",
+    "ru": "Лаура — Карлису: «Давай не будем спорить по мелочам!»"
+  },
+  {
+    "id": "command-sakartot",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "sakārtot",
+    "negative": false,
+    "sentence": "Tētis — bērniem: „[Sakārtosim] istabu visi kopā!”",
+    "forms": {
+      "tu": "sakārto",
+      "jus": "sakārtojiet",
+      "now": "sakārtojat",
+      "vins": "sakārto",
+      "mes": "sakārtosim"
+    },
+    "en": "Dad to the children: “Let’s tidy the room all together!”",
+    "ru": "Папа — детям: «Давайте все вместе уберём комнату!»"
+  },
+  {
+    "id": "command-satikties",
+    "topic": "commands",
+    "to": "mes",
+    "verb": "satikties",
+    "negative": false,
+    "sentence": "Marta — draudzenei: „[Satiksimies] sešos pie stacijas!”",
+    "forms": {
+      "tu": "satiecies",
+      "jus": "satiecieties",
+      "now": "satiekaties",
+      "vins": "satiekas",
+      "mes": "satiksimies"
+    },
+    "en": "Marta to a friend: “Let’s meet at six by the station!”",
+    "ru": "Марта — подруге: «Встретимся в шесть у вокзала!»"
+  }
+]

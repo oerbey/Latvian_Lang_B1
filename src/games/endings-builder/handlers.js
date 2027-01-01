@@ -8,6 +8,7 @@
  */
 
 import { showReward } from '../../lib/reward.js';
+import { explainEnding, explainTyped } from './ui.js';
 
 export function createHandlers({
   state,
@@ -35,7 +36,7 @@ export function createHandlers({
     progress[id] = Math.max(0, curr + (correct ? 1 : -1));
   }
 
-  function handleResult({ correct, fallback }) {
+  function handleResult({ correct, fallback, why = '' }) {
     const strings = getStrings();
     state.attempts += 1;
     if (correct) {
@@ -53,7 +54,7 @@ export function createHandlers({
       setFeedback('right', fallback ? strings.feedback.fallback : strings.feedback.correct);
     } else {
       state.streak = 0;
-      setFeedback('wrong', strings.feedback.incorrect);
+      setFeedback('wrong', strings.feedback.incorrect, why);
     }
     shell.setScore({ attempts: state.attempts, correct: state.correct, streak: state.streak });
     bumpProgress(state.current.id, correct);
@@ -142,6 +143,7 @@ export function createHandlers({
       correct,
       fallback: false,
       source: 'drop',
+      why: correct ? '' : explainEnding(state.current, text, strings),
     });
 
     if (correct) {
@@ -182,7 +184,12 @@ export function createHandlers({
       fallback = true;
     }
 
-    handleResult({ correct, fallback, source: 'type' });
+    handleResult({
+      correct,
+      fallback,
+      source: 'type',
+      why: correct ? '' : explainTyped(state.current, value, strings),
+    });
     if (correct) {
       placeSolvedEnding();
       markSolved();

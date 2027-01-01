@@ -741,6 +741,49 @@ test('Zvans par sludinājumu saves first tries per question and reports the best
   assert.equal(summary.accuracy, 75);
 });
 
+test('Jau izdarīts! and the conditional of Conjugation Sprint can be saved', async () => {
+  const deps = dependencies(createProgressContainer());
+  const answers = {
+    ...definitions.getAdapter('already-done').createDefault(),
+    stats: { 'tense-aiziet': { correct: 1, incorrect: 1, lastSeen: 1000 } },
+    bestScore: 95,
+    lastPlayedAt: '2027-01-01T10:00:00.000Z',
+  };
+  const sprint = {
+    ...definitions.getAdapter('conjugation-sprint').createDefault(),
+    tenseMode: 'conditional',
+  };
+  for (const [gameId, data] of Object.entries({
+    'already-done': answers,
+    'conjugation-sprint': sprint,
+  })) {
+    assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+    assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  }
+});
+
+test('Dienas atkārtojums saves when each item returns and reports what is firmly known', async () => {
+  const gameId = 'daily-review';
+  const adapter = definitions.getAdapter(gameId);
+  const deps = dependencies(createProgressContainer());
+  const data = {
+    ...adapter.createDefault(),
+    records: {
+      'form:mēģināt|future|1s': { box: 4, due: 20900, at: 1000, correct: 5, wrong: 0 },
+      'verb:maksāt': { box: 0, due: 20830, at: 1000, correct: 0, wrong: 1 },
+    },
+    attempts: 6,
+    correct: 5,
+    lastAnswerISO: '2027-01-05T10:00:00.000Z',
+  };
+  assert.equal((await saveProgressHandler(request({ gameId, data }), deps)).status, 200);
+  assert.deepEqual((await getProgressHandler(request({ gameId }), deps)).jsonBody.data, data);
+  const result = await getProgressSummaryHandler(request(), deps);
+  const { summary } = result.jsonBody.exercises.find((entry) => entry.gameId === gameId);
+  assert.deepEqual(summary.mastery, { mastered: 1, total: 2 });
+  assert.equal(summary.accuracy, 83);
+});
+
 test('Kaķis pazudis saves answers per claim and reports the best search', async () => {
   const gameId = 'cat-missing';
   const adapter = definitions.getAdapter(gameId);

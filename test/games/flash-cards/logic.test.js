@@ -75,6 +75,16 @@ test('only everyday words can start with a sentence', () => {
   });
 });
 
+test('a verb card has a sentence when the verb was added with one', async () => {
+  const details = await read('topic-words/cards.json');
+  const cards = buildVerbCards(await read('words.json'), details);
+  const find = (lv) => cards.find(({ id }) => id === lv);
+  assert.equal(splitSentence(find('saprast').sentence.lv).word, 'saproti');
+  assert.equal(getFront(find('saprast'), 'sentence'), 'sentence');
+  assert.equal(find('abonēt').sentence, undefined);
+  assert.equal(getFront(find('abonēt'), 'sentence'), 'translation');
+});
+
 test('verb cards show the forms a verb has, without a subject for third-person verbs', async () => {
   const cards = new Map(buildVerbCards(await read('words.json')).map((card) => [card.id, card]));
   assert.deepEqual(cards.get('adīt').forms, {

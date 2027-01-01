@@ -13,9 +13,7 @@
       "past": "Grāmatas tika lasītas.",
       "future": "Grāmatas tiks lasītas."
     },
-    "alsoAccept": ["Grāmatas ir lasītas.", "Grāmatas bija lasītas.", "Grāmatas būs lasītas."],
-    "hint": "f.pl → -tas; tiek/tika/tiks.",
-    "explain": "Plural feminine patient → participle -tas."
+    "alsoAccept": ["Grāmatas ir lasītas.", "Grāmatas bija lasītas.", "Grāmatas būs lasītas."]
   },
   {
     "id": "p02",
@@ -35,9 +33,7 @@
       "Internets ir izmantots.",
       "Internets bija izmantots.",
       "Internets būs izmantots."
-    ],
-    "hint": "m.sg → -ts.",
-    "explain": "Singular masculine patient → -ts."
+    ]
   },
   {
     "id": "p03",
@@ -53,9 +49,7 @@
       "past": "Līgums tika parakstīts.",
       "future": "Līgums tiks parakstīts."
     },
-    "alsoAccept": ["Līgums ir parakstīts.", "Līgums bija parakstīts.", "Līgums būs parakstīts."],
-    "hint": "-ts m.sg; -īt → -īts.",
-    "explain": "Note participle stem change for -īt verbs."
+    "alsoAccept": ["Līgums ir parakstīts.", "Līgums bija parakstīts.", "Līgums būs parakstīts."]
   },
   {
     "id": "p04",
@@ -75,9 +69,7 @@
       "Jautājumi ir sagatavoti.",
       "Jautājumi bija sagatavoti.",
       "Jautājumi būs sagatavoti."
-    ],
-    "hint": "m.pl → -ti.",
-    "explain": "Plural masculine patient → -ti."
+    ]
   },
   {
     "id": "p05",
@@ -93,9 +85,7 @@
       "past": "Veikals tika atvērts.",
       "future": "Veikals tiks atvērts."
     },
-    "alsoAccept": ["Veikals ir atvērts.", "Veikals bija atvērts.", "Veikals būs atvērts."],
-    "hint": "Future → tiks.",
-    "explain": "Use tiks for future passive."
+    "alsoAccept": ["Veikals ir atvērts.", "Veikals bija atvērts.", "Veikals būs atvērts."]
   },
   {
     "id": "p06",
@@ -111,9 +101,7 @@
       "past": "Zeme tika pārdota.",
       "future": "Zeme tiks pārdota."
     },
-    "alsoAccept": ["Zeme ir pārdota.", "Zeme bija pārdota.", "Zeme būs pārdota."],
-    "hint": "f.sg → -ta.",
-    "explain": "Feminine singular patient → -ta."
+    "alsoAccept": ["Zeme ir pārdota.", "Zeme bija pārdota.", "Zeme būs pārdota."]
   },
   {
     "id": "p07",
@@ -129,9 +117,7 @@
       "past": "Darbs tika pabeigts.",
       "future": "Darbs tiks pabeigts."
     },
-    "alsoAccept": ["Darbs ir pabeigts.", "Darbs bija pabeigts.", "Darbs būs pabeigts."],
-    "hint": "-ts m.sg.",
-    "explain": "Agreement with m.sg."
+    "alsoAccept": ["Darbs ir pabeigts.", "Darbs bija pabeigts.", "Darbs būs pabeigts."]
   },
   {
     "id": "p08",
@@ -147,9 +133,7 @@
       "past": "Eksāmens tika kārtots.",
       "future": "Eksāmens tiks kārtots."
     },
-    "alsoAccept": ["Eksāmens ir kārtots.", "Eksāmens bija kārtots.", "Eksāmens būs kārtots."],
-    "hint": "Use appropriate tense; builder should guide.",
-    "explain": "Focus on tikt + participle."
+    "alsoAccept": ["Eksāmens ir kārtots.", "Eksāmens bija kārtots.", "Eksāmens būs kārtots."]
   },
   {
     "id": "p09",
@@ -165,9 +149,7 @@
       "past": "Rozes tika pārstādītas.",
       "future": "Rozes tiks pārstādītas."
     },
-    "alsoAccept": ["Rozes ir pārstādītas.", "Rozes bija pārstādītas.", "Rozes būs pārstādītas."],
-    "hint": "f.pl → -tas.",
-    "explain": "Plural feminine patient."
+    "alsoAccept": ["Rozes ir pārstādītas.", "Rozes bija pārstādītas.", "Rozes būs pārstādītas."]
   },
   {
     "id": "p10",
@@ -183,9 +165,7 @@
       "past": "Pagalmi tika tīrīti.",
       "future": "Pagalmi tiks tīrīti."
     },
-    "alsoAccept": ["Pagalmi ir tīrīti.", "Pagalmi bija tīrīti.", "Pagalmi būs tīrīti."],
-    "hint": "m.pl → -ti.",
-    "explain": "Plural masculine patient."
+    "alsoAccept": ["Pagalmi ir tīrīti.", "Pagalmi bija tīrīti.", "Pagalmi būs tīrīti."]
   },
   {
     "id": "p11",
@@ -205,9 +185,7 @@
       "Dzīvoklis ir remontēts.",
       "Dzīvoklis bija remontēts.",
       "Dzīvoklis būs remontēts."
-    ],
-    "hint": "m.sg → -ts.",
-    "explain": "Standard building example."
+    ]
   },
   {
     "id": "p12",
@@ -223,9 +201,7 @@
       "past": "Māja tika uzcelta.",
       "future": "Māja tiks uzcelta."
     },
-    "alsoAccept": ["Māja ir uzcelta.", "Māja bija uzcelta.", "Māja būs uzcelta."],
-    "hint": "f.sg → -ta; past → tika.",
-    "explain": "Feminine singular patient → -ta."
+    "alsoAccept": ["Māja ir uzcelta.", "Māja bija uzcelta.", "Māja būs uzcelta."]
   },
   {
     "id": "p13",
@@ -241,9 +217,7 @@
       "past": "Izstāde tika organizēta.",
       "future": "Izstāde tiks organizēta."
     },
-    "alsoAccept": ["Izstāde ir organizēta.", "Izstāde bija organizēta.", "Izstāde būs organizēta."],
-    "hint": "f.sg → -ta.",
-    "explain": "Cultural events examples."
+    "alsoAccept": ["Izstāde ir organizēta.", "Izstāde bija organizēta.", "Izstāde būs organizēta."]
   },
   {
     "id": "p14",
@@ -259,9 +233,7 @@
       "past": "Viesi tika aicināti.",
       "future": "Viesi tiks aicināti."
     },
-    "alsoAccept": ["Viesi ir aicināti.", "Viesi bija aicināti.", "Viesi būs aicināti."],
-    "hint": "m.pl → -ti.",
-    "explain": "Plural masculine patient → -ti."
+    "alsoAccept": ["Viesi ir aicināti.", "Viesi bija aicināti.", "Viesi būs aicināti."]
   },
   {
     "id": "p15",
@@ -281,9 +253,7 @@
       "Tērpu kolekcija ir demonstrēta.",
       "Tērpu kolekcija bija demonstrēta.",
       "Tērpu kolekcija būs demonstrēta."
-    ],
-    "hint": "f.sg → -ta.",
-    "explain": "Events scheduling."
+    ]
   },
   {
     "id": "p16",
@@ -303,9 +273,7 @@
       "Spoku stāsti ir stāstīti.",
       "Spoku stāsti bija stāstīti.",
       "Spoku stāsti būs stāstīti."
-    ],
-    "hint": "m.pl → -ti.",
-    "explain": "Plural masculine."
+    ]
   },
   {
     "id": "p17",
@@ -321,9 +289,7 @@
       "past": "Dators tika izslēgts.",
       "future": "Dators tiks izslēgts."
     },
-    "alsoAccept": ["Dators ir izslēgts.", "Dators bija izslēgts.", "Dators būs izslēgts."],
-    "hint": "izslēgt → izslēgts.",
-    "explain": "Stem alternations are common."
+    "alsoAccept": ["Dators ir izslēgts.", "Dators bija izslēgts.", "Dators būs izslēgts."]
   },
   {
     "id": "p18",
@@ -339,9 +305,7 @@
       "past": "Vēstule tika nosūtīta.",
       "future": "Vēstule tiks nosūtīta."
     },
-    "alsoAccept": ["Vēstule ir nosūtīta.", "Vēstule bija nosūtīta.", "Vēstule būs nosūtīta."],
-    "hint": "f.sg → -ta; future → tiks.",
-    "explain": "Mail example."
+    "alsoAccept": ["Vēstule ir nosūtīta.", "Vēstule bija nosūtīta.", "Vēstule būs nosūtīta."]
   },
   {
     "id": "p19",
@@ -357,9 +321,7 @@
       "past": "Drēbes tika mazgātas.",
       "future": "Drēbes tiks mazgātas."
     },
-    "alsoAccept": ["Drēbes ir mazgātas.", "Drēbes bija mazgātas.", "Drēbes būs mazgātas."],
-    "hint": "f.pl → -tas.",
-    "explain": "Everyday chores."
+    "alsoAccept": ["Drēbes ir mazgātas.", "Drēbes bija mazgātas.", "Drēbes būs mazgātas."]
   },
   {
     "id": "p20",
@@ -375,9 +337,7 @@
       "past": "Sienas tika krāsotas.",
       "future": "Sienas tiks krāsotas."
     },
-    "alsoAccept": ["Sienas ir krāsotas.", "Sienas bija krāsotas.", "Sienas būs krāsotas."],
-    "hint": "-tas f.pl.",
-    "explain": "Renovation vocabulary."
+    "alsoAccept": ["Sienas ir krāsotas.", "Sienas bija krāsotas.", "Sienas būs krāsotas."]
   },
   {
     "id": "p21",
@@ -397,9 +357,7 @@
       "Vannas istaba ir flīzēta.",
       "Vannas istaba bija flīzēta.",
       "Vannas istaba būs flīzēta."
-    ],
-    "hint": "f.sg → -ta.",
-    "explain": "Construction verbs set."
+    ]
   },
   {
     "id": "p22",
@@ -415,9 +373,7 @@
       "past": "Māja tika būvēta.",
       "future": "Māja tiks būvēta."
     },
-    "alsoAccept": ["Māja ir būvēta.", "Māja bija būvēta.", "Māja būs būvēta."],
-    "hint": "f.sg → -ta.",
-    "explain": "Impersonal source → passive standard."
+    "alsoAccept": ["Māja ir būvēta.", "Māja bija būvēta.", "Māja būs būvēta."]
   },
   {
     "id": "p23",
@@ -433,9 +389,7 @@
       "past": "Serveris tika uzstādīts.",
       "future": "Serveris tiks uzstādīts."
     },
-    "alsoAccept": ["Serveris ir uzstādīts.", "Serveris bija uzstādīts.", "Serveris būs uzstādīts."],
-    "hint": "m.sg → -ts.",
-    "explain": "Tech installation."
+    "alsoAccept": ["Serveris ir uzstādīts.", "Serveris bija uzstādīts.", "Serveris būs uzstādīts."]
   },
   {
     "id": "p24",
@@ -455,8 +409,6 @@
       "Materiāli ir pārvietoti.",
       "Materiāli bija pārvietoti.",
       "Materiāli būs pārvietoti."
-    ],
-    "hint": "m.pl → -ti.",
-    "explain": "Logistics example."
+    ]
   }
 ]

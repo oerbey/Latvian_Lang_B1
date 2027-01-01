@@ -6,8 +6,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Beigās mēs ___ pie pareizā lēmuma.",
       "choices": ["nonācām", "pārnācām", "sanācām", "pienācās"],
+      "choice_verbs": ["nonākt", "pārnākt", "sanākt", "pienākties"],
       "answer": "nonācām",
+      "explanation_lv": "„Nonākt pie” nozīmē sasniegt secinājumu, lēmumu vai rezultātu.",
       "explanation_en": "Use 'nonākt pie' for reaching a conclusion or result.",
+      "explanation_ru": "«Nonākt pie» — прийти к выводу, решению или результату.",
       "tag": ["PREFIX", "PREPOSITION"]
     },
     {
@@ -15,8 +18,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Mums ___ pārcelties uz jaunu biroja ēku.",
       "choices": ["nāksies", "nonāksim", "pārnāksim", "pienāksim"],
+      "choice_verbs": ["nākties", "nonākt", "pārnākt", "pienākt"],
       "answer": "nāksies",
+      "explanation_lv": "„Nāksies” nozīmē „vajadzēs”.",
       "explanation_en": "'Nāksies' means 'will have to'.",
+      "explanation_ru": "«Nāksies» значит «придётся».",
       "tag": ["VERB FORM"]
     },
     {
@@ -24,8 +30,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Vai tu, lūdzu, vari ___ pie loga?",
       "choices": ["atnākt", "sanākt", "pārnākt", "pienākties"],
+      "choice_verbs": ["atnākt", "sanākt", "pārnākt", "pienākties"],
       "answer": "atnākt",
+      "explanation_lv": "„Atnākt” nozīmē ierasties kādā vietā.",
       "explanation_en": "'Atnākt' means to come to a place.",
+      "explanation_ru": "«Atnākt» — прийти куда-то.",
       "tag": ["PREFIX"]
     },
     {
@@ -33,8 +42,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Šodien ___ jauns darbinieks.",
       "choices": ["atnāks", "pienāksies", "nonāks", "sanāks"],
+      "choice_verbs": ["atnākt", "pienākties", "nonākt", "sanākt"],
       "answer": "atnāks",
+      "explanation_lv": "Cilvēks ierodas kādā vietā: „atnāks”.",
       "explanation_en": "A person comes to a place: 'atnāks'.",
+      "explanation_ru": "Человек приходит куда-то: «atnāks».",
       "tag": ["PREFIX"]
     },
     {
@@ -42,8 +54,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Katru vakaru no darba es ___ ap plkst. 18.00.",
       "choices": ["pārnāku", "nonāku", "pienākos", "sanāku"],
+      "choice_verbs": ["pārnākt", "nonākt", "pienākties", "sanākt"],
       "answer": "pārnāku",
+      "explanation_lv": "„Pārnākt” nozīmē atgriezties mājās.",
       "explanation_en": "'Pārnākt' means to come back home.",
+      "explanation_ru": "«Pārnākt» — вернуться домой.",
       "tag": ["PREFIX"]
     },
     {
@@ -51,8 +66,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Rīt mēs atkal ___ kopā, lai apspriestu aktuālos jautājumus.",
       "choices": ["sanāksim", "pārnāksim", "pienāksim", "nonāksim"],
+      "choice_verbs": ["sanākt", "pārnākt", "pienākt", "nonākt"],
       "answer": "sanāksim",
+      "explanation_lv": "„Sanākt kopā” nozīmē pulcēties vienuviet.",
       "explanation_en": "'Sanākt kopā' means to gather together.",
+      "explanation_ru": "«Sanākt kopā» — собраться вместе.",
       "tag": ["PREFIX", "STYLE"]
     },
     {
@@ -60,8 +78,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Arī tev ___ gadskārtējais atvaļinājums.",
       "choices": ["pienākas", "sanāk", "atnāk", "nonāk"],
+      "choice_verbs": ["pienākties", "sanākt", "atnākt", "nonākt"],
       "answer": "pienākas",
+      "explanation_lv": "„Pienākties” lieto par to, ko kādam ir tiesības saņemt.",
       "explanation_en": "'Pienākties' means to be entitled to or be due.",
+      "explanation_ru": "«Pienākties» говорят о том, что кому-то полагается.",
       "tag": ["VERB FORM"]
     },
     {
@@ -69,8 +90,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Kad jūs beidzot ___ pie secinājuma?",
       "choices": ["nonāksiet", "pārnāksiet", "sanāksiet", "atnāksiet"],
+      "choice_verbs": ["nonākt", "pārnākt", "sanākt", "atnākt"],
       "answer": "nonāksiet",
+      "explanation_lv": "„Nonākt pie secinājuma” nozīmē izdarīt secinājumu.",
       "explanation_en": "'Nonākt pie secinājuma' means to arrive at a conclusion.",
+      "explanation_ru": "«Nonākt pie secinājuma» — прийти к выводу.",
       "tag": ["PREFIX", "PREPOSITION"]
     },
     {
@@ -78,8 +102,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Kad tu ___ pie manis, lai pārrunātu darba jautājumus?",
       "choices": ["atnāksi", "pārnāksi", "pienāksies", "sanāksi"],
+      "choice_verbs": ["atnākt", "pārnākt", "pienākties", "sanākt"],
       "answer": "atnāksi",
+      "explanation_lv": "„Atnākt pie kāda” nozīmē ierasties pie cilvēka.",
       "explanation_en": "'Atnākt pie kāda' means to come to someone’s place.",
+      "explanation_ru": "«Atnākt pie kāda» — прийти к кому-то.",
       "tag": ["PREFIX", "PREPOSITION"]
     },
     {
@@ -87,8 +114,11 @@
       "type": "multiple_choice_sentence_completion",
       "prompt_lv": "Vai nākamgad mums arī ___ brīvdienas par virsstundām?",
       "choices": ["pienāksies", "sanāks", "atnāks", "nonāks"],
+      "choice_verbs": ["pienākties", "sanākt", "atnākt", "nonākt"],
       "answer": "pienāksies",
+      "explanation_lv": "„Pienākties” lieto par to, ko kādam ir tiesības saņemt.",
       "explanation_en": "Use 'pienākties' for something someone is entitled to.",
+      "explanation_ru": "«Pienākties» говорят о том, на что у кого-то есть право.",
       "tag": ["VERB FORM"]
     },
     {
@@ -102,7 +132,9 @@
         "mājās, atgriešanās"
       ],
       "answer": "pie + ģenitīvs, abstrakts rezultāts",
+      "explanation_lv": "„Nonākt pie secinājuma” ir pastāvīgs savienojums: „pie” + ģenitīvs.",
       "explanation_en": "'Nonākt pie secinājuma' is a fixed natural pattern: arrive at a conclusion.",
+      "explanation_ru": "«Nonākt pie secinājuma» — устойчивое сочетание: «pie» + родительный падеж.",
       "tag": ["CASE", "PREPOSITION"]
     },
     {
@@ -110,8 +142,11 @@
       "type": "case_clue",
       "prompt_lv": "Kurš pavediens palīdz izvēlēties “pārnākt”?",
       "choices": ["mājās / no darba", "pie secinājuma", "tiesības uz atvaļinājumu", "kopā sapulcē"],
+      "choice_verbs": ["pārnākt", "nonākt", "pienākties", "sanākt"],
       "answer": "mājās / no darba",
+      "explanation_lv": "„Pārnākt” nozīmē atgriezties mājās.",
       "explanation_en": "'Pārnākt' means to come back home.",
+      "explanation_ru": "«Pārnākt» — вернуться домой.",
       "tag": ["PREFIX"]
     },
     {
@@ -124,8 +159,17 @@
         "to come back home",
         "to end up at a conclusion"
       ],
+      "choices_ru": [
+        "собраться вместе",
+        "полагаться, причитаться",
+        "вернуться домой",
+        "прийти к выводу"
+      ],
+      "choice_verbs": ["sanākt", "pienākties", "pārnākt", "nonākt"],
       "answer": "to gather together",
+      "explanation_lv": "„Sanākt kopā” nozīmē, ka cilvēki pulcējas.",
       "explanation_en": "'Sanākt kopā' means people gather together.",
+      "explanation_ru": "«Sanākt kopā» — люди собираются вместе.",
       "tag": ["PREFIX"]
     },
     {
@@ -138,8 +182,12 @@
         "to come back home",
         "to gather"
       ],
+      "choices_ru": ["полагаться, причитаться", "прийти куда-то", "вернуться домой", "собраться"],
+      "choice_verbs": ["pienākties", "atnākt", "pārnākt", "sanākt"],
       "answer": "to be due / be entitled to",
+      "explanation_lv": "„Pienākties” lieto par tiesībām, atvaļinājumu, algu un tamlīdzīgi.",
       "explanation_en": "'Pienākties' is used for rights, benefits, holidays, salary, etc.",
+      "explanation_ru": "«Pienākties» говорят о правах, отпуске, зарплате и подобном.",
       "tag": ["VERB FORM"]
     },
     {
@@ -148,7 +196,9 @@
       "prompt_lv": "Sakārto vārdus pareizā secībā.",
       "chunks": ["Kad", "tu", "pārnāksi", "mājās", "?"],
       "answer": "Kad tu pārnāksi mājās?",
+      "explanation_lv": "Jautājuma vārdu secība: jautājuma vārds + teikuma priekšmets + darbības vārds + vieta.",
       "explanation_en": "Natural word order for a question: question word + subject + verb + place.",
+      "explanation_ru": "Порядок слов в вопросе: вопросительное слово + подлежащее + глагол + место.",
       "tag": ["WORD ORDER"]
     },
     {
@@ -157,7 +207,9 @@
       "prompt_lv": "Sakārto vārdus pareizā secībā.",
       "chunks": ["Mums", "nāksies", "meklēt", "citu", "risinājumu", "."],
       "answer": "Mums nāksies meklēt citu risinājumu.",
+      "explanation_lv": "„Mums nāksies” nozīmē „mums vajadzēs”.",
       "explanation_en": "'Mums nāksies' = 'we will have to'.",
+      "explanation_ru": "«Mums nāksies» — «нам придётся».",
       "tag": ["VERB FORM", "WORD ORDER"]
     }
   ]

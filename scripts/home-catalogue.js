@@ -69,6 +69,11 @@ export const HOME_CATALOGUE = {
     minutes: '6–9',
     image: 'sprint',
   },
+  'already-done': {
+    category: 'forms',
+    minutes: '4–6',
+    image: 'done',
+  },
   'endings-builder': {
     category: 'forms',
     minutes: '6–10',
@@ -163,6 +168,11 @@ export const HOME_CATALOGUE = {
     minutes: '5–7',
     image: 'traits_match',
     hue: 120,
+  },
+  'daily-review': {
+    category: 'mixed',
+    minutes: '3–5',
+    image: 'review',
   },
   'word-quest': {
     category: 'mixed',

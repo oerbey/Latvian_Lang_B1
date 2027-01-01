@@ -14,8 +14,10 @@ const readData = async (path) =>
 /** Exercises with a start screen name the button that opens the first question. */
 const LAYOUT_PAGES = {
   'cat-missing': '[data-level="help"]',
+  'already-done': '[data-topic="tenses"]',
   'character-traits': null,
   'conjugation-sprint': null,
+  'daily-review': '#dr-start',
   'darbibas-vards': null,
   'darbibas-vardi-v2': '#dv2-start',
   'decl6-detective': '#decl6-start',
@@ -482,6 +484,12 @@ test('week 1 pairs the words of a chosen topic and remembers it', async ({ page 
   expect(await allFromTopic()).toBe(true);
   await inPanel(page, () => page.locator('#topic-select').selectOption(''));
   expect((await shown()).some((word) => words.includes(word.trim()))).toBe(false);
+
+  const common = await readData('lv-en/units/biezakie-vardi.json');
+  const frequent = common.entries.map(({ translations }) => translations.lv);
+  await inPanel(page, () => page.locator('#topic-select').selectOption('common'));
+  await expect(page.locator('#list-lv .word-card')).toHaveCount(8);
+  expect((await shown()).every((word) => frequent.includes(word.trim()))).toBe(true);
 });
 
 test('a week 1 challenge round ends after three mistakes', async ({ page }) => {
@@ -534,7 +542,8 @@ test('Travel Tracker answers with one tap and explains the third mistake', async
   const first = await current();
   await choice(first.distractors[0]).click();
   await expect(choice(first.distractors[0])).toBeDisabled();
-  await expect(page.locator('#tt-hint')).toHaveText(first.hint);
+  await expect(page.locator('#tt-hint')).toContainText(`„${first.distractors[0]}”`);
+  await expect(page.locator('#tt-hint')).toContainText(`„${first.cue}”`);
   await expect(page.locator('#tt-next')).toBeHidden();
   await choice(first.answers[0]).click();
   await expect(gap).toContainText(first.answers[0]);
@@ -549,6 +558,7 @@ test('Travel Tracker answers with one tap and explains the third mistake', async
     await page.keyboard.press('Enter');
   }
   await expect(page.locator('#tt-feedback-message')).toHaveText(`Atbilde: ${second.answers[0]}`);
+  await expect(page.locator('#tt-hint')).toContainText(`„${second.cue}”`);
   await expect(page.locator('#tt-next')).toBeFocused();
   await expect(page.locator('#tt-streak strong')).toHaveText('0');
 });

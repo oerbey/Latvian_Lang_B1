@@ -5,7 +5,10 @@
     "choices": ["maina", "mainās"],
     "answer": "maina",
     "hint": "mainīt ko? + akuzatīvs (darbu).",
-    "explain": "Change something (object).",
+    "why": {
+      "rule": "object",
+      "cue": "darbu"
+    },
     "tags": ["mainīt/mainīties"]
   },
   {
@@ -14,7 +17,9 @@
     "choices": ["maina", "mainās"],
     "answer": "mainās",
     "hint": "kas? + nominatīvs: cilvēks mainās.",
-    "explain": "Self/subject changes.",
+    "why": {
+      "rule": "self"
+    },
     "tags": ["mainīt/mainīties"]
   },
   {
@@ -23,7 +28,10 @@
     "choices": ["mainām", "maināmies"],
     "answer": "mainām",
     "hint": "mainīt ko? + akuzatīvs (dzīvokli).",
-    "explain": "Transitive change.",
+    "why": {
+      "rule": "object",
+      "cue": "dzīvokli"
+    },
     "tags": ["mainīt/mainīties"]
   },
   {
@@ -32,7 +40,9 @@
     "choices": ["maina", "mainās"],
     "answer": "mainās",
     "hint": "kas? laiks (Nom.) -> mainās.",
-    "explain": "Subject changes.",
+    "why": {
+      "rule": "self"
+    },
     "tags": ["mainīt/mainīties"]
   },
   {
@@ -41,7 +51,10 @@
     "choices": ["maināt", "maināties"],
     "answer": "maināt",
     "hint": "mainīt ko? + akuzatīvs (matu sakārtojumu).",
-    "explain": "Transitive change.",
+    "why": {
+      "rule": "object",
+      "cue": "matu sakārtojumu"
+    },
     "tags": ["mainīt/mainīties"]
   },
   {
@@ -50,7 +63,9 @@
     "choices": ["māca", "mācās"],
     "answer": "māca",
     "hint": "mācīt ko? (matemātiku).",
-    "explain": "Teach something to someone.",
+    "why": {
+      "rule": "teach"
+    },
     "tags": ["mācīt/mācīties"]
   },
   {
@@ -59,7 +74,9 @@
     "choices": ["mācu", "mācos"],
     "answer": "mācos",
     "hint": "mācīties ko? (latviešu valodu).",
-    "explain": "Study/learn.",
+    "why": {
+      "rule": "learn"
+    },
     "tags": ["mācīt/mācīties"]
   },
   {
@@ -68,7 +85,9 @@
     "choices": ["māca", "mācās"],
     "answer": "mācās",
     "hint": "mācīties ko? (inženieriju).",
-    "explain": "Students study.",
+    "why": {
+      "rule": "learn"
+    },
     "tags": ["mācīt/mācīties"]
   },
   {
@@ -77,7 +96,9 @@
     "choices": ["māca", "mācās"],
     "answer": "māca",
     "hint": "mācīt ko? (lasīt).",
-    "explain": "Teach skills.",
+    "why": {
+      "rule": "teach"
+    },
     "tags": ["mācīt/mācīties"]
   },
   {
@@ -86,7 +107,10 @@
     "choices": ["satieku", "satiekos"],
     "answer": "satieku",
     "hint": "satikt ko? + akuzatīvs (draugu).",
-    "explain": "Meet someone (accidental/planned).",
+    "why": {
+      "rule": "object",
+      "cue": "draugu"
+    },
     "tags": ["satikt/satikties"]
   },
   {
@@ -95,7 +119,10 @@
     "choices": ["satiekam", "satiekamies"],
     "answer": "satiekamies",
     "hint": "satikties ar ko? (ar kolēģiem).",
-    "explain": "Meet each other.",
+    "why": {
+      "rule": "with",
+      "cue": "ar kolēģiem"
+    },
     "tags": ["satikt/satikties"]
   },
   {
@@ -104,7 +131,10 @@
     "choices": ["satiecies", "saties"],
     "answer": "satiecies",
     "hint": "satikties ar ko? (ar klasesbiedriem).",
-    "explain": "Reflexive 'you meet each other'.",
+    "why": {
+      "rule": "with",
+      "cue": "ar klasesbiedriem"
+    },
     "tags": ["satikt/satikties"]
   },
   {
@@ -113,7 +143,10 @@
     "choices": ["iepazīt", "iepazīties"],
     "answer": "iepazīt",
     "hint": "iepazīt ko? (pilsētu, Rīgu).",
-    "explain": "Get to know a place/thing.",
+    "why": {
+      "rule": "object",
+      "cue": "Rīgu"
+    },
     "tags": ["iepazīt/iepazīties"]
   },
   {
@@ -122,7 +155,10 @@
     "choices": ["iepazīstu", "iepazīstos"],
     "answer": "iepazīstos",
     "hint": "iepazīties ar ko? (ar kolēģi).",
-    "explain": "Become acquainted with someone.",
+    "why": {
+      "rule": "with",
+      "cue": "ar jauno kolēģi"
+    },
     "tags": ["iepazīt/iepazīties"]
   },
   {
@@ -131,7 +167,10 @@
     "choices": ["iepazīstam", "iepazīstamies"],
     "answer": "iepazīstam",
     "hint": "iepazīt ko? (apkārtni).",
-    "explain": "Get to know the surroundings.",
+    "why": {
+      "rule": "object",
+      "cue": "apkārtni"
+    },
     "tags": ["iepazīt/iepazīties"]
   },
   {
@@ -140,7 +179,10 @@
     "choices": ["interesē", "interesējos"],
     "answer": "interesē",
     "hint": "interesēt ko? -> Mani (Acc.) interesē X.",
-    "explain": "Something interests someone.",
+    "why": {
+      "rule": "object",
+      "cue": "mani"
+    },
     "tags": ["interesēt/interesēties"]
   },
   {
@@ -149,7 +191,10 @@
     "choices": ["interesēju", "interesējos"],
     "answer": "interesējos",
     "hint": "interesēties par ko? (par literatūru).",
-    "explain": "Be interested in.",
+    "why": {
+      "rule": "about",
+      "cue": "par literatūru un kino"
+    },
     "tags": ["interesēt/interesēties"]
   },
   {
@@ -158,7 +203,10 @@
     "choices": ["interesē", "interesējies"],
     "answer": "interesē",
     "hint": "interesēt ko? (tevi).",
-    "explain": "Object case cue.",
+    "why": {
+      "rule": "object",
+      "cue": "tevi"
+    },
     "tags": ["interesēt/interesēties"]
   },
   {
@@ -167,7 +215,10 @@
     "choices": ["sauc", "saucas"],
     "answer": "sauc",
     "hint": "saukt ko? (mani) + vārds.",
-    "explain": "They call me Oskars.",
+    "why": {
+      "rule": "object",
+      "cue": "mani"
+    },
     "tags": ["saukt/saukties"]
   },
   {
@@ -176,7 +227,9 @@
     "choices": ["sauc", "saucas"],
     "answer": "saucas",
     "hint": "saukties = to be called/named.",
-    "explain": "The hotel is called Baltija.",
+    "why": {
+      "rule": "name"
+    },
     "tags": ["saukt/saukties"]
   },
   {
@@ -185,7 +238,10 @@
     "choices": ["sarunājām", "sarunājāmies"],
     "answer": "sarunājām",
     "hint": "sarunāt ko? (tikšanos).",
-    "explain": "Arrange/agree.",
+    "why": {
+      "rule": "object",
+      "cue": "tikšanos"
+    },
     "tags": ["sarunāt/sarunāties"]
   },
   {
@@ -194,7 +250,10 @@
     "choices": ["sarunā", "sarunājas"],
     "answer": "sarunājas",
     "hint": "sarunāties par ko? (par ceļojumiem).",
-    "explain": "Talk with each other.",
+    "why": {
+      "rule": "about",
+      "cue": "par ceļojumiem"
+    },
     "tags": ["sarunāt/sarunāties"]
   },
   {
@@ -203,7 +262,10 @@
     "choices": ["priecējām", "priecājāmies"],
     "answer": "priecājāmies",
     "hint": "priecāties par ko?",
-    "explain": "Rejoice/be glad (reflexive only).",
+    "why": {
+      "rule": "about",
+      "cue": "par filmu"
+    },
     "tags": ["reflexive-only"]
   },
   {
@@ -212,7 +274,10 @@
     "choices": ["draudzēja", "draudzējās"],
     "answer": "draudzējās",
     "hint": "draudzēties ar ko?",
-    "explain": "Make friends (reflexive only).",
+    "why": {
+      "rule": "with",
+      "cue": "ar jauno klasesbiedru"
+    },
     "tags": ["reflexive-only"]
   },
   {
@@ -221,7 +286,10 @@
     "choices": ["sarunājamies", "sarunājam"],
     "answer": "sarunājamies",
     "hint": "sarunāties par ko?",
-    "explain": "Talk (mutual action).",
+    "why": {
+      "rule": "about",
+      "cue": "par jauno projektu"
+    },
     "tags": ["sarunāt/sarunāties"]
   },
   {
@@ -230,7 +298,9 @@
     "choices": ["mainījies/mainījusies", "mainījis/mainījusi"],
     "answer": "mainījies/mainījusies",
     "hint": "saliktais laiks ar atgriezenisku darbības vārdu: 'esi mainījies/esi mainījusies'.",
-    "explain": "Perfect with -ties.",
+    "why": {
+      "rule": "self"
+    },
     "tags": ["perfect-reflexive"]
   },
   {
@@ -239,7 +309,9 @@
     "choices": ["mainījies", "mainījis"],
     "answer": "mainījies",
     "hint": "atgriezeniska forma ar -ies.",
-    "explain": "He has changed.",
+    "why": {
+      "rule": "self"
+    },
     "tags": ["perfect-reflexive"]
   },
   {
@@ -248,7 +320,10 @@
     "choices": ["satiekamies", "satiekam"],
     "answer": "satiekamies",
     "hint": "satikties ar ko? (ar partneriem).",
-    "explain": "Meet each other.",
+    "why": {
+      "rule": "with",
+      "cue": "ar partneriem"
+    },
     "tags": ["satikt/satikties"]
   },
   {
@@ -257,7 +332,10 @@
     "choices": ["iepazini", "iepazinies"],
     "answer": "iepazini",
     "hint": "iepazīt ko? (jauno rajonu).",
-    "explain": "Get to know (object).",
+    "why": {
+      "rule": "object",
+      "cue": "jauno rajonu"
+    },
     "tags": ["iepazīt/iepazīties"]
   },
   {
@@ -266,7 +344,10 @@
     "choices": ["interesējās", "interesēja"],
     "answer": "interesējās",
     "hint": "interesēties par ko? (par izstādi).",
-    "explain": "Be interested in (reflexive).",
+    "why": {
+      "rule": "about",
+      "cue": "par izstādi"
+    },
     "tags": ["interesēt/interesēties"]
   },
   {
@@ -275,7 +356,10 @@
     "choices": ["interesē", "interesējas"],
     "answer": "interesē",
     "hint": "interesēt ko? (skolēnus).",
-    "explain": "Something interests someone.",
+    "why": {
+      "rule": "object",
+      "cue": "skolēnus"
+    },
     "tags": ["interesēt/interesēties"]
   },
   {
@@ -284,7 +368,9 @@
     "choices": ["saucaties / saucamies", "saucat / saucamies"],
     "answer": "saucaties / saucamies",
     "hint": "saukties = to be called (we).",
-    "explain": "Reflexive naming.",
+    "why": {
+      "rule": "name"
+    },
     "tags": ["saukt/saukties"]
   }
 ]

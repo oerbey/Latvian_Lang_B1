@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { buildRounds } from '../../src/games/endings-builder/rounds.js';
 import { splitSentence } from '../../src/games/flash-cards/logic.js';
 import { normalizeLvEnUnits } from '../../src/games/english-latvian-arcade/logic.js';
@@ -14,6 +15,9 @@ const readUnits = async (folder) => {
   return Promise.all(units.map(({ file }) => read(`${folder}/${file}`)));
 };
 const words = await read('topic-words/confirmed.json');
+const verbs = await read('topic-words/verbs.json');
+const listTenses = ({ forms: { present, past, future } }) =>
+  [present, past, future].flatMap((tense) => Object.values(tense));
 
 test('every topic pairs its own words in both languages, apart from the verbs', async () => {
   const topicWords = new Set(words.map(({ lv }) => lv));
@@ -66,15 +70,19 @@ test('Endings Builder builds exactly the confirmed forms', async () => {
 const listForms = ({ m, f, sg, pl }) =>
   [m?.sg, m?.pl, f?.sg, f?.pl, sg, pl].flatMap((table) => Object.values(table ?? {}));
 
-test('every topic word has one sentence that uses a confirmed form of it', async () => {
+test('every checked word has one sentence that uses a confirmed form of it', async () => {
   const sentences = await read('topic-words/sentences.json');
+  const known = [
+    ...words.map(({ lv, forms: table }) => [lv, listForms(table)]),
+    ...verbs.map((verb) => [verb.lv, listTenses(verb)]),
+  ];
   assert.deepEqual(
     sentences.map(({ word }) => word),
-    words.map(({ lv }) => lv),
+    known.map(([lv]) => lv),
   );
   for (const [index, { word, lv, en, ru }] of sentences.entries()) {
     assert.match(lv, /^[^[\]]*\[[^[\]]+\][^[\]]*[.!?]$/, word);
-    assert.ok(listForms(words[index].forms).includes(splitSentence(lv).word), word);
+    assert.ok(known[index][1].includes(splitSentence(lv).word), word);
     assert.match(en, /[.!?]$/, word);
     assert.match(ru, /[а-яё].*[.!?]$/i, word);
   }
@@ -85,7 +93,7 @@ test('the flash cards show confirmed forms and the current sentences', async () 
   const sentences = await read('topic-words/sentences.json');
   assert.deepEqual(
     Object.keys(cards),
-    words.map(({ lv }) => lv),
+    [...words, ...verbs].map(({ lv }) => lv),
   );
   for (const { lv, forms } of words) {
     const known = listForms(forms);
@@ -104,4 +112,26 @@ test('Ledus iet! declines topic words as they were confirmed', async () => {
     assert.deepEqual([sg, pl], [Object.values(forms.sg), Object.values(forms.pl)], id);
     assert.equal(gender, forms.type.includes('feminine') ? 'f' : 'm');
   }
+});
+
+test('the checked verbs are in the shared list once, with their confirmed forms', async () => {
+  const list = await read('words.json');
+  for (const { lv, en, ru, forms: conj } of verbs)
+    assert.deepEqual(
+      list.filter((row) => row.lv === lv),
+      [{ lv, en, ru, conj }],
+    );
+  // An exercise that asks for a verb by its meaning needs one right answer.
+  for (const { lv, en, ru } of verbs)
+    assert.ok(!list.some((row) => row.lv !== lv && (row.en === en || row.ru === ru)), lv);
+});
+
+test('the offline copy of the verbs is the current list', async () => {
+  const source = await readFile(new URL('../../data/words.offline.js', import.meta.url), 'utf8');
+  const scope = { window: {} };
+  runInNewContext(source, scope);
+  assert.equal(
+    JSON.stringify(scope.window.__LATVIAN_WORDS__),
+    JSON.stringify(await read('words.json')),
+  );
 });

@@ -68,6 +68,11 @@ const DATASETS = [
     schemaPath: 'schemas/cat-missing-messages.schema.json',
   },
   {
+    name: 'already-done sentences',
+    dataPath: 'data/already-done/sentences.json',
+    schemaPath: 'schemas/already-done-sentences.schema.json',
+  },
+  {
     name: 'travel-tracker routes',
     dataPath: 'data/travel-tracker/routes.json',
     schemaPath: 'schemas/travel-tracker-routes.schema.json',

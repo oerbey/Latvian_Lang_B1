@@ -32,8 +32,8 @@ test('API package loads contracts, dataset context and Functions with no website
       require('./src/functions/saveProgress');
       require('./src/functions/getProgressSummary');
       getProgressDefinitions().then((definitions) => {
-        assert.deepEqual(definitions.gameIds, ['word-quest', 'darbibas-vards', 'darbibas-vardi-v2', 'form-factory-v3', 'sentence-surgery-passive', 'similar-word-groups', 'prefixed-coming-verbs', 'conjugation-sprint', 'form-factory', 'form-factory-v2', 'endings-builder', 'passive-lab', 'maini-vai-mainies', 'duty-dispatcher', 'decl6-detective', 'travel-tracker', 'character-traits-match', 'character-traits-expansion', 'character-traits', 'week1', 'english-latvian-arcade', 'flash-cards', 'market-day', 'ledus-iet', 'phone-call', 'cat-missing']);
-        assert.equal(definitions.exercises.length, 26);
+        assert.deepEqual(definitions.gameIds, ['word-quest', 'darbibas-vards', 'darbibas-vardi-v2', 'form-factory-v3', 'sentence-surgery-passive', 'similar-word-groups', 'prefixed-coming-verbs', 'conjugation-sprint', 'form-factory', 'form-factory-v2', 'endings-builder', 'passive-lab', 'maini-vai-mainies', 'duty-dispatcher', 'decl6-detective', 'travel-tracker', 'character-traits-match', 'character-traits-expansion', 'character-traits', 'week1', 'english-latvian-arcade', 'flash-cards', 'market-day', 'ledus-iet', 'phone-call', 'cat-missing', 'already-done', 'daily-review']);
+        assert.equal(definitions.exercises.length, 28);
         assert.equal(definitions.getAdapter('darbibas-vards').validate(definitions.getAdapter('darbibas-vards').createDefault()), null);
         assert.ok(definitions.getAdapter('darbibas-vardi-v2'));
         assert.ok(definitions.contexts['form-factory-v3'].itemIds.includes('ff-001'));

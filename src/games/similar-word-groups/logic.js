@@ -23,6 +23,16 @@ function assertText(value, label) {
   return value.trim();
 }
 
+/** Collect the texts of `name_lv`, `name_en` and `name_ru` by language. */
+function readTexts(entry, name, languages, id) {
+  return Object.fromEntries(
+    languages.map((language) => [
+      language,
+      assertText(entry[`${name}_${language}`], `${name}_${language} for ${id}`),
+    ]),
+  );
+}
+
 export function normalizeSimilarWordData(payload) {
   if (!payload || !Array.isArray(payload.groups)) {
     throw new Error('Similar word payload must include groups.');
@@ -46,9 +56,9 @@ export function normalizeSimilarWordData(payload) {
       return {
         id,
         word,
-        meaningEn: assertText(entry.meaning_en, `meaning for ${id}`),
+        meaning: readTexts(entry, 'meaning', ['en', 'ru'], id),
         sentenceLv,
-        explanationEn: assertText(entry.explanation_en, `explanation for ${id}`),
+        explanation: readTexts(entry, 'explanation', ['lv', 'en', 'ru'], id),
         tags: Array.isArray(entry.tags) ? entry.tags.filter(Boolean) : [],
       };
     });
@@ -71,9 +81,9 @@ export function buildTasks(groups) {
       groupTitle: group.title,
       groupFocus: group.focus,
       answer: entry.word,
-      meaningEn: entry.meaningEn,
+      meaning: entry.meaning,
       sentenceLv: entry.sentenceLv,
-      explanationEn: entry.explanationEn,
+      explanation: entry.explanation,
       tags: entry.tags,
       choices,
     }));

@@ -15,6 +15,14 @@ function exercise(id, title, href, resume, metrics, tracking = 'planned') {
 
 export const EXERCISES = Object.freeze([
   exercise(
+    'daily-review',
+    'Dienas atkārtojums',
+    'daily-review.html',
+    'checkpoint',
+    ['mastery'],
+    'cloud',
+  ),
+  exercise(
     'darbibas-vards',
     'Darbības Vārdi',
     'darbibas-vards.html',
@@ -55,6 +63,7 @@ export const EXERCISES = Object.freeze([
     ['bestScore', 'bestStreak'],
     'cloud',
   ),
+  exercise('already-done', 'Jau izdarīts!', 'already-done.html', 'round', ['bestScore'], 'cloud'),
   exercise(
     'endings-builder',
     'Endings Builder',

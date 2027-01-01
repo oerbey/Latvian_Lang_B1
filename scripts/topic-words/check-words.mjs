@@ -7,7 +7,8 @@
  *     --in candidates.json --out result.json
  *
  * data/topic-words/README.md says where the sources come from.
- * A candidate is only { group, lv, en, ru }. Everything else comes from the sources:
+ * A candidate is only { group, lv, en, ru }, where the group is a topic, “adjectives” or “verbs”.
+ * A verb of the 1st conjugation also needs { second }, its “tu” form. The sources give the rest:
  *   word      Tēzaurs lists it with the right word type
  *   forms     built from its Tēzaurs declension, then compared with a second source: the table on
  *             tezaurs.lv, the table in Wiktionary or the Latvian spelling dictionary
@@ -21,6 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createSpeller } from './spelling.mjs';
+import { buildVerbForms } from './verb-forms.mjs';
 
 const args = Object.fromEntries(
   process.argv
@@ -53,9 +55,12 @@ const mentions = (text, word) =>
 
 /* ---------- sources ---------- */
 const tezaurs = new Map();
-for (const line of lines('gh_Tezaurs/wordlists/entries.txt')) {
-  const [lemma, , pos, paradigm] = line.split('\t');
-  push(tezaurs, lemma, { pos, paradigm });
+/** references.txt has the words Tēzaurs lists under another headword, such as “latvietis”. */
+for (const file of ['entries', 'references']) {
+  for (const line of lines(`gh_Tezaurs/wordlists/${file}.txt`)) {
+    const [lemma, , pos, paradigm, ...stems] = line.split('\t');
+    push(tezaurs, lemma, { pos, paradigm, stems: stems.slice(0, 3) });
+  }
 }
 const readWiktionary = (file) => {
   const entries = new Map();
@@ -78,12 +83,14 @@ const readTables = (file) => {
   const rows = [];
   for (const line of lines(file)) {
     const { title, contenthtml } = JSON.parse(line.replace(/,\s*$/, ''));
-    const parts = contenthtml.split(/<span class="word-type">([a-z ]+)<\/span>\s*<ul>/);
+    // An English word with several origins has headings such as “etymology 1 ⟶ noun”.
+    const parts = contenthtml.split(/<span class="word-type">(?:[^<]*⟶ )?([a-z ]+)<\/span>\s*<ul>/);
     for (let i = 1; i < parts.length; i += 2) {
       for (const item of parts[i + 1].split('<li style="margin-bottom: 0.5em;">').slice(1)) {
-        const words = [...item.matchAll(/<span onmouseover='[^']*'>([^<]+)<\/span>/g)].map(
-          ([, w]) => unstress(w.trim()),
-        );
+        // Most translations have a pop-up with their transliteration, the others are plain text.
+        const words = [
+          ...item.matchAll(/<span onmouseover='[^']*'>([^<]+)<\/span>|<li>([^<]+)<\/li>/g),
+        ].map(([, popup, text]) => unstress((popup ?? text).trim()));
         rows.push({ en: title, pos: parts[i], sense: plain(item.split('<ul>')[0]), words });
       }
     }
@@ -107,7 +114,10 @@ const ruSets = readSets('gh_omw-data/wns/wikt/wn-wikt-rus.tab');
 const enSets = readSets('gh_omw-data/wns/eng/wn-data-eng.tab');
 
 const pagesFile = path.join(path.dirname(args.in), 'tezaurs-pages.json');
+/** What tezaurs.lv shows for a word: { forms: one string a row, english: its WordNet translations }. */
 const pages = fs.existsSync(pagesFile) ? JSON.parse(fs.readFileSync(pagesFile, 'utf8')) : {};
+const glossOf = (lv) =>
+  [...(lvEntries.get(lv) ?? []).map((entry) => entry.gloss), pages[lv]?.english ?? ''].join(' • ');
 
 /* ---------- forms ---------- */
 const CASES = ['nom', 'gen', 'dat', 'acc', 'loc'];
@@ -128,6 +138,12 @@ const NOUNS = {
     drop: 'is',
     name: '2nd, masculine',
     sg: ['is', '~a', 'im', 'i', 'ī'],
+    pl: ['~i', '~u', '~iem', '~us', '~os'],
+  },
+  4: {
+    drop: 's',
+    name: '2nd, masculine',
+    sg: ['s', 's', 'im', 'i', 'ī'],
     pl: ['~i', '~u', '~iem', '~us', '~os'],
   },
   6: {
@@ -202,8 +218,10 @@ function buildForms(lv, paradigm, group) {
   if (paradigm !== '6') forms.pl = row(stem, table.pl);
   return forms;
 }
-const tablesOf = (forms) =>
-  forms.m ? [forms.m.sg, forms.m.pl, forms.f.sg, forms.f.pl] : [forms.sg, forms.pl];
+const tablesOf = (forms) => {
+  if (forms.m) return [forms.m.sg, forms.m.pl, forms.f.sg, forms.f.pl];
+  return forms.past ? [forms.present, forms.past, forms.future] : [forms.sg, forms.pl];
+};
 const flat = (forms) => tablesOf(forms).flatMap((table) => Object.values(table ?? {}));
 
 const isWord = createSpeller(args.spelling);
@@ -216,9 +234,9 @@ function confirmForms(lv, forms) {
   const agree = [];
   const problems = [];
   let result = forms;
-  if (pages[lv]) {
+  if (pages[lv]?.forms) {
     const mine = tablesOf(forms).map((table) => Object.values(table ?? {}).join(' '));
-    if (pages[lv].every((text, i) => text === mine[i])) agree.push('tezaurs.lv table');
+    if (pages[lv].forms.every((text, i) => text === mine[i])) agree.push('tezaurs.lv table');
     else problems.push(`differs from tezaurs.lv: ${mine.join(' / ')}`);
   }
   const listed = (lvEntries.get(lv) ?? []).find(({ forms: all }) => all.length > 2);
@@ -238,13 +256,16 @@ function confirmForms(lv, forms) {
 }
 
 /* ---------- meanings ---------- */
-const split = (text) => text.split(',').map((part) => part.trim());
+/** The sources list a verb without its “to”. */
+const split = (text) => text.split(',').map((part) => part.trim().replace(/^to /, ''));
 
 function confirmEnglish({ lv, en }) {
   const gloss = (lvEntries.get(lv) ?? []).map((entry) => entry.gloss).join(' • ');
+  const page = pages[lv]?.english ?? '';
   return split(en).map((word) => {
     const found = [];
     if (mentions(gloss, word)) found.push('Latvian entry');
+    if (mentions(page, word)) found.push('WordNet translation on tezaurs.lv');
     const table = lvTables.find(
       (t) => [t.en.toLowerCase(), t.sense].includes(word) && t.words.includes(lv),
     );
@@ -273,7 +294,7 @@ function confirmRussian({ lv, en, ru }) {
       direct.push(`wordnet set ${set} (${enSets.get(set)?.slice(0, 3).join(', ')})`);
     }
   }
-  const gloss = (lvEntries.get(lv) ?? []).map((entry) => entry.gloss).join(' • ');
+  const gloss = glossOf(lv);
   const through = split(en)
     .filter((word) => mentions(gloss, word))
     .flatMap((word) => ruTables.filter((t) => t.en.toLowerCase() === word && t.words.includes(ru)))
@@ -297,19 +318,25 @@ const walk = (dir) => {
   }
 };
 walk('data');
+const appVerbs = JSON.parse(fs.readFileSync('data/words.json', 'utf8'));
 
 /* ---------- run ---------- */
 const confirmed = [];
 const refused = [];
 for (const word of JSON.parse(fs.readFileSync(args.in, 'utf8'))) {
   const problems = [];
-  const wanted = word.group === 'adjectives' ? ['13', '14'] : Object.keys(NOUNS);
+  const wanted =
+    { adjectives: ['13', '14'], verbs: ['15', '16', '17', '20'] }[word.group] ?? Object.keys(NOUNS);
   const lemma = tezaurs.get(word.lv)?.find(({ paradigm }) => wanted.includes(paradigm));
   if (!tezaurs.has(word.lv)) problems.push('word: not in Tēzaurs');
-  else if (!lemma) problems.push('word: Tēzaurs gives no usable declension');
+  else if (!lemma) problems.push('word: Tēzaurs gives no usable table of forms');
   if (appWords.has(word.lv)) problems.push('duplicate: already in the app');
 
-  let forms = lemma && buildForms(word.lv, lemma.paradigm, word.group);
+  let forms =
+    lemma &&
+    (word.group === 'verbs'
+      ? buildVerbForms(word.lv, lemma, word.second)
+      : buildForms(word.lv, lemma.paradigm, word.group));
   if (forms && PLURAL_WORDS.has(word.lv)) forms = { type: forms.type, pl: forms.pl };
   const check = forms ? confirmForms(word.lv, forms) : { agree: [], problems: ['none'] };
   forms = check.forms;
@@ -318,6 +345,11 @@ for (const word of JSON.parse(fs.readFileSync(args.in, 'utf8'))) {
   const english = confirmEnglish(word);
   const weak = english.filter(({ found }) => !found.length).map((e) => e.word);
   if (weak.length) problems.push(`english: no source for “${weak.join(', ')}”`);
+
+  // Saved results and answers go by the translation, so two verbs must not share one.
+  const twin =
+    word.group === 'verbs' && appVerbs.find(({ en, ru }) => en === word.en || ru === word.ru);
+  if (twin) problems.push(`duplicate: “${twin.lv}” already has this translation`);
 
   const russian = confirmRussian(word);
   if (!russian.back.length) problems.push(`russian: the entry of “${word.ru}” does not lead back`);

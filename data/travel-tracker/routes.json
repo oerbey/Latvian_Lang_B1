@@ -22,8 +22,7 @@
           "gap": "Mēs ____ no Rīgas agrā rītā.",
           "answers": ["izbraucam", "izbrauksim"],
           "distractors": ["iebraucam", "apbraucam"],
-          "hint": "iz- + no + ģenitīvs (no Rīgas).",
-          "explain": "Izbraukt no pilsētas = leave the city."
+          "cue": "no Rīgas"
         },
         {
           "from": "Sigulda",
@@ -31,8 +30,7 @@
           "gap": "Pēc stundas mēs ____ Cēsīs.",
           "answers": ["iebraucam", "iebrauksim", "atbrauksim"],
           "distractors": ["aizbrauksim"],
-          "hint": "ie- (into) → lokatīvs (Cēsīs).",
-          "explain": "Iebraukt Cēsīs = drive into Cēsis."
+          "cue": "Cēsīs"
         },
         {
           "from": "Cēsis",
@@ -40,8 +38,7 @@
           "gap": "Viņi vakar vēlu ____ no Cēsīm.",
           "answers": ["izbrauca"],
           "distractors": ["iebrauca", "apbrauca"],
-          "hint": "iz- + no + ģenitīvs (no Cēsīm).",
-          "explain": "Izbraukt no Cēsīm = to depart from Cēsis."
+          "cue": "no Cēsīm"
         },
         {
           "from": "Valmiera",
@@ -49,8 +46,7 @@
           "gap": "Pēc pusdienām vilciens ____ Rīgā.",
           "answers": ["iebrauca", "iebrauks", "atbrauca"],
           "distractors": ["izbrauca"],
-          "hint": "ie- (into) → lokatīvs (Rīgā).",
-          "explain": "Iebraukt Rīgā = arrive into Riga (by entering)."
+          "cue": "Rīgā"
         },
         {
           "from": "Rīga",
@@ -58,8 +54,7 @@
           "gap": "No pagalma mēs ātri ____ no mājas un devāmies ceļā.",
           "answers": ["izgājām", "izbraucām"],
           "distractors": ["iebraucām", "apgājām"],
-          "hint": "iz- + no + ģenitīvs (no mājas).",
-          "explain": "Iziet/izbraukt no mājas = exit/drive out of home."
+          "cue": "no mājas"
         },
         {
           "from": "Jūrmala",
@@ -67,8 +62,7 @@
           "gap": "Pēc pusdienām mēs ____ Rīgā un satikām draugus.",
           "answers": ["iebraucām", "atbraucām"],
           "distractors": ["izbraucām"],
-          "hint": "ie- (into) → lokatīvs (Rīgā).",
-          "explain": "Iebraukt Rīgā = go into Riga."
+          "cue": "Rīgā"
         }
       ]
     },
@@ -82,8 +76,7 @@
           "gap": "Mēs ____ uz Liepāju nākamajā nedēļā.",
           "answers": ["brauksim", "braucam", "aizbrauksim"],
           "distractors": ["atbrauksim"],
-          "hint": "Bez priedēkļa: braukt + uz + akuzatīvs (uz Liepāju).",
-          "explain": "Plain 'braukt' takes 'uz + Acc.' for destination."
+          "cue": "uz Liepāju"
         },
         {
           "from": "Jūrmala",
@@ -91,8 +84,7 @@
           "gap": "Viņi vakar vakarā ____ uz Rīgu no koncerta.",
           "answers": ["atbrauca"],
           "distractors": ["brauca", "izbrauca"],
-          "hint": "at- = back/arrive (bieži ar uz + Acc.).",
-          "explain": "Atbraukt uz Rīgu = arrive to Riga."
+          "cue": "uz Rīgu no koncerta"
         },
         {
           "from": "Rīga",
@@ -100,8 +92,7 @@
           "gap": "Rīt mēs agri ____ uz Jelgavu darbā.",
           "answers": ["aizbrauksim", "aizbraucam", "brauksim"],
           "distractors": ["atbrauksim"],
-          "hint": "aiz- = go away/to (destination). Pretstats: plain 'braukt' + uz.",
-          "explain": "Aizbraukt uz Jelgavu = go away to Jelgava."
+          "cue": "uz Jelgavu"
         },
         {
           "from": "Jelgava",
@@ -109,8 +100,7 @@
           "gap": "Pēc sanāksmes kolēģi ____ uz Rīgu.",
           "answers": ["atbrauca", "atbrauks", "aizbrauca"],
           "distractors": ["izbrauca"],
-          "hint": "at- = back/arrive to a reference point.",
-          "explain": "Atbraukt (atpakaļ) uz Rīgu = return/arrive to Riga."
+          "cue": "uz Rīgu"
         },
         {
           "from": "Ogre",
@@ -118,8 +108,7 @@
           "gap": "Es bieži ____ uz Rīgu ar vilcienu.",
           "answers": ["braucu", "aizbraucu"],
           "distractors": ["izbraucu"],
-          "hint": "Bez priedēkļa: braukt + uz + akuzatīvs (uz Rīgu).",
-          "explain": "Contrast plain 'braukt' vs. prefixed forms."
+          "cue": "uz Rīgu"
         }
       ]
     },
@@ -133,8 +122,7 @@
           "gap": "Mašīna ____ pie tilta, jo tur satiksme.",
           "answers": ["piebrauca"],
           "distractors": ["apbrauca", "izbrauca"],
-          "hint": "pie- + pie + ģenitīvs (pie tilta).",
-          "explain": "Piebraukt pie tilta = drive up to the bridge."
+          "cue": "pie tilta"
         },
         {
           "from": "Valmiera",
@@ -142,8 +130,7 @@
           "gap": "Mēs ____ pār ielu pie luksofora.",
           "answers": ["pārbraucām"],
           "distractors": ["apbraucām", "izbraucām"],
-          "hint": "pār- → 'across/over' (pār ielu – akuzatīvs).",
-          "explain": "Pārbraukt pār ielu = drive across the street."
+          "cue": "pār ielu"
         },
         {
           "from": "Sigulda",
@@ -151,8 +138,7 @@
           "gap": "Tūristu autobuss no rīta vairākas reizes ____ pār Gaujas tiltu.",
           "answers": ["pārbrauca", "pārbrauks"],
           "distractors": ["apbrauca", "izbrauca"],
-          "hint": "pār- + objektu: pār tiltu / pār ielu.",
-          "explain": "Pārbraukt pār tiltu = cross the bridge by vehicle."
+          "cue": "pār Gaujas tiltu"
         },
         {
           "from": "Rīga",
@@ -160,8 +146,7 @@
           "gap": "Avārijas dēļ mēs ____ pie policijas iecirkņa.",
           "answers": ["piebraucām"],
           "distractors": ["apbraucām", "izbraucām"],
-          "hint": "pie- + pie + ģen. (pie iecirkņa).",
-          "explain": "Piebraukt pie X = pull up to X."
+          "cue": "pie policijas iecirkņa"
         },
         {
           "from": "Jelgava",
@@ -169,8 +154,7 @@
           "gap": "Vilciens nesteidzīgi ____ pār upi.",
           "answers": ["pārbrauca", "pārbrauc"],
           "distractors": ["apbrauca", "izbrauca"],
-          "hint": "pār- across/over.",
-          "explain": "Pārbraukt pār upi = cross the river."
+          "cue": "pār upi"
         }
       ]
     },
@@ -184,8 +168,7 @@
           "gap": "Satiksmi centrā mēs ____ ap parku, lai izvairītos no sastrēguma.",
           "answers": ["apbraucām"],
           "distractors": ["pārbraucām", "izbraucām"],
-          "hint": "ap- 'around': apbraukt ap parku / apkārt parkam.",
-          "explain": "Apbraukt = go around."
+          "cue": "ap parku"
         },
         {
           "from": "Sigulda",
@@ -193,8 +176,7 @@
           "gap": "Pastaigas laikā mēs ____ garām muzejam un tālāk gar upi.",
           "answers": ["gājām"],
           "distractors": ["apgājām", "izgājām"],
-          "hint": "garām (Dat.) = past; gar + Akuz. = along.",
-          "explain": "Paiet garām muzejam; iet gar upi."
+          "cue": "garām muzejam"
         },
         {
           "from": "Cēsis",
@@ -202,8 +184,7 @@
           "gap": "Autobuss ātri ____ gar parku un ap kvartālu.",
           "answers": ["brauca"],
           "distractors": ["apbrauca", "pārbrauca"],
-          "hint": "pa/gar = along/past; ap = around.",
-          "explain": "Braukt gar parku; ap kvartālu."
+          "cue": "gar parku un ap kvartālu"
         },
         {
           "from": "Jūrmala",
@@ -211,8 +192,7 @@
           "gap": "Mēs ____ pa pludmali līdz kafejnīcai.",
           "answers": ["gājām", "staigājām"],
           "distractors": ["apgājām", "pārgājām"],
-          "hint": "pa + Akuz. = along (pa pludmali).",
-          "explain": "Iet pa pludmali = walk along the beach."
+          "cue": "pa pludmali"
         },
         {
           "from": "Valmiera",
@@ -220,8 +200,7 @@
           "gap": "Rinda lēni ____ gar veikalu durvīm.",
           "answers": ["virzījās", "gāja"],
           "distractors": ["apgāja", "pārnāca"],
-          "hint": "gar + Akuz. = past/by; daudzskaitlī Dat. (gar durvīm).",
-          "explain": "Virzīties gar durvīm = move past the door."
+          "cue": "gar veikalu durvīm"
         }
       ]
     },
@@ -235,8 +214,7 @@
           "gap": "Tramvajs lēni ____ kalnā.",
           "answers": ["uzbrauca", "uzbrauks"],
           "distractors": ["nobrauca", "izbrauca"],
-          "hint": "uz- (onto/up): uzbraukt kalnā.",
-          "explain": "Uzbraukt kalnā = go up the hill."
+          "cue": "kalnā"
         },
         {
           "from": "Sigulda",
@@ -244,8 +222,7 @@
           "gap": "Slēpotāji ātri ____ no kalna.",
           "answers": ["nobrauca", "nobrauks"],
           "distractors": ["uzbrauca", "izbrauca"],
-          "hint": "no- (off/from): nobraukt no kalna.",
-          "explain": "Nobraukt no kalna = go down from hill."
+          "cue": "no kalna"
         },
         {
           "from": "Rīga",
@@ -253,8 +230,7 @@
           "gap": "Autobuss ____ uz tilta un tad pagriezās pa labi.",
           "answers": ["uzbrauca"],
           "distractors": ["nobrauca", "pārbrauca"],
-          "hint": "uz- (onto): uzbraukt uz tilta.",
-          "explain": "Uzbraukt uz tilta = drive onto the bridge."
+          "cue": "uz tilta"
         },
         {
           "from": "Rīga",
@@ -262,8 +238,7 @@
           "gap": "Pēc straujā kāpuma mašīna ____ no tilta.",
           "answers": ["nobrauca"],
           "distractors": ["uzbrauca", "izbrauca"],
-          "hint": "no- (off): nobraukt no tilta.",
-          "explain": "Nobraukt no tilta = drive off the bridge (descent)."
+          "cue": "no tilta"
         },
         {
           "from": "Daugavpils",
@@ -271,8 +246,7 @@
           "gap": "Mēs rīt ____ uz Rīgu ar autobusu.",
           "answers": ["brauksim"],
           "distractors": ["nobrauksim", "uzbrauksim"],
-          "hint": "Bez priedēkļa: braukt + uz + Akuz. (uz Rīgu).",
-          "explain": "Plain 'braukt' uses uz + Acc. for destination."
+          "cue": "uz Rīgu"
         }
       ]
     },
@@ -286,8 +260,7 @@
           "gap": "Sākās lietus, tāpēc mēs ____ ap pilsētas centru un devāmies uz šoseju.",
           "answers": ["apbraucām"],
           "distractors": ["pārbraucām", "izbraucām"],
-          "hint": "ap- around obstacle.",
-          "explain": "Apbraukt centru = bypass the center."
+          "cue": "ap pilsētas centru"
         },
         {
           "from": "Jūrmala",
@@ -295,8 +268,7 @@
           "gap": "Kad kolonna ____ pie skolas, visi aplaudēja.",
           "answers": ["piebrauca"],
           "distractors": ["iebrauca", "izbrauca"],
-          "hint": "pie- + pie + ģen. (pie skolas).",
-          "explain": "Piebraukt pie skolas = arrive up to the school."
+          "cue": "pie skolas"
         },
         {
           "from": "Jelgava",
@@ -304,8 +276,7 @@
           "gap": "Pēc koncerta mēs vēlu vakarā ____ uz Rīgu.",
           "answers": ["atbraucām", "aizbraucām"],
           "distractors": ["izbraucām"],
-          "hint": "at- = back/arrive to the reference point.",
-          "explain": "Atbraukt uz Rīgu = return/arrive to Riga."
+          "cue": "uz Rīgu"
         },
         {
           "from": "Rīga",
@@ -313,8 +284,7 @@
           "gap": "Nākamvasar mēs ____ uz Ventspili un pēc tam ____ no pilsētas līdz pludmalei ar velosipēdiem.",
           "answers": ["brauksim", "izbrauksim"],
           "distractors": ["iebrauksim", "nobrauksim"],
-          "hint": "Bez priedēkļa: braukt + uz + Acc.; iz- + no + ģen.",
-          "explain": "Braukt uz Ventspili; izbraukt no pilsētas."
+          "cue": "uz Ventspili"
         }
       ]
     }

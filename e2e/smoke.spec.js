@@ -60,7 +60,10 @@ test('homepage suggests hard words from an earlier day and leaves today alone', 
 
   await save(2);
   await page.reload();
-  const review = page.locator('#reviewList a');
+  // The ten questions of the day come first, and then one exercise worth repeating.
+  await expect(page.locator('#reviewList a')).toHaveCount(2);
+  await expect(page.locator('#reviewList a').first()).toHaveAttribute('href', 'daily-review.html');
+  const review = page.locator('#reviewList a').last();
   await expect(review).toHaveAttribute('href', 'darbibas-vards.html');
   await expect(review).toContainText('Grūtie vārdi, ko trenēt vēlreiz: 1');
   // The same exercise is not offered twice.
@@ -69,7 +72,7 @@ test('homepage suggests hard words from an earlier day and leaves today alone', 
   await save(0);
   await page.reload();
   await expect(page.locator('#continueList a')).toHaveAttribute('href', 'darbibas-vards.html');
-  await expect(page.locator('#review')).toBeHidden();
+  await expect(page.locator('#reviewList a')).toHaveCount(1);
 });
 
 test('homepage offers a first exercise, then the ones played last', async ({ page }) => {

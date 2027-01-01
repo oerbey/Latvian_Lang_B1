@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 import { closePanel, inPanel, openPanel } from './exercise-screen.js';
+import { answerRight } from './already-done-steps.js';
 import { askRight } from './phone-call-steps.js';
 import { findCat, markRight } from './cat-missing-steps.js';
 
@@ -13,11 +14,13 @@ import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
+import { alreadyDoneProgress } from '../src/lib/progress/already-done.js';
 import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
 import { ledusIetProgress } from '../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../src/lib/progress/market-day.js';
 import { phoneCallProgress } from '../src/lib/progress/phone-call.js';
 import { catMissingProgress } from '../src/lib/progress/cat-missing.js';
+import { dailyReviewProgress } from '../src/lib/progress/daily-review.js';
 import { sentenceSurgeryProgress } from '../src/lib/progress/sentence-surgery-passive.js';
 
 import {
@@ -525,7 +528,7 @@ test('My Progress shows read-only guest history and fits a phone in all three la
   );
   const verbs = page.getByRole('article', { name: 'Darbības Vārdi', exact: true });
   await expect(verbs.getByText('100%', { exact: true })).toBeVisible();
-  await expect(verbs.getByText('1 of 307')).toBeVisible();
+  await expect(verbs.getByText('1 of 313')).toBeVisible();
   await expect(page.locator('.progress-catalogue')).toBeHidden();
   expect(
     await page.evaluate(() => [
@@ -597,7 +600,7 @@ test('My Progress loads account summaries, retries partial results and clears th
                     attempts: 12,
                     correct: 9,
                     accuracy: 75,
-                    coverage: { practised: 6, total: 307 },
+                    coverage: { practised: 6, total: 313 },
                     wordsPractised: 6,
                   };
             return { gameId: id, tracking, status, summary: status === 'saved' ? summary : null };
@@ -626,7 +629,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   await expect(retry).toBeHidden();
   matchingStatus = 'saved';
   await dashboard.reload();
-  await expect(verbs.getByText('6 of 307')).toBeVisible();
+  await expect(verbs.getByText('6 of 313')).toBeVisible();
   await expect(verbs.getByText('75%', { exact: true })).toBeVisible();
   await dashboard.screenshot({ path: testInfo.outputPath('my-progress-account.png') });
 
@@ -654,7 +657,7 @@ test('My Progress loads account summaries, retries partial results and clears th
   }
   await expect(page.locator('#continue')).toBeHidden();
   await expect(quest.getByText('83', { exact: true })).toHaveCount(0);
-  await expect(verbs.getByText('6 of 307')).toHaveCount(0);
+  await expect(verbs.getByText('6 of 313')).toHaveCount(0);
 });
 
 function exerciseProgressFixture(gameId, adapter, itemIds) {
@@ -1037,6 +1040,73 @@ test('Kaķis pazudis saves a search to the account and shows it on My Progress',
   await expect(card.getByText('100', { exact: true })).toBeVisible();
 });
 
+test('Jau izdarīts! saves a round to the account and shows it on My Progress', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('already-done', alreadyDoneProgress, []);
+  await connectDevice(context);
+  await page.goto('/already-done.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#ad-sync-status')).toContainText('to your account');
+  await page.locator('[data-topic="mixed"]').click();
+  for (let sentence = 0; sentence < 10; sentence += 1) await answerRight(page);
+  await expect.poll(() => saves.at(-1)?.data.bestScore).toBe(100);
+  expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(10);
+  await page.goto('/my-progress.html');
+  const card = page.getByRole('article', { name: 'Jau izdarīts!' });
+  await expect(card.getByText('100', { exact: true }).first()).toBeVisible();
+});
+
+test('Dienas atkārtojums asks what the account missed on another device, not what a guest did', async ({
+  page,
+  context,
+}) => {
+  const gameId = 'daily-review';
+  const { connectDevice, saves } = exerciseProgressFixture(gameId, dailyReviewProgress, []);
+  const missed = (id) => ({
+    ...darbibasVardsProgress.createDefault(),
+    stats: { [id]: { correct: 0, incorrect: 2, lastSeen: Date.now() - 86400000 } },
+  });
+  await connectDevice(context);
+  await context.route('**/api/getProgress?gameId=darbibas-vards', (route) =>
+    route.fulfill({
+      json: {
+        userId: `extid:${'a'.repeat(64)}`,
+        gameId: 'darbibas-vards',
+        revision: 4,
+        data: missed('maksāt|to pay, to cost'),
+      },
+    }),
+  );
+  await page.addInitScript(
+    (record) => localStorage.setItem('llb1:progress:v1:darbibas-vards:guest', record),
+    JSON.stringify({ data: missed('mest|to throw, to cast'), revision: null, pending: false }),
+  );
+  const read = () => page.evaluate(() => JSON.parse(window.render_game_to_text()));
+  await page.goto('/daily-review.html');
+  await expect(page.locator('#dr-missed-count')).toHaveText('1');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#dr-sync-status')).toContainText('to your account');
+  await expect(page.locator('#dr-missed-count')).toHaveText('1');
+  await page.locator('#dr-start').click();
+  const { queue } = await read();
+  expect(queue).toHaveLength(10);
+  expect(queue).toContain('verb:maksāt');
+  for (let step = 0; step < 10; step += 1) {
+    const { question } = await read();
+    const right = question.options.indexOf(question.answer);
+    await page.locator('#dr-choices button').nth(right).click();
+    await page.locator('#dr-next').click();
+  }
+  await expect(page.locator('#dr-summary-right')).toHaveText('10/10');
+  await expect.poll(() => Object.keys(saves.at(-1)?.data.records ?? {}).length).toBe(10);
+  await expect.poll(() => saves.at(-1).data.checkpoint).toBeNull();
+  await page.goto('/my-progress.html');
+  const card = page.getByRole('article', { name: 'Dienas atkārtojums' });
+  await expect(card.getByText('0 of 10')).toBeVisible();
+});
+
 test('Vārdu kartītes continue the round in a second browser and keep guest cards separate', async ({
   page,
   context,
@@ -1143,8 +1213,12 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect(card.getByText(`1 of ${tasks.length}`)).toBeVisible();
     await expect(card.getByText('50%', { exact: true })).toBeVisible();
     await card.getByRole('link', { name: 'Continue Līdzīgo formu treniņš' }).click();
-    await expect(second.locator('#swgPrompt')).toHaveText(next.meaningEn);
+    await expect(second.locator('#swgPrompt')).toHaveText(next.meaning.en);
     await expect(choose(second, wrong)).toBeDisabled();
+    const meaningOf = (word) =>
+      tasks.find(({ answer, groupId }) => answer === word && groupId === next.groupId).explanation
+        .en;
+    await expect(second.locator('#swgExplanation')).toHaveText(meaningOf(wrong));
     await expect(second.locator('#swgFeedback')).toHaveText('Try again.');
     await expect(second.locator('#swgScore')).toHaveText('Correct: 1');
     expect(saves).toHaveLength(writes);
@@ -1156,6 +1230,9 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await expect.poll(() => saves.at(-1)?.data.checkpoint.outcome).toBe('revealed');
     await second.reload();
     await expect(second.locator('#swgFeedback')).toHaveText('Here is the answer.');
+    await expect(second.locator('#swgExplanation')).toHaveText(
+      `${meaningOf(otherWrong)} ${next.explanation.en}`,
+    );
     await openPanel(second);
     await second.locator('#swgRestart').click();
     await expect(second.locator('#swgScore')).toHaveText('Correct: 0');
@@ -1169,7 +1246,7 @@ test('Līdzīgo formu treniņš resumes the task and keeps guest progress separa
     await device.close();
   }
   await signOutAndReturn(page);
-  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaningEn);
+  await expect(page.locator('#swgPrompt')).toHaveText(guestTask.meaning.en);
   await expect(page.locator('#swgFeedback')).toHaveText('Correct!');
   const guest = await page.evaluate(() => JSON.parse(window.render_game_to_text()));
   expect(guest).toMatchObject({ attempts: 1, correct: 1, completed: 1 });
@@ -2454,6 +2531,7 @@ for (const [gameId, status, ready] of [
   ['darbibas-vards', '#dv-sync-status', '#list-lv .word-card'],
   ['word-quest', '#wq-sync-status', '#wq-btn-play:enabled'],
   ['conjugation-sprint', '#cs-sync-status', '#choices button'],
+  ['daily-review', '#dr-sync-status', '#dr-start'],
 ])
   test(`${gameId} can be played without saving when storage is blocked`, async ({
     page,

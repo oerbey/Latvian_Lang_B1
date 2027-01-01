@@ -1,0 +1,49 @@
+/* Jau izdarīts! — the two rows of a compound tense. Layout: src/lib/exercise-screen.css. */
+
+.ad-groups {
+  display: grid;
+  gap: 0.7rem;
+}
+
+/* Eight choices have to fit on a phone, so the short forms of “būt” share one row. */
+.ad-choices--auxiliary {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ad-choices--participle,
+.ad-choices--command {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ad-choices--auxiliary > .ex-choice {
+  padding-inline: 0.25rem;
+}
+
+/* A form that turned out not to fit. */
+.ad-choices > .ex-choice.is-wrong {
+  text-decoration: line-through;
+}
+
+.ad-verb {
+  color: var(--text);
+  font-weight: 800;
+}
+
+/* Phones have no number keys, and the forms need the width. */
+@media (max-width: 599px) {
+  .ad-choices > .ex-choice::before {
+    content: none;
+  }
+
+  .ad-choices > .ex-choice {
+    min-height: 48px;
+    padding: 0.4rem 0.3rem;
+  }
+}
+
+.ad-help {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}

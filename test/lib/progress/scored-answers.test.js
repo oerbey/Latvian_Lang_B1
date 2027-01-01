@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { alreadyDoneProgress } from '../../../src/lib/progress/already-done.js';
 import { ledusIetProgress } from '../../../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../../../src/lib/progress/market-day.js';
 import { phoneCallProgress } from '../../../src/lib/progress/phone-call.js';
@@ -21,6 +22,7 @@ test('the games with separate rounds save in the same shape', () => {
   assert.equal(ledusIetProgress, progress);
   assert.equal(phoneCallProgress, progress);
   assert.equal(catMissingProgress, progress);
+  assert.equal(alreadyDoneProgress, progress);
 });
 
 test('scored answers keep a detached snapshot and add up', () => {

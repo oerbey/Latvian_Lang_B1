@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { closePanel, inPanel, openPanel } from './exercise-screen.js';
 
+const readJson = (path) =>
+  JSON.parse(readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8'));
 const read = (page) => page.evaluate(() => JSON.parse(window.render_game_to_text()));
 const card = (page) => page.locator('#fc-card');
 
@@ -57,7 +60,7 @@ test('a flash card and its buttons fit on a phone, before and after it turns', a
 test('everyday words are a set of their own, also in Russian', async ({ page }) => {
   await page.goto('/flash-cards.html');
   await expect(page.locator('[data-deck="topics"] [data-deck-info]')).toHaveText(
-    'Kartītes: 150 · apgūtas: 0',
+    'Kartītes: 237 · apgūtas: 0',
   );
   await page.evaluate(() => localStorage.clear());
   await start(page, 'topics');
@@ -92,14 +95,40 @@ test('a card can start with a sentence that lacks its word', async ({ page }) =>
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
     ).toBeLessThanOrEqual(0);
 
-    // The verbs have no sentences, so their cards start with the translation.
+    // Verbs with prefixes have no sentences, so their cards start with the translation.
     await page.locator('#fc-knew').click();
     await openPanel(page);
     await page.locator('#fc-quit').click();
-    await page.locator('[data-deck="verbs"]').click();
+    await page.locator('[data-deck="prefixes"]').click();
     await expect(page.locator('#fc-ask')).toHaveText('Kā to saka latviski?');
     await page.evaluate(() => localStorage.clear());
   }
+});
+
+test('the newer verbs are asked in a sentence, which fits on a phone', async ({ page }) => {
+  const newer = new Set(readJson('topic-words/verbs.json').map(({ lv }) => lv));
+  await page.route('**/data/words/chunk-*.json', async (route) => {
+    const response = await route.fetch();
+    const rows = (await response.json()).filter(({ lv }) => newer.has(lv));
+    await route.fulfill({ response, json: rows });
+  });
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto('/flash-cards.html');
+  await inPanel(page, () => page.locator('[data-front="sentence"]').click());
+  await page.locator('[data-deck="verbs"]').click();
+  for (let step = 0; step < 10; step += 1) {
+    await expect(page.locator('#fc-ask')).toHaveText('Kura vārda trūkst?');
+    await expect(page.locator('#fc-front-word')).toContainText('_____');
+    await expect(page.locator('#fc-flip')).toBeInViewport({ ratio: 1 });
+    await page.locator('#fc-flip').click();
+    for (const id of ['fc-back-word', 'fc-knew'])
+      await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 1 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+    ).toBeLessThanOrEqual(0);
+    await page.locator('#fc-knew').click();
+  }
+  await expect(page.locator('#fc-summary-known')).toHaveText('10/10');
 });
 
 test('a missed card comes back until it is known, and is listed at the end', async ({ page }) => {

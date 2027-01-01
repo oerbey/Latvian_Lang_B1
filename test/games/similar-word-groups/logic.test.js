@@ -46,7 +46,8 @@ describe('similar-word-groups logic', () => {
       tasks.every((task) => task.choices.length === 3 && task.choices.includes(task.answer)),
     );
     assert.deepEqual(tasks[0].choices, ['atzīmēta', 'piezīmēta', 'pārzīmēta']);
-    assert.equal(tasks[0].meaningEn, 'marked, noted');
+    assert.deepEqual(tasks[0].meaning, { en: 'marked, noted', ru: 'отмеченная' });
+    assert.match(tasks[0].explanation.lv, /^„Atzīmēta”/);
   });
 
   it('fills sentence blanks and evaluates exact choices', () => {

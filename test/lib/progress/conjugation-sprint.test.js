@@ -40,3 +40,8 @@ test('sprint progress validates preferences and keeps timer state out of the sto
   assert.match(progress.validate({ ...data, attempts: null }), /counts/);
   assert.match(progress.validate({ ...data, tenseMode: 'invalid' }), /preferences/);
 });
+test('the conditional can be saved as a choice, and older saves stay valid', () => {
+  const older = { ...progress.createDefault(), tenseMode: 'future' };
+  assert.equal(progress.validate(older), null);
+  assert.equal(progress.normalize({ ...older, tenseMode: 'conditional' }).tenseMode, 'conditional');
+});

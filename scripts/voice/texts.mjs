@@ -62,7 +62,13 @@ async function collect() {
 }
 
 /** The voice reads letters and digits by the rules of running text, so they are spelled out. */
-const SPELLED = { A2: 'ā divi', B1: 'bē viens', '18.': 'astoņpadsmitajā', 50: 'piecdesmit' };
+const SPELLED = {
+  A2: 'ā divi',
+  B1: 'bē viens',
+  '18.': 'astoņpadsmitajā',
+  50: 'piecdesmit',
+  '112.': 'viens viens divi.',
+};
 
 function toSpoken(text) {
   const spelled = text

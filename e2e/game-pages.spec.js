@@ -186,7 +186,9 @@ test('prefixed coming verbs exercise loads every item and gives feedback', async
     .getByRole('button', { name: firstWrong, exact: true })
     .click();
   await expect(page.locator('#pcvFeedback')).toHaveText('Mēģini vēlreiz.');
-  await expect(page.locator('#pcvExplanation')).toContainText('Padoms:');
+  await expect(page.locator('#pcvExplanation')).toContainText(
+    `„${firstWrong}” ir no „pārnākt”: atgriezties mājās.`,
+  );
 
   const secondWrong = prefixedVerbItems[0].choices.find(
     (choice) => choice !== prefixedVerbItems[0].answer && choice !== firstWrong,
@@ -254,7 +256,8 @@ test('similar word groups exercise loads the supplied words and gives feedback',
     .getByRole('button', { name: firstWrong, exact: true })
     .click();
   await expect(page.locator('#swgFeedback')).toHaveText('Mēģini vēlreiz.');
-  await expect(page.locator('#swgExplanation')).toContainText('Pavediens:');
+  const chosen = similarWordTasks.find(({ word }) => word === firstWrong);
+  await expect(page.locator('#swgExplanation')).toHaveText(chosen.explanation_lv);
 
   await page
     .locator('#swgChoiceArea')

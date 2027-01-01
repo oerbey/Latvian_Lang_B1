@@ -6,7 +6,7 @@ import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js'
 import { shuffle } from '../../lib/utils.js';
 import { similarWordGroupsProgress } from '../../lib/progress/similar-word-groups.js';
 import { fillBlank, isCorrectChoice, loadSimilarWordGroups, orderTasks } from './logic.js';
-import { loadLanguage, t } from '../../lib/i18n.js';
+import { getLanguage, getTranslationLanguage, loadLanguage, t } from '../../lib/i18n.js';
 
 const GAME_ID = 'similar-word-groups';
 let saveProgress;
@@ -172,27 +172,37 @@ function completeTask(task, outcome) {
   updateGroupList();
 }
 
+const explain = ({ explanation }) => explanation[getLanguage()];
+
+const translate = ({ meaning }) => meaning[getTranslationLanguage()];
+
+/** What the last wrong word means, so the learner sees why it does not fit. */
+function explainMistake() {
+  const choice = state.wrongChoices.at(-1);
+  const { groupId } = currentTask();
+  return explain(
+    state.tasks.find((task) => task.groupId === groupId && isCorrectChoice(choice, task)),
+  );
+}
+
 function showCorrect(task) {
   selectors.feedbackPanel.dataset.tone = 'right';
   setText(selectors.feedback, t('common.correct'));
-  setText(
-    selectors.explanation,
-    `${fillBlank(task.sentenceLv, task.answer)} ${task.explanationEn}`,
-  );
+  setText(selectors.explanation, `${fillBlank(task.sentenceLv, task.answer)} ${explain(task)}`);
   renderTags(task);
 }
 
 function showWrong(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('common.tryAgain'));
-  setText(selectors.explanation, t('wordTasks.clue', { clue: task.groupFocus }));
+  setText(selectors.explanation, explainMistake());
   renderTags(task);
 }
 
 function revealAnswer(task) {
   selectors.feedbackPanel.dataset.tone = 'wrong';
   setText(selectors.feedback, t('wordTasks.revealed'));
-  setText(selectors.explanation, `${task.answer}: ${task.explanationEn}`);
+  setText(selectors.explanation, `${explainMistake()} ${explain(task)}`);
   renderTags(task);
 }
 
@@ -280,7 +290,7 @@ function renderCurrentTask() {
   setAnswered(false);
   updateProgress();
   updateGroupList();
-  setText(selectors.prompt, task.meaningEn);
+  setText(selectors.prompt, translate(task));
   setText(selectors.sentence, task.sentenceLv);
   renderChoices(task);
 }
@@ -300,7 +310,7 @@ function renderReference() {
       term.textContent = entry.word;
       term.lang = 'lv';
       const description = document.createElement('dd');
-      description.textContent = entry.meaningEn;
+      description.textContent = translate(entry);
       list.append(term, description);
     });
 
@@ -406,7 +416,7 @@ function renderGameToText() {
           sentence: task.sentenceLv,
           answer: task.answer,
           choices: state.choices,
-          meaningEn: task.meaningEn,
+          meaning: translate(task),
         }
       : null,
   });

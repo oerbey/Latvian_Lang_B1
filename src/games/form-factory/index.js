@@ -13,6 +13,7 @@ import { sanitizeText } from '../../lib/sanitize.js';
 import { shuffle } from '../../lib/utils.js';
 import { readLegacyFormFactory } from './legacy-progress.js';
 import { loadLanguage, t } from '../../lib/i18n.js';
+import { explainParticiple } from '../../lib/why.js';
 
 const DATA_PATH = 'data/form-factory/items.json';
 const GAME_ID = 'form-factory';
@@ -166,8 +167,12 @@ function buildFeedback(item, correct) {
     subject: capitalize(item.subject),
     profile: profileText(item.subject),
     verb: t(item.reflexive ? 'grammar.reflexiveVerb' : 'grammar.plainVerb'),
-    ending: getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item),
+    ending: requiredEnding(item),
   });
+}
+
+function requiredEnding(item) {
+  return getRequiredEnding(item.subject, item.reflexive) || endingFromAnswer(item);
 }
 
 function capitalize(value) {
@@ -244,6 +249,7 @@ function getElements(root) {
     choices: root.querySelector('#ff-choices'),
     question: root.querySelector('.ex-question'),
     feedback: root.querySelector('#ff-feedback'),
+    why: root.querySelector('#ff-why'),
     example: root.querySelector('#ff-example'),
     choicePanel: root.querySelector('[data-ff-mode-panel="choice"]'),
     buildPanel: root.querySelector('[data-ff-mode-panel="build"]'),
@@ -541,6 +547,7 @@ function submitAnswer(els, state, answer) {
   updateHud(els, state);
   // The example contains the answer, so it is part of the feedback.
   setFeedback(els, buildFeedback(item, correct), correct ? 'right' : 'wrong', item.example);
+  if (!correct) setText(els.why, explainParticiple(answer, requiredEnding(item)));
   lockAnswerControls(els, state);
   if (els.next) {
     els.next.disabled = false;
@@ -619,6 +626,7 @@ function updateHud(els, state) {
 
 function setFeedback(els, message, tone = '', example = '') {
   setText(els.feedback, message);
+  setText(els.why, '');
   setText(els.example, example);
   if (els.feedback) els.feedback.parentElement.dataset.tone = tone;
 }

@@ -84,6 +84,10 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           file: 'units/sazina-un-mediji.json',
         },
         {
+          name: 'Biežākie vārdi',
+          file: 'units/biezakie-vardi.json',
+        },
+        {
           name: 'Īpašības vārdi',
           file: 'units/ipasibas-vardi.json',
         },
@@ -2335,6 +2339,643 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
         ],
       },
+      'units/biezakie-vardi.json': {
+        name: 'Biežākie vārdi',
+        entries: [
+          {
+            translations: {
+              lv: 'gads',
+              en: 'year',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laiks',
+              en: 'time',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vieta',
+              en: 'place',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bērns',
+              en: 'child',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'daļa',
+              en: 'part',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ministrs',
+              en: 'minister',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasaule',
+              en: 'world',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iespēja',
+              en: 'opportunity',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'punkts',
+              en: 'point',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsēta',
+              en: 'city',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gadījums',
+              en: 'case',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'komisija',
+              en: 'committee',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'informācija',
+              en: 'information',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'spēle',
+              en: 'game',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'komanda',
+              en: 'team',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ministrija',
+              en: 'ministry',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iela',
+              en: 'street',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rezultāts',
+              en: 'result',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'piemērs',
+              en: 'example',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vārds',
+              en: 'word',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noteikums',
+              en: 'rule',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'jautājums',
+              en: 'question',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'darbība',
+              en: 'action',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzīve',
+              en: 'life',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'projekts',
+              en: 'project',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'centrs',
+              en: 'center',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'persona',
+              en: 'person',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaits',
+              en: 'number',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sistēma',
+              en: 'system',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lieta',
+              en: 'thing',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'spēks',
+              en: 'strength',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'veids',
+              en: 'kind',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ceļš',
+              en: 'road',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iedzīvotājs',
+              en: 'inhabitant',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ģimene',
+              en: 'family',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skola',
+              en: 'school',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'puse',
+              en: 'side, half',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sieviete',
+              en: 'woman',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'situācija',
+              en: 'situation',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'process',
+              en: 'process',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zeme',
+              en: 'land',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'policija',
+              en: 'police',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tiesības',
+              en: 'right',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'attiecība',
+              en: 'relation',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mēnesis',
+              en: 'month',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līdzeklis',
+              en: 'tool, remedy',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pakalpojums',
+              en: 'service',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'miljons',
+              en: 'million',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'veselība',
+              en: 'health',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nauda',
+              en: 'money',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iestāde',
+              en: 'institution',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'īpašums',
+              en: 'property',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'programma',
+              en: 'program',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vīrietis',
+              en: 'man',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līmenis',
+              en: 'level',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nedēļa',
+              en: 'week',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'prezidents',
+              en: 'president',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ūdens',
+              en: 'water',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dati',
+              en: 'data',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kārtība',
+              en: 'order',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aizsardzība',
+              en: 'protection',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sākums',
+              en: 'beginning',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dienests',
+              en: 'service, duty',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'problēma',
+              en: 'problem',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līgums',
+              en: 'contract',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brīdis',
+              en: 'moment',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vecums',
+              en: 'age',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'beigas',
+              en: 'end',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'roka',
+              en: 'hand',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'filma',
+              en: 'film',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mūzika',
+              en: 'music',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'minūte',
+              en: 'minute',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'palīdzība',
+              en: 'help',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'banka',
+              en: 'bank',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'grāmata',
+              en: 'book',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'stunda',
+              en: 'hour',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zāle',
+              en: 'hall',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plāns',
+              en: 'plan',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lauks',
+              en: 'field',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+        ],
+      },
       'units/ipasibas-vardi.json': {
         name: 'Īpašības vārdi',
         entries: [
@@ -2538,6 +3179,70 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
             tags: ['topic:adjectives'],
             games: ['match'],
           },
+          {
+            translations: {
+              lv: 'jauns',
+              en: 'new',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'labs',
+              en: 'good',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iespējams',
+              en: 'possible',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dažāds',
+              en: 'various',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nepieciešams',
+              en: 'necessary',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mazs',
+              en: 'small',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'augsts',
+              en: 'high',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'garš',
+              en: 'long',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
         ],
       },
     },
@@ -2620,6 +3325,10 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
         {
           name: 'Saziņa un mediji',
           file: 'units/sazina-un-mediji.json',
+        },
+        {
+          name: 'Biežākie vārdi',
+          file: 'units/biezakie-vardi.json',
         },
         {
           name: 'Īpašības vārdi',
@@ -4796,6 +5505,643 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
           },
         ],
       },
+      'units/biezakie-vardi.json': {
+        name: 'Biežākie vārdi',
+        entries: [
+          {
+            translations: {
+              lv: 'gads',
+              ru: 'год',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'laiks',
+              ru: 'время',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vieta',
+              ru: 'место',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'bērns',
+              ru: 'ребёнок',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'daļa',
+              ru: 'часть',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ministrs',
+              ru: 'министр',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pasaule',
+              ru: 'мир',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iespēja',
+              ru: 'возможность',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'punkts',
+              ru: 'пункт',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pilsēta',
+              ru: 'город',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'gadījums',
+              ru: 'случай',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'komisija',
+              ru: 'комиссия',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'informācija',
+              ru: 'информация',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'spēle',
+              ru: 'игра',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'komanda',
+              ru: 'команда',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ministrija',
+              ru: 'министерство',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iela',
+              ru: 'улица',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'rezultāts',
+              ru: 'результат',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'piemērs',
+              ru: 'пример',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vārds',
+              ru: 'слово',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'noteikums',
+              ru: 'правило',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'jautājums',
+              ru: 'вопрос',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'darbība',
+              ru: 'действие',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dzīve',
+              ru: 'жизнь',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'projekts',
+              ru: 'проект',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'centrs',
+              ru: 'центр',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'persona',
+              ru: 'персона',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skaits',
+              ru: 'число',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sistēma',
+              ru: 'система',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lieta',
+              ru: 'вещь',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'spēks',
+              ru: 'сила',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'veids',
+              ru: 'вид',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ceļš',
+              ru: 'дорога',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iedzīvotājs',
+              ru: 'житель',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ģimene',
+              ru: 'семья',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'skola',
+              ru: 'школа',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'puse',
+              ru: 'сторона',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sieviete',
+              ru: 'женщина',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'situācija',
+              ru: 'ситуация',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'process',
+              ru: 'процесс',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zeme',
+              ru: 'земля',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'policija',
+              ru: 'полиция',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'tiesības',
+              ru: 'право',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'attiecība',
+              ru: 'отношение',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mēnesis',
+              ru: 'месяц',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līdzeklis',
+              ru: 'средство',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'pakalpojums',
+              ru: 'услуга',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'miljons',
+              ru: 'миллион',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'veselība',
+              ru: 'здоровье',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nauda',
+              ru: 'деньги',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iestāde',
+              ru: 'учреждение',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'īpašums',
+              ru: 'собственность',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'programma',
+              ru: 'программа',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vīrietis',
+              ru: 'мужчина',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līmenis',
+              ru: 'уровень',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nedēļa',
+              ru: 'неделя',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'prezidents',
+              ru: 'президент',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'ūdens',
+              ru: 'вода',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dati',
+              ru: 'данные',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'kārtība',
+              ru: 'порядок',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'aizsardzība',
+              ru: 'защита',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'sākums',
+              ru: 'начало',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dienests',
+              ru: 'служба',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'problēma',
+              ru: 'проблема',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'līgums',
+              ru: 'договор',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'brīdis',
+              ru: 'момент',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'vecums',
+              ru: 'возраст',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'beigas',
+              ru: 'конец',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'roka',
+              ru: 'рука',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'filma',
+              ru: 'фильм',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mūzika',
+              ru: 'музыка',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'minūte',
+              ru: 'минута',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'palīdzība',
+              ru: 'помощь',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'banka',
+              ru: 'банк',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'grāmata',
+              ru: 'книга',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'stunda',
+              ru: 'час',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'zāle',
+              ru: 'зал',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'plāns',
+              ru: 'план',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'lauks',
+              ru: 'поле',
+            },
+            tags: ['topic:common'],
+            games: ['match'],
+          },
+        ],
+      },
       'units/ipasibas-vardi.json': {
         name: 'Īpašības vārdi',
         entries: [
@@ -4995,6 +6341,70 @@ window.__WEEK1_VOCAB__ = Object.assign({}, window.__WEEK1_VOCAB__ || {}, {
             translations: {
               lv: 'vesels',
               ru: 'здоровый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'jauns',
+              ru: 'новый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'labs',
+              ru: 'хороший',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'iespējams',
+              ru: 'возможный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'dažāds',
+              ru: 'разный',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'nepieciešams',
+              ru: 'необходимый',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'mazs',
+              ru: 'маленький',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'augsts',
+              ru: 'высокий',
+            },
+            tags: ['topic:adjectives'],
+            games: ['match'],
+          },
+          {
+            translations: {
+              lv: 'garš',
+              ru: 'длинный',
             },
             tags: ['topic:adjectives'],
             games: ['match'],

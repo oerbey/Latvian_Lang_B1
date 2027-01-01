@@ -41,8 +41,12 @@ function listForms(row = {}) {
   );
 }
 
-/** @returns {Card[]} */
-export function buildVerbCards(words) {
+/**
+ * @param {unknown} words
+ * @param {Record<string, { sentence?: Card['sentence'] }>} [details] data/topic-words/cards.json
+ * @returns {Card[]}
+ */
+export function buildVerbCards(words, details = {}) {
   return normalizeVerbs(words)
     .filter(({ id }) => !SKIPPED_VERBS.has(id))
     .map(({ id, lv, en, ru, conj }) => ({
@@ -51,6 +55,7 @@ export function buildVerbCards(words) {
       en,
       ru,
       forms: { present: listForms(conj.present), past: listForms(conj.past) },
+      ...(details[id]?.sentence ? { sentence: details[id].sentence } : {}),
     }));
 }
 
@@ -81,7 +86,7 @@ export function splitSentence(text) {
   return { before, word, after };
 }
 
-/** Only everyday words have a sentence; the other cards then ask for the Latvian word. */
+/** Everyday words and the newer verbs have a sentence; the other cards then ask for the Latvian word. */
 export function getFront(card, front) {
   return front === 'sentence' && !card.sentence ? 'translation' : front;
 }

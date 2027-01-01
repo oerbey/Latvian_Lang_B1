@@ -34,7 +34,7 @@
     "route": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["from", "to", "gap", "answers", "distractors", "hint", "explain"],
+      "required": ["from", "to", "gap", "answers", "distractors", "cue"],
       "properties": {
         "from": { "type": "string", "minLength": 1 },
         "to": { "type": "string", "minLength": 1 },
@@ -49,8 +49,7 @@
           "items": { "type": "string", "minLength": 1 },
           "minItems": 1
         },
-        "hint": { "type": "string", "minLength": 1 },
-        "explain": { "type": "string", "minLength": 1 }
+        "cue": { "type": "string", "minLength": 1 }
       }
     }
   }

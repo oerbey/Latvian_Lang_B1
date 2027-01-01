@@ -29,6 +29,8 @@ Design goals:
   shared card, so add a new version there.
 - `src/lib/daily-review.js` suggests one exercise to review today from the same saved
   progress. Reviews that are due come first, then missed words, weak results and old practice.
+- Above that suggestion stands the exercise Dienas atkārtojums (see 2.2.1), with what this browser
+  knows of today's ten questions.
 - `src/lib/recent-exercises.js` picks the exercises played last from this browser's
   records and, when signed in, the account summary.
 - Card pictures are 240 px WebP files in `assets/previews/thumbs/`, made from the
@@ -57,8 +59,10 @@ Current modules:
 | `maini-vai-mainies`          | `index.js` | `styles.css`                                                                                                                             |
 | `market-day`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `ledus-iet`                  | `index.js` | `logic.js`, `scene.js`, `styles.css`                                                                                                     |
+| `daily-review`               | `index.js` | `logic.js`, `data.js`, `styles.css`                                                                                                      |
 | `phone-call`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `cat-missing`                | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `already-done`               | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |
 | `travel-tracker`             | `index.js` | `loaders.js`, `state.js`, `ui.js`, `utils.js`, `styles.css`                                                                              |
@@ -92,6 +96,25 @@ a dialog and leave Enter to the focused button.
 Every exercise uses it except `sentence-surgery-passive`, whose own screen was the model for it.
 In `word-quest` only the battles do.
 
+#### 2.2.1 The shared memory of the daily review
+
+Dienas atkārtojums asks ten mixed questions about verbs, everyday words, verb forms and endings. Its
+own record (`src/lib/progress/daily-review.js`) says for each item when it returns: 1, 3, 7, 21 or 60
+days after a right answer, and the next day after a mistake.
+
+It reads what was practised elsewhere and never writes to another exercise. `src/lib/review-memory.js`
+turns each saved record into answers about shared items, such as `verb:mēģināt` or
+`form:mēģināt|future|1s`, so one verb is one item in every exercise. Signed in, it also reads the
+copies in the account, because the mistakes may come from another device.
+
+- **New words** in `data/words.json`, the topic words or `data/endings-builder/items.json` join by
+  themselves. A verb may be listed only once.
+- **A new tense** joins when Conjugation Sprint asks it: add it to `SPRINT_TENSES`, to the verbs or to
+  `buildPromptPool`, and to `grammar.<tense>` in the locale files.
+- **Another exercise** feeds the review through a reader in `SOURCES`. If its record has no answers
+  per item, keep the latest ones with `src/lib/progress/recent-answers.js`, as Conjugation Sprint and
+  Galotņu veidotājs do.
+
 ### 2.3 Languages
 
 The site has one language setting (`lv`, `en` or `ru`), stored as `language` in
@@ -120,6 +143,7 @@ Reusable modules consumed by the exercises:
 - `aria.js` — ARIA live-region helpers
 - `constants.js` — shared constants
 - `daily-review.js` — picks the exercise to review today
+- `review-memory.js` — reads what other exercises saved about each word and form (see 2.2.1)
 - `dom.js` — DOM query/manipulation helpers
 - `errors.js` — centralised error reporting
 - `exercise-screen.js`, `exercise-screen.css` — shared exercise layout and side panel
@@ -129,6 +153,7 @@ Reusable modules consumed by the exercises:
 - `game-base.js` — base class / helpers for standalone games
 - `i18n-format.js` — i18n string formatting
 - `i18n.js` — site language, texts and page translation (see 2.3)
+- `why.js` — reasons for a wrong answer, built from facts in the exercise data; texts under `why` in `i18n/`. A further tense needs a row in `VERB_ENDINGS` and a `grammar.<tense>` text; the conditional has one row for every person
 - `icon.js` — icon rendering
 - `loading.js` — loading screen utilities
 - `matching-game.js` — generic matching-game engine

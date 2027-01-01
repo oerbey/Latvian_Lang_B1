@@ -29,6 +29,8 @@ import { listCardIds } from '../games/flash-cards/logic.js';
 import { ledusIetProgress } from '../lib/progress/ledus-iet.js';
 import { phoneCallProgress } from '../lib/progress/phone-call.js';
 import { catMissingProgress } from '../lib/progress/cat-missing.js';
+import { alreadyDoneProgress } from '../lib/progress/already-done.js';
+import { dailyReviewProgress } from '../lib/progress/daily-review.js';
 import { marketDayProgress } from '../lib/progress/market-day.js';
 import { similarWordGroupsProgress } from '../lib/progress/similar-word-groups.js';
 import { loadSimilarWordGroups } from '../games/similar-word-groups/logic.js';
@@ -88,6 +90,7 @@ const metricLabels = {
   'character-traits': { completion: 'completionWords' },
   'prefixed-coming-verbs': { completion: 'completionTasks' },
   'flash-cards': { mastery: 'masteryCards' },
+  'daily-review': { mastery: 'masteryReview' },
   'form-factory-v3': { mastery: 'masteryForms' },
   'sentence-surgery-passive': { completion: 'completionSentences' },
   'similar-word-groups': { completion: 'completionTasks' },
@@ -99,6 +102,10 @@ async function traitItemContext() {
 }
 
 const localAdapters = {
+  'daily-review': {
+    adapter: dailyReviewProgress,
+    summaryContext: () => ({}),
+  },
   'market-day': {
     adapter: marketDayProgress,
     summaryContext: () => ({}),
@@ -113,6 +120,10 @@ const localAdapters = {
   },
   'cat-missing': {
     adapter: catMissingProgress,
+    summaryContext: () => ({}),
+  },
+  'already-done': {
+    adapter: alreadyDoneProgress,
     summaryContext: () => ({}),
   },
   'flash-cards': {

@@ -23,6 +23,7 @@ import { hideLoading, showLoading } from '../../lib/loading.js';
 import { showReward } from '../../lib/reward.js';
 import { createExercisePanel, revealInCard } from '../../lib/exercise-screen.js';
 import { loadLanguage, t } from '../../lib/i18n.js';
+import { explainReflexive } from '../../lib/why.js';
 
 const DATA_PATH = 'data/maini-vai-mainies/items.json';
 const GAME_ID = 'maini-vai-mainies';
@@ -203,7 +204,7 @@ function handleCorrect(button) {
   const { earned, bonus } = awardScore();
   const bonusText = bonus ? ` (+${bonus})` : '';
   setFeedback(`${t('common.correct')} +${earned}${bonusText}`, 'right');
-  setHint(item.explain ?? '');
+  setHint(explainReflexive(item));
   setAvatar('happy');
   if (selectors.next) {
     selectors.next.disabled = false;
@@ -223,7 +224,7 @@ function handleWrong(button) {
   highlightSelection(button, false);
   setAvatar('thinking');
   setFeedback(t('common.tryAgain'), 'wrong');
-  setHint(item.hint ? `${t('mainiVaiMainies.hint')}: ${item.hint}` : '');
+  setHint(explainReflexive(item));
   window.requestAnimationFrame(() => {
     button?.focus({ preventScroll: true });
     revealInCard(selectors.feedbackBox);

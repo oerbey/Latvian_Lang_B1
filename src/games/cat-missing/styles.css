@@ -35,7 +35,9 @@ html[data-bs-theme='dark'] .cm-page {
 .cm-map {
   position: relative;
   overflow: hidden;
-  margin: 0.35rem 0 0.75rem;
+  /* On a wide screen the claims would otherwise start below the fold. */
+  max-width: 31rem;
+  margin: 0.35rem auto 0.75rem;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--cm-sky);

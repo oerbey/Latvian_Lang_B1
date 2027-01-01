@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+from itertools import pairwise
 
 import numpy as np
 from piper_tts import PiperVoice, SynthesisConfig
@@ -30,7 +31,7 @@ def polish(audio: np.ndarray, rate: int) -> np.ndarray:
         raise ValueError("silent recording")
     # The voice sometimes stops in the middle of a sentence, so longer pauses are cut short.
     keep = np.ones(audio.size, dtype=bool)
-    for start, end in zip(loud[:-1], loud[1:]):
+    for start, end in pairwise(loud):
         extra = end - start - int(LONGEST_PAUSE * rate)
         if extra > 0:
             middle = (start + end) // 2

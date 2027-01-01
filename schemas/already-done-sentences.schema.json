@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Jau izdarīts! sentences",
+  "description": "The answers stand in brackets in the sentence. `agree` is the gender and number of the participle, `mixed` a group of men and women. `to` says who a command is for, and `now` is the present with “jūs”.",
+  "type": "array",
+  "minItems": 40,
+  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": [
+          "id",
+          "verb",
+          "negative",
+          "sentence",
+          "en",
+          "ru",
+          "topic",
+          "tense",
+          "person",
+          "agree",
+          "subject",
+          "participles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(tense|command)-[a-z]+(-[0-9]+)?$"
+          },
+          "verb": {
+            "type": "string",
+            "pattern": "^[a-zāčēģīķļņšūž]+$"
+          },
+          "negative": {
+            "type": "boolean"
+          },
+          "sentence": {
+            "type": "string",
+            "pattern": "\\[[^\\]]+\\]"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "const": "tenses"
+          },
+          "tense": {
+            "enum": ["present", "past", "future", "conditional"]
+          },
+          "person": {
+            "enum": ["1s", "2s", "3s", "1p", "2p", "3p"]
+          },
+          "agree": {
+            "enum": ["ms", "fs", "mp", "fp"]
+          },
+          "mixed": {
+            "const": true
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1
+          },
+          "participles": {
+            "type": "object",
+            "required": ["ms", "fs", "mp", "fp"],
+            "additionalProperties": false,
+            "properties": {
+              "ms": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "fs": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "mp": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "fp": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              }
+            }
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["id", "verb", "negative", "sentence", "en", "ru", "topic", "to", "forms"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(tense|command)-[a-z]+(-[0-9]+)?$"
+          },
+          "verb": {
+            "type": "string",
+            "pattern": "^[a-zāčēģīķļņšūž]+$"
+          },
+          "negative": {
+            "type": "boolean"
+          },
+          "sentence": {
+            "type": "string",
+            "pattern": "\\[[^\\]]+\\]"
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "topic": {
+            "const": "commands"
+          },
+          "to": {
+            "enum": ["tu", "jus", "vins", "mes"]
+          },
+          "forms": {
+            "type": "object",
+            "required": ["tu", "jus", "now", "vins", "mes"],
+            "additionalProperties": false,
+            "properties": {
+              "tu": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "jus": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "now": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "vins": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              },
+              "mes": {
+                "type": "string",
+                "pattern": "^[a-zāčēģīķļņšūž]+$"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

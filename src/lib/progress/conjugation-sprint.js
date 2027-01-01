@@ -1,7 +1,8 @@
 import { accuracy, assertValid, isCount, validateJsonObject } from './common.js';
 import { validateRecentAnswers } from './recent-answers.js';
 
-export const SPRINT_TENSES = Object.freeze(['present', 'past', 'future']);
+/** Three tenses and the conditional mood, which is practised beside them. */
+export const SPRINT_TENSES = Object.freeze(['present', 'past', 'future', 'conditional']);
 export const SPRINT_TENSE_MODES = Object.freeze(['random', ...SPRINT_TENSES]);
 export const SPRINT_PACE_MODES = Object.freeze(['timed', 'untimed']);
 /** The latest answers, one per verb form, take most of it. */

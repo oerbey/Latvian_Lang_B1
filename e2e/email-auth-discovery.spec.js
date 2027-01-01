@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { Buffer } from 'node:buffer';
 import { EXERCISES } from '../src/lib/exercise-registry.js';
 import { closePanel, inPanel, openPanel } from './exercise-screen.js';
+import { answerRight } from './already-done-steps.js';
 import { askRight } from './phone-call-steps.js';
 
 import { readFile } from 'node:fs/promises';
@@ -12,6 +13,7 @@ import { normalizeItems } from '../src/games/form-factory-v3/logic.js';
 import { formFactoryV3Progress } from '../src/lib/progress/form-factory-v3.js';
 
 import { normalizeSentenceSurgeryDataset } from '../src/games/sentence-surgery-passive/data.js';
+import { alreadyDoneProgress } from '../src/lib/progress/already-done.js';
 import { flashCardsProgress } from '../src/lib/progress/flash-cards.js';
 import { ledusIetProgress } from '../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../src/lib/progress/market-day.js';
@@ -1015,6 +1017,24 @@ test('Zvans par sludinājumu saves a round to the account and shows it on My Pro
   await page.goto('/my-progress.html');
   const card = page.getByRole('article', { name: 'Zvans par sludinājumu' });
   await expect(card.getByText('120', { exact: true })).toBeVisible();
+});
+
+test('Jau izdarīts! saves a round to the account and shows it on My Progress', async ({
+  page,
+  context,
+}) => {
+  const { connectDevice, saves } = exerciseProgressFixture('already-done', alreadyDoneProgress, []);
+  await connectDevice(context);
+  await page.goto('/already-done.html');
+  await page.locator('#site-sign-in').click();
+  await expect(page.locator('#ad-sync-status')).toContainText('to your account');
+  await page.locator('[data-topic="mixed"]').click();
+  for (let sentence = 0; sentence < 10; sentence += 1) await answerRight(page);
+  await expect.poll(() => saves.at(-1)?.data.bestScore).toBe(100);
+  expect(Object.keys(saves.at(-1).data.stats)).toHaveLength(10);
+  await page.goto('/my-progress.html');
+  const card = page.getByRole('article', { name: 'Jau izdarīts!' });
+  await expect(card.getByText('100', { exact: true }).first()).toBeVisible();
 });
 
 test('Dienas atkārtojums asks what the account missed on another device, not what a guest did', async ({

@@ -62,6 +62,7 @@ export const EXERCISES = Object.freeze([
     ['bestScore', 'bestStreak'],
     'cloud',
   ),
+  exercise('already-done', 'Jau izdarīts!', 'already-done.html', 'round', ['bestScore'], 'cloud'),
   exercise(
     'endings-builder',
     'Endings Builder',

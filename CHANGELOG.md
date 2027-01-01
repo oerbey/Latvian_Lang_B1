@@ -21,6 +21,9 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Added
 
+- Conjugation Sprint asks for the conditional, such as “runātu” and “mācītos”. It is a fourth choice in the settings and part of the random mix, for every verb of `data/words.json` that has forms. `src/lib/verb-forms.js` builds the form from the infinitive, so a new verb needs no extra data.
+- Jau izdarīts!, sentences that need a compound tense or a command. A compound tense has two gaps: the form of “būt” (esmu, biju, būšu, būtu) and the participle, which agrees with the person. Commands are for “tu”, “jūs”, another person with “lai”, or “mēs”. After a mistake the rule is explained before a second try. It has 76 sentences in `data/already-done/sentences.json`, follows the account, and brings back sentences that went wrong. No native speaker has read the sentences yet.
+- `scripts/verb-forms/check-forms.mjs` compares these forms with verb tables, tagged texts and the stems of Tēzaurs, and fails when one is wrong or unconfirmed.
 - A hundred of the most common Latvian words that the app lacked: 79 nouns in the new topic “Biežākie vārdi”, 8 adjectives and 13 verbs, such as “saprast” and “turpināt”. They were chosen by how common they are in a balanced collection of Latvian texts and in film subtitles, and passed the same dictionary checks as the earlier words. Each has an example sentence with English and Russian translations. Vārdu kartītes, Word Catcher, Galotņu veidotājs and the word pairs of Pārvietošanās ar priedēkļiem use the nouns and adjectives, and every exercise that reads `data/words.json` uses the verbs. No native speaker has read the sentences yet.
 - In Vārdu kartītes the 13 new verbs show their example sentence, as the everyday words do.
 - `scripts/topic-words/check-words.mjs` also checks verbs, and nouns such as “ūdens”. It now reads English translation tables that it used to skip, so it refuses fewer words.

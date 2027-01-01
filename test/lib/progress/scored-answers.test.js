@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { alreadyDoneProgress } from '../../../src/lib/progress/already-done.js';
 import { ledusIetProgress } from '../../../src/lib/progress/ledus-iet.js';
 import { marketDayProgress } from '../../../src/lib/progress/market-day.js';
 import { phoneCallProgress } from '../../../src/lib/progress/phone-call.js';
@@ -15,10 +16,11 @@ const sample = () => ({
   lastPlayedAt: '2026-12-29T10:00:00.000Z',
 });
 
-test('Tirgus diena, Ledus iet! and Zvans par sludinājumu save in the same shape', () => {
+test('Tirgus diena, Ledus iet!, Zvans par sludinājumu and Jau izdarīts! save in the same shape', () => {
   assert.equal(marketDayProgress, progress);
   assert.equal(ledusIetProgress, progress);
   assert.equal(phoneCallProgress, progress);
+  assert.equal(alreadyDoneProgress, progress);
 });
 
 test('scored answers keep a detached snapshot and add up', () => {

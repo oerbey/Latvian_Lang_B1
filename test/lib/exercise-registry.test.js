@@ -58,6 +58,7 @@ test('contract availability does not enable a planned exercise or alias another 
       'flash-cards',
       'similar-word-groups',
       'conjugation-sprint',
+      'already-done',
       'endings-builder',
       'form-factory',
       'form-factory-v2',
@@ -91,6 +92,7 @@ test('contract availability does not enable a planned exercise or alias another 
   assert.ok(getProgressAdapter('market-day'));
   assert.ok(getProgressAdapter('ledus-iet'));
   assert.ok(getProgressAdapter('phone-call'));
+  assert.ok(getProgressAdapter('already-done'));
   assert.ok(getProgressAdapter('daily-review'));
   assert.ok(getProgressAdapter('prefixed-coming-verbs'));
   assert.ok(getProgressAdapter('conjugation-sprint'));

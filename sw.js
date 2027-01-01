@@ -12,7 +12,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v78';
+const CACHE_VERSION = 'v79';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 
 /**
@@ -107,6 +107,8 @@ const CORE_ASSETS = [
   './src/lib/progress/market-day.js',
   './src/lib/progress/ledus-iet.js',
   './src/lib/progress/phone-call.js',
+  './src/lib/progress/already-done.js',
+  './src/lib/verb-forms.js',
   './src/lib/progress/recent-answers.js',
   './src/lib/progress/daily-review.js',
   './src/lib/progress/similar-word-groups.js',
@@ -206,6 +208,7 @@ const CORE_ASSETS = [
   './market-day.html',
   './ledus-iet.html',
   './phone-call.html',
+  './already-done.html',
   './daily-review.html',
   './sentence-surgery-passive.html',
   './rakstura-ipasibas-expansion.html',
@@ -269,6 +272,9 @@ const CORE_ASSETS = [
   './src/games/phone-call/index.js',
   './src/games/phone-call/logic.js',
   './src/games/phone-call/styles.css',
+  './src/games/already-done/index.js',
+  './src/games/already-done/logic.js',
+  './src/games/already-done/styles.css',
   './src/games/daily-review/index.js',
   './src/games/daily-review/data.js',
   './src/games/daily-review/logic.js',
@@ -312,6 +318,7 @@ const CORE_ASSETS = [
   './data/market-day/products.json',
   './data/ledus-iet/sentences.json',
   './data/phone-call/ads.json',
+  './data/already-done/sentences.json',
   './sentence_surgery_pack/sentence_surgery_passive_dataset.json',
   './data/travel-tracker/routes.json',
   './data/personality/words.json',

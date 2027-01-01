@@ -22,6 +22,7 @@ import { flashCardsProgress } from './flash-cards.js';
 import { dailyReviewProgress } from './daily-review.js';
 import { ledusIetProgress } from './ledus-iet.js';
 import { phoneCallProgress } from './phone-call.js';
+import { alreadyDoneProgress } from './already-done.js';
 import { marketDayProgress } from './market-day.js';
 import { wordQuestProgress } from './word-quest.js';
 
@@ -51,6 +52,7 @@ const adapters = new Map([
   ['market-day', marketDayProgress],
   ['ledus-iet', ledusIetProgress],
   ['phone-call', phoneCallProgress],
+  ['already-done', alreadyDoneProgress],
   ['daily-review', dailyReviewProgress],
 ]);
 

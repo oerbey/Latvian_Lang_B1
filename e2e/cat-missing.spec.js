@@ -263,11 +263,11 @@ test('leaving a round and clearing progress return to the start screen', async (
 
 test('the translation language changes without a new message', async ({ page }) => {
   await start(page);
+  await readyToMove(page);
   const before = await read(page);
   await inPanel(page, () => page.locator('#cm-panel [data-language="ru"]').click());
   await expect(page.locator('#cm-claims .ex-meta').first()).toHaveText(/[а-я]/i);
-  const { duration, ...now } = await read(page);
-  expect({ ...now, duration: before.duration }).toEqual(before);
+  expect(await read(page)).toEqual(before);
 });
 
 test('the page says so when the messages cannot be loaded', async ({ page }) => {

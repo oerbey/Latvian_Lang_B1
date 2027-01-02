@@ -53,6 +53,7 @@ Notable changes to Latvian_Lang_B1 are recorded here. Tracking starts on
 
 ### Changed
 
+- A message in Kaķis pazudis has a bar that shows how much has been played. It can be paused and moved with the bar, two buttons that go 3 seconds back or forward, or the arrow keys. The list of messages at the end of a round has the same bar. In the level “Kā eksāmenā” the bar cannot be moved until the answers are checked, as each message can be heard twice.
 - Darbības Vārdi 2 no longer says the form it asks for. It says the word at once when the question shows it, and otherwise after the answer.
 - Played recordings are kept on the device in a cache of their own, which new versions of the site leave alone. The offline copy itself does not grow by the 23 MB of all recordings.
 - Explanations that existed only in English follow the language of the site, also in the Word Quest battles that share their data. Meanings in Līdzīgo formu treniņš, Nākt ar priedēkļiem and the prefix battle of Word Quest have Russian translations. In the exercise data, `why` and `cue` replace the English `explain` texts.

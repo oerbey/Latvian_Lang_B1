@@ -1278,6 +1278,10 @@
     "map": "The courtyard",
     "from": "Message from a neighbour",
     "stop": "Stop",
+    "pause": "Pause",
+    "back": "3 seconds back",
+    "forward": "3 seconds forward",
+    "position": "Position in the recording",
     "playsLeft": "Plays left: {count}",
     "slow": "Slower",
     "soundError": "The recording can’t be played. Check your connection and try again.",
@@ -1311,7 +1315,7 @@
     "how": "How to play",
     "howText": "If both answers are right, the places that neighbour checked are crossed off the map. One place is left at the end. After a mistake you have to remember what you heard.",
     "scoring": "Each right answer earns {claim} points. The cat earns {first} points at the first try and {second} at the second.",
-    "keys": "Number keys choose an answer, Space plays the message, Enter continues."
+    "keys": "Number keys choose an answer, Space plays the message, the left and right arrows move 3 seconds, Enter continues."
   },
   "alreadyDone": {
     "eyebrow": "Compound tenses and commands",

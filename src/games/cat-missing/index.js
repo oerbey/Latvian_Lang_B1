@@ -14,7 +14,6 @@ import { getTranslationLanguage, loadLanguage, protectRound, t } from '../../lib
 import { hideLoading, showLoading } from '../../lib/loading.js';
 import { assetUrl } from '../../lib/paths.js';
 import { catMissingProgress } from '../../lib/progress/cat-missing.js';
-import { loadVoice, say, stopVoice } from '../../lib/voice.js';
 import {
   ANSWERS,
   CAT_POINTS,
@@ -26,6 +25,7 @@ import {
   pickRound,
   PLACES,
 } from './logic.js';
+import { createPlayer, formatTime } from './player.js';
 
 const GAME_ID = 'cat-missing';
 const SLOW = 0.8;
@@ -48,6 +48,11 @@ const els = {
   prompt: mustId('cm-prompt'),
   hint: mustId('cm-hint'),
   player: mustId('cm-player'),
+  track: mustId('cm-track'),
+  seek: /** @type {HTMLInputElement} */ (mustId('cm-seek')),
+  back: button('cm-back'),
+  forward: button('cm-forward'),
+  time: mustId('cm-time'),
   play: button('cm-play'),
   playText: mustId('cm-play-text'),
   plays: mustId('cm-plays'),
@@ -73,9 +78,13 @@ const state = {
   screen: 'start',
   /** @type {any} the open round: its level, messages, points and the places crossed off */
   round: null,
-  isPlaying: false,
+  /** @type {HTMLButtonElement | null} at the end of a round: the button of the open message */
+  listen: null,
 };
 let saveProgress;
+let frame = 0;
+
+const player = createPlayer({ onChange: renderSound, onFail: reportSilence });
 
 const panel = createExercisePanel('cm-panel', { onOpen: renderTotals });
 
@@ -141,44 +150,98 @@ function renderMap() {
 
 /* ---------- Sound ---------- */
 
-const hasPlaysLeft = () =>
-  state.round.level === 'help' || currentItem().isChecked || currentItem().plays < EXAM_PLAYS;
+/** In the exam nobody can go back in a recording, so its level allows that only after the answers. */
+const canMove = () =>
+  state.screen === 'summary' ||
+  state.round.level === 'help' ||
+  isSearching() ||
+  currentItem().isChecked;
+
+const hasPlaysLeft = () => canMove() || currentItem().plays < EXAM_PLAYS;
+
+function renderSound() {
+  if (state.screen === 'start' || !state.round) return;
+  if (state.screen === 'summary') {
+    if (state.listen) renderListen(state.listen, player.read().isPlaying);
+  } else if (!isSearching()) renderPlayer();
+  renderTrack();
+}
 
 function renderPlayer() {
+  const { isPlaying } = player.read();
   const { plays, isChecked } = currentItem();
   const isExam = state.round.level === 'exam';
-  els.play.disabled = !state.isPlaying && !hasPlaysLeft();
-  els.play.dataset.playing = String(state.isPlaying);
-  els.playText.textContent = t(state.isPlaying ? 'catMissing.stop' : 'common.listen');
+  els.play.disabled = !isPlaying && !hasPlaysLeft();
+  els.play.dataset.playing = String(isPlaying);
+  els.play.dataset.stops = String(!canMove());
+  els.playText.textContent = t(
+    !isPlaying ? 'common.listen' : canMove() ? 'catMissing.pause' : 'catMissing.stop',
+  );
   els.plays.textContent =
     isExam && !isChecked ? t('catMissing.playsLeft', { count: EXAM_PLAYS - plays }) : '';
   els.slow.hidden = isExam;
   els.slow.setAttribute('aria-pressed', String(state.round.isSlow));
 }
 
-function silence() {
-  stopVoice();
-  state.isPlaying = false;
+/** The bar follows the sound frame by frame, as the events of a recording are too far apart. */
+function renderTrack() {
+  if (!state.round) return;
+  const { isPlaying, time, duration } = player.read();
+  const clock = `${formatTime(time)} / ${formatTime(duration)}`;
+  const isFixed = !canMove();
+  els.track.dataset.fixed = String(isFixed);
+  els.seek.max = String(duration || 1);
+  els.seek.value = String(time);
+  els.seek.style.setProperty('--cm-played', `${duration ? (time / duration) * 100 : 0}%`);
+  for (const node of [els.seek, els.back, els.forward]) node.disabled = isFixed || !duration;
+  if (els.time.textContent !== clock) {
+    els.time.textContent = clock;
+    els.seek.setAttribute('aria-valuetext', clock);
+  }
+  cancelAnimationFrame(frame);
+  if (isPlaying) frame = requestAnimationFrame(renderTrack);
 }
 
-async function togglePlay() {
+function setSlow(isSlow) {
+  state.round.isSlow = isSlow;
+  player.setRate(isSlow ? SLOW : 1);
+}
+
+function togglePlay() {
   if (root.inert) return;
-  if (state.isPlaying) return stopVoice();
-  const item = currentItem();
+  if (player.read().isPlaying) return canMove() ? player.pause() : player.stop();
   if (!hasPlaysLeft()) return;
-  if (!item.isChecked) item.plays += 1;
-  state.isPlaying = true;
+  if (!canMove()) currentItem().plays += 1;
   els.soundError.hidden = true;
-  renderPlayer();
-  const result = await say(item.message.text, { rate: state.round.isSlow ? SLOW : 1 });
-  state.isPlaying = false;
-  // The round can be over, or on its next message, before the sound has stopped.
-  if (state.screen !== 'play' || isSearching() || currentItem() !== item) return;
-  if (result === 'failed') {
-    if (!item.isChecked) item.plays -= 1;
-    els.soundError.hidden = false;
+  player.play();
+  renderSound();
+}
+
+function reportSilence() {
+  if (state.screen !== 'play' || isSearching()) return;
+  if (!canMove()) currentItem().plays -= 1;
+  els.soundError.hidden = false;
+  renderSound();
+}
+
+/** The end of a round lists all the messages, and the bar moves to the one that is played. */
+function listenTo(listen, text) {
+  if (state.listen !== listen) {
+    const last = state.listen;
+    state.listen = listen;
+    if (last) renderListen(last, false);
+    player.open(text);
+    listen.after(els.track);
+    els.track.hidden = false;
   }
-  renderPlayer();
+  if (player.read().isPlaying) player.pause();
+  else player.play();
+  renderSound();
+}
+
+function renderListen(listen, isPlaying) {
+  listen.dataset.playing = String(isPlaying);
+  listen.textContent = t(isPlaying ? 'catMissing.pause' : 'common.listen');
 }
 
 /* ---------- A message ---------- */
@@ -194,8 +257,9 @@ function renderMessage() {
   els.claims.hidden = false;
   els.next.disabled = true;
   showFeedback('', {});
+  player.open(message.text);
   renderClaims();
-  renderPlayer();
+  renderSound();
   renderMap();
   renderHud();
   els.prompt.focus({ preventScroll: true });
@@ -296,7 +360,7 @@ function check() {
   const isClear = right === results.length;
   if (isClear) for (const place of message.places) state.round.crossed.add(place);
   renderClaims();
-  renderPlayer();
+  renderSound();
   renderMap();
   renderHud();
   showFeedback(isClear ? 'right' : 'wrong', {
@@ -389,13 +453,16 @@ function startRound(level) {
     isFound: false,
     isOver: false,
   };
+  setSlow(false);
+  els.player.append(els.track);
+  els.track.hidden = false;
   showScreen('play');
   renderMessage();
 }
 
 function goOn() {
   if (state.screen !== 'play' || els.next.disabled || root.inert) return;
-  silence();
+  player.stop();
   if (state.round.isOver) return finishRound();
   state.round.index += 1;
   if (isSearching()) renderSearch();
@@ -410,31 +477,35 @@ function finishRound() {
   mustId('cm-summary-points').textContent = String(points);
   mustId('cm-summary-best').textContent = String(state.progress.bestScore);
   mustId('cm-messages').replaceChildren(
-    ...items.map(({ message }) => {
+    ...items.map(({ message }, index) => {
       const entry = document.createElement('li');
       const name = document.createElement('strong');
       const listen = document.createElement('button');
       const text = document.createElement('p');
+      name.id = `cm-neighbour-${index}`;
       name.textContent = message.neighbour;
       name.lang = 'lv';
       listen.type = 'button';
       listen.className = 'ex-open cm-listen';
-      listen.textContent = t('common.listen');
-      listen.setAttribute('aria-label', `${t('common.listen')}: ${message.neighbour}`);
-      listen.addEventListener('click', () => say(message.text));
+      listen.setAttribute('aria-describedby', name.id);
+      renderListen(listen, false);
+      listen.addEventListener('click', () => listenTo(listen, message.text));
       text.lang = 'lv';
       text.textContent = message.text;
       entry.append(name, listen, text);
       return entry;
     }),
   );
+  setSlow(false);
+  els.track.hidden = true;
+  state.listen = null;
   showScreen('summary');
   focusTitle();
 }
 
 function leaveRound() {
   state.round = null;
-  silence();
+  player.stop();
   showScreen('start');
   focusTitle();
 }
@@ -450,7 +521,7 @@ function restore(data) {
   const progress = data ?? catMissingProgress.createDefault();
   state.progress = { ...progress, language: getTranslationLanguage(progress.language) };
   state.round = null;
-  silence();
+  player.stop();
   renderSettings();
   renderTotals();
   showScreen('start');
@@ -467,6 +538,19 @@ function resetProgress() {
   update({ ...catMissingProgress.createDefault(), language: state.progress.language });
   panel.close();
   leaveRound();
+}
+
+/** Left and right move through the message from anywhere, and all four arrows from the bar. */
+function handleArrow(event) {
+  const isBar = event.target === els.seek;
+  const keys = { ArrowLeft: -1, ArrowRight: 1, ...(isBar && { ArrowDown: -1, ArrowUp: 1 }) };
+  const direction = keys[event.key];
+  if (!direction || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  if (root.hidden || root.inert || event.target.closest('dialog')) return;
+  // Hidden, on another screen, or fixed until the answers of the exam level.
+  if (els.seek.disabled || !els.seek.offsetParent) return;
+  event.preventDefault();
+  player.skip(direction);
 }
 
 function handleKeydown(event) {
@@ -500,16 +584,16 @@ function bindControls() {
   for (const node of placeButtons) node.addEventListener('click', () => guess(node.dataset.place));
   els.play.addEventListener('click', togglePlay);
   els.slow.addEventListener('click', () => {
-    state.round.isSlow = !state.round.isSlow;
+    setSlow(!state.round.isSlow);
     renderPlayer();
   });
   els.check.addEventListener('click', check);
   els.next.addEventListener('click', goOn);
   els.quit.addEventListener('click', leaveRound);
-  mustId('cm-replay').addEventListener('click', () => {
-    stopVoice();
-    startRound(state.round.level);
-  });
+  els.seek.addEventListener('input', () => player.moveTo(Number(els.seek.value)));
+  els.back.addEventListener('click', () => player.skip(-1));
+  els.forward.addEventListener('click', () => player.skip(1));
+  mustId('cm-replay').addEventListener('click', () => startRound(state.round.level));
   mustId('cm-home').addEventListener('click', leaveRound);
   mustId('cm-reset').addEventListener('click', resetProgress);
   mustId('cm-scoring').textContent = t('catMissing.scoring', {
@@ -522,6 +606,7 @@ function bindControls() {
       setLanguage(/** @type {HTMLElement} */ (node).dataset.language),
     );
   document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('keydown', handleArrow);
   protectRound(() => state.screen === 'play');
 }
 
@@ -535,7 +620,9 @@ window.render_game_to_text = () => {
     message: item?.message.id ?? null,
     answers: item?.message.claims.map(({ answer }) => answer) ?? null,
     plays: item?.plays ?? null,
-    isPlaying: state.isPlaying,
+    isPlaying: player.read().isPlaying,
+    time: player.read().time,
+    duration: player.read().duration,
     isChecked: item?.isChecked ?? null,
     cat: round?.cat ?? null,
     open: round ? PLACES.filter((place) => !round.crossed.has(place)) : [],
@@ -548,7 +635,7 @@ async function init() {
   bindControls();
   showLoading(t('common.loadingExercise'));
   try {
-    const [response] = await Promise.all([fetch(assetUrl(MESSAGES_PATH)), loadVoice()]);
+    const response = await fetch(assetUrl(MESSAGES_PATH));
     if (!response.ok) throw new Error(`Failed to load ${MESSAGES_PATH}: ${response.status}`);
     state.messages = await response.json();
     if (state.messages.length < MESSAGES) throw new Error('There are too few messages.');

@@ -298,32 +298,146 @@ html[data-bs-theme='dark'] .cm-page {
 }
 
 .cm-play[data-playing='true'] .cm-play__icon::before {
+  inset: 11px 12px;
+  clip-path: polygon(0 0, 35% 0, 35% 100%, 65% 100%, 65% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* In the exam a message that is stopped starts again from the beginning. */
+.cm-play[data-playing='true'][data-stops='true'] .cm-play__icon::before {
   inset: 12px;
   clip-path: none;
 }
 
-/* A drawn sound wave, which moves while the message plays. */
-.cm-wave {
+/* Under the play button: how much has been played, and the way back or ahead. */
+.cm-track {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 100%;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cm-bar {
+  position: relative;
+  display: block;
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.cm-time {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  text-align: center;
+}
+
+.cm-skip {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0.3rem 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ex-primary);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* An arrow that turns back; the other button mirrors it. */
+.cm-skip::before {
+  position: absolute;
+  inset: 7px;
+  background: currentColor;
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.2 8.2a8.5 8.5 0 1 1-1.5 6.3M4.6 3.6v5h5'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.cm-skip--forward::before {
+  transform: scaleX(-1);
+}
+
+.cm-skip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.cm-seek {
+  --cm-played: 0%;
+
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: 12px;
+  appearance: none;
+  background: linear-gradient(
+      90deg,
+      var(--ex-primary) var(--cm-played),
+      color-mix(in srgb, var(--ex-primary) 22%, var(--ex-card)) var(--cm-played)
+    )
+    0 13px / 100% 8px no-repeat;
+  cursor: pointer;
+  /* A finger that moves along the bar must not scroll the page. */
+  touch-action: none;
+}
+
+.cm-seek::-webkit-slider-runnable-track {
+  height: 44px;
+  background: none;
+}
+
+.cm-seek::-moz-range-track {
+  background: none;
+}
+
+.cm-seek::-webkit-slider-thumb {
+  width: 22px;
   height: 22px;
-  flex: 1 1 3rem;
-  background: repeating-linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ex-primary) 55%, transparent) 0 3px,
-    transparent 3px 8px
-  );
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 22' preserveAspectRatio='none'%3E%3Cpath d='M0 9h3v4H0zM8 5h3v12H8zM16 1h3v20h-3zM24 6h3v10h-3zM32 3h3v16h-3zM40 8h3v6h-3zM48 2h3v18h-3zM56 7h3v8h-3z'/%3E%3C/svg%3E")
-    0 50% / 64px 22px repeat-x;
+  margin-top: 6px;
+  border: 3px solid var(--ex-card);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--ex-primary);
+  box-shadow: 0 0 0 1px var(--ex-primary);
 }
 
-.cm-play[data-playing='true'] .cm-wave {
-  animation: cm-wave 1.2s linear infinite;
+.cm-seek::-moz-range-thumb {
+  width: 16px;
+  transform: translateY(-5px);
+  height: 16px;
+  border: 3px solid var(--ex-card);
+  border-radius: 50%;
+  background: var(--ex-primary);
+  box-shadow: 0 0 0 1px var(--ex-primary);
 }
 
-@keyframes cm-wave {
-  to {
-    background-position: -64px 0;
-    mask-position: -64px 50%;
-  }
+/* The exam level shows how far the message is, and nothing can be moved. */
+.cm-track[data-fixed='true'] > .cm-skip {
+  display: none;
+}
+
+.cm-seek:disabled {
+  cursor: default;
+}
+
+.cm-track[data-fixed='true'] .cm-seek::-webkit-slider-thumb {
+  opacity: 0;
+}
+
+.cm-track[data-fixed='true'] .cm-seek::-moz-range-thumb {
+  opacity: 0;
 }
 
 .cm-slow {
@@ -412,6 +526,14 @@ html[data-bs-theme='dark'] .cm-page {
   --ex-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4zM16.5 8.5a5 5 0 0 1 0 7'/%3E%3C/svg%3E");
 }
 
+.ex-open.cm-listen[data-playing='true'] {
+  --ex-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23000' stroke-width='3.5' stroke-linecap='round'%3E%3Cpath d='M8.5 6v12M15.5 6v12'/%3E%3C/svg%3E");
+}
+
+.cm-messages .cm-track {
+  grid-column: 1 / -1;
+}
+
 /* Phones have no number keys, and the answers need the width, so a result goes to the corner. */
 @media (max-width: 599px) {
   .ex-choice.cm-choice::before {
@@ -436,8 +558,7 @@ html[data-bs-theme='dark'] .cm-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cm-cat,
-  .cm-play[data-playing='true'] .cm-wave {
+  .cm-cat {
     animation: none;
   }
 }

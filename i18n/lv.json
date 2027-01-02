@@ -1278,6 +1278,10 @@
     "map": "Pagalms",
     "from": "Ziņa no kaimiņa",
     "stop": "Apturēt",
+    "pause": "Pauze",
+    "back": "3 sekundes atpakaļ",
+    "forward": "3 sekundes uz priekšu",
+    "position": "Vieta ierakstā",
     "playsLeft": "Vēl reizes: {count}",
     "slow": "Lēnāk",
     "soundError": "Ierakstu nevar atskaņot. Pārbaudi savienojumu un mēģini vēlreiz.",
@@ -1311,7 +1315,7 @@
     "how": "Kā spēlēt",
     "howText": "Ja abas atbildes ir pareizas, kaimiņa pārbaudītās vietas kartē ir izsvītrotas. Beigās paliek viena vieta. Ja kļūdies, atceries pats, ko dzirdēji.",
     "scoring": "Par katru pareizu atbildi ir {claim} punkti. Par kaķi ir {first} punkti, ja atrodi uzreiz, un {second}, ja otrajā reizē.",
-    "keys": "Cipari izvēlas atbildi, atstarpe atskaņo ziņu, Enter turpina."
+    "keys": "Cipari izvēlas atbildi, atstarpe atskaņo ziņu, bultiņas pa kreisi un pa labi pārvieto par 3 sekundēm, Enter turpina."
   },
   "alreadyDone": {
     "eyebrow": "Saliktie laiki un pavēles",

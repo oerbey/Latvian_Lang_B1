@@ -7,6 +7,7 @@ import {
   MESSAGES,
   MESSAGES_PATH,
   pickRound,
+  PLACE_NAMES,
   PLACES,
 } from '../../../src/games/cat-missing/logic.js';
 import { catMissingProgress } from '../../../src/lib/progress/cat-missing.js';
@@ -96,7 +97,7 @@ test('each message names its neighbour and the places it rules out', () => {
 test('the texts exist in every language, and a full history can be saved', () => {
   for (const language of ['lv', 'en', 'ru']) {
     const { catMissing } = read(`i18n/${language}.json`);
-    for (const place of PLACES) assert.ok(catMissing.places[place]);
+    for (const place of PLACES) assert.ok(PLACE_NAMES[place][language]);
     for (const answer of ANSWERS) assert.ok(catMissing[answer]);
   }
   const stats = fillStats(() => ({ correct: 999, incorrect: 999, lastSeen: 1767225600000 }));

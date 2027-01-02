@@ -13,7 +13,7 @@
  * CACHE_VERSION must be bumped on every release so the activate event
  * can purge stale caches.
  */
-const CACHE_VERSION = 'v82';
+const CACHE_VERSION = 'v83';
 const CACHE_NAME = `llb1-cache-${CACHE_VERSION}`;
 /**
  * Recordings are kept once they have been played, and stay through new versions of the site, as
@@ -286,6 +286,7 @@ const CORE_ASSETS = [
   './src/games/phone-call/styles.css',
   './src/games/cat-missing/index.js',
   './src/games/cat-missing/logic.js',
+  './src/games/cat-missing/player.js',
   './src/games/cat-missing/styles.css',
   './src/games/already-done/index.js',
   './src/games/already-done/logic.js',

@@ -61,7 +61,7 @@ Current modules:
 | `ledus-iet`                  | `index.js` | `logic.js`, `scene.js`, `styles.css`                                                                                                     |
 | `daily-review`               | `index.js` | `logic.js`, `data.js`, `styles.css`                                                                                                      |
 | `phone-call`                 | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
-| `cat-missing`                | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
+| `cat-missing`                | `index.js` | `logic.js`, `player.js`, `styles.css`                                                                                                    |
 | `already-done`               | `index.js` | `logic.js`, `styles.css`                                                                                                                 |
 | `passive-lab`                | `index.js` | `data.js`, `progress.js`, `ui.js`, `styles.css`                                                                                          |
 | `sentence-surgery-passive`   | `index.js` | `data.js`, `progress.js`, `tokenize.js`, `styles.css`                                                                                    |

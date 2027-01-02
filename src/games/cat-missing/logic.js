@@ -14,6 +14,16 @@ export const PLACES = Object.freeze([
   'jumts',
   'konteineri',
 ]);
+
+/** The places are words to learn, so their names stay in Latvian on every version of the site. */
+export const PLACE_NAMES = Object.freeze({
+  jumts: { lv: 'Jumts', en: 'Roof', ru: 'Крыша' },
+  liepa: { lv: 'Liepa', en: 'Lime tree', ru: 'Липа' },
+  skunis: { lv: 'Šķūnis', en: 'Shed', ru: 'Сарай' },
+  pagrabs: { lv: 'Pagrabs', en: 'Basement', ru: 'Подвал' },
+  masina: { lv: 'Mašīna', en: 'Car', ru: 'Машина' },
+  konteineri: { lv: 'Konteineri', en: 'Bins', ru: 'Контейнеры' },
+});
 export const ANSWERS = Object.freeze(['true', 'false', 'none']);
 export const MESSAGES = 4;
 /** The exam plays every recording twice. */

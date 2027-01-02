@@ -1303,14 +1303,6 @@
     "open": "not checked yet",
     "empty": "the cat isn’t here",
     "here": "the cat is here",
-    "places": {
-      "pagrabs": "Basement",
-      "skunis": "Shed",
-      "liepa": "Lime tree",
-      "masina": "Car",
-      "jumts": "Roof",
-      "konteineri": "Bins"
-    },
     "messages": "The neighbours’ messages",
     "how": "How to play",
     "howText": "If both answers are right, the places that neighbour checked are crossed off the map. One place is left at the end. After a mistake you have to remember what you heard.",

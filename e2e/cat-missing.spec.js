@@ -270,6 +270,18 @@ test('the translation language changes without a new message', async ({ page }) 
   expect(await read(page)).toEqual(before);
 });
 
+test('the map names the places in Latvian, with a translation only as help', async ({ page }) => {
+  await start(page);
+  const roof = page.locator('[data-place="jumts"]');
+  await expect(roof.locator('[lang="lv"]')).toHaveText('Jumts');
+  await expect(roof.locator('small')).toHaveText('Roof');
+  await inPanel(page, () => page.locator('#cm-panel [data-language="ru"]').click());
+  await expect(roof.locator('small')).toHaveText('Крыша');
+  await start(page, 'exam');
+  await expect(roof.locator('[lang="lv"]')).toBeVisible();
+  await expect(roof.locator('small')).toBeHidden();
+});
+
 test('the page says so when the messages cannot be loaded', async ({ page }) => {
   await page.route('**/data/cat-missing/messages.json', (route) => route.abort());
   await page.goto('/cat-missing.html');
@@ -284,6 +296,7 @@ test.describe('with the site in Russian', () => {
     await start(page);
     await expect(page.locator('#cm-claims .ex-meta').first()).toHaveText(/[а-я]/i);
     for (let message = 0; message < 4; message += 1) await markRight(page);
+    await expect(page.locator('[data-place="jumts"] [lang="lv"]')).toHaveText('Jumts');
     await findCat(page);
     await expect(page.locator('#cm-summary-title')).toHaveText('Кот найден!');
   });

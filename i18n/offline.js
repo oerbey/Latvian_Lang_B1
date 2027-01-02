@@ -1345,14 +1345,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       open: 'vēl nav pārbaudīts',
       empty: 'kaķa te nav',
       here: 'kaķis ir šeit',
-      places: {
-        pagrabs: 'Pagrabs',
-        skunis: 'Šķūnis',
-        liepa: 'Liepa',
-        masina: 'Mašīna',
-        jumts: 'Jumts',
-        konteineri: 'Konteineri',
-      },
       messages: 'Kaimiņu ziņas',
       how: 'Kā spēlēt',
       howText:
@@ -3040,14 +3032,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       open: 'not checked yet',
       empty: 'the cat isn’t here',
       here: 'the cat is here',
-      places: {
-        pagrabs: 'Basement',
-        skunis: 'Shed',
-        liepa: 'Lime tree',
-        masina: 'Car',
-        jumts: 'Roof',
-        konteineri: 'Bins',
-      },
       messages: 'The neighbours’ messages',
       how: 'How to play',
       howText:
@@ -4743,14 +4727,6 @@ window.__LL_I18N__ = Object.assign({}, window.__LL_I18N__ || {}, {
       open: 'ещё не проверено',
       empty: 'кота здесь нет',
       here: 'кот здесь',
-      places: {
-        pagrabs: 'Подвал',
-        skunis: 'Сарай',
-        liepa: 'Липа',
-        masina: 'Машина',
-        jumts: 'Крыша',
-        konteineri: 'Контейнеры',
-      },
       messages: 'Сообщения соседей',
       how: 'Как играть',
       howText:

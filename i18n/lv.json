@@ -1303,14 +1303,6 @@
     "open": "vēl nav pārbaudīts",
     "empty": "kaķa te nav",
     "here": "kaķis ir šeit",
-    "places": {
-      "pagrabs": "Pagrabs",
-      "skunis": "Šķūnis",
-      "liepa": "Liepa",
-      "masina": "Mašīna",
-      "jumts": "Jumts",
-      "konteineri": "Konteineri"
-    },
     "messages": "Kaimiņu ziņas",
     "how": "Kā spēlēt",
     "howText": "Ja abas atbildes ir pareizas, kaimiņa pārbaudītās vietas kartē ir izsvītrotas. Beigās paliek viena vieta. Ja kļūdies, atceries pats, ko dzirdēji.",

@@ -23,6 +23,7 @@ import {
   MESSAGES,
   MESSAGES_PATH,
   pickRound,
+  PLACE_NAMES,
   PLACES,
 } from './logic.js';
 import { createPlayer, formatTime } from './player.js';
@@ -134,11 +135,16 @@ function renderHud() {
 }
 
 function renderMap() {
-  const { crossed, cat, isOver } = state.round;
+  const { crossed, cat, isOver, level } = state.round;
+  const { language } = state.progress;
   for (const node of placeButtons) {
     const { place } = node.dataset;
     const isCat = isOver && place === cat;
     node.disabled = !isSearching() || isOver || crossed.has(place);
+    const translation = node.querySelector('small');
+    translation.hidden = level === 'exam';
+    translation.lang = language;
+    translation.textContent = PLACE_NAMES[place][language];
     node.dataset.state = isCat ? 'cat' : crossed.has(place) ? 'empty' : 'open';
     node.querySelector('.visually-hidden').textContent = t(
       `catMissing.${isCat ? 'here' : crossed.has(place) ? 'empty' : 'open'}`,
@@ -374,7 +380,7 @@ function check() {
   els.next.focus({ preventScroll: true });
 }
 
-const nameOf = (place) => t(`catMissing.places.${place}`);
+const nameOf = (place) => PLACE_NAMES[place].lv;
 
 function showFeedback(tone, { title = '', text = '' }) {
   els.feedback.dataset.tone = tone;
@@ -530,7 +536,9 @@ function restore(data) {
 function setLanguage(language) {
   update({ language });
   renderSettings();
-  if (state.screen === 'play' && !isSearching()) renderClaims();
+  if (state.screen !== 'play') return;
+  renderMap();
+  if (!isSearching()) renderClaims();
 }
 
 function resetProgress() {
